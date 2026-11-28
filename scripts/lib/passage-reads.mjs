@@ -118,7 +118,7 @@ Fields:
 - works: books or writings the text quotes ("quoted") or is about or answers ("concerned"), other than Scripture. Name them as the text does, or by their usual English title. An empty list is fine.
 - period: when the text was written, as the body shows it or as you know it (e.g. "c. 590", "1520", "late 4th century"). Say "unknown" rather than guess.
 - named: people and places the text names, as spelled in the text. At most 30, the most significant first.
-- scripture_cited: verses the text gives a reference for (a printed citation such as "Isaiah 1:16", "Isa. i. 16" or a bracketed link). Write each as "Book chapter:verse", e.g. "Isa 1:16", "Matt 25:1-13".
+- scripture_cited: ONLY verses whose reference is printed in the body (a citation such as "Isaiah 1:16", "Isa. i. 16" or a bracketed link). If the body quotes or alludes to a verse without printing its book and chapter, it goes in scripture_uncited, never here. Keep the numbering the text prints (older translations number the Psalms differently; do not convert). Write each as "Book chapter:verse", e.g. "Isa 1:16", "Matt 25:1-13".
 - scripture_uncited: verses the text quotes or closely echoes WITHOUT printing a reference. "ref" is your identification ("Book chapter:verse"); "quote" is the exact words from the body, copied character for character, 4 to 25 words.
 - key_terms: up to eight terms the text leans on.
 - quotable: up to four short lines worth quoting, copied exactly from the body, each under 30 words.
@@ -504,8 +504,8 @@ Report only what is in this section.
 Fields:
 - summary: one plain sentence, under 30 words, on what this section says or does.
 - themes: one to three themes from the allowed list that are the centre of THIS section. Fewer is better than a loose fit.
-- topics: up to three main subjects of this section that the allowed themes cannot express, a word or two each (e.g. "Christian liberty", "fortune", "the education of children"). An empty list is fine.
-- scripture_cited: verses this section gives a printed reference for, as "Book chapter:verse", e.g. "Isa 1:16". Keep the numbering the text prints (older translations number the Psalms differently; do not convert).
+- topics: up to three main subjects of this section that the allowed themes cannot express. Each is a general subject of one to three words that could apply to other texts too (e.g. "Christian liberty", "fortune", "free will", "education"), never a description of this passage ("the Circe fable", "Alfred's translation of Boethius"). An empty list is fine.
+- scripture_cited: ONLY verses whose reference (book and chapter) is printed in this section, as "Book chapter:verse", e.g. "Isa 1:16". A quotation or allusion with no printed reference goes in scripture_uncited, never here. Keep the numbering the text prints (older translations number the Psalms differently; do not convert).
 - scripture_uncited: verses the section quotes WITHOUT printing a reference. "ref" is your identification; "quote" is the exact words from the section, 4 to 25 words.
 
 Allowed themes: ${themes.join(', ')}.
