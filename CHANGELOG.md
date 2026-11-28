@@ -10,7 +10,6 @@ Backlog, not here; this is what actually happened and why.
 ## 2026-11-28 — Reader footnotes: translators' notes beside the text
 
 Card: Reader footnotes: show translators' notes on text pages
-Card: Import translators' notes into published NPNF/ANF texts
 
 Bodies store notes as markdown footnotes (`[^1]` and `[^1]: …`), and until now the reader showed them as
 plain endnotes at the foot of the page. They now sit beside the words they gloss, from one copy in the page:
