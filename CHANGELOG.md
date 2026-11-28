@@ -10,6 +10,7 @@ Backlog, not here; this is what actually happened and why.
 ## 2026-11-28 — Reader footnotes: translators' notes beside the text
 
 Card: Reader footnotes: show translators' notes on text pages
+Card: Import translators' notes into published NPNF/ANF texts
 
 Bodies store notes as markdown footnotes (`[^1]` and `[^1]: …`), and until now the reader showed them as
 plain endnotes at the foot of the page. They now sit beside the words they gloss, from one copy in the page:
@@ -32,8 +33,16 @@ plain endnotes at the foot of the page. They now sit beside the words they gloss
 - `scripts/backfill-translator-notes.mjs` gains `--out=<dir>`, which saves each proposed body without writing,
   for review and local renders.
 
-Not yet done from the card: the admin editor's "Insert note" button and save-time check, and tests that the
-body-processing scripts leave definition lines alone (needed before the full-library import).
+- **Admin:** the text body editor gains "+ Insert editor's note", which puts `[^edN]` at the cursor and an
+  empty note at the end of the text, ready to type. `lib/markdown/notes.ts` checks that every marker has
+  exactly one non-empty note and every note a marker; the editor shows the problem as you type, and the
+  create and edit routes refuse to save until it is fixed.
+- **Scripts that rewrite published bodies keep notes:** `scripts/footnotes-survive.test.mjs` runs
+  `rejoinSpuriousBreaks`, `normaliseMarkdown`, `stripChrome`, `dewittenbergBlockquote` and the paragraph-wall
+  check over a body with notes. All already passed; the test keeps it so. `reformat-text-body.mjs` now refuses
+  to push a staged file with fewer notes than the live body, since staged files predate the notes.
+- **On the Priesthood's 67 notes were written** to the six published books the same day, with Keith's approval
+  (run log 2026-11-28).
 
 ---
 
