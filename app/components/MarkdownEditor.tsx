@@ -1,5 +1,6 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { insertEditorNote, noteProblemMessage } from '@/lib/markdown/notes'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
@@ -9,6 +10,8 @@ type Props = {
   value?: string
   onChange?: (v: string) => void
   rows?: number
+  /** Show the "Insert editor's note" button and the notes check (the text body). */
+  notes?: boolean
 }
 
 const MARKDOWN_REFERENCE = [
@@ -21,10 +24,13 @@ const MARKDOWN_REFERENCE = [
   { syntax: '- item',           result: 'Bullet list item' },
   { syntax: '1. item',          result: 'Numbered list item' },
   { syntax: 'blank line',       result: 'New paragraph' },
+  { syntax: 'text[^ed1]',       result: "Note marker; its note goes on a line of its own at the end" },
+  { syntax: '[^ed1]: Our note.', result: "Editor's note (ed). Numbered labels are the translator's" },
 ]
 
-export default function MarkdownEditor({ name, defaultValue = '', value, onChange, rows = 24 }: Props) {
+export default function MarkdownEditor({ name, defaultValue = '', value, onChange, rows = 24, notes = false }: Props) {
   const [tab, setTab] = useState<'write' | 'preview'>('write')
+  const area = useRef<HTMLTextAreaElement>(null)
   const [internal, setInternal] = useState(defaultValue)
   const [showRef, setShowRef] = useState(false)
 
@@ -34,6 +40,22 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
     setInternal(v)
     onChange?.(v)
   }
+
+  // Marker at the cursor, an empty definition at the end, and the cursor left there to type it.
+  const insertNote = () => {
+    const at = area.current?.selectionStart ?? content.length
+    const out = insertEditorNote(content, at)
+    handleChange(out.body)
+    setTab('write')
+    requestAnimationFrame(() => {
+      const el = area.current
+      if (!el) return
+      el.focus()
+      el.setSelectionRange(out.cursor, out.cursor)
+      el.scrollTop = el.scrollHeight
+    })
+  }
+  const noteProblem = notes ? noteProblemMessage(content) : null
 
   return (
     <div>
@@ -57,10 +79,21 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
             {t}
           </button>
         ))}
+        {notes && (
+          <button
+            type="button"
+            onClick={insertNote}
+            className="ml-auto text-xs self-center px-2 hover:opacity-70 transition-opacity"
+            style={{ color: 'var(--gold-ink)' }}
+            title="Adds [^edN] at the cursor and an empty note at the end of the text"
+          >
+            + Insert editor&rsquo;s note
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setShowRef(v => !v)}
-          className="ml-auto text-xs self-center pr-1 hover:opacity-70 transition-opacity"
+          className={`${notes ? '' : 'ml-auto '}text-xs self-center pr-1 hover:opacity-70 transition-opacity`}
           style={{ color: '#6f6a60' }}
         >
           {showRef ? 'Hide formatting guide ↑' : 'Formatting guide ↓'}
@@ -110,6 +143,7 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
 
       {tab === 'write' ? (
         <textarea
+          ref={area}
           name={name}
           value={content}
           onChange={e => handleChange(e.target.value)}
@@ -165,6 +199,14 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
             <p className="text-sm italic" style={{ color: '#6f6a60' }}>Nothing to preview yet.</p>
           )}
         </div>
+      )}
+      {noteProblem && (
+        <p
+          className="mt-2 text-xs rounded border px-3 py-2"
+          style={{ background: 'var(--notice-bg)', color: 'var(--notice-text)', borderColor: 'var(--notice-border)' }}
+        >
+          {noteProblem} Saving is refused until each marker has one note.
+        </p>
       )}
     </div>
   )
