@@ -53,7 +53,11 @@ and text-quality flags, and a check of its current themes.
     matches the 1959 *Luther's Works* revision. Steinhaeuser's text is staged from the Archive.org scan
     `worksofmartinlut02luth` (djvu XML) at `scripts/ingestion/output/babylonian-captivity-1916.md`, with running
     heads, footnotes and marginal references removed by position (`scripts/ingestion/staging-tools/`). It replaces
-    nothing until Keith approves the swap.
+    nothing until Keith approves the swap. **Swapped 28 Nov (Keith approved)** after a hand pass over the opening
+    and about 140 scan errors (checked against the page images where the scan dropped a word). The old body and
+    its notes are kept in `text_body_backups` (migration 047, applied), so the swap can be undone.
+  - *Pastoral Rule (Keith approved):* the four parts' titles now use a colon ("Book of Pastoral Rule: Part III"),
+    and they have themes for the first time, 22 in all, drafted from their passage reads.
 
 ## 2026-11-26 — Era-plate arches for authors with no portrait
 
