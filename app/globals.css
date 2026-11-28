@@ -247,6 +247,10 @@
   --reader-quote:      #6f6a60;   /* blockquote text */
   --reader-quote-rule: #c8c3bb;   /* blockquote left border */
   --reader-hr:         #e5e0d8;   /* section-break rule */
+  /* Translators' notes (the "Notes" block below). The scrim dims the page behind a note's sheet
+     on a phone; the flash marks a margin note whose marker was just tapped. */
+  --note-scrim:        rgba(20, 16, 10, 0.32);
+  --note-flash:        #F4E4A9;   /* --highlight */
 
   /* Low-OCR-quality notice (amber). */
   --notice-bg:     #fffbeb;
@@ -306,6 +310,8 @@
   --reader-quote:      #A8A08F;
   --reader-quote-rule: #3A342B;
   --reader-hr:         #2C2720;
+  --note-scrim:        rgba(0, 0, 0, 0.5);
+  --note-flash:        #3A3018;
 
   --notice-bg:     #2A2213;
   --notice-text:   #F2C879;
@@ -977,6 +983,178 @@ body {
 #reader-main [data-section],
 #reader-main h1[id], #reader-main h2[id], #reader-main h3[id] {
   scroll-margin-top: 5rem;
+}
+
+/* =============================================================
+   Notes — the translators' notes beside the text
+   =============================================================
+
+   Markup: lib/markdown/rehype-notes.ts and MarkdownBody. Each note is one
+   <span class="note" popover> right after its marker's <sup class="note-ref">,
+   so one copy serves both layouts:
+
+     • < 1280px   the marker is a button that opens the note as a sheet from the
+                  foot of the screen (the popover's top layer; a tap outside or a
+                  swipe down closes it, app/components/NoteSheet.tsx). The note
+                  takes no room in the text until it is opened.
+     • ≥ 1280px   the note sits in the margin to the right of the reading column,
+                  level with its marker (a float with a negative margin, after
+                  Tufte), and notes that would collide stack downward (clear).
+                  At 1024–1279 the slack beside the column is under ~120px, too
+                  narrow for a note, so the sheet serves there too.
+
+   NoteSheet's MARGIN_NOTES must match the breakpoint below. */
+.note-ref {
+  line-height: 0;           /* a superscript must not open up the line above */
+  font-size: 0.68em;
+  vertical-align: super;
+}
+.note-ref button {
+  position: relative;
+  line-height: 1;
+  padding: 0 0.08em 0 0.04em;
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums;
+  font-weight: 600;
+  color: var(--gold-ink);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+/* 44px tap target round a numeral a quarter of that size, without moving the line. */
+.note-ref button::after {
+  content: '';
+  position: absolute;
+  inset: -16px -14px;
+}
+.note-ref button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The sheet (all widths below the margin tier). The UA hides a closed popover. */
+.note[popover] {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: 40rem;
+  max-height: min(60vh, 30rem);
+  margin: 0 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+  background: var(--vellum);
+  color: var(--reader-text);
+  border: 0;
+  border-top: 1px solid var(--gold-rule);
+  border-radius: 14px 14px 0 0;
+  box-shadow: var(--shadow-panel);
+  font-family: var(--serif);
+  font-style: normal;       /* a note in a blockquote is not itself a quotation */
+  font-weight: 400;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  text-align: left;
+}
+.note[popover]::backdrop { background: var(--note-scrim); }
+.note .note-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.note .note-num {
+  font-weight: 600;
+  color: var(--gold-ink);
+  font-variant-numeric: lining-nums;
+}
+.note .note-label {
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+.note .note-para { display: block; }
+.note .note-para + .note-para { margin-top: 0.6em; }
+.note .note-close {
+  display: block;
+  margin: 1rem 0 0 auto;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-family: var(--serif);
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (min-width: 1280px) {
+  /* Margin notes: the column's right edge is the float's; the negative margin
+     carries the note across the gutter into the slack. The width is what the
+     slack leaves at this window and reader measure, within 10–17rem. */
+  #reader-main {
+    --note-width: clamp(10rem, calc((min(100vw, var(--frame-max)) - var(--reader-column)) / 2 - var(--rail-inset) - var(--text-gutter) - 1rem), 17rem);
+  }
+  #reader-main .note[popover] {
+    display: block;
+    position: relative;
+    inset: auto;
+    float: right;
+    clear: right;
+    width: var(--note-width);
+    max-width: none;
+    max-height: none;
+    margin: 0.4rem calc(-1 * (var(--note-width) + var(--grid-gutter))) 0.9rem 0;
+    padding: 0.15rem 0 0 0.75rem;
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--gold-rule);
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--ink-soft);
+    font-size: var(--text-label);
+    line-height: 1.5;
+    transition: background-color var(--dur, 200ms) var(--ease, ease);
+  }
+  #reader-main .note .note-head { display: inline; margin-right: 0.35rem; }
+  #reader-main .note .note-label { margin-left: 0.35rem; }
+  #reader-main .note .note-head + .note-para { display: inline; }
+  #reader-main .note .note-close { display: none; }
+  #reader-main .note.note-flash { animation: note-flash 1.6s var(--ease, ease); }
+  /* Keep the floats inside the text, so the last note never runs into the footer. */
+  #reader-main article { display: flow-root; }
+}
+@keyframes note-flash {
+  0%, 35% { background-color: var(--note-flash); }
+  100% { background-color: transparent; }
+}
+/* On paper a note can't be opened, so it prints in the line, small and bracketed. */
+@media print {
+  .note[popover] {
+    display: inline;
+    position: static;
+    float: none;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    font-size: 0.8em;
+    color: inherit;
+  }
+  .note[popover]::before { content: ' ['; }
+  .note[popover]::after { content: ']'; }
+  .note .note-head, .note .note-close, .note-ref { display: none; }
+  .note .note-para { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reader-main .note.note-flash { animation: none; background-color: var(--note-flash); }
 }
 
 

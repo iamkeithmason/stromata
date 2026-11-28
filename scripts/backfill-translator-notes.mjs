@@ -7,6 +7,7 @@
  *   node scripts/backfill-translator-notes.mjs                                  # dry run, all NPNF/ANF texts
  *   node scripts/backfill-translator-notes.mjs --slug=on-the-priesthood-book-i --write
  *   node scripts/backfill-translator-notes.mjs --json=<file>                    # write the report as JSON
+ *   node scripts/backfill-translator-notes.mjs --collection=… --out=<dir>       # save each proposed body as <slug>.md
  *
  * Card: Import translators' notes into published NPNF/ANF texts. The method and its guarantees are in
  * scripts/lib/translator-notes.mjs: notes come from CCEL's plain-text export of the volume the text's
@@ -154,6 +155,11 @@ for (const t of await texts()) {
     const out = applyNotes(t.body, placed, defs)
     row.identical = stripNotes(out.body).trimEnd() === t.body.trimEnd()
     if (!row.identical) row.status = 'changed-text'
+    // --out=<dir>: save the body --write would store, for review or a local render. Reads only.
+    if (args.out && row.status === 'matched') {
+      mkdirSync(args.out, { recursive: true })
+      writeFileSync(path.join(args.out, `${t.slug}.md`), out.body)
+    }
     if (write && row.status === 'matched' && !row.garbled.length) {
       const { error } = await supabase.from('texts').update({ body: out.body }).eq('id', t.id).eq('published', true)
       row.written = !error

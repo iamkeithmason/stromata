@@ -2,6 +2,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { slugify } from '@/lib/headings'
 import { rehypeScripture } from '@/lib/scripture/rehype-scripture'
+import { rehypeNotes } from '@/lib/markdown/rehype-notes'
 import { isPlateParagraphMdast, plateFromHast } from '@/lib/markdown/plate'
 import { remarkSmartPunctuation } from '@/lib/markdown/smart-punctuation'
 import ScriptureRef from '@/app/components/ScriptureRef'
@@ -60,8 +61,10 @@ function remarkNumberParagraphs() {
   }
 }
 
-export default function MarkdownBody({ content, numbered = true, size = 'default', sections }: {
+export default function MarkdownBody({ content, numbered = true, size = 'default', sections, noteIdPrefix = 'note' }: {
   content: string
+  /** Prefix for the notes' element ids, so two bodies on one page (an introduction and the text) never share one. */
+  noteIdPrefix?: string
   numbered?: boolean
   size?: 'default' | 'large' | 'small'
   /** Editorial sections located in `content` (lib/markdown/section-anchors.ts); their paragraphs get ids. */
@@ -76,8 +79,33 @@ export default function MarkdownBody({ content, numbered = true, size = 'default
   return (
     <ReactMarkdown
       remarkPlugins={remarkPlugins}
-      rehypePlugins={[rehypeScripture]}
+      rehypePlugins={[[rehypeNotes, { idPrefix: noteIdPrefix }], rehypeScripture]}
       components={{
+        // Note markers (lib/markdown/rehype-notes.ts): a button that opens its note. On a phone
+        // the note is a popover sheet; from 1280px CSS shows it in the margin instead, and
+        // NoteSheet keeps the button from opening a sheet there. The ::after in globals.css
+        // gives the small numeral a 44px tap target without moving the line.
+        sup: ({ node, children }) => {
+          const props = node?.properties as { dataNoteRef?: unknown; dataNoteNum?: unknown; dataNoteKind?: unknown } | undefined
+          if (props && typeof props.dataNoteRef === 'string') {
+            const num = String(props.dataNoteNum ?? '')
+            const editor = props.dataNoteKind === 'editor'
+            return (
+              <sup className="note-ref">
+                <button
+                  type="button"
+                  popoverTarget={props.dataNoteRef}
+                  aria-label={editor ? `Editor's note ${num}` : `Note ${num}`}
+                  data-note-ref={props.dataNoteRef}
+                  data-note-kind={editor ? 'editor' : 'translator'}
+                >
+                  {num}
+                </button>
+              </sup>
+            )
+          }
+          return <sup>{children}</sup>
+        },
         // Scripture references wrapped by rehypeScripture — rendered as the
         // inline hover/tap verse tooltip. Other spans pass through untouched.
         span: ({ node, children }) => {
@@ -89,6 +117,24 @@ export default function MarkdownBody({ content, numbered = true, size = 'default
               </ScriptureRef>
             )
           }
+          const note = node?.properties as { dataNote?: unknown; dataNoteNum?: unknown; dataNoteKind?: unknown } | undefined
+          if (note && typeof note.dataNote === 'string') {
+            const editor = note.dataNoteKind === 'editor'
+            return (
+              <span id={note.dataNote} popover="auto" role="note" className="note" data-note-kind={editor ? 'editor' : 'translator'}>
+                <span className="note-head">
+                  <span className="note-num">{String(note.dataNoteNum ?? '')}</span>
+                  {editor && <span className="note-label">Editor&rsquo;s note</span>}
+                </span>
+                {children}
+                <button type="button" className="note-close" popoverTarget={note.dataNote} popoverTargetAction="hide">
+                  Close
+                </button>
+              </span>
+            )
+          }
+          const cls = (node?.properties as { className?: unknown } | undefined)?.className
+          if (Array.isArray(cls) && cls.includes('note-para')) return <span className="note-para">{children}</span>
           return <span>{children}</span>
         },
         // Paragraphs — and plates, which arrive as a paragraph holding one image.
