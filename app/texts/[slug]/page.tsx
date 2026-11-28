@@ -10,6 +10,8 @@ import { RecordVisit } from '@/app/components/RecordVisit'
 import { ReadingProgressBar } from '@/app/components/ReadingProgressBar'
 import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 import { TrackTextSessionDepth } from '@/app/components/TrackTextSessionDepth'
+import { NoteSheet } from '@/app/components/NoteSheet'
+import { hasFootnotes } from '@/lib/markdown/rehype-notes'
 import TableOfContents from '@/app/components/TableOfContents'
 import { readingTime } from '@/lib/reading-time'
 import { extractHeadings } from '@/lib/headings'
@@ -641,7 +643,7 @@ export default async function TextPage({ params }: Props) {
               >
                 <p className="kicker" style={{ marginBottom: '1rem' }}>Introduction</p>
                 <div className="prose-body" style={{ color: 'var(--ink-soft)' }}>
-                  <MarkdownBody content={editorialIntro} numbered={false} />
+                  <MarkdownBody content={editorialIntro} numbered={false} noteIdPrefix="intro-note" />
                 </div>
               </div>
             )}
@@ -807,6 +809,7 @@ export default async function TextPage({ params }: Props) {
         readingMinutes={minutes}
       />
       <TrackTextSessionDepth slug={slug} />
+      {(hasFootnotes(body) || (editorialIntro ? hasFootnotes(editorialIntro) : false)) && <NoteSheet slug={slug} />}
       <TrackPageEvent
         event="text-view"
         data={{

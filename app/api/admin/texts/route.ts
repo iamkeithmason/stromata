@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { revalidateText } from '@/lib/publishing/publish-text'
 import { createServerClient } from '@/lib/supabase/server'
 import { themeCapError } from '@/lib/admin/theme-cap'
+import { noteProblemMessage } from '@/lib/markdown/notes'
 
 export async function GET() {
   const supabase = createServerClient()
@@ -42,6 +43,12 @@ export async function POST(request: NextRequest) {
   const capError = themeCapError(theme_slugs)
   if (capError) {
     return NextResponse.json({ error: capError }, { status: 400 })
+  }
+
+  // Every note marker needs one definition and every definition a marker (lib/markdown/notes.ts).
+  const noteError = noteProblemMessage(textBody) ?? (editorial_introduction ? noteProblemMessage(editorial_introduction) : null)
+  if (noteError) {
+    return NextResponse.json({ error: noteError }, { status: 400 })
   }
 
   const supabase = createServerClient()

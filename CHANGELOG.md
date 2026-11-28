@@ -7,6 +7,44 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-11-28 — Reader footnotes: translators' notes beside the text
+
+Card: Reader footnotes: show translators' notes on text pages
+
+Bodies store notes as markdown footnotes (`[^1]` and `[^1]: …`), and until now the reader showed them as
+plain endnotes at the foot of the page. They now sit beside the words they gloss, from one copy in the page:
+
+- **Phone and tablet (below 1280px):** the marker is a small gold numeral with a 44px tap target. It opens the
+  note as a sheet from the foot of the screen (the HTML popover API, so it works before any script loads); a tap
+  outside, the Close button or a swipe down closes it, and the reader never leaves their place.
+- **From 1280px:** the note sits in the margin to the right of the reading column, level with its marker, and
+  notes that would collide stack downward. Clicking a marker there highlights its note rather than opening a
+  sheet. At 1024–1279 the slack beside the column is under ~120px, too narrow for a note, so the sheet serves.
+  Where notes are dense (Book IV of *On the Priesthood*) a stacked note can sit a few lines below its marker.
+- **How:** `lib/markdown/rehype-notes.ts` moves each definition from gfm's endnotes section to just after its
+  first reference; `MarkdownBody` renders the marker as a popover button and the note as the popover;
+  `app/components/NoteSheet.tsx` adds the swipe and the wide-screen click. `[^ed1]`-style labels are labelled
+  "Editor's note". Print puts each note in the line, small and bracketed. The PDF download (`lib/pdf/markdown.ts`)
+  numbers references `[n]` and lists the notes at the end.
+- **Analytics:** a new `note-open` event (`text` slug, `kind` translator|editor, `layout` sheet|margin), no
+  `from`, since it is not navigation. Checked locally by intercepting `umami.track`.
+- **Still cached:** `/texts/[slug]` stays ● in `next build`; nothing is fetched.
+- `scripts/backfill-translator-notes.mjs` gains `--out=<dir>`, which saves each proposed body without writing,
+  for review and local renders.
+
+- **Admin:** the text body editor gains "+ Insert editor's note", which puts `[^edN]` at the cursor and an
+  empty note at the end of the text, ready to type. `lib/markdown/notes.ts` checks that every marker has
+  exactly one non-empty note and every note a marker; the editor shows the problem as you type, and the
+  create and edit routes refuse to save until it is fixed.
+- **Scripts that rewrite published bodies keep notes:** `scripts/footnotes-survive.test.mjs` runs
+  `rejoinSpuriousBreaks`, `normaliseMarkdown`, `stripChrome`, `dewittenbergBlockquote` and the paragraph-wall
+  check over a body with notes. All already passed; the test keeps it so. `reformat-text-body.mjs` now refuses
+  to push a staged file with fewer notes than the live body, since staged files predate the notes.
+- **On the Priesthood's 67 notes were written** to the six published books the same day, with Keith's approval
+  (run log 2026-11-28).
+
+---
+
 ## 2026-11-26 — Era-plate arches for authors with no portrait
 
 Card: none

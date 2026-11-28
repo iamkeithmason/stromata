@@ -43,7 +43,56 @@ export function parseInline(raw: string): Run[] {
   return runs.length > 0 ? runs : [{ text: s }]
 }
 
+/**
+ * Footnotes (`[^1]` in the text, `[^1]: …` definitions; lib/markdown/rehype-notes.ts renders them
+ * on the site). A PDF can't open a note, so a reference becomes "[n]", numbered in reading order
+ * as the site numbers it, and the definitions move to a "Notes" list at the end. A definition's
+ * indented continuation lines belong to it. A reference with no definition is left as it was.
+ */
+export function splitFootnotes(md: string): { body: string; notes: { num: number; text: string }[] } {
+  const lines = md.replace(/\r\n/g, '\n').split('\n')
+  const defs = new Map<string, string[]>()
+  const kept: string[] = []
+  let current: string[] | null = null
+  for (const line of lines) {
+    const d = /^\[\^([^\]\s]+)\]:\s?(.*)$/.exec(line)
+    if (d) {
+      current = [d[2]]
+      defs.set(d[1].toLowerCase(), current)
+      continue
+    }
+    if (current && /^(\s{2,}|\t)\S/.test(line)) {
+      current.push(line.trim())
+      continue
+    }
+    if (current && line.trim() === '') continue
+    current = null
+    kept.push(line)
+  }
+  if (defs.size === 0) return { body: md, notes: [] }
+  const order = new Map<string, number>()
+  const body = kept.join('\n').replace(/\[\^([^\]\s]+)\]/g, (whole, label: string) => {
+    const key = label.toLowerCase()
+    if (!defs.has(key)) return whole
+    if (!order.has(key)) order.set(key, order.size + 1)
+    return `[${order.get(key)}]`
+  })
+  const notes = [...order].map(([key, num]) => ({ num, text: defs.get(key)!.filter(Boolean).join(' ') }))
+  return { body, notes }
+}
+
 export function parseMarkdownBlocks(md: string): Block[] {
+  const { body, notes } = splitFootnotes(md)
+  const blocks = parseBodyBlocks(body)
+  if (notes.length) {
+    blocks.push({ type: 'hr' })
+    blocks.push({ type: 'h2', runs: [{ text: 'Notes' }] })
+    for (const n of notes) blocks.push({ type: 'p', runs: parseInline(`${n.num}. ${n.text}`) })
+  }
+  return blocks
+}
+
+function parseBodyBlocks(md: string): Block[] {
   const blocks: Block[] = []
   const lines = md.replace(/\r\n/g, '\n').split('\n')
 
