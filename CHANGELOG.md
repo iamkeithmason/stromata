@@ -7,6 +7,36 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-11-28 — Reader footnotes: translators' notes beside the text
+
+Card: Reader footnotes: show translators' notes on text pages
+
+Bodies store notes as markdown footnotes (`[^1]` and `[^1]: …`), and until now the reader showed them as
+plain endnotes at the foot of the page. They now sit beside the words they gloss, from one copy in the page:
+
+- **Phone and tablet (below 1280px):** the marker is a small gold numeral with a 44px tap target. It opens the
+  note as a sheet from the foot of the screen (the HTML popover API, so it works before any script loads); a tap
+  outside, the Close button or a swipe down closes it, and the reader never leaves their place.
+- **From 1280px:** the note sits in the margin to the right of the reading column, level with its marker, and
+  notes that would collide stack downward. Clicking a marker there highlights its note rather than opening a
+  sheet. At 1024–1279 the slack beside the column is under ~120px, too narrow for a note, so the sheet serves.
+  Where notes are dense (Book IV of *On the Priesthood*) a stacked note can sit a few lines below its marker.
+- **How:** `lib/markdown/rehype-notes.ts` moves each definition from gfm's endnotes section to just after its
+  first reference; `MarkdownBody` renders the marker as a popover button and the note as the popover;
+  `app/components/NoteSheet.tsx` adds the swipe and the wide-screen click. `[^ed1]`-style labels are labelled
+  "Editor's note". Print puts each note in the line, small and bracketed. The PDF download (`lib/pdf/markdown.ts`)
+  numbers references `[n]` and lists the notes at the end.
+- **Analytics:** a new `note-open` event (`text` slug, `kind` translator|editor, `layout` sheet|margin), no
+  `from`, since it is not navigation. Checked locally by intercepting `umami.track`.
+- **Still cached:** `/texts/[slug]` stays ● in `next build`; nothing is fetched.
+- `scripts/backfill-translator-notes.mjs` gains `--out=<dir>`, which saves each proposed body without writing,
+  for review and local renders.
+
+Not yet done from the card: the admin editor's "Insert note" button and save-time check, and tests that the
+body-processing scripts leave definition lines alone (needed before the full-library import).
+
+---
+
 ## 2026-11-26 — Era-plate arches for authors with no portrait
 
 Card: none
