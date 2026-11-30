@@ -7,6 +7,22 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-11-30 — Read-next proposals, round two: picks for six landers that have none
+
+Card: Hand-curated next reads for top landing texts
+
+A docs-only review file, `docs/editorial/read-next-proposals-2026-11-30.md`, in the same shape as the 19 Nov round
+(PR #239). It lists the `/texts/*` entry pages for 16–30 Nov from Umami, marks which already carry an editorial
+pick (`texts.read_next_text_id`), and proposes a pick, a one-sentence reason and an alternate for the six that do
+not: Luther's *Secular Authority*, *1 Clement*, Cassian's Conference 2, *The Examination of William Thorpe*, Jane
+Grey's *Conference with Feckenham* and Gregory of Nyssa's *On the Soul and the Resurrection*. Every pick is
+published and outside its lander's collection, and every reason was checked against both bodies. Nothing was
+written to `texts`: the picks are editorial calls, so Keith approves them before they are entered. The same pull
+confirms the Vainglory redirect works: its 12 entries all fall before the 26 Nov release, and Homily 21 has taken
+the arrivals since.
+
+---
+
 ## 2026-11-28 — Strip the Wikisource print footer
 
 Card: none
