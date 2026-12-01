@@ -16,7 +16,7 @@ Keith asked for a way to link the four texts of a print edition he is preparing,
 A `collection` cannot hold that: it is one work in parts, each text carries a single `collection_id`, and the byline
 is derived from the texts. Keith chose a separate model on 1 Dec and the name **Readings**.
 
-- **Migration 045** adds `readings` (slug, title, subtitle, introduction, published) and `reading_texts` (reading,
+- **Migration 048** adds `readings` (slug, title, subtitle, introduction, published) and `reading_texts` (reading,
   text, position, a note of up to 280 characters). A text can be in several Readings and a collection too. RLS shows
   a row only when both the Reading and the text are published. It seeds *The Fathers on Education*, unpublished,
   with its four texts in order and no introduction (Keith writes that).

@@ -61,7 +61,7 @@ export function entitySurfaces(
     // the caller adds those from `collectionTextPaths`.
     case 'collection':
       return { paths: ['/', '/texts', ...real.map(s => `/collections/${s}`)] }
-    // A Reading (migration 045) shows on its own page and the index; each member
+    // A Reading (migration 048) shows on its own page and the index; each member
     // text's band names it too: the caller adds those from `readingTextPaths`.
     case 'reading':
       return { paths: ['/readings', ...real.map(s => `/readings/${s}`)] }

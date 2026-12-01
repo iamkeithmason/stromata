@@ -3,7 +3,7 @@ import type { ReadingPlace } from '@/lib/readings/readings'
 
 /**
  * End-of-text band for a text that sits in a Reading (an editor's selection
- * across authors, migration 045): "A Stromata Reading · 2 of 4", the Reading's
+ * across authors, migration 048): "A Stromata Reading · 2 of 4", the Reading's
  * title, and the next text in it. Sits above "Read next", because the editor's
  * sequence is a stronger reason to continue than a rule's pick.
  *

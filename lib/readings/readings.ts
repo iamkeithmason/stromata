@@ -1,6 +1,6 @@
 /**
  * Readings — an editor's ordered selection of texts across authors, with an
- * introduction (migration 045). "The Fathers on Education" is the first.
+ * introduction (migration 048). "The Fathers on Education" is the first.
  *
  * Not a collection: a collection is one work in parts, one per text. A text can
  * sit in several Readings and in a collection too, so the reader page lists
@@ -61,7 +61,7 @@ type MemberRow = {
  *
  * Deliberately forgiving: a query error yields [] rather than throwing, so the
  * reader page never fails over this band (and so code that ships before
- * migration 045 is applied simply shows no band). Two small queries, slug and
+ * migration 048 is applied simply shows no band). Two small queries, slug and
  * title columns only, no bodies.
  */
 export async function fetchReadingPlaces(

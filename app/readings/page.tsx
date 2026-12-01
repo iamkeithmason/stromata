@@ -4,7 +4,7 @@ import { orThrow } from '@/lib/supabase/query'
 import { SiteHeader } from '@/app/components/SiteHeader'
 import { OG_IMAGE } from '@/lib/metadata'
 
-/** Every published Reading (migration 045). Refreshed on save by revalidateEntity('reading'). */
+/** Every published Reading (migration 048). Refreshed on save by revalidateEntity('reading'). */
 export const revalidate = 604800
 
 const title = 'Readings | The Stromata'

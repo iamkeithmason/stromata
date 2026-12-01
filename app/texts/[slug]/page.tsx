@@ -286,7 +286,7 @@ export default async function TextPage({ params }: Props) {
   })
 
   // Readings this text belongs to (an editor's selection across authors,
-  // migration 045). Their next text leads the end of the page, so "Read next"
+  // migration 048). Their next text leads the end of the page, so "Read next"
   // drops it rather than offering the same text twice.
   const readingPlaces = await fetchReadingPlaces(supabase, text.id)
   const readingNextSlugs = new Set(readingPlaces.map(p => p.next?.slug).filter(Boolean))

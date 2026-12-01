@@ -20,7 +20,7 @@ export const FROM_SURFACES = Object.freeze([
   // Entity pages
   'author-page', 'collection-page', 'theme-page', 'era-page', 'tradition-page',
   'scripture-page', 'location-page',
-  // Readings, an editor's selections across authors (migration 045)
+  // Readings, an editor's selections across authors (migration 048)
   'reading-page', 'reading-band', 'readings-index',
 ])
 

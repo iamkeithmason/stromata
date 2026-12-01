@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from('authors').select('id, slug, updated_at').eq('draft', false).not('slug', 'is', null),
     supabase.from('collections').select('slug').eq('published', true),
     supabase.from('locations').select('slug'),
-    // Readings (migration 045). An error before the migration gives no rows, not a failure.
+    // Readings (migration 048). An error before the migration gives no rows, not a failure.
     supabase.from('readings').select('slug').eq('published', true),
   ])
 

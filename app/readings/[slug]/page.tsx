@@ -10,7 +10,7 @@ import { OG_IMAGE, SITE_URL } from '@/lib/metadata'
 
 /**
  * A Reading: an editor's ordered selection of texts across authors, with an
- * introduction (migration 045). The companion page to a Stromata print edition
+ * introduction (migration 048). The companion page to a Stromata print edition
  * and the destination of the "A Stromata Reading" band on each member text.
  *
  * Cached like every public entity page: a week, refreshed on save by

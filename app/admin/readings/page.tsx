@@ -5,7 +5,7 @@ import NewReadingForm from './NewReadingForm'
 // Admin reads live rows on every visit; without this Next prerenders the list at build.
 export const dynamic = 'force-dynamic'
 
-/** Readings (migration 045): an editor's selections across authors. */
+/** Readings (migration 048): an editor's selections across authors. */
 export default async function AdminReadingsPage() {
   const supabase = createServerClient()
   const { data: readings, error } = await supabase
@@ -26,7 +26,7 @@ export default async function AdminReadingsPage() {
 
       {error ? (
         <p className="text-sm text-red-600 mb-8">
-          Couldn&rsquo;t load Readings: {error.message}. Has migration 045 been applied?
+          Couldn&rsquo;t load Readings: {error.message}. Has migration 048 been applied?
         </p>
       ) : (
         <div className="border border-stone-200 rounded divide-y divide-stone-100 mb-10">
