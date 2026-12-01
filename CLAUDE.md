@@ -418,6 +418,13 @@ Relevant files: `app/globals.css` (tokens), `app/design/{page.tsx,LiveToken.tsx}
 `.eslintrc.cjs` (the rule + ratchet), `.github/workflows/ci.yml` (CI gate), `lib/tradition-colors.ts`
 (the separate maroon/ink book-cover ground map — its own TS source of truth).
 
+### Motion and hover — named tokens, pointer-only hover, checked in CI
+
+Motion tokens are named by purpose (`--dur-press`, `--dur-state`, `--dur-enter`, … in `app/globals.css`, listed on
+`/design`); hover applies only with a pointer (`future.hoverOnlyWhenSupported`, CSS hovers inside
+`@media (hover: hover) and (pointer: fine)`); covers and tags respond to a press. `npm run check:motion` enforces it in
+CI (rules: `scripts/lib/motion-check.mjs`). Audit and reasoning: CHANGELOG 2026-12-01, design guardrails.
+
 ### The design-critic loop — a repeatable taste check (after Chimala)
 
 `scripts/design/critic-loop.mjs` screenshots a live route and has Claude judge it against a

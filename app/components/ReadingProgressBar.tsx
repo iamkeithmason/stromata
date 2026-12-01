@@ -168,7 +168,7 @@ export function ReadingProgressBar({ slug }: { slug: string }) {
   useEffect(() => {
     if (!barRef.current) return
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    barRef.current.style.transition = reduced ? 'none' : 'width 150ms linear'
+    barRef.current.style.transition = reduced ? 'none' : 'width var(--dur-track) var(--ease-track)'
   }, [])
 
   return (
