@@ -89,6 +89,12 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      # Design guardrails (1 Dec 2026): every transition/animation duration and
+      # easing is a motion token, and every hover is for a pointer only. Exit 1
+      # on drift, 2 if it could not run; both fail the job.
+      - name: Motion and hover guardrail
+        run: npm run check:motion
+
       # Pure unit suites — no credentials, no network. A test that never runs in
       # CI is documentation, not a contract, so this runs EVERY suite rather than
       # a chosen few: the comment used to say this while one of seven suites ran.

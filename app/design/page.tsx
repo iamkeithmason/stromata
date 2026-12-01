@@ -312,6 +312,33 @@ export default function DesignPage() {
           </SubSection>
         </Section>
 
+        {/* ── Motion tokens ─────────────────────────────────────────────── */}
+        <Section title="Motion tokens">
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-mute)', marginBottom: '1.5rem', maxWidth: '40rem' }}>
+            Named by purpose: reach for the job, not the speed. Presses shrink a cover or a tag a
+            little; hover applies only with a pointer; under reduced motion nothing moves, but fades
+            of colour and opacity stay. `npm run check:motion` fails CI on a raw duration or easing.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <TokenValue token="--dur-press" label="Press" />
+            <TokenValue token="--ease-press" label="Press easing" />
+            <TokenValue token="--press-scale" label="Press scale, tags" />
+            <TokenValue token="--press-scale-card" label="Press scale, covers" />
+            <TokenValue token="--dur-state" label="State change (hover, colour)" />
+            <TokenValue token="--ease-state" label="State easing" />
+            <TokenValue token="--dur-enter" label="Enter" />
+            <TokenValue token="--dur-exit" label="Exit" />
+            <TokenValue token="--ease-enter" label="Enter / exit easing" />
+            <TokenValue token="--dur-move" label="Move" />
+            <TokenValue token="--ease-move" label="Move easing" />
+            <TokenValue token="--dur-sheet-in" label="Sheet opens" />
+            <TokenValue token="--dur-sheet-out" label="Sheet closes" />
+            <TokenValue token="--ease-sheet" label="Sheet easing" />
+            <TokenValue token="--dur-track" label="Progress following scroll" />
+            <TokenValue token="--lift-hover" label="Cover lift under a pointer" />
+          </div>
+        </Section>
+
         {/* ── 5. Component gallery ──────────────────────────────────────── */}
         <Section title="Component gallery">
 
