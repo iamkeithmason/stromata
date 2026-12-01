@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import IntroductionDraft from '../../../IntroductionDraft'
 
 type Author = { id: string; name: string }
 
@@ -14,6 +15,7 @@ type Props = {
   initialSlug: string
   initialAuthorId: string
   initialDescription: string
+  initialDescriptionDraft: string | null
   initialPublished: boolean
 }
 
@@ -23,12 +25,14 @@ export default function EditCollectionForm({
   initialSlug,
   initialAuthorId,
   initialDescription,
+  initialDescriptionDraft,
   initialPublished,
 }: Props) {
   const router = useRouter()
   const [authors, setAuthors] = useState<Author[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [description, setDescription] = useState(initialDescription)
 
   useEffect(() => {
     fetch('/api/admin/authors').then(r => r.json()).then(setAuthors)
@@ -94,16 +98,24 @@ export default function EditCollectionForm({
         </p>
       </div>
 
+      <IntroductionDraft
+        initialDraft={initialDescriptionDraft}
+        onUse={setDescription}
+        request={() => fetch(`/api/admin/collections/${id}/draft-introduction`, { method: 'POST' })}
+      />
+
       <div>
         <label className={label}>
-          Description <span className="text-stone-400 font-normal">(optional)</span>
+          Introduction{' '}
+          <span className="text-stone-400 font-normal">(optional; shown under the title on the collection page, and the page&rsquo;s search description)</span>
         </label>
         <textarea
           name="description"
-          rows={4}
-          defaultValue={initialDescription}
+          rows={6}
+          value={description}
+          onChange={e => setDescription(e.target.value)}
           className={input}
-          placeholder="A brief note about this collection…"
+          placeholder="Three or four sentences on the work as a whole…"
         />
       </div>
 

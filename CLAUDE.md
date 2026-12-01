@@ -135,6 +135,12 @@ Approve inserts them into `body`, and `applyBreaks` refuses unless every word is
 editor's line to `provenance_notes` and refreshes only that text's page. Verse, lists, blockquotes, headings
 and footnotes are never broken. All of it lives in `scripts/lib/paragraphs.mjs`; keep every caller there.
 
+**Introductions** for collections and Readings are drafted by Claude and edited by Keith: "Draft with AI" on
+`/admin/collections/[id]/edit` (stored in `collections.description_draft`) and on `/admin/readings/[id]` (handed
+back to the form, not stored). `npm run generate:review-drafts -- --intros` backfills every collection with no
+introduction and no draft, published ones included. Prompts live in `scripts/lib/introductions.mjs`; metadata
+only, never a body. The live field changes only when Keith saves the form.
+
 ## Pipeline GUI — `/admin/pipeline` (local operator UI, for Keith not Claude)
 
 There is a browser GUI for the whole pipeline, living inside the existing admin app at

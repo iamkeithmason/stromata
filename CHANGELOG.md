@@ -7,6 +7,29 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-01 — Collection and Reading introductions: an AI draft button and a backfill
+
+Card: none
+
+Keith asked for editorial introductions on collections and Readings, drafted by Claude for him to edit, and for the
+existing collections to be backfilled. A collection already had both fields: `description` (shown under the title)
+and `description_draft` (migration 020, admin-only since 026). On 1 Dec, 12 of 49 collections had an introduction,
+12 more had a draft waiting that no screen showed (the review queue only reaches collections of unpublished texts),
+and 25 had neither. So this adds no columns.
+
+- **`scripts/lib/introductions.mjs`** holds the prompts (the collection one, moved unchanged from
+  `generate-review-drafts.mjs`, and a new one for Readings), the user messages and the clean-up, with tests. It reads
+  metadata only (each text's introduction, note draft or summary), never a body, and spreads its ten notes across a
+  long work rather than taking the first ten chapters. Model: `NOTE_MODEL` (Opus), overridable with `INTRO_MODEL`.
+- **"Draft with AI"** on `/admin/collections/[id]/edit` writes `description_draft` and shows it above the field,
+  renamed "Introduction", with "Use this draft". On `/admin/readings/[id]` the same button drafts from what is on
+  screen and hands the draft back to the form without storing it. Nothing reaches the public page until Keith saves.
+  The dashboard's collection list flags "Draft introduction to review".
+- **Backfill**: `npm run generate:review-drafts -- --intros` (`--dry-run`, `--slug=`, `--force` redrafts waiting
+  drafts but never a written introduction). The dry run on 1 Dec found 25 collections, about $0.50 on Opus.
+- **Search snippet**: a collection page's meta description is now the first sentences of its introduction (up to
+  155 characters, `lib/collections/meta-description.ts`) where there is one, instead of the same line for all 49.
+
 ## 2026-12-01 — Readings: an editor's selections across authors
 
 Card: none

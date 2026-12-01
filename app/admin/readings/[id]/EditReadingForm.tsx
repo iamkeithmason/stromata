@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import IntroductionDraft from '../../IntroductionDraft'
 
 export type TextOption = { id: string; title: string; slug: string; published: boolean; authorName: string | null }
 type Member = { textId: string; note: string }
@@ -90,6 +91,18 @@ export default function EditReadingForm({ id, initial, options }: Props) {
         <label className={label}>Subtitle <span className="text-stone-400 font-normal">(one line under the title)</span></label>
         <input value={subtitle} onChange={e => setSubtitle(e.target.value)} className={input} />
       </div>
+      <IntroductionDraft
+        initialDraft={null}
+        onUse={setIntroduction}
+        request={() =>
+          fetch(`/api/admin/readings/${id}/draft-introduction`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            // What is on screen, so a draft can follow an unsaved reordering.
+            body: JSON.stringify({ title, subtitle, texts: members.map(m => ({ text_id: m.textId, note: m.note })) }),
+          })
+        }
+      />
       <div>
         <label className={label}>
           Introduction <span className="text-stone-400 font-normal">(plain prose; leave a blank line between paragraphs)</span>

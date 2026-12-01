@@ -1,3 +1,4 @@
+import { metaDescriptionFrom } from '@/lib/collections/meta-description'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createPublicClient } from '@/lib/supabase/public'
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
   const supabase = createPublicClient()
   const { data } = await supabase
     .from('collections')
-    .select('id, title, author:authors(name, slug)')
+    .select('id, title, description, author:authors(name, slug)')
     .eq('slug', slug)
     .eq('published', true)
     .single()
@@ -51,9 +52,13 @@ export async function generateMetadata({ params }: Props) {
     ? `${data.title} — ${author} | The Stromata`
     : `${data.title} | The Stromata`
 
-  const description = author
-    ? `${data.title} by ${author} — a collection of freely readable texts at The Stromata.`
-    : `${data.title} — a collection of freely readable texts at The Stromata.`
+  // The editor's introduction, where there is one, is the better search snippet:
+  // it is specific to this work, where the fallback line is the same for all 49.
+  const description =
+    metaDescriptionFrom(data.description as string | null) ??
+    (author
+      ? `${data.title} by ${author} — a collection of freely readable texts at The Stromata.`
+      : `${data.title} — a collection of freely readable texts at The Stromata.`)
   const canonical = `/collections/${slug}`
 
   return {

@@ -24,6 +24,7 @@ type AlertRow = {
 type CollectionTextRow = { collection_id: string; author: MaybeEmbedded<TextAuthor> }
 type CollectionRow = {
   id: string; title: string; slug: string; published: boolean; description: string | null
+  description_draft: string | null
   author: MaybeEmbedded<CollectionAuthorRef>
 }
 
@@ -79,7 +80,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
       .not('collection_id', 'is', null),
     supabase
       .from('collections')
-      .select('id, title, slug, published, description, author:authors(name, slug)')
+      .select('id, title, slug, published, description, description_draft, author:authors(name, slug)')
       .order('title'),
     supabase.from('texts').select('id', { count: 'exact', head: true }),
     supabase.from('authors').select('id', { count: 'exact', head: true }),
@@ -265,7 +266,12 @@ export default async function AdminDashboard({ searchParams }: Props) {
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Dot filled={!!c.description} emptyLabel="No description" />
+                    {!c.description?.trim() && c.description_draft?.trim() && (
+                      <Link href={`/admin/collections/${c.id}/edit`} className="text-xs text-amber-700 hover:text-amber-900">
+                        Draft introduction to review
+                      </Link>
+                    )}
+                    <Dot filled={!!c.description} emptyLabel="No introduction" />
                     <Link href={`/admin/collections/${c.id}/edit`} className="text-xs text-stone-500 hover:text-stone-900">
                       Edit
                     </Link>
