@@ -96,6 +96,10 @@ and text-quality flags, and a check of its current themes.
     its notes are kept in `text_body_backups` (migration 047, applied), so the swap can be undone.
   - *Pastoral Rule (Keith approved):* the four parts' titles now use a colon ("Book of Pastoral Rule: Part III"),
     and they have themes for the first time, 22 in all, drafted from their passage reads.
+  - *Round-two full run (Keith approved, 28 Nov; finished 1 Dec):* all 675 published texts re-read with the new
+    fields, and 215 long texts got section reads, 865 sections in all. It cost $3.20 at list prices. The first
+    attempt stopped when the Mac slept, so `--resume` now reads only texts whose stored read predates the current
+    fields.
 
 ---
 
