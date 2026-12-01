@@ -7,6 +7,21 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-01 — Advent pick for the seasonal panel
+
+Card: none
+
+The seasonal panel turned to Advent on 29 Nov with no pick set, so it showed its no-pick state. `SEASON_PICKS.advent`
+now points at John Keble's *The Christian Year: Advent* (published, ~1,900 words), his verse for Advent Sunday,
+chosen by Keith on 1 Dec from a shortlist (Wesley's *Signs of the Times* and Jeremy Taylor's festival hymns were the others).
+`SEASON_PICKS.epiphany` points at Augustine's *Tractate 8 (John 2:1-4)*, on the wedding at Cana, one of the three
+Epiphany showings (chosen by Keith on 1 Dec, with Keble's *Epiphany* and Gregory Nazianzen's *Oration 40* the
+alternatives). It shows from 6 January. `SEASON_PICKS.lent` points at Cyril of Jerusalem's *Procatechesis*, his opening address to candidates keeping Lent
+before Easter baptism, and `SEASON_PICKS.eastertide` at Ælfric's *A Sermon of the Paschal Lamb*, an Easter Day homily
+(both chosen by Keith on 1 Dec). Every season now has a pick. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
+
+---
+
 ## 2026-11-28 — Strip the Wikisource print footer
 
 Card: none
