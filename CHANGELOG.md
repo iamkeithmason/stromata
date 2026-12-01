@@ -13,7 +13,7 @@ Card: none
 
 The seasonal panel turned to Advent on 29 Nov with no pick set, so it showed its no-pick state. `SEASON_PICKS.advent`
 now points at John Keble's *The Christian Year: Advent* (published, ~1,900 words), his verse for Advent Sunday,
-recommended to Keith from a shortlist and awaiting his pick (Wesley's *Signs of the Times* and Jeremy Taylor's festival hymns were the others).
+chosen by Keith on 1 Dec from a shortlist (Wesley's *Signs of the Times* and Jeremy Taylor's festival hymns were the others).
 Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
 
 ---
