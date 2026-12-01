@@ -1257,13 +1257,18 @@ hand, as for Poem.
 
 ### Theme Clusters (use `slug`, max 6 per text)
 
+Twelve themes came from passage reads (Keith, 1 Dec 2026; migration `049_passage_read_themes.sql`, applied after the
+next-reads test): `heresy`, `idolatry`, `allegory-and-typology`, `resurrection`, `free-will`, `christian-liberty`,
+`church-order`, `papal-authority`, `church-and-state`, `martyrdom`, `education` and `charity`. Pride stays under `vice`,
+and church history under the Chronicle genre. Further subjects go to `theme_proposals` first, never straight here.
+
 **The Interior Life:** `prayer` · `repentance` · `contemplation` · `humility` · `suffering` · `spiritual-warfare` · `desire` · `rest`
 
-**The Christian Life:** `vocation` · `community` · `hospitality` · `fasting` · `poverty` · `obedience` · `marriage` · `work`
+**The Christian Life:** `vocation` · `community` · `hospitality` · `fasting` · `poverty` · `obedience` · `marriage` · `work` · `education` · `charity`
 
-**Doctrine:** `trinity` · `christology` · `pneumatology` · `salvation` · `eschatology` · `creation` · `scripture` · `providence`
+**Doctrine:** `trinity` · `christology` · `pneumatology` · `salvation` · `eschatology` · `creation` · `scripture` · `providence` · `heresy` · `idolatry` · `allegory-and-typology` · `resurrection` · `free-will` · `christian-liberty`
 
-**The Church:** `liturgy` · `sacraments` · `ministry` · `monasticism` · `preaching` · `tradition`
+**The Church:** `liturgy` · `sacraments` · `ministry` · `monasticism` · `preaching` · `tradition` · `church-order` · `papal-authority` · `church-and-state` · `martyrdom`
 
 **Moral & Ethical:** `justice` · `virtue` · `vice` · `death` · `conscience`
 
