@@ -49,7 +49,7 @@ export default function SearchBar({ tone = 'paper' }: { tone?: 'paper' | 'celest
           borderBottom: focused
             ? '2px solid var(--gold)'
             : '1px solid var(--gold-rule)',
-          transition: 'border-color 150ms ease, border-width 150ms ease',
+          transition: 'border-color var(--dur-state) var(--ease-state), border-width var(--dur-state) var(--ease-state)',
         }}
       >
         {/* Gold search icon — brightens on focus */}
@@ -60,7 +60,7 @@ export default function SearchBar({ tone = 'paper' }: { tone?: 'paper' | 'celest
           style={{
             color: tone === 'celestial' ? 'var(--on-dark-gold)' : 'var(--gold)',
             opacity: focused ? 1 : 0.75,
-            transition: 'opacity 150ms ease',
+            transition: 'opacity var(--dur-state) var(--ease-state)',
             flexShrink: 0,
           }}
           width="18"

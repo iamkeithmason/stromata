@@ -137,7 +137,7 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
   useEffect(() => {
     const header = document.getElementById('site-header')
     if (!header) return
-    header.style.transition = reduceMotion ? 'none' : 'transform var(--dur-slow) var(--ease)'
+    header.style.transition = reduceMotion ? 'none' : 'transform var(--dur-enter) var(--ease-enter)'
     header.style.transform = active && mode !== 'top' ? 'translateY(-110%)' : ''
     return () => { header.style.transform = '' }
   }, [active, mode, reduceMotion])
@@ -254,7 +254,7 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
             position: 'fixed', top: 0, left: 0, right: 0, height: HEADER, zIndex: 49,
             background: 'var(--paper)', borderBottom: '1px solid var(--rule)',
             transform: showHead ? 'translateY(0)' : 'translateY(-110%)',
-            transition: reduceMotion ? 'none' : 'transform var(--dur-slow) var(--ease)',
+            transition: reduceMotion ? 'none' : 'transform var(--dur-enter) var(--ease-enter)',
           }}
           className="flex items-center gap-3 pl-6 pr-8"
         >
@@ -309,7 +309,7 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
             style={{
               position: 'absolute', inset: 0, width: `${(current >= 0 ? sectionFraction : fraction) * 100}%`,
               background: 'var(--gold-rule)', opacity: 0.45,
-              transition: reduceMotion ? 'none' : 'width 240ms linear',
+              transition: reduceMotion ? 'none' : 'width var(--dur-track) var(--ease-track)',
             }}
           />
           <span className="relative flex items-center gap-2 whitespace-nowrap px-3 py-1.5" style={{ color: 'var(--ink)' }}>
@@ -342,7 +342,7 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
         style={{
           position: 'fixed', inset: 0, zIndex: 57, background: 'var(--hero-ground)',
           opacity: open ? 0.32 : 0, pointerEvents: open ? 'auto' : 'none',
-          transition: reduceMotion ? 'none' : `opacity ${open ? 420 : 320}ms ease`,
+          transition: reduceMotion ? 'none' : `opacity ${open ? 'var(--dur-sheet-in)' : 'var(--dur-sheet-out)'} var(--ease-state)`,
         }}
       />
       <div
@@ -358,8 +358,8 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
           transform: open ? 'translateY(0)' : 'translateY(-104%)',
           visibility: open ? 'visible' : 'hidden',
           transition: reduceMotion ? 'none'
-            : open ? 'transform 460ms cubic-bezier(.32,.72,0,1), visibility 0s'
-            : 'transform 340ms cubic-bezier(.32,.72,0,1), visibility 0s linear 340ms',
+            : open ? 'transform var(--dur-sheet-in) var(--ease-sheet), visibility 0s'
+            : 'transform var(--dur-sheet-out) var(--ease-sheet), visibility 0s linear var(--dur-sheet-out)',
           outline: 'none',
         }}
         className="px-6 pt-4 pb-6"

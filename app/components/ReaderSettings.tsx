@@ -146,7 +146,7 @@ export function ReaderSettings() {
         transform: hidden ? 'translateY(calc(100% + 2rem))' : 'none',
         opacity: hidden ? 0 : 1,
         pointerEvents: hidden ? 'none' : 'auto',
-        transition: 'transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease)',
+        transition: 'transform var(--dur-enter) var(--ease-enter), opacity var(--dur-enter) var(--ease-enter)',
       }}
       className="print:hidden"
       // A keyboard user tabbing to the button brings it back.
