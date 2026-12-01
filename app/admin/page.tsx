@@ -224,6 +224,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
               { label: 'Eras', href: '/admin/eras', count: eraCount ?? 0 },
               { label: 'Themes', href: '/admin/themes', count: themeCount ?? 0 },
               { label: 'Locations', href: '/admin/locations', count: locationCount ?? 0 },
+              { label: 'Readings', href: '/admin/readings', count: '→' as number | string },
             ].map(({ label, href, count }) => (
               <Link
                 key={href}

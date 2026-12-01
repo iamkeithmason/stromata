@@ -20,6 +20,8 @@ export const FROM_SURFACES = Object.freeze([
   // Entity pages
   'author-page', 'collection-page', 'theme-page', 'era-page', 'tradition-page',
   'scripture-page', 'location-page',
+  // Readings, an editor's selections across authors (migration 045)
+  'reading-page', 'reading-band', 'readings-index',
 ])
 
 const KNOWN = new Set(FROM_SURFACES)

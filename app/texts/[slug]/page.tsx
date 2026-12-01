@@ -27,6 +27,8 @@ import { CitationButton } from '@/app/components/CitationButton'
 import { resolveLicense } from '@/lib/licenses'
 import { PROVENANCE_INLINE_MAX, hostLabel, isBareUrl } from '@/lib/edition'
 import { ContinueExploring } from '@/app/components/ContinueExploring'
+import { ReadingBand } from '@/app/components/ReadingBand'
+import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { EmailSignup } from '@/app/components/EmailSignup'
 import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
@@ -272,7 +274,7 @@ export default async function TextPage({ params }: Props) {
   const editorialPick = editorialRow.error || !editorialRow.data
     ? null
     : { candidate: toCand(editorialRow.data as unknown as CandRow), note: text.read_next_note ?? null }
-  const readNext = pickReadNext({
+  const readNextPicks = pickReadNext({
     editorial: editorialPick,
     self: { id: text.id, collectionId: collection ? text.collection_id : null, authorId: text.author_id, wordCount: text.word_count },
     authorName: author?.name ?? null,
@@ -282,6 +284,13 @@ export default async function TextPage({ params }: Props) {
     sameGenre: genrePool.map(r => toCand(r)),
     sameTheme: [...themeByText.values()].map(e => toCand(e.row, e.slugs)),
   })
+
+  // Readings this text belongs to (an editor's selection across authors,
+  // migration 045). Their next text leads the end of the page, so "Read next"
+  // drops it rather than offering the same text twice.
+  const readingPlaces = await fetchReadingPlaces(supabase, text.id)
+  const readingNextSlugs = new Set(readingPlaces.map(p => p.next?.slug).filter(Boolean))
+  const readNext = readNextPicks.filter(p => !readingNextSlugs.has(p.slug))
 
   // ── Structured data — built from real fields only (no null values) ──────────
   const canonicalUrl = `${SITE_URL}/texts/${slug}`
@@ -508,6 +517,20 @@ export default async function TextPage({ params }: Props) {
                 {collection.title} →
               </Link>
             )}
+
+            {readingPlaces.map(p => (
+              <Link
+                key={p.reading.slug}
+                href={`/readings/${p.reading.slug}`}
+                className="font-serif hover:opacity-70 transition-opacity"
+                style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-soft)', textDecoration: 'none' }}
+                data-umami-event="reading-open"
+                data-umami-event-from="text-page"
+                data-umami-event-reading={p.reading.slug}
+              >
+                A Stromata Reading: <span className="italic">{p.reading.title}</span> →
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -734,6 +757,7 @@ export default async function TextPage({ params }: Props) {
                 ) : <span />}
               </nav>
             )}
+            <ReadingBand places={readingPlaces} />
             <ContinueExploring picks={readNext} />
             <EmailSignup from="text-page" />
           </main>
