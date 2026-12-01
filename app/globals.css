@@ -194,10 +194,42 @@
   --text-display: 3rem;      /* text reader title heading */
   --text-hero:    clamp(2.75rem, 5vw, 4rem);  /* frontispiece hero title (text reader) */
 
+  /* Motion, named by purpose (design guardrails, 1 Dec 2026). Reach for the
+     job, not the speed: a press, a state change (hover, colour), something
+     entering or leaving, something already on screen moving. Every duration
+     and easing in a transition or animation is one of these; the check in
+     scripts/check-motion.mjs fails CI on a raw value. Defaults follow Emil
+     Kowalski's guidance: strong ease-out for presses, entrances and exits,
+     plain `ease` for colour, never ease-in. Reference: /design (Motion). */
+  --dur-press:     120ms;
+  --ease-press:    cubic-bezier(0.23, 1, 0.32, 1);
+  --press-scale:   0.97;   /* buttons, tags */
+  --press-scale-card: 0.98; /* covers and other larger surfaces */
+  --dur-state:     200ms;
+  --ease-state:    ease;
+  --dur-enter:     320ms;
+  --ease-enter:    cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-exit:      200ms;
+  --ease-exit:     cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-move:      320ms;
+  --ease-move:     cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-sheet-in:  460ms;  /* the reader's contents sheet, tuned on Keith's phone (#187) */
+  --dur-sheet-out: 340ms;
+  --ease-sheet:    cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-track:     200ms;  /* progress bars following the scroll */
+  --ease-track:    linear;
+  --dur-ambient:   650ms;  /* the celestial search line's slow glow */
+  --ease-ambient:  ease-in-out;
+  --dur-flash:     1.6s;   /* a footnote's highlight when you jump back to it */
+  --dur-orbit:     480s;   /* the celestial field's revolution */
+  --lift-hover:    -2px;   /* how far a cover rises under a pointer */
+
+  /* The speed-named tokens before 1 Dec 2026, kept as aliases so open branches
+     still build. New code uses the purpose names above. */
   --ease:      cubic-bezier(.2,.6,.2,1);
-  --dur-fast:  120ms;
-  --dur:       200ms;
-  --dur-slow:  320ms;
+  --dur-fast:  var(--dur-press);
+  --dur:       var(--dur-state);
+  --dur-slow:  var(--dur-enter);
 
   /* Stable dark frontispiece ground — was inlined as var(--ink); split out so
      the reader dark theme (which flips --ink to a light value) leaves the hero
@@ -396,7 +428,7 @@
   top: 114%;
   transform: translate(-50%, -50%) rotate(-7deg);
   transform-origin: center;
-  animation: celestial-revolution 480s linear infinite;
+  animation: celestial-revolution var(--dur-orbit) linear infinite;
   will-change: transform;
   opacity: 0.84;
 }
@@ -513,7 +545,7 @@
 .search-bar-celestial .search-bar-line {
   position: relative;
   border-bottom: 1px solid var(--on-dark-gold-soft);
-  transition: border-color 650ms ease-in-out;
+  transition: border-color var(--dur-ambient) var(--ease-ambient);
 }
 
 .search-bar-celestial .search-bar-line::after {
@@ -526,7 +558,7 @@
               0 0 16px 3px rgba(224, 200, 134, 0.1);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 650ms ease-in-out;
+  transition: opacity var(--dur-ambient) var(--ease-ambient);
 }
 
 .search-bar-celestial:focus-within .search-bar-line {
@@ -575,7 +607,7 @@
   color: var(--on-dark-body);
   text-decoration-color: transparent;
   text-underline-offset: 0.22em;
-  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+  transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
 }
 
 .celestial-author-dot {
@@ -822,7 +854,7 @@
   font-size: 1.05rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease-out;
+  transition: border-color var(--dur-state) var(--ease-state), background-color var(--dur-state) var(--ease-state), scale var(--dur-press) var(--ease-press);
 }
 
 .celestial-study-option[aria-pressed="true"] {
@@ -837,7 +869,7 @@
 }
 
 .celestial-study-option:active {
-  transform: scale(0.98);
+  scale: var(--press-scale-card);
 }
 
 .celestial-study-swatch {
@@ -910,12 +942,17 @@ body {
   font-variant-numeric: oldstyle-nums;
 }
 
-/* Respect a reader's reduced-motion preference site-wide. */
+/* Respect a reader's reduced-motion preference site-wide: gentler, not absent.
+   Movement goes (animations stop; transform, scale, translate and size changes
+   jump straight to their end), but fades of colour and opacity stay, because
+   they show a state changed without moving anything (design guardrails,
+   1 Dec 2026; until then every transition was cut to 0.01ms). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color,
+      text-decoration-color, fill, stroke !important;
     scroll-behavior: auto !important;
   }
 }
@@ -934,7 +971,7 @@ body {
   font-family: var(--serif);
   font-size: var(--text-sm);
   text-decoration: none;
-  transition: top var(--dur) var(--ease);
+  transition: top var(--dur-enter) var(--ease-enter);
 }
 .skip-link:focus {
   top: 1rem;
@@ -1118,13 +1155,13 @@ body {
     color: var(--ink-soft);
     font-size: var(--text-label);
     line-height: 1.5;
-    transition: background-color var(--dur, 200ms) var(--ease, ease);
+    transition: background-color var(--dur-state) var(--ease-state);
   }
   #reader-main .note .note-head { display: inline; margin-right: 0.35rem; }
   #reader-main .note .note-label { margin-left: 0.35rem; }
   #reader-main .note .note-head + .note-para { display: inline; }
   #reader-main .note .note-close { display: none; }
-  #reader-main .note.note-flash { animation: note-flash 1.6s var(--ease, ease); }
+  #reader-main .note.note-flash { animation: note-flash var(--dur-flash) var(--ease-state); }
   /* Keep the floats inside the text, so the last note never runs into the footer. */
   #reader-main article { display: flow-root; }
 }
@@ -1177,6 +1214,61 @@ body {
 
 .book-cover {
   container-type: inline-size;
+}
+
+/* =============================================================
+   Press and hover feedback (design guardrails, 1 Dec 2026)
+   =============================================================
+   A tap should show it registered before the next page paints. Presses
+   shrink a little (tags 0.97, covers 0.98: scale reads relative to size),
+   using the separate `scale` property so `transform` stays free. Hover is for
+   a pointer only, so a tap on a phone never leaves a state behind. Movement
+   is off under reduced motion; the shadow and fill changes stay.
+   Tokens: --dur-press/--ease-press, --press-scale(-card), --lift-hover. */
+
+/* Book covers that are links: the homepage grid, short reads, the recency
+   lead, author shelves, reading history, read next. */
+a:has(.book-cover) { transition: scale var(--dur-press) var(--ease-press); }
+a:has(.book-cover) .book-cover {
+  transition: translate var(--dur-state) var(--ease-enter),
+    box-shadow var(--dur-state) var(--ease-state);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:has(.book-cover):hover .book-cover { box-shadow: var(--shadow-panel); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:has(.book-cover):active { scale: var(--press-scale-card); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:has(.book-cover):hover .book-cover { translate: 0 var(--lift-hover); }
+}
+
+/* Theme and filter tags (ThemeChip, FilterPill). The link or button is the
+   44px target; the cut-corner tag inside it is what responds. On hover the
+   fill deepens with a wash of the tag's own text colour (darker on parchment,
+   lighter on a dark ground, paper on a selected filter), instead of the old
+   fade to 70%, which read as disabled. */
+.chip-link .chip-tag {
+  transition: box-shadow var(--dur-state) var(--ease-state),
+    scale var(--dur-press) var(--ease-press);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip-link:hover .chip-tag {
+    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip-link:active .chip-tag { scale: var(--press-scale); }
+}
+
+/* The seasonal panel's plaque rises when its link is hovered or focused
+   (SeasonalPanel: why the lift sits on the plaque, not the link). */
+.seasonal-plaque { transition: transform var(--dur-state) var(--ease-enter); }
+@media (prefers-reduced-motion: no-preference) {
+  .seasonal-plaque:has(a:focus-visible) { transform: translateY(-0.125rem); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .seasonal-plaque:has(a:hover) { transform: translateY(-0.125rem); }
 }
 
 /* =============================================================
@@ -1424,11 +1516,13 @@ article.prose-body > div:first-of-type > p::first-letter {
   text-decoration-style: dotted;
   text-decoration-color: var(--gold-rule);
   text-underline-offset: 0.15em;
-  transition: text-decoration-color var(--dur) var(--ease);
+  transition: text-decoration-color var(--dur-state) var(--ease-state);
 }
-.scripture-anchor:hover .scripture-ref,
 .scripture-anchor:focus-visible .scripture-ref {
   text-decoration-color: var(--gold);
+}
+@media (hover: hover) and (pointer: fine) {
+  .scripture-anchor:hover .scripture-ref { text-decoration-color: var(--gold); }
 }
 .scripture-popover {
   position: absolute;
@@ -1471,10 +1565,10 @@ article.prose-body > div:first-of-type > p::first-letter {
   color: var(--gold-ink);
   text-decoration: none;
   border-bottom: 1px solid var(--gold-rule);
-  transition: border-color var(--dur) var(--ease);
+  transition: border-color var(--dur-state) var(--ease-state);
 }
-.scripture-popover-link:hover {
-  border-bottom-color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  .scripture-popover-link:hover { border-bottom-color: var(--gold); }
 }
 
 /* =============================================================
@@ -1678,10 +1772,12 @@ article.prose-body > div:first-of-type > p::first-letter {
   content: "▸";
   display: inline-block;
   width: 1em;
-  transition: transform var(--dur, 150ms) var(--ease, ease);
+  transition: transform var(--dur-state) var(--ease-state);
 }
 .work-parts[open] > .work-parts-summary::before { transform: rotate(90deg); }
-.work-parts-summary:hover { opacity: 0.7; }
+@media (hover: hover) and (pointer: fine) {
+  .work-parts-summary:hover { opacity: 0.7; }
+}
 
 /* The author page's works as covers. On a phone each form group is a full-width
    two-up grid. From md the groups flow side by side, each as wide as its covers,
@@ -1724,7 +1820,9 @@ article.prose-body > div:first-of-type > p::first-letter {
 }
 /* The "Contents" jump under a collection cover: a 44px target. */
 .contents-jump { min-height: 44px; }
-.contents-jump:hover { opacity: 0.7; }
+@media (hover: hover) and (pointer: fine) {
+  .contents-jump:hover { opacity: 0.7; }
+}
 /* The parts summary: the marker hangs, so a wrapped title lines up under
    itself, not under the triangle. */
 .work-parts-summary:has(> span) { display: flex; align-items: baseline; }

@@ -31,7 +31,7 @@ export function ContinueExploring({ picks }: { picks: ReadNextPick[] }) {
         data-umami-event-text={lead.slug}
         data-umami-event-pick={lead.kind}
       >
-        <div className="shrink-0 w-[92px] md:w-[110px] group-hover:opacity-90 transition-opacity">
+        <div className="shrink-0 w-[92px] md:w-[110px]">
           <BookCover
             title={lead.title}
             authorName={lead.authorName}

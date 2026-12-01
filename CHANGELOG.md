@@ -34,6 +34,37 @@ is derived from the texts. Keith chose a separate model on 1 Dec and the name **
   text from a Reading are `text-open` with those `from` values. They need adding to the Events Register.
 
 ---
+## 2026-12-01 — Design guardrails: press feedback, pointer-only hover, motion tokens and a CI check
+
+Card: none
+
+Keith asked for a check of the site against his design-guardrails skill, and whether its motion and press guidance
+should reach the theme pills and the book covers. The audit (Mode B, report only, six routes at 390 and 1440 against a
+local build; report in the project files, `design-guardrails/report.md`) found the pills stayed at 70% opacity after a
+tap on a phone, because Tailwind 3's `hover:` is not limited to a pointer; book cover links gave no response to a press
+at all; 28 of 29 hover rule groups were unguarded; and 1,326 elements ran Tailwind's own 150ms curve instead of the
+motion tokens (13 distinct transition recipes, 4 on tokens). Keith chose all five fixes:
+
+- **Covers** (`a:has(.book-cover)`) shrink to 0.98 on press and, under a pointer, rise 2px with `--shadow-panel`.
+- **Theme and filter pills** (`.chip-link`, ThemeChip and FilterPill) shrink to 0.97 on press; on hover the fill takes a
+  12% wash of the tag's own text colour instead of fading, which read as disabled.
+- **Hover is for a pointer only**: `future.hoverOnlyWhenSupported` in `tailwind.config.ts`, and the four plain-CSS hover
+  rules moved inside `@media (hover: hover) and (pointer: fine)`. SeasonalPanel's `has-[a:hover]` lift (an arbitrary
+  variant the setting does not cover) became `.seasonal-plaque` in `globals.css`.
+- **Motion tokens named by purpose** (`--dur-press`, `--dur-state`, `--dur-enter`, `--dur-exit`, `--dur-move`, the
+  sheet, track, ambient, flash and orbit durations, each easing beside it; press scales; `--lift-hover`). The old
+  `--dur-fast`/`--dur`/`--dur-slow` stay as aliases. Tailwind's default transition now takes `--dur-state`/`--ease-state`.
+  Every transition and animation on the six routes now renders a token value. Values follow Emil Kowalski's guidance:
+  strong ease-out for presses and entrances, plain `ease` for colour. The contents sheet keeps the 460/340ms Keith tuned
+  on his phone; its scrim now uses the same pair (was 420/320). Listed live on `/design`.
+- **Reduced motion is gentler, not absent**: the site-wide rule now keeps colour and opacity fades and drops only
+  movement (it cut every transition to 0.01ms). Press and lift are off under reduced motion.
+- **`npm run check:motion`** (`scripts/check-motion.mjs`, rules in `scripts/lib/motion-check.mjs`, unit-tested with a
+  drift fixture that must fail and a repaired copy that must pass) runs in CI: no `:hover` outside a hover query, no raw
+  duration or easing in CSS, inline styles or Tailwind classes. Its legacy list is empty.
+
+Not done here: the rendered check across every family (type, spacing, colour) with a baseline. It needs a browser and
+the database, so it does not fit the secret-free CI job; type is the next audit (43 to 48 rendered size pairs per width).
 
 ## 2026-12-01 — Advent pick for the seasonal panel
 

@@ -38,6 +38,7 @@
     "mark:svg": "tsx scripts/design/write-mark-svgs.ts",
     "mark:icons": "tsx scripts/design/render-icons.mjs",
     "check:cards": "node scripts/check-card-names.mjs",
+    "check:motion": "node scripts/check-motion.mjs",
     "in-flight": "node scripts/in-flight.mjs"
   },
   "dependencies": {
