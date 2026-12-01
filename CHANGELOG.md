@@ -7,6 +7,29 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-01 — Collection and Reading introductions: an AI draft button and a backfill
+
+Card: none
+
+Keith asked for editorial introductions on collections and Readings, drafted by Claude for him to edit, and for the
+existing collections to be backfilled. A collection already had both fields: `description` (shown under the title)
+and `description_draft` (migration 020, admin-only since 026). On 1 Dec, 12 of 49 collections had an introduction,
+12 more had a draft waiting that no screen showed (the review queue only reaches collections of unpublished texts),
+and 25 had neither. So this adds no columns.
+
+- **`scripts/lib/introductions.mjs`** holds the prompts (the collection one, moved unchanged from
+  `generate-review-drafts.mjs`, and a new one for Readings), the user messages and the clean-up, with tests. It reads
+  metadata only (each text's introduction, note draft or summary), never a body, and spreads its ten notes across a
+  long work rather than taking the first ten chapters. Model: `NOTE_MODEL` (Opus), overridable with `INTRO_MODEL`.
+- **"Draft with AI"** on `/admin/collections/[id]/edit` writes `description_draft` and shows it above the field,
+  renamed "Introduction", with "Use this draft". On `/admin/readings/[id]` the same button drafts from what is on
+  screen and hands the draft back to the form without storing it. Nothing reaches the public page until Keith saves.
+  The dashboard's collection list flags "Draft introduction to review".
+- **Backfill**: `npm run generate:review-drafts -- --intros` (`--dry-run`, `--slug=`, `--force` redrafts waiting
+  drafts but never a written introduction). The dry run on 1 Dec found 25 collections, about $0.50 on Opus.
+- **Search snippet**: a collection page's meta description is now the first sentences of its introduction (up to
+  155 characters, `lib/collections/meta-description.ts`) where there is one, instead of the same line for all 49.
+
 ## 2026-12-01 — Readings: an editor's selections across authors
 
 Card: none
@@ -80,6 +103,38 @@ clean 63 KB PDF, and every word is unchanged apart from the divider. The body it
 needs the service-role key, so Keith runs it locally (see the PR), and the script's revalidation rebuilds the PDF.
 
 ---
+
+## 2026-12-01 — Design guardrails: press feedback, pointer-only hover, motion tokens and a CI check
+
+Card: none
+
+Keith asked for a check of the site against his design-guardrails skill, and whether its motion and press guidance
+should reach the theme pills and the book covers. The audit (Mode B, report only, six routes at 390 and 1440 against a
+local build; report in the project files, `design-guardrails/report.md`) found the pills stayed at 70% opacity after a
+tap on a phone, because Tailwind 3's `hover:` is not limited to a pointer; book cover links gave no response to a press
+at all; 28 of 29 hover rule groups were unguarded; and 1,326 elements ran Tailwind's own 150ms curve instead of the
+motion tokens (13 distinct transition recipes, 4 on tokens). Keith chose all five fixes:
+
+- **Covers** (`a:has(.book-cover)`) shrink to 0.98 on press and, under a pointer, rise 2px with `--shadow-panel`.
+- **Theme and filter pills** (`.chip-link`, ThemeChip and FilterPill) shrink to 0.97 on press; on hover the fill takes a
+  12% wash of the tag's own text colour instead of fading, which read as disabled.
+- **Hover is for a pointer only**: `future.hoverOnlyWhenSupported` in `tailwind.config.ts`, and the four plain-CSS hover
+  rules moved inside `@media (hover: hover) and (pointer: fine)`. SeasonalPanel's `has-[a:hover]` lift (an arbitrary
+  variant the setting does not cover) became `.seasonal-plaque` in `globals.css`.
+- **Motion tokens named by purpose** (`--dur-press`, `--dur-state`, `--dur-enter`, `--dur-exit`, `--dur-move`, the
+  sheet, track, ambient, flash and orbit durations, each easing beside it; press scales; `--lift-hover`). The old
+  `--dur-fast`/`--dur`/`--dur-slow` stay as aliases. Tailwind's default transition now takes `--dur-state`/`--ease-state`.
+  Every transition and animation on the six routes now renders a token value. Values follow Emil Kowalski's guidance:
+  strong ease-out for presses and entrances, plain `ease` for colour. The contents sheet keeps the 460/340ms Keith tuned
+  on his phone; its scrim now uses the same pair (was 420/320). Listed live on `/design`.
+- **Reduced motion is gentler, not absent**: the site-wide rule now keeps colour and opacity fades and drops only
+  movement (it cut every transition to 0.01ms). Press and lift are off under reduced motion.
+- **`npm run check:motion`** (`scripts/check-motion.mjs`, rules in `scripts/lib/motion-check.mjs`, unit-tested with a
+  drift fixture that must fail and a repaired copy that must pass) runs in CI: no `:hover` outside a hover query, no raw
+  duration or easing in CSS, inline styles or Tailwind classes. Its legacy list is empty.
+
+Not done here: the rendered check across every family (type, spacing, colour) with a baseline. It needs a browser and
+the database, so it does not fit the secret-free CI job; type is the next audit (43 to 48 rendered size pairs per width).
 
 ## 2026-12-01 — Advent pick for the seasonal panel
 
