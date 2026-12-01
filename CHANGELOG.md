@@ -14,7 +14,9 @@ Card: none
 The seasonal panel turned to Advent on 29 Nov with no pick set, so it showed its no-pick state. `SEASON_PICKS.advent`
 now points at John Keble's *The Christian Year: Advent* (published, ~1,900 words), his verse for Advent Sunday,
 chosen by Keith on 1 Dec from a shortlist (Wesley's *Signs of the Times* and Jeremy Taylor's festival hymns were the others).
-Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
+`SEASON_PICKS.epiphany` points at Augustine's *Tractate 8 (John 2:1-4)*, on the wedding at Cana, one of the three
+Epiphany showings (recommended; Keith to confirm, with Keble's *Epiphany* and Gregory Nazianzen's *Oration 40* the
+alternatives). It shows from 6 January. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
 
 ---
 
