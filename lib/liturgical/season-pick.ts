@@ -43,7 +43,7 @@ export type LiveSeasonPick = SeasonPick & {
 //   Set an entry as its text is chosen; `null` is a designed state, not a gap.
 // ────────────────────────────────────────────────────────────────────────────
 export const SEASON_PICKS: Record<Season, SeasonPick | null> = {
-  advent: null,
+  advent: { title: 'The Christian Year: Advent', author: 'John Keble', href: '/texts/the-christian-year-advent' },
   christmas: { title: 'Sermon 21 (On the Feast of the Nativity)', author: 'Leo the Great', href: '/texts/sermon-21-on-the-feast-of-the-nativity' },
   epiphany: null,
   lent: null,
