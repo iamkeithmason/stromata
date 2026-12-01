@@ -35,13 +35,18 @@ test('a collection refreshes the home page, the index and itself, never every te
   assert.deepEqual(paths, ['/', '/texts', '/collections/on-the-priesthood-chrysostom'])
 })
 
+test('a reading refreshes the readings index and itself, old slug included', () => {
+  const { paths } = entitySurfaces('reading', ['fathers-on-education', 'old-name'])
+  assert.deepEqual(paths, ['/readings', '/readings/fathers-on-education', '/readings/old-name'])
+})
+
 test('drops nullish and duplicate slugs rather than emitting /eras/undefined', () => {
   const { paths } = entitySurfaces('era', [undefined, null, 'modern', 'modern', ''])
   assert.deepEqual(paths, ['/eras/modern'])
 })
 
 test('no surface is a dynamic-route pattern', () => {
-  for (const entity of ['era', 'tradition', 'theme', 'location', 'collection'] as const) {
+  for (const entity of ['era', 'tradition', 'theme', 'location', 'collection', 'reading'] as const) {
     const { paths } = entitySurfaces(entity, ['x'])
     assert.ok(paths.every(p => !p.includes('[')), `${entity}: a route pattern leaked into paths`)
   }

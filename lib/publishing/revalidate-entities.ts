@@ -28,7 +28,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
  * their texts), so `collectionTextPaths` and `locationPaths` list them, and
  * `lib/cache/no-route-wide-revalidation.test.ts` keeps the pattern form out.
  */
-export type Entity = 'era' | 'tradition' | 'theme' | 'location' | 'collection'
+export type Entity = 'era' | 'tradition' | 'theme' | 'location' | 'collection' | 'reading'
 
 export type Surfaces = { paths: string[] }
 
@@ -61,6 +61,10 @@ export function entitySurfaces(
     // the caller adds those from `collectionTextPaths`.
     case 'collection':
       return { paths: ['/', '/texts', ...real.map(s => `/collections/${s}`)] }
+    // A Reading (migration 048) shows on its own page and the index; each member
+    // text's band names it too: the caller adds those from `readingTextPaths`.
+    case 'reading':
+      return { paths: ['/readings', ...real.map(s => `/readings/${s}`)] }
   }
 }
 
@@ -153,4 +157,25 @@ export function slugPaths(prefix: string, rows: { slug?: string | null }[]): str
   return [...new Set(rows.map(r => r.slug).filter((s): s is string => Boolean(s)))].map(
     s => `${prefix}/${s}`
   )
+}
+
+/**
+ * The reader pages of a Reading's published texts, each of which prints the
+ * Reading's title and its next text. Pass every text that was a member before
+ * or after the save, so a removed text loses its band too. Slugs only; [] on
+ * any error.
+ */
+export async function readingTextPaths(
+  supabase: SupabaseClient,
+  textIds: (string | null | undefined)[]
+): Promise<string[]> {
+  const ids = [...new Set(textIds.filter((s): s is string => Boolean(s)))]
+  if (ids.length === 0) return []
+  try {
+    const { data, error } = await supabase.from('texts').select('slug').in('id', ids).eq('published', true)
+    if (error || !data) return []
+    return slugPaths('/texts', data)
+  } catch {
+    return []
+  }
 }

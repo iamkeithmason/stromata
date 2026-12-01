@@ -7,6 +7,33 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-01 — Readings: an editor's selections across authors
+
+Card: none
+
+Keith asked for a way to link the four texts of a print edition he is preparing, *The Fathers on Education*
+(Basil's *Address to Young Men*, Chrysostom's *Golden Book*, Jerome's *Letter 107*, Augustine's *On Catechising*).
+A `collection` cannot hold that: it is one work in parts, each text carries a single `collection_id`, and the byline
+is derived from the texts. Keith chose a separate model on 1 Dec and the name **Readings**.
+
+- **Migration 048** adds `readings` (slug, title, subtitle, introduction, published) and `reading_texts` (reading,
+  text, position, a note of up to 280 characters). A text can be in several Readings and a collection too. RLS shows
+  a row only when both the Reading and the text are published. It seeds *The Fathers on Education*, unpublished,
+  with its four texts in order and no introduction (Keith writes that).
+- **`/readings/[slug]`** shows the introduction and the texts in order, each with its author, length and note;
+  **`/readings`** lists the published ones. Both are cached for a week and refreshed on save, like the other entity
+  pages; both are in the sitemap once something is published. This is the page the print edition's QR code points to.
+- **Each member text** gets a line in its hero ("A Stromata Reading: …") and an end-of-text band, "A Stromata
+  Reading · 2 of 4", with the next text in the Reading, above "Read next". "Read next" drops that text so it is not
+  offered twice. The band is the second-text prompt the retention work is after, and it is measurable on its own.
+- **`/admin/readings`** creates and edits Readings: title, slug, subtitle, introduction, the texts in order (add by
+  title or author, reorder, remove) with a note each, and publish. Saves refresh the Reading's pages and every text
+  that was a member before or after (`revalidateEntity('reading', …)` + `readingTextPaths`).
+- **Analytics:** new event `reading-open` and page event `reading-view`, with a `reading` (slug) property; new
+  `from` values `reading-page`, `reading-band`, `readings-index` (CLAUDE.md and `from-surfaces.mjs`). Clicks to a
+  text from a Reading are `text-open` with those `from` values. They need adding to the Events Register.
+
+---
 ## 2026-12-01 — Design guardrails: press feedback, pointer-only hover, motion tokens and a CI check
 
 Card: none
