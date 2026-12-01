@@ -18,8 +18,12 @@
  *                                 30,000-word body costs a fraction and reads
  *                                 no worse. This is why note_drafts are filled
  *                                 first below — the summary depends on them.
- *   collections.description_draft — the collection blurb, ~800 characters,
- *                                 written from the collection's note_drafts.
+ *   collections.description_draft — the collection's introduction, ~800
+ *                                 characters, written from its texts' notes
+ *                                 (prompt in lib/introductions.mjs). The plain
+ *                                 run drafts collections of unpublished texts;
+ *                                 `--intros` drafts every collection without
+ *                                 an introduction, published ones included.
  *   texts.sections_draft        — editor's sections for long texts with no
  *                                 headings (scripts/lib/sections.mjs has the
  *                                 definition). Unlike the three above, these
@@ -85,6 +89,8 @@
  *   node scripts/generate-review-drafts.mjs --paragraphs --dry-run   # the corpus report: tiers, candidates
  *   node scripts/generate-review-drafts.mjs --begin-with             # only the authors' Begin with picks
  *   node scripts/generate-review-drafts.mjs --begin-with --slug=<author-slug>
+ *   node scripts/generate-review-drafts.mjs --intros                 # only collection introductions, live collections too
+ *   node scripts/generate-review-drafts.mjs --intros --slug=<collection-slug>
  */
 
 import dotenv from 'dotenv';
@@ -93,6 +99,7 @@ import path from 'path';
 import { createClient } from '@supabase/supabase-js';
 import Anthropic from '@anthropic-ai/sdk';
 import { NOTE_MODEL, generateNoteWithCritic } from './lib/note-prompt.mjs';
+import { INTRO_MODEL, draftIntroduction, selectIntroTargets, usableCount } from './lib/introductions.mjs';
 import {
   SUMMARY_MODEL,
   REVIEW_SUMMARY_GUIDANCE,
@@ -168,6 +175,7 @@ const MODE = {
   sections: hasFlag('--sections'),
   paragraphs: hasFlag('--paragraphs'),
   beginWith: hasFlag('--begin-with'),
+  intros: hasFlag('--intros'),
   tier: flagValue('--tier') ? parseInt(flagValue('--tier'), 10) : 1,
   slug: flagValue('--slug'),
 };
@@ -218,43 +226,105 @@ const anthropic = MODE.dryRun
   ? null
   : new Anthropic({ apiKey: requireEnv('ANTHROPIC_API_KEY') });
 
-// ── The collection description prompt ────────────────────────────────────────
-// Deliberately local rather than in scripts/lib: this is the only caller. The
-// lesson the shared modules encode is that *duplicated* prompts drift — a
-// single-caller prompt belongs with its caller until a second one appears.
-const DESCRIPTION_PROMPT = `You are writing the description for a collection on The Stromata, a curated library of out-of-print Christian theological texts. A collection gathers the chapters or books of a single work.
+// ── The collection introduction ──────────────────────────────────────────────
+// The prompt lives in lib/introductions.mjs, shared with the admin "Draft with
+// AI" buttons, so the backfill and the button write in the same voice.
+async function generateDescription({ title, author, texts }) {
+  const { text, usage, model } = await draftIntroduction({ anthropic, kind: 'collection', input: { title, author, texts } });
+  record(model, usage);
+  return text;
+}
 
-You will be given the collection's title, its author, and the editorial notes written for several of its individual chapters. Write the description of the collection as a whole.
+// ── Step 3b (--intros): introductions for every collection ───────────────────
+//
+// Step 3 only reaches collections whose texts are still drafts, so the 49
+// collections already live were never drafted. This step takes every collection
+// with no live introduction (`description`) and no draft waiting, published or
+// not, and writes `description_draft`. Keith reviews it on the collection's edit
+// page (/admin/collections/[id]/edit), where "Use this draft" copies it into the
+// introduction field; nothing goes live until he saves.
+//
+// Meter: metadata only (the per-text editorial introductions, note drafts and
+// summaries), never a body. About 25 collections on 1 Dec 2026, a few thousand
+// input tokens each: well under $1 on Opus. The script prints the exact cost.
+async function fillCollectionIntros() {
+  let query = supabase
+    .from('collections')
+    .select('id, title, slug, description, description_draft, author:authors(name)')
+    .order('title');
+  if (MODE.slug) query = query.eq('slug', MODE.slug);
+  const { data: collections, error } = await query;
+  if (error) {
+    console.error('Failed to load collections:', error.message);
+    return 0;
+  }
 
-- About 800 characters. Three or four sentences.
-- Describe the WORK, not the chapters individually, and not the library. What is it, what occasioned it, what does it argue or do, what is it like to read?
-- Open with something concrete and specific to this work. Do not open with the title, the author's name, or "This collection".
-- Do not list the chapters. Do not say how many there are.
-- No marketing register, no evaluation of importance, no instructions to the reader about how to read it.
-- Do not end with "Expect…", "Read it…", or an "X rather than Y" contrast.
+  let targets = selectIntroTargets(collections ?? [], { force: MODE.force });
+  if (MODE.limit) targets = targets.slice(0, MODE.limit);
+  if (targets.length === 0) {
+    console.log('Collection introductions: none missing.\n');
+    return 0;
+  }
 
-Return only the description, with no preamble. End on a complete sentence.`;
+  const { data: texts, error: textError } = await supabase
+    .from('texts')
+    .select('collection_id, collection_order, editorial_introduction, note_draft, summary, author:authors(name)')
+    .in('collection_id', targets.map((c) => c.id))
+    .order('collection_order', { nullsFirst: false });
+  if (textError) {
+    console.error('Failed to load texts:', textError.message);
+    return 0;
+  }
 
-async function generateDescription({ title, author, notes }) {
-  const userMessage = [
-    `Collection: ${title}`,
-    `Author: ${author}`,
-    '',
-    'Editorial notes from chapters of this work:',
-    ...notes.slice(0, 8).map((n, i) => `  (${i + 1}) ${n}`),
-  ].join('\n');
+  console.log(`Collection introductions: ${targets.length} to draft (model: ${INTRO_MODEL}).`);
+  let done = 0;
+  for (let i = 0; i < targets.length; i++) {
+    const c = targets[i];
+    const tag = `  [${i + 1}/${targets.length}] ${c.title}`;
+    const inCollection = (texts ?? []).filter((t) => t.collection_id === c.id);
+    const usable = usableCount(inCollection);
+    if (usable === 0) {
+      console.warn(`${tag} — no notes or summaries to write from; skipped`);
+      continue;
+    }
+    if (MODE.dryRun) {
+      console.log(`${tag} — from ${usable} of ${inCollection.length} text(s)`);
+      done++;
+      continue;
+    }
 
-  const message = await anthropic.messages.create({
-    model: NOTE_MODEL,
-    max_tokens: 700,
-    system: DESCRIPTION_PROMPT,
-    messages: [{ role: 'user', content: userMessage }],
-  });
-  record(NOTE_MODEL, {
-    inputTokens: message.usage?.input_tokens ?? 0,
-    outputTokens: message.usage?.output_tokens ?? 0,
-  });
-  return (message.content?.[0]?.text ?? '').trim();
+    let draft;
+    try {
+      const out = await draftIntroduction({
+        anthropic,
+        kind: 'collection',
+        input: { title: c.title, author: collectionAuthorName(c, inCollection), texts: inCollection },
+      });
+      record(out.model, out.usage);
+      draft = out.text;
+      if (out.warnings.length) console.warn(`${tag} — note: ${out.warnings.join('; ')}`);
+    } catch (err) {
+      console.error(`${tag} — ✗ API error: ${err.message}`);
+      continue;
+    }
+    if (!draft) {
+      console.error(`${tag} — ✗ no usable introduction`);
+      continue;
+    }
+
+    const { error: writeError } = await supabase
+      .from('collections')
+      .update({ description_draft: draft })
+      .eq('id', c.id);
+    if (writeError) {
+      console.error(`${tag} — ✗ write error: ${writeError.message}`);
+      continue;
+    }
+    console.log(`${tag} — ✓ ${draft.length} chars`);
+    done++;
+  }
+  console.log('');
+  return done;
 }
 
 // ── Target selection ─────────────────────────────────────────────────────────
@@ -474,7 +544,7 @@ async function fillCollectionDescriptions(texts) {
   for (let i = 0; i < targets.length; i++) {
     const c = targets[i];
     const inCollection = texts.filter((t) => t.collection_id === c.id);
-    const notes = inCollection.filter((t) => t.note_draft).map((t) => t.note_draft);
+    const notes = inCollection.filter((t) => t.note_draft);
 
     if (notes.length === 0) {
       console.warn(`  [${i + 1}/${targets.length}] ${c.title} — no note drafts to write from; skipped`);
@@ -492,7 +562,7 @@ async function fillCollectionDescriptions(texts) {
       description = await generateDescription({
         title: c.title,
         author: collectionAuthorName(c, inCollection),
-        notes,
+        texts: notes,
       });
     } catch (err) {
       console.error(`  [${i + 1}/${targets.length}] ${c.title} — ✗ API error: ${err.message}`);
@@ -892,6 +962,20 @@ async function fillBeginWithDrafts() {
 }
 
 async function main() {
+  if (MODE.intros) {
+    console.log(
+      `Drafting collection introductions${MODE.slug ? ` for "${MODE.slug}"` : ''}` +
+      `${MODE.dryRun ? ' (dry run — no API calls, no writes)' : ''}` +
+      `${MODE.force ? ' (force — redrafting waiting drafts)' : ''}\n`
+    );
+    const intros = await fillCollectionIntros();
+    console.log(`── Summary ─────────────────────────────────────────────────`);
+    console.log(`  Collection introductions ${MODE.dryRun ? 'would draft' : 'drafted'}: ${intros}`);
+    reportSpend();
+    if (!MODE.dryRun && intros > 0) console.log('\nReview them on each collection\'s edit page (/admin/collections).');
+    return;
+  }
+
   if (MODE.beginWith) {
     console.log(
       `Drafting Begin with picks${MODE.slug ? ` for "${MODE.slug}"` : ''}` +

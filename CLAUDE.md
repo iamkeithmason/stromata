@@ -135,6 +135,12 @@ Approve inserts them into `body`, and `applyBreaks` refuses unless every word is
 editor's line to `provenance_notes` and refreshes only that text's page. Verse, lists, blockquotes, headings
 and footnotes are never broken. All of it lives in `scripts/lib/paragraphs.mjs`; keep every caller there.
 
+**Introductions** for collections and Readings are drafted by Claude and edited by Keith: "Draft with AI" on
+`/admin/collections/[id]/edit` (stored in `collections.description_draft`) and on `/admin/readings/[id]` (handed
+back to the form, not stored). `npm run generate:review-drafts -- --intros` backfills every collection with no
+introduction and no draft, published ones included. Prompts live in `scripts/lib/introductions.mjs`; metadata
+only, never a body. The live field changes only when Keith saves the form.
+
 ## Pipeline GUI — `/admin/pipeline` (local operator UI, for Keith not Claude)
 
 There is a browser GUI for the whole pipeline, living inside the existing admin app at
@@ -278,9 +284,10 @@ Two traps worth knowing:
 
 | Property | Meaning | Value form |
 |---|---|---|
-| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`. Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
+| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`. Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
 | `text` | which text was opened | **slug**, never the title |
 | `collection` | which collection was opened | **slug** |
+| `reading` | which Reading (an editor's selection, `reading-open`, `reading-view`, and `text-open` from `reading-page`/`reading-band`) | **slug** |
 | `author` | which author | display name (matches `authors.name`) |
 | `country` | which location | display name |
 | `depth` | how many distinct texts this session has reached | integer, `1` or `2` only (`text-session-depth`) |

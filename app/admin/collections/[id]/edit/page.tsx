@@ -32,6 +32,7 @@ export default async function EditCollectionPage({ params }: Props) {
           initialSlug={col.slug}
           initialAuthorId={col.author_id ?? ''}
           initialDescription={col.description ?? ''}
+          initialDescriptionDraft={col.description_draft ?? null}
           initialPublished={col.published}
         />
       </div>

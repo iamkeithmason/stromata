@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = createPublicClient({ live: true })
   const loc = (path: string) => `${SITE_URL}${path}`
 
-  const [textsRes, authorsRes, collectionsRes, locationsRes] = await Promise.all([
+  const [textsRes, authorsRes, collectionsRes, locationsRes, readingsRes] = await Promise.all([
     supabase
       .from('texts')
       .select(
@@ -36,6 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from('authors').select('id, slug, updated_at').eq('draft', false).not('slug', 'is', null),
     supabase.from('collections').select('slug').eq('published', true),
     supabase.from('locations').select('slug'),
+    // Readings (migration 048). An error before the migration gives no rows, not a failure.
+    supabase.from('readings').select('slug').eq('published', true),
   ])
 
   const textRows = (textsRes.data ?? []) as unknown as TextRow[]
@@ -87,6 +89,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (collectionsRes.data ?? []) as { slug: string }[]
   ).map(c => ({ url: loc(`/collections/${c.slug}`), changeFrequency: 'monthly', priority: 0.6 }))
 
+  const readingPages: MetadataRoute.Sitemap = (
+    (readingsRes.data ?? []) as { slug: string }[]
+  ).map(r => ({ url: loc(`/readings/${r.slug}`), changeFrequency: 'monthly', priority: 0.6 }))
+
   const locationPages: MetadataRoute.Sitemap = (
     (locationsRes.data ?? []) as { slug: string }[]
   ).map(l => ({ url: loc(`/locations/${l.slug}`), changeFrequency: 'monthly', priority: 0.5 }))
@@ -102,6 +108,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...textPages,
     ...authorPages,
     ...collectionPages,
+    ...(readingPages.length > 0 ? [{ url: loc('/readings'), changeFrequency: 'monthly' as const, priority: 0.5 }] : []),
+    ...readingPages,
     ...taxonomyPages,
     ...locationPages,
   ]

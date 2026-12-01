@@ -7,6 +7,103 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-01 — Collection and Reading introductions: an AI draft button and a backfill
+
+Card: none
+
+Keith asked for editorial introductions on collections and Readings, drafted by Claude for him to edit, and for the
+existing collections to be backfilled. A collection already had both fields: `description` (shown under the title)
+and `description_draft` (migration 020, admin-only since 026). On 1 Dec, 12 of 49 collections had an introduction,
+12 more had a draft waiting that no screen showed (the review queue only reaches collections of unpublished texts),
+and 25 had neither. So this adds no columns.
+
+- **`scripts/lib/introductions.mjs`** holds the prompts (the collection one, moved unchanged from
+  `generate-review-drafts.mjs`, and a new one for Readings), the user messages and the clean-up, with tests. It reads
+  metadata only (each text's introduction, note draft or summary), never a body, and spreads its ten notes across a
+  long work rather than taking the first ten chapters. Model: `NOTE_MODEL` (Opus), overridable with `INTRO_MODEL`.
+- **"Draft with AI"** on `/admin/collections/[id]/edit` writes `description_draft` and shows it above the field,
+  renamed "Introduction", with "Use this draft". On `/admin/readings/[id]` the same button drafts from what is on
+  screen and hands the draft back to the form without storing it. Nothing reaches the public page until Keith saves.
+  The dashboard's collection list flags "Draft introduction to review".
+- **Backfill**: `npm run generate:review-drafts -- --intros` (`--dry-run`, `--slug=`, `--force` redrafts waiting
+  drafts but never a written introduction). The dry run on 1 Dec found 25 collections, about $0.50 on Opus.
+- **Search snippet**: a collection page's meta description is now the first sentences of its introduction (up to
+  155 characters, `lib/collections/meta-description.ts`) where there is one, instead of the same line for all 49.
+
+## 2026-12-01 — Readings: an editor's selections across authors
+
+Card: none
+
+Keith asked for a way to link the four texts of a print edition he is preparing, *The Fathers on Education*
+(Basil's *Address to Young Men*, Chrysostom's *Golden Book*, Jerome's *Letter 107*, Augustine's *On Catechising*).
+A `collection` cannot hold that: it is one work in parts, each text carries a single `collection_id`, and the byline
+is derived from the texts. Keith chose a separate model on 1 Dec and the name **Readings**.
+
+- **Migration 048** adds `readings` (slug, title, subtitle, introduction, published) and `reading_texts` (reading,
+  text, position, a note of up to 280 characters). A text can be in several Readings and a collection too. RLS shows
+  a row only when both the Reading and the text are published. It seeds *The Fathers on Education*, unpublished,
+  with its four texts in order and no introduction (Keith writes that).
+- **`/readings/[slug]`** shows the introduction and the texts in order, each with its author, length and note;
+  **`/readings`** lists the published ones. Both are cached for a week and refreshed on save, like the other entity
+  pages; both are in the sitemap once something is published. This is the page the print edition's QR code points to.
+- **Each member text** gets a line in its hero ("A Stromata Reading: …") and an end-of-text band, "A Stromata
+  Reading · 2 of 4", with the next text in the Reading, above "Read next". "Read next" drops that text so it is not
+  offered twice. The band is the second-text prompt the retention work is after, and it is measurable on its own.
+- **`/admin/readings`** creates and edits Readings: title, slug, subtitle, introduction, the texts in order (add by
+  title or author, reorder, remove) with a note each, and publish. Saves refresh the Reading's pages and every text
+  that was a member before or after (`revalidateEntity('reading', …)` + `readingTextPaths`).
+- **Analytics:** new event `reading-open` and page event `reading-view`, with a `reading` (slug) property; new
+  `from` values `reading-page`, `reading-band`, `readings-index` (CLAUDE.md and `from-surfaces.mjs`). Clicks to a
+  text from a Reading are `text-open` with those `from` values. They need adding to the Events Register.
+
+---
+## 2026-12-01 — Design guardrails: press feedback, pointer-only hover, motion tokens and a CI check
+
+Card: none
+
+Keith asked for a check of the site against his design-guardrails skill, and whether its motion and press guidance
+should reach the theme pills and the book covers. The audit (Mode B, report only, six routes at 390 and 1440 against a
+local build; report in the project files, `design-guardrails/report.md`) found the pills stayed at 70% opacity after a
+tap on a phone, because Tailwind 3's `hover:` is not limited to a pointer; book cover links gave no response to a press
+at all; 28 of 29 hover rule groups were unguarded; and 1,326 elements ran Tailwind's own 150ms curve instead of the
+motion tokens (13 distinct transition recipes, 4 on tokens). Keith chose all five fixes:
+
+- **Covers** (`a:has(.book-cover)`) shrink to 0.98 on press and, under a pointer, rise 2px with `--shadow-panel`.
+- **Theme and filter pills** (`.chip-link`, ThemeChip and FilterPill) shrink to 0.97 on press; on hover the fill takes a
+  12% wash of the tag's own text colour instead of fading, which read as disabled.
+- **Hover is for a pointer only**: `future.hoverOnlyWhenSupported` in `tailwind.config.ts`, and the four plain-CSS hover
+  rules moved inside `@media (hover: hover) and (pointer: fine)`. SeasonalPanel's `has-[a:hover]` lift (an arbitrary
+  variant the setting does not cover) became `.seasonal-plaque` in `globals.css`.
+- **Motion tokens named by purpose** (`--dur-press`, `--dur-state`, `--dur-enter`, `--dur-exit`, `--dur-move`, the
+  sheet, track, ambient, flash and orbit durations, each easing beside it; press scales; `--lift-hover`). The old
+  `--dur-fast`/`--dur`/`--dur-slow` stay as aliases. Tailwind's default transition now takes `--dur-state`/`--ease-state`.
+  Every transition and animation on the six routes now renders a token value. Values follow Emil Kowalski's guidance:
+  strong ease-out for presses and entrances, plain `ease` for colour. The contents sheet keeps the 460/340ms Keith tuned
+  on his phone; its scrim now uses the same pair (was 420/320). Listed live on `/design`.
+- **Reduced motion is gentler, not absent**: the site-wide rule now keeps colour and opacity fades and drops only
+  movement (it cut every transition to 0.01ms). Press and lift are off under reduced motion.
+- **`npm run check:motion`** (`scripts/check-motion.mjs`, rules in `scripts/lib/motion-check.mjs`, unit-tested with a
+  drift fixture that must fail and a repaired copy that must pass) runs in CI: no `:hover` outside a hover query, no raw
+  duration or easing in CSS, inline styles or Tailwind classes. Its legacy list is empty.
+
+Not done here: the rendered check across every family (type, spacing, colour) with a baseline. It needs a browser and
+the database, so it does not fit the secret-free CI job; type is the next audit (43 to 48 rendered size pairs per width).
+## 2026-12-01 — Power and Primacy of the Pope: PDF fails on a whole-text blockquote
+
+Card: none
+
+The PDF for *Treatise on the Power and Primacy of the Pope* (Melanchthon) failed to build on 26 Nov with
+`unsupported number: -2.3e21`, the Monday release report's one runtime error. The cause is the body: every line
+after the first carries Project Wittenberg's indentation-only `> > `, so the whole treatise (7,600 words) is one
+nested blockquote, which react-pdf cannot lay out across pages. The reader page shows it the same way, indented
+from end to end. `dewittenberg-blockquotes.mjs` exists for exactly this, but its transform would have left an
+empty `****` where the source wraps its underscore divider in bold (`**\_\_…\_**`), so the transform now drops
+that line whole, with a regression test taken from this body. A dry render with the transformed body gave a
+clean 63 KB PDF, and every word is unchanged apart from the divider. The body itself is not yet fixed: the write
+needs the service-role key, so Keith runs it locally (see the PR), and the script's revalidation rebuilds the PDF.
+
+---
+
 ## 2026-12-01 — Design guardrails: press feedback, pointer-only hover, motion tokens and a CI check
 
 Card: none

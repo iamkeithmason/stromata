@@ -91,3 +91,22 @@ test('a ">" that is not at the start of a line is left alone', () => {
   const body = 'The threshold reads 5 > 3, which the catechist notes in passing.';
   assert.equal(dewittenbergBlockquote(body), body);
 });
+
+test('a divider that is a whole bold line goes, leaving no empty ****', () => {
+  // treatise-on-the-power-and-primacy-of-the-pope, as stored on 1 Dec 2026.
+  const body = [
+    '> > But they themselves should remember that riches have been given to bishops as alms.',
+    '> > ',
+    '> > **\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_**',
+    '> > ',
+    '> > **DOCTORS AND PREACHERS**',
+  ].join('\n');
+  assert.equal(
+    dewittenbergBlockquote(body),
+    [
+      'But they themselves should remember that riches have been given to bishops as alms.',
+      '',
+      '**DOCTORS AND PREACHERS**',
+    ].join('\n'),
+  );
+});
