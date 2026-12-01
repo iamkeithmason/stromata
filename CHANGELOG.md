@@ -38,6 +38,21 @@ motion tokens (13 distinct transition recipes, 4 on tokens). Keith chose all fiv
 
 Not done here: the rendered check across every family (type, spacing, colour) with a baseline. It needs a browser and
 the database, so it does not fit the secret-free CI job; type is the next audit (43 to 48 rendered size pairs per width).
+## 2026-12-01 — Power and Primacy of the Pope: PDF fails on a whole-text blockquote
+
+Card: none
+
+The PDF for *Treatise on the Power and Primacy of the Pope* (Melanchthon) failed to build on 26 Nov with
+`unsupported number: -2.3e21`, the Monday release report's one runtime error. The cause is the body: every line
+after the first carries Project Wittenberg's indentation-only `> > `, so the whole treatise (7,600 words) is one
+nested blockquote, which react-pdf cannot lay out across pages. The reader page shows it the same way, indented
+from end to end. `dewittenberg-blockquotes.mjs` exists for exactly this, but its transform would have left an
+empty `****` where the source wraps its underscore divider in bold (`**\_\_…\_**`), so the transform now drops
+that line whole, with a regression test taken from this body. A dry render with the transformed body gave a
+clean 63 KB PDF, and every word is unchanged apart from the divider. The body itself is not yet fixed: the write
+needs the service-role key, so Keith runs it locally (see the PR), and the script's revalidation rebuilds the PDF.
+
+---
 
 ## 2026-12-01 — Advent pick for the seasonal panel
 
