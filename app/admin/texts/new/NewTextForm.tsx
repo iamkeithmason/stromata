@@ -335,7 +335,7 @@ function NewTextFormInner() {
 
       <div>
         <label className={label}>Text body <span className="text-red-500">*</span></label>
-        <MarkdownEditor name="body" value={body} onChange={setBody} rows={24} />
+        <MarkdownEditor name="body" value={body} onChange={setBody} rows={24} notes />
       </div>
 
       <div className="flex items-center gap-2">

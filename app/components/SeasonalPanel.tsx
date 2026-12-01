@@ -164,10 +164,10 @@ export async function SeasonalPanel({ season = resolveSeason().season }: Props =
           overlaps the next section (both seen in Safari, 2026-09-15). With
           filter and transform on one element the whole layer is composited and
           simply moved, so there is nothing to partially invalidate.
-          `has-[a:hover]` keeps the trigger area exactly the link — the click
+          `:has(a:hover)` (.seasonal-plaque in globals.css) keeps the trigger area exactly the link — the click
           target — rather than the 28px plaque padding around it. ── */}
       <div
-        className="p-3 sm:p-7 transition-transform duration-200 ease-out has-[a:hover]:-translate-y-0.5 has-[a:focus-visible]:-translate-y-0.5"
+        className="seasonal-plaque p-3 sm:p-7"
         style={{
           backgroundImage: concaveBg,
           backgroundSize: '51% 51%',
@@ -180,7 +180,7 @@ export async function SeasonalPanel({ season = resolveSeason().season }: Props =
         <Link
           href={panelHref}
           {...panelUmamiProps}
-          className="block px-4 py-6 sm:px-8 sm:py-7 no-underline border border-[color:var(--gold-border)] transition-[border-color] duration-200 ease-out hover:border-[color:var(--gold-border-strong)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold)] focus-visible:border-[color:var(--gold-border-strong)]"
+          className="block px-4 py-6 sm:px-8 sm:py-7 no-underline border border-[color:var(--gold-border)] transition-[border-color] hover:border-[color:var(--gold-border-strong)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold)] focus-visible:border-[color:var(--gold-border-strong)]"
           style={{
             boxShadow: 'var(--shadow-panel)',
           }}

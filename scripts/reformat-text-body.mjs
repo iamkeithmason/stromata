@@ -113,6 +113,16 @@ async function main() {
       continue;
     }
 
+    // The translators' notes live only in the database (backfill-translator-notes.mjs wrote them
+    // into published bodies from 28 Nov 2026); a staged file from before then has none, and
+    // pushing it would delete them. Refuse rather than lose them.
+    const notesIn = (b) => (b.match(/^\[\^[^\]]+\]:/gm) || []).length;
+    if (notesIn(after) < notesIn(before)) {
+      console.error(`✗ ${slug} — the file has ${notesIn(after)} notes and the live body ${notesIn(before)}; pushing it would delete notes. Re-stage it from the live body.`);
+      failed++;
+      continue;
+    }
+
     console.log(
       `✎ ${slug} — "${title || row.title}" (published: ${row.published})\n` +
         `    headings ${beforeHeadings} → ${afterHeadings}  ·  ` +

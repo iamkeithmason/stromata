@@ -23,7 +23,7 @@ export function FilterPill({
       // The button is the 44px tap target (mobile-first checklist); the tag is
       // drawn on the inner span, as in ThemeChip, because .chip-tag's clip-path
       // would also clip any hit area added to the element that carries it.
-      className="inline-flex items-center hover:opacity-70 transition-opacity"
+      className="chip-link inline-flex items-center"
       style={{ minHeight: 44, background: 'transparent', cursor: 'pointer' }}
     >
       <span

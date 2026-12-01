@@ -7,6 +7,215 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-01 — Design guardrails: press feedback, pointer-only hover, motion tokens and a CI check
+
+Card: none
+
+Keith asked for a check of the site against his design-guardrails skill, and whether its motion and press guidance
+should reach the theme pills and the book covers. The audit (Mode B, report only, six routes at 390 and 1440 against a
+local build; report in the project files, `design-guardrails/report.md`) found the pills stayed at 70% opacity after a
+tap on a phone, because Tailwind 3's `hover:` is not limited to a pointer; book cover links gave no response to a press
+at all; 28 of 29 hover rule groups were unguarded; and 1,326 elements ran Tailwind's own 150ms curve instead of the
+motion tokens (13 distinct transition recipes, 4 on tokens). Keith chose all five fixes:
+
+- **Covers** (`a:has(.book-cover)`) shrink to 0.98 on press and, under a pointer, rise 2px with `--shadow-panel`.
+- **Theme and filter pills** (`.chip-link`, ThemeChip and FilterPill) shrink to 0.97 on press; on hover the fill takes a
+  12% wash of the tag's own text colour instead of fading, which read as disabled.
+- **Hover is for a pointer only**: `future.hoverOnlyWhenSupported` in `tailwind.config.ts`, and the four plain-CSS hover
+  rules moved inside `@media (hover: hover) and (pointer: fine)`. SeasonalPanel's `has-[a:hover]` lift (an arbitrary
+  variant the setting does not cover) became `.seasonal-plaque` in `globals.css`.
+- **Motion tokens named by purpose** (`--dur-press`, `--dur-state`, `--dur-enter`, `--dur-exit`, `--dur-move`, the
+  sheet, track, ambient, flash and orbit durations, each easing beside it; press scales; `--lift-hover`). The old
+  `--dur-fast`/`--dur`/`--dur-slow` stay as aliases. Tailwind's default transition now takes `--dur-state`/`--ease-state`.
+  Every transition and animation on the six routes now renders a token value. Values follow Emil Kowalski's guidance:
+  strong ease-out for presses and entrances, plain `ease` for colour. The contents sheet keeps the 460/340ms Keith tuned
+  on his phone; its scrim now uses the same pair (was 420/320). Listed live on `/design`.
+- **Reduced motion is gentler, not absent**: the site-wide rule now keeps colour and opacity fades and drops only
+  movement (it cut every transition to 0.01ms). Press and lift are off under reduced motion.
+- **`npm run check:motion`** (`scripts/check-motion.mjs`, rules in `scripts/lib/motion-check.mjs`, unit-tested with a
+  drift fixture that must fail and a repaired copy that must pass) runs in CI: no `:hover` outside a hover query, no raw
+  duration or easing in CSS, inline styles or Tailwind classes. Its legacy list is empty.
+
+Not done here: the rendered check across every family (type, spacing, colour) with a baseline. It needs a browser and
+the database, so it does not fit the secret-free CI job; type is the next audit (43 to 48 rendered size pairs per width).
+
+## 2026-12-01 — Advent pick for the seasonal panel
+
+Card: none
+
+The seasonal panel turned to Advent on 29 Nov with no pick set, so it showed its no-pick state. `SEASON_PICKS.advent`
+now points at John Keble's *The Christian Year: Advent* (published, ~1,900 words), his verse for Advent Sunday,
+chosen by Keith on 1 Dec from a shortlist (Wesley's *Signs of the Times* and Jeremy Taylor's festival hymns were the others).
+`SEASON_PICKS.epiphany` points at Augustine's *Tractate 8 (John 2:1-4)*, on the wedding at Cana, one of the three
+Epiphany showings (chosen by Keith on 1 Dec, with Keble's *Epiphany* and Gregory Nazianzen's *Oration 40* the
+alternatives). It shows from 6 January. `SEASON_PICKS.lent` points at Cyril of Jerusalem's *Procatechesis*, his opening address to candidates keeping Lent
+before Easter baptism, and `SEASON_PICKS.eastertide` at Ælfric's *A Sermon of the Paschal Lamb*, an Easter Day homily
+(both chosen by Keith on 1 Dec). Every season now has a pick. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
+
+---
+
+## 2026-11-28 — Strip the Wikisource print footer
+
+Card: none
+
+Fetching the rest of Comenius's *Great Didactic* from Wikisource (run log `scripts/ingestion/run-log/2026-11-28.md`)
+put MediaWiki's print footer, `Retrieved from "https://en.wikisource.org/w/index.php?title=…&oldid=…"`, at the
+end of every chapter. It sits inside `#mw-content-text`, so the `wikisource` selector kept it, and
+`assertNoChrome` did not know it. Two fixes, as for the other sources: the selector in `fetch-texts.mjs` now
+removes `.printfooter`, and `scripts/lib/source-chrome.mjs` has a `wikisource-retrieved-from` tail rule as the
+markdown backstop, tested in `source-chrome.test.mjs` (which now accepts "wikisource" as a site name).
+
+---
+
+## 2026-11-28 — Reader footnotes: translators' notes beside the text
+
+Card: Reader footnotes: show translators' notes on text pages
+
+Bodies store notes as markdown footnotes (`[^1]` and `[^1]: …`), and until now the reader showed them as
+plain endnotes at the foot of the page. They now sit beside the words they gloss, from one copy in the page:
+
+- **Phone and tablet (below 1280px):** the marker is a small gold numeral with a 44px tap target. It opens the
+  note as a sheet from the foot of the screen (the HTML popover API, so it works before any script loads); a tap
+  outside, the Close button or a swipe down closes it, and the reader never leaves their place.
+- **From 1280px:** the note sits in the margin to the right of the reading column, level with its marker, and
+  notes that would collide stack downward. Clicking a marker there highlights its note rather than opening a
+  sheet. At 1024–1279 the slack beside the column is under ~120px, too narrow for a note, so the sheet serves.
+  Where notes are dense (Book IV of *On the Priesthood*) a stacked note can sit a few lines below its marker.
+- **How:** `lib/markdown/rehype-notes.ts` moves each definition from gfm's endnotes section to just after its
+  first reference; `MarkdownBody` renders the marker as a popover button and the note as the popover;
+  `app/components/NoteSheet.tsx` adds the swipe and the wide-screen click. `[^ed1]`-style labels are labelled
+  "Editor's note". Print puts each note in the line, small and bracketed. The PDF download (`lib/pdf/markdown.ts`)
+  numbers references `[n]` and lists the notes at the end.
+- **Analytics:** a new `note-open` event (`text` slug, `kind` translator|editor, `layout` sheet|margin), no
+  `from`, since it is not navigation. Checked locally by intercepting `umami.track`.
+- **Still cached:** `/texts/[slug]` stays ● in `next build`; nothing is fetched.
+- `scripts/backfill-translator-notes.mjs` gains `--out=<dir>`, which saves each proposed body without writing,
+  for review and local renders.
+
+- **Admin:** the text body editor gains "+ Insert editor's note", which puts `[^edN]` at the cursor and an
+  empty note at the end of the text, ready to type. `lib/markdown/notes.ts` checks that every marker has
+  exactly one non-empty note and every note a marker; the editor shows the problem as you type, and the
+  create and edit routes refuse to save until it is fixed.
+- **Scripts that rewrite published bodies keep notes:** `scripts/footnotes-survive.test.mjs` runs
+  `rejoinSpuriousBreaks`, `normaliseMarkdown`, `stripChrome`, `dewittenbergBlockquote` and the paragraph-wall
+  check over a body with notes. All already passed; the test keeps it so. `reformat-text-body.mjs` now refuses
+  to push a staged file with fewer notes than the live body, since staged files predate the notes.
+- **On the Priesthood's 67 notes were written** to the six published books the same day, with Keith's approval
+  (run log 2026-11-28).
+
+---
+
+## 2026-11-26 — Era-plate arches for authors with no portrait
+
+Card: none
+
+An author with no portrait showed a plain vellum arch with a dark initial. Keith's idea (26 Nov): put the
+author's era plate behind the initial, darkened, with the letter in the frame's gold and a slight dark edge,
+so the arch looks designed even with no picture. 21 of the 22 published authors without a portrait have an
+era and now get it; the one without (`unknown-early-church`) keeps the vellum arch.
+
+- **Small copies of the plates.** `public/plates/eras/arch/<era>.jpg`, 960×480 at 45–90 KB (the originals
+  are 2000×1000, 290–600 KB). `scripts/build-era-arch-plates.sh` rebuilds them (ImageMagick). Admin-uploaded
+  era plates are not used in the arch: they are full-size files and would load behind every card.
+- **A different window per author.** The arch shows about a quarter of the plate's width, so
+  `archPlateCrop` in `lib/eras/plates.ts` picks the window from the author's slug (horizontal position, a
+  little zoom, vertical near the plate's focus). The same author always gets the same window; six
+  Ante-Nicene authors in a row do not repeat one image. Tested in `lib/eras/plates.test.ts`, which also
+  fails if an era plate has no arch copy.
+- **The darkening is local to the letter** (Keith's revision, 26 Nov). A first pass darkened the whole plate
+  by 60%, which hid most of it. Now the plate takes a light 30% tint (`--plate-tint`), and the contrast comes
+  from a broad, soft pool of shadow centred on the initial (`--plate-pool`) plus a blur of the letter's own
+  shape (`--plate-glow`), with a thin dark edge (`--plate-letter-edge`). All on `:root` only; the colour
+  tokens are swatched on `/design`. The pale engravings (Reformation, Post-Reformation, the Early Medieval
+  ivory) are where the pool matters most.
+- **A warm wash, a darker foot, an uncial initial** (Keith, 26 Nov). `--plate-wash` (a sepia CSS filter)
+  brings the black-and-white engravings and the gilded mosaics into one warm set; `--plate-foot` darkens the
+  foot of the arch as the era page header's scrim does; and the initial is set in Uncial Antiqua
+  (Astigmatic, SIL OFL 1.1, self-hosted at `public/fonts/UncialAntiqua-Regular.woff2`, 20 KB, Latin subset)
+  through `--serif-uncial`, like a manuscript capital. The face is fetched only on pages that draw such an
+  arch. Uncial letterforms are wide, so the initial is set at 108 rather than 120.
+- **Everywhere `LancetArch` draws an author**: author cards (featured band, /authors, kindred authors), the
+  reader's author rail, and the author page, which now gives every author with an era the frontispiece
+  column a portrait had (previously no portrait meant no arch at all).
+
+## 2026-11-26 — Author pages, Phase A: works by form, Short reads, an era strip, ornament headings
+
+Card: Strengthen author pages as the primary reading entry point
+
+Author pages start more text opens than any other surface (6 of 18 attributed opens in the week to 23 Nov),
+while the second-text rate sat at 3.8%. Augustine's page listed 207 texts A to Z, "Exposition on Psalm 115"
+before the Confessions, with nothing to say where to begin. Keith chose this card on 26 Nov as the next
+retention build, with the genre ornaments he asked for on the form headings (9 Nov).
+
+- **Works, not texts.** `lib/works.ts` (pure, tested) rolls an author's published texts into works: a
+  published collection is one work with its parts in `collection_order` (natural title order where there is
+  none, so Tractate 2 comes before 10), a standalone text is a work of one. Works are grouped by form (genre;
+  a collection takes its parts' most common one) under small-caps headings, "Homilies · 1 work", most works
+  first. An author with one form gets no headings. Augustine reads as 12 works in 7 forms; the Tractates on
+  John are one row with 124 parts. The genre stops repeating on every row.
+- **Every work is a book cover** (Keith, 26 Nov, chosen over covers for Short reads only), the same
+  `BookCover` the homepage uses: tradition ground, genre ornament, accession number (a collection shows its
+  range, "№ 383–404", and is drawn stacked; `StackedCover` moved out of the homepage into
+  `app/components/StackedCover.tsx` so both pages share it). Under each cover, length (and parts for a
+  collection); themes from sm up. Two-up on a phone. A form with one work takes half a row on a phone, and
+  from md the forms with three works or fewer flow side by side at the same cover width, so an author with
+  many one-work forms does not get a mostly empty shelf per form (Augustine on desktop: 5,650px of page
+  with a row per form, 3,900px flowing).
+- **Contents** follows the shelves: one native `<details>` per collection, "City of God · 22 parts", full
+  width because a parts list cannot sit under a half-width cover. The parts stay in the DOM, so every text is
+  still crawlable; over 30 parts they set in columns on desktop.
+- **Second pass, the same evening (Keith):** Short reads are covers too (threshold kept at 30 minutes). A
+  single text's cover takes the same footprint as a stacked collection (`CoverSlot`, the spine's 8px/5px), so
+  every cover on a shelf is one size with captions level (measured: 218×327 at 1440, 155×232 at 390, no row
+  off by more than 1px). The portrait became the frontispiece: from md a tall arch (drawn `tight`) in its own
+  column, 180px at md and 260px and sticky from lg, with the name, metadata, era strip and bio beside it,
+  which also closes the gap that sat under the era strip. Then an impeccable critique (design review plus
+  detector, `impeccable detect` clean on the source) and these fixes from it: a one-work form heading is just
+  "Letters", and narrow headings share a baseline, so shelves in a row start level; each collection cover
+  links to its contents ("Contents", which opens the `<details>` by its anchor); the Contents heading
+  matches the other sections; the disclosure marker hangs; the cover art is `aria-hidden` (the sr-only title
+  names the link, instead of "Stromata № 405 … c. 430" on every cover); 44px tap targets for the metadata
+  links, the corpus line and the parts; the metadata line never starts a line with "·"; the phone portrait and
+  bio clamp are smaller, so the first shelf comes up sooner.
+- **Genre ornaments on the form headings,** the same woodcut masks the covers use (`public/ornaments/`),
+  in `--gold-ink`, `aria-hidden`, no event. Chronicle has none yet and shows the heading alone.
+- **Begin with, the editor's pick (Phase B, Keith 26 Nov).** One work per author for a first-time reader,
+  with a line on why, shown as a larger cover above Short reads, with "Start reading" (or "Start with <first
+  part>" for a collection). Scaled by drafting rather than by hand: `npm run generate:review-drafts --
+  --begin-with` reads each non-draft author's published works (titles, lengths, summaries; never a body) and
+  drafts a pick into `authors.begin_with_draft` for every author with two or more texts (42 on 26 Nov) that
+  has none; a plain run does it too, so a new author is drafted when they reach two. Keith approves, edits or
+  skips each on a phone at `/admin/review/begin-with` (linked from the review queue), which writes
+  `authors.begin_with` and refreshes that author page only (`revalidateAuthorPage`, not all 208 of
+  Augustine's text pages). One set of rules in `scripts/lib/begin-with.mjs` (tested) serves the script, the
+  route and the page; a pick that no longer names a published work is simply not shown. The pick leaves the
+  shelves and Short reads, and the shelves also leave out works already in Short reads (Keith), so nothing
+  appears twice. Clicks carry `section=begin-with`. Migration `044_author_begin_with.sql` (two nullable jsonb
+  columns); the page selects `*`, so it renders unchanged before the migration is applied.
+- **Header as a title page.** The portrait sits centred and smaller above the name on a phone and beside it
+  from md. One small-caps metadata line (dates · tradition · era · place), a corpus line ("12 works · 207
+  parts · about 126 hours of reading", linking to the works), and an **era strip**: the nine eras in order,
+  the author's marked, each a 44px link to its era page (`app/components/EraStrip.tsx`). On a phone only the
+  author's era is named, once, under the strip.
+- **Biography** at the reading measure. On a phone a bio over 240 characters is clamped to about four lines
+  with a CSS-only "Continue reading" (a checkbox and label), so it works without JavaScript and shifts nothing.
+- **Short reads:** for an author with four or more works, up to three standalone texts or first parts under
+  30 minutes, shortest first. Labelled as a length fact, never "Start here". Tertullian has none: his
+  shortest work is 40 minutes.
+- **Kindred authors** move below the works, leave out authors with no published text, and are drawn as the homepage's lancet portrait cards (`AuthorCard`, name and dates; three across on a phone, six from lg). `AuthorCard` takes an optional `section` for the event.
+- **Freshness:** `collectionTextPaths` now also returns the author pages of a collection's chapters, since
+  those pages print the collection's title, so a collection save refreshes them.
+
+Analytics. Every link that opens something carries a `section`: `text-open` from=author-page section =
+`short-reads` | `work` | `part`; `collection-open` from=author-page section=`work` (a new surface for that
+event); `author-open` from=related-figures section=`kindred`. Two new events: `collection-expand`
+(from=author-page, collection=<slug>, fired through `whenTrackerReady` when a parts list opens) and
+`era-click` (from=author-page, era=<slug>). Recorded in the Events Register. `verify-analytics.mjs` gained an
+"author page" suite; against a local build it passed 7 of 7.
+
+Phase B (an editor's "Start here" and a "why read them" line) needs a schema change and waits for Keith's
+review of this one; the proposal is in the PR. Public route unchanged in the build table: `/authors/[slug]` ●.
+
 ## 2026-11-25 — Resume where you left off, from the Reading history cards
 
 Card: Reading progress indicator (scroll bar + resume-reading)
