@@ -2,6 +2,9 @@ import Link from 'next/link'
 import { createServerClient } from '@/lib/supabase/server'
 import NewReadingForm from './NewReadingForm'
 
+// Admin reads live rows on every visit; without this Next prerenders the list at build.
+export const dynamic = 'force-dynamic'
+
 /** Readings (migration 045): an editor's selections across authors. */
 export default async function AdminReadingsPage() {
   const supabase = createServerClient()
