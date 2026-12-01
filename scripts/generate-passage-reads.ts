@@ -26,6 +26,8 @@
  *   npx tsx scripts/generate-passage-reads.ts --slug=a,b,c           # read these texts
  *   npx tsx scripts/generate-passage-reads.ts                        # every unread or changed text
  *   npx tsx scripts/generate-passage-reads.ts --force                # re-read even when unchanged
+ *   npx tsx scripts/generate-passage-reads.ts --resume               # read only texts whose stored read
+ *                                                                    # predates the current fields
  *   npx tsx scripts/generate-passage-reads.ts --report=out.md        # also write the reads as markdown
  *
  * Texts over SECTION_THRESHOLD_WORDS (10,000) also get one call per ~5,000-word section: a summary,
@@ -77,6 +79,7 @@ const flag = (name: string) => process.argv.includes(`--${name}`)
 
 const dryRun = flag('dry-run')
 const force = flag('force')
+const resume = flag('resume')
 const limit = arg('limit') ? Number(arg('limit')) : Infinity
 const slugs = arg('slug')?.split(',').map((s) => s.trim()).filter(Boolean)
 const exportDir = arg('export')
@@ -115,9 +118,11 @@ async function candidates(): Promise<Candidate[]> {
   const { data, error } = await db.rpc('passage_read_candidates')
   if (error) throw new Error(`passage_read_candidates: ${error.message}`)
   const all = data as Candidate[]
-  const { data: existing, error: e2 } = await db.from('passage_reads').select('text_id, body_md5')
+  const { data: existing, error: e2 } = await db.from('passage_reads').select('text_id, body_md5, form:read->form')
   if (e2) throw new Error(`passage_reads: ${e2.message}`)
   const done = new Map((existing ?? []).map((r) => [r.text_id as string, r.body_md5 as string]))
+  // A read from before round two has no `form`; --resume finishes a full run that stopped partway.
+  const current = new Set((existing ?? []).filter((r) => r.form != null).map((r) => r.text_id as string))
   let list = all
   if (slugs) {
     const want = new Set(slugs)
@@ -125,7 +130,8 @@ async function candidates(): Promise<Candidate[]> {
     const missing = slugs.filter((s) => !list.some((c) => c.slug === s))
     if (missing.length) console.warn(`Not published or not found: ${missing.join(', ')}`)
   }
-  if (!force && !answersDir) list = list.filter((c) => done.get(c.id) !== c.body_md5)
+  if (resume) list = list.filter((c) => !current.has(c.id) || done.get(c.id) !== c.body_md5)
+  else if (!force && !answersDir) list = list.filter((c) => done.get(c.id) !== c.body_md5)
   return list.slice(0, limit)
 }
 
