@@ -46,8 +46,8 @@ export const SEASON_PICKS: Record<Season, SeasonPick | null> = {
   advent: { title: 'The Christian Year: Advent', author: 'John Keble', href: '/texts/the-christian-year-advent' },
   christmas: { title: 'Sermon 21 (On the Feast of the Nativity)', author: 'Leo the Great', href: '/texts/sermon-21-on-the-feast-of-the-nativity' },
   epiphany: { title: 'Tractate 8 (John 2:1-4)', author: 'Augustine of Hippo', href: '/texts/tractate-8-john-21-4' },
-  lent: null,
-  eastertide: null,
+  lent: { title: 'Procatechesis (Prologue)', author: 'Cyril of Jerusalem', href: '/texts/procatechesis-prologue' },
+  eastertide: { title: 'A Sermon of the Paschal Lamb', author: 'Ælfric of Eynsham', href: '/texts/a-sermon-of-the-paschal-lamb' },
   trinitytide: { title: 'A Short Rule of Life', author: 'John Wycliffe', href: '/texts/a-short-rule-of-life' },
 }
 

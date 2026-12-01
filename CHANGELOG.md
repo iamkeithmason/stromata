@@ -16,7 +16,9 @@ now points at John Keble's *The Christian Year: Advent* (published, ~1,900 words
 chosen by Keith on 1 Dec from a shortlist (Wesley's *Signs of the Times* and Jeremy Taylor's festival hymns were the others).
 `SEASON_PICKS.epiphany` points at Augustine's *Tractate 8 (John 2:1-4)*, on the wedding at Cana, one of the three
 Epiphany showings (chosen by Keith on 1 Dec, with Keble's *Epiphany* and Gregory Nazianzen's *Oration 40* the
-alternatives). It shows from 6 January. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
+alternatives). It shows from 6 January. `SEASON_PICKS.lent` points at Cyril of Jerusalem's *Procatechesis*, his opening address to candidates keeping Lent
+before Easter baptism, and `SEASON_PICKS.eastertide` at Ælfric's *A Sermon of the Paschal Lamb*, an Easter Day homily
+(both recommended; Keith to confirm). Every season now has a pick. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
 
 ---
 
