@@ -1,0 +1,32 @@
+# metadata.yml — PROPOSED. Every value below requires editorial confirmation
+# before import. The Sourcer proposes; nothing here has been applied.
+# (Tradition / Era are author-level — edit them on the prospect, not here.)
+
+slug: the-imitation-of-christ-kempis
+title: Thomas à Kempis — The Imitation of Christ
+author: Thomas à Kempis
+
+proposed_genre: Meditation
+proposed_themes:
+  - humility
+  - obedience
+  - contemplation
+  - virtue
+  - sacraments
+proposed_ocr_quality: high
+
+proposed_collection:
+  shape: collection
+  rationale: The work is the classic four-book Imitation; this edition explicitly renumbers the Holy Communion treatise as Book Four, giving four reader-navigable books.
+  parts:
+    - order: 1
+      title: "Book One: Thoughts Helpful in the Life of the Soul"
+    - order: 2
+      title: "Book Two: The Interior Life"
+    - order: 3
+      title: "Book Three: Internal Consolation"
+    - order: 4
+      title: "Book Four: On the Blessed Sacrament"
+
+flags:
+  - "author-missing: author is not yet in the corpus — create the author record before import"
