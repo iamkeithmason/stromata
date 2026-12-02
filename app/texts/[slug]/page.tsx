@@ -31,6 +31,7 @@ import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { EmailSignup } from '@/app/components/EmailSignup'
 import { InterestTest } from '@/app/components/InterestTest'
+import { ReturnPoll } from '@/app/components/ReturnPoll'
 import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
 import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
@@ -765,6 +766,8 @@ export default async function TextPage({ params }: Props) {
             )}
             <ReadingBand places={readingPlaces} />
             <ContinueExploring picks={readNext} />
+            {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <ReturnPoll slug={slug} />
             <EmailSignup from="text-page" />
           </main>
       </div>

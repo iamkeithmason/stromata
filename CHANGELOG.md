@@ -7,6 +7,23 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-02 — Return poll at the end of each text
+
+Card: none
+
+A third measure beside the interest-test buttons and `passage-copy` (entry below): one question after the text,
+"What would bring you back to the Stromata most often?", with one answer per return lever (next-text suggestions,
+saving texts and lists, hearing about new texts, a reading plan or daily rhythm, a Scripture index). A tap fires
+`return-poll` (`from: text-page`, `answer`, `text`) and shows a short thank-you. One vote per visitor
+(localStorage); the answers are shuffled per visitor so their order can't tilt the vote. It runs in the same
+window as the buttons, 21 Dec 2026 to 17 Jan 2027 (`lib/interest-test/window.ts`), so the next-reads test, which
+uses the same end-of-text area until 20 Dec, is untouched. Remove it with the buttons after 17 Jan.
+
+Checked on `next dev` with the tracker stubbed: absent today, on 20 Dec and on 18 Jan; on 22 Dec it shows at 390px
+and 1440px, a tap sends one event with the right answer, and it stays hidden on the visitor's next page.
+
+---
+
 ## 2026-12-02 — Interest test buttons, and tracking copied passages
 
 Card: none
