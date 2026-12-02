@@ -7,6 +7,32 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-02 — Interest test buttons, and tracking copied passages
+
+Card: none
+
+Readers come back too rarely, and five ideas compete to fix it (plan: "Which return lever pulls hardest", 2 Dec).
+Keith chose two cheap ways to measure demand before building anything.
+
+- **Interest test ("fake doors").** Every text page's header gets two buttons, "Save this text" and "Follow a
+  reading plan", for features that do not exist. A click fires `feature-interest` (`from: text-page`, `feature:
+  save | reading-plan`, `text`), once per feature per session, and shows an honest note: "Thanks for your interest.
+  We're gauging interest in possible future features, and this one isn't built yet." The buttons show only from
+  21 Dec 2026 to 17 Jan 2027, decided in the browser (`lib/interest-test/window.ts`), so shipping early cannot
+  overlap the next-reads test (closes 20 Dec) and the test ends without a deploy. Read it as clicks per 1,000
+  `text-view`s; remove the component after 17 Jan.
+- **`passage-copy`.** When a reader copies part of a text body (keyboard, right-click or phone Copy), the page
+  sends `from: text-reader`, `text`, `words` (the selection's word count) and `section` (the id of the nearest
+  heading or editorial section above, or empty). The copied words are never sent. At most 20 per session.
+  A signal for highlights and saved passages.
+
+Both checked locally on `next dev` with the tracker stubbed: the buttons are absent today, on 20 Dec and on 18 Jan,
+present on 22 Dec at 390px and 1440px, and a double click on one button sends one event; a copy inside the body
+sends one event with the right section, a copy of the title sends none. The production wire check is owed once
+the 21 Dec release is live.
+
+---
+
 ## 2026-12-01 — Collection and Reading introductions: an AI draft button and a backfill
 
 Card: none

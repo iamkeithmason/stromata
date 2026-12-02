@@ -30,6 +30,8 @@ import { ContinueExploring } from '@/app/components/ContinueExploring'
 import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { EmailSignup } from '@/app/components/EmailSignup'
+import { InterestTest } from '@/app/components/InterestTest'
+import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
 import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
 import { buildOutline, readSections, showsRunningHead, type SectionsDoc } from '@/lib/reader/outline'
@@ -497,6 +499,9 @@ export default async function TextPage({ params }: Props) {
               )}
             </p>
 
+            {/* Interest test, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <InterestTest slug={slug} />
+
             {themes.length > 0 && (
               <div className="hidden lg:flex flex-wrap gap-x-2">
                 {themes.map(theme => (
@@ -682,9 +687,10 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {/* Body */}
-            <article className="prose-body mb-16">
+            <article id="text-body" className="prose-body mb-16">
               <MarkdownBody content={body} sections={locatedSections} />
             </article>
+            <TrackPassageCopy slug={slug} bodySelector="#text-body" />
 
             {/* Paper only: where the printout came from, and the terms. */}
             <p className="print-only print-colophon">
