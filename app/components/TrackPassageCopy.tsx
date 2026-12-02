@@ -1,6 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import { copiedWordCount, PASSAGE_COPY_SESSION_CAP } from '@/lib/analytics/passage-copy'
+import { whenTrackerReady } from '@/lib/analytics/track-when-ready'
 
 // Fires `passage-copy` (from · text · words · section) when a reader copies part of the
 // text body. Records the length and the section, never the copied words. `section` is the
@@ -37,15 +38,20 @@ export function TrackPassageCopy({ slug, bodySelector }: { slug: string; bodySel
         n = Number(sessionStorage.getItem(SESSION_KEY) || 0)
       } catch {}
       if (n >= PASSAGE_COPY_SESSION_CAP) return
-      window.umami?.track('passage-copy', {
+      const data = {
         from: 'text-reader',
         text: slug,
         words,
         section: sectionFor(body, range.startContainer),
+      }
+      // A copy is a click-time action, so the tracker is almost always up; going through
+      // whenTrackerReady keeps the session count honest if it is not.
+      whenTrackerReady((tracker) => {
+        tracker.track('passage-copy', data)
+        try {
+          sessionStorage.setItem(SESSION_KEY, String(n + 1))
+        } catch {}
       })
-      try {
-        sessionStorage.setItem(SESSION_KEY, String(n + 1))
-      } catch {}
     }
     document.addEventListener('copy', onCopy)
     return () => document.removeEventListener('copy', onCopy)
