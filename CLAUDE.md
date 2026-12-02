@@ -292,6 +292,8 @@ Two traps worth knowing:
 | `country` | which location | display name |
 | `depth` | how many distinct texts this session has reached | integer, `1` or `2` only (`text-session-depth`) |
 | `pick` | which rule chose a `read-next` pick, or the editor | `editorial` \| `author` \| `theme` \| `genre` (on `text-open` from `read-next` and `text-sheet-read-next` only) |
+| `feature` | which not-yet-built feature a reader asked for (`feature-interest`, the interest test, 21 Dec 2026 – 17 Jan 2027) | `save` \| `reading-plan` |
+| `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
 | `state`, `direction` | qualifiers | short enum-ish string |
 
 Rules:
