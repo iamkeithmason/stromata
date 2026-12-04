@@ -53,6 +53,7 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   duplicate link hidden from the keyboard and screen readers) and the author's lancet-arch portrait beside their
   name, which links to the author page (`author-open` from `today-page`, seen on the wire). The ribbon moved below
   the pick, so the first phone screen is the day and its text.
+  On wide screens the summary and "Begin reading" sit beside the cover, and the portrait is larger (Keith).
 
 ---
 

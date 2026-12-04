@@ -121,26 +121,14 @@ export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serve
               </h2>
               <Byline pick={day.pick} />
               <p className="font-serif italic text-sm mt-3" style={{ color: 'var(--gold-ink)' }}>{day.pick.why}</p>
+              <div className="hidden md:block">
+                <PickBody pick={day.pick} />
+              </div>
             </div>
           </div>
-          {day.pick.summary && (
-            <p className="font-serif leading-relaxed mt-4" style={{ color: 'var(--ink-soft)' }}>{day.pick.summary}</p>
-          )}
-          <p className="mt-3">
-            <Link
-              href={`/texts/${day.pick.slug}`}
-              className="inline-flex items-center font-serif"
-              style={{ color: 'var(--gold-ink)', minHeight: 44, borderBottom: '1px solid var(--gold-rule)' }}
-              data-umami-event="text-open"
-              data-umami-event-from="today-page"
-              data-umami-event-text={day.pick.slug}
-            >
-              Begin reading →
-            </Link>
-            {day.pick.wordCount ? (
-              <span className="caption ml-3" style={{ color: 'var(--ink-mute)' }}>~ {readingMinutes(day.pick.wordCount)} min</span>
-            ) : null}
-          </p>
+          <div className="md:hidden">
+            <PickBody pick={day.pick} />
+          </div>
         </section>
       )}
 
@@ -222,7 +210,7 @@ function Office({ title, psalms, proper, lessons, cites }: { title: string; psal
 /** The author's lancet-arch portrait beside their name, linking to their page. */
 function Byline({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
   const arch = (
-    <span aria-hidden className="shrink-0 block" style={{ width: 22, aspectRatio: '200 / 380' }}>
+    <span aria-hidden className="shrink-0 block w-[36px] md:w-[48px]" style={{ aspectRatio: '200 / 380' }}>
       <LancetArch
         initial={pick.author.charAt(0)}
         label=""
@@ -241,7 +229,7 @@ function Byline({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
   return (
     <Link
       href={`/authors/${pick.authorSlug}`}
-      className="flex items-center gap-2.5 font-serif mt-1 transition-opacity hover:opacity-70"
+      className="flex items-center gap-3 font-serif mt-2 transition-opacity hover:opacity-70"
       style={{ color: 'var(--ink-soft)', minHeight: 44, textDecoration: 'none' }}
       data-umami-event="author-open"
       data-umami-event-from="today-page"
@@ -250,5 +238,31 @@ function Byline({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
       {arch}
       {pick.author}
     </Link>
+  )
+}
+
+/** The summary and the way in. Beside the cover on wide screens, below it on phones. */
+function PickBody({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
+  return (
+    <>
+      {pick.summary && (
+        <p className="font-serif leading-relaxed mt-4" style={{ color: 'var(--ink-soft)' }}>{pick.summary}</p>
+      )}
+      <p className="mt-3">
+        <Link
+          href={`/texts/${pick.slug}`}
+          className="inline-flex items-center font-serif"
+          style={{ color: 'var(--gold-ink)', minHeight: 44, borderBottom: '1px solid var(--gold-rule)' }}
+          data-umami-event="text-open"
+          data-umami-event-from="today-page"
+          data-umami-event-text={pick.slug}
+        >
+          Begin reading →
+        </Link>
+        {pick.wordCount ? (
+          <span className="caption ml-3" style={{ color: 'var(--ink-mute)' }}>~ {readingMinutes(pick.wordCount)} min</span>
+        ) : null}
+      </p>
+    </>
   )
 }
