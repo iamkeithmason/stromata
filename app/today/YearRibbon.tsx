@@ -2,7 +2,7 @@ import type { Ribbon } from '@/lib/liturgical/bcp1662/ribbon'
 import type { Season } from '@/lib/liturgical/year'
 
 /** The site's season colours, as the seasonal panel uses them. */
-const FILL: Record<Season, string> = {
+export const SEASON_FILL: Record<Season, string> = {
   advent: 'var(--season-advent-lent)',
   christmas: 'var(--season-feast)',
   epiphany: 'var(--season-feast)',
@@ -13,10 +13,10 @@ const FILL: Record<Season, string> = {
 
 /** The phone key: four colours, six seasons. */
 const KEY: { fill: string; label: string }[] = [
-  { fill: FILL.advent, label: 'Advent, Lent' },
-  { fill: FILL.christmas, label: 'Christmas, Epiphany' },
-  { fill: FILL.eastertide, label: 'Easter, Whitsun' },
-  { fill: FILL.trinitytide, label: 'Trinity' },
+  { fill: SEASON_FILL.advent, label: 'Advent, Lent' },
+  { fill: SEASON_FILL.christmas, label: 'Christmas, Epiphany' },
+  { fill: SEASON_FILL.eastertide, label: 'Easter, Whitsun' },
+  { fill: SEASON_FILL.trinitytide, label: 'Trinity' },
 ]
 
 const W = 1000
@@ -41,7 +41,7 @@ export function YearRibbon({ ribbon }: { ribbon: Ribbon }) {
     (ribbon.nextSeason ? ` ${ribbon.nextSeason.label} begins in ${plural(ribbon.nextSeason.inDays, 'day')}.` : '')
 
   return (
-    <figure className="mt-10 mb-2 pt-6" style={{ borderTop: '1px solid var(--rule)' }}>
+    <figure className="mt-12 mb-2">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2 font-serif text-sm" style={{ color: 'var(--ink-soft)' }}>
         <span>
           <span className="kicker mr-2">{ribbon.season}</span>
@@ -63,7 +63,7 @@ export function YearRibbon({ ribbon }: { ribbon: Ribbon }) {
             width={x(s.to + 1) - x(s.from)}
             height={BAR_H}
             vectorEffect="non-scaling-stroke"
-            style={{ fill: FILL[s.season], opacity: s.to < ribbon.at ? 0.45 : 1, stroke: 'var(--paper)', strokeWidth: 2 }}
+            style={{ fill: SEASON_FILL[s.season], opacity: s.to < ribbon.at ? 0.45 : 1, stroke: 'var(--paper)', strokeWidth: 2 }}
           />
         ))}
         {ribbon.ticks.map((t) => (

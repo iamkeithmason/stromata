@@ -56,6 +56,10 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   On wide screens the summary and "Begin reading" sit beside the cover, and the portrait is larger (Keith).
   An /impeccable polish pass then set the pick's title in the italic used by the homepage's feature slots, moved
   the ribbon's small type onto the `--text-sm` token, and set a hairline rule above the ribbon; its detector found nothing.
+  Keith then asked for the pick to echo the homepage's Christian Year panel: it is now a plaque in the day's
+  season colour (`app/today/PickPanel.tsx`: concave corners, inset gold keyline, cream type, "✠ From the library",
+  "Read for the day"), with the book cover where the panel has its portrait. Unlike the panel it keeps separate
+  links for the title, cover, author and "Begin reading"; `text-open` and `author-open` checked on the wire again.
 
 ---
 

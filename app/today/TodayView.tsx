@@ -6,12 +6,10 @@ import { useEffect, useState } from 'react'
 import { londonDate } from '@/lib/liturgical/bcp1662/calendar'
 import type { TodayEntry, TodayLesson } from '@/lib/liturgical/bcp1662/today'
 import type { Pick } from '@/lib/liturgical/bcp1662/picks'
-import { readingMinutes } from '@/lib/reading-time'
 import { whenTrackerReady } from '@/lib/analytics/track-when-ready'
 import { displayBookName } from '@/lib/scripture/books'
 import { YearRibbon } from './YearRibbon'
-import { BookCover } from '@/app/components/BookCover'
-import { LancetArch } from '@/app/components/LancetArch'
+import { PickPanel } from './PickPanel'
 
 export type TodayDay = Omit<TodayEntry, 'pick'> & {
   pick: (Pick & {
@@ -81,55 +79,10 @@ export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serve
       ))}
 
       {day.pick && (
-        <section aria-labelledby="today-pick" className="mt-8 pt-6" style={{ borderTop: '1px solid var(--gold-rule)' }}>
-          <p className="kicker-gold mb-4" id="today-pick">From the library</p>
-          <div className="flex gap-5 md:gap-8 items-start">
-            {/* The cover is the same link as the title, so it is hidden from
-                assistive tech and the keyboard; the title carries the name. */}
-            <Link
-              href={`/texts/${day.pick.slug}`}
-              aria-hidden
-              tabIndex={-1}
-              className="shrink-0 w-[104px] md:w-[160px] transition-opacity hover:opacity-80"
-              data-umami-event="text-open"
-              data-umami-event-from="today-page"
-              data-umami-event-text={day.pick.slug}
-            >
-              <BookCover
-                fluid
-                title={day.pick.title}
-                authorName={day.pick.author}
-                deathYear={day.pick.cover.deathYear}
-                accessionNumber={day.pick.cover.accessionNumber}
-                traditionSlug={day.pick.cover.traditionSlug}
-                genre={day.pick.cover.genre}
-                index={0}
-              />
-            </Link>
-            <div className="min-w-0">
-              <h2 className="font-serif italic" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 400, lineHeight: 1.2 }}>
-                <Link
-                  href={`/texts/${day.pick.slug}`}
-                  className="transition-opacity hover:opacity-70"
-                  style={{ color: 'var(--ink)', textDecoration: 'none' }}
-                  data-umami-event="text-open"
-                  data-umami-event-from="today-page"
-                  data-umami-event-text={day.pick.slug}
-                >
-                  {day.pick.title}
-                </Link>
-              </h2>
-              <Byline pick={day.pick} />
-              <p className="font-serif italic text-sm mt-3" style={{ color: 'var(--gold-ink)' }}>{day.pick.why}</p>
-              <div className="hidden md:block">
-                <PickBody pick={day.pick} />
-              </div>
-            </div>
-          </div>
-          <div className="md:hidden">
-            <PickBody pick={day.pick} />
-          </div>
-        </section>
+        <PickPanel
+          pick={day.pick}
+          season={day.ribbon.segments.find((g) => g.from <= day.ribbon.at && day.ribbon.at <= g.to)!.season}
+        />
       )}
 
       <YearRibbon ribbon={day.ribbon} />
@@ -204,65 +157,5 @@ function Office({ title, psalms, proper, lessons, cites }: { title: string; psal
         ))}
       </dl>
     </section>
-  )
-}
-
-/** The author's lancet-arch portrait beside their name, linking to their page. */
-function Byline({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
-  const arch = (
-    <span aria-hidden className="shrink-0 block w-[36px] md:w-[48px]" style={{ aspectRatio: '200 / 380' }}>
-      <LancetArch
-        initial={pick.author.charAt(0)}
-        label=""
-        imageUrl={pick.portrait.imageUrl}
-        focusX={pick.portrait.focusX}
-        focusY={pick.portrait.focusY}
-        zoom={pick.portrait.zoom}
-        eraSlug={pick.portrait.eraSlug}
-        seed={pick.authorSlug ?? pick.author}
-      />
-    </span>
-  )
-  if (!pick.authorSlug) {
-    return <p className="flex items-center gap-2.5 font-serif mt-2" style={{ color: 'var(--ink-soft)' }}>{arch}{pick.author}</p>
-  }
-  return (
-    <Link
-      href={`/authors/${pick.authorSlug}`}
-      className="flex items-center gap-3 font-serif mt-2 transition-opacity hover:opacity-70"
-      style={{ color: 'var(--ink-soft)', minHeight: 44, textDecoration: 'none' }}
-      data-umami-event="author-open"
-      data-umami-event-from="today-page"
-      data-umami-event-author={pick.author}
-    >
-      {arch}
-      {pick.author}
-    </Link>
-  )
-}
-
-/** The summary and the way in. Beside the cover on wide screens, below it on phones. */
-function PickBody({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
-  return (
-    <>
-      {pick.summary && (
-        <p className="font-serif leading-relaxed mt-4" style={{ color: 'var(--ink-soft)' }}>{pick.summary}</p>
-      )}
-      <p className="mt-3">
-        <Link
-          href={`/texts/${pick.slug}`}
-          className="inline-flex items-center font-serif"
-          style={{ color: 'var(--gold-ink)', minHeight: 44, borderBottom: '1px solid var(--gold-rule)' }}
-          data-umami-event="text-open"
-          data-umami-event-from="today-page"
-          data-umami-event-text={pick.slug}
-        >
-          Begin reading →
-        </Link>
-        {pick.wordCount ? (
-          <span className="caption ml-3" style={{ color: 'var(--ink-mute)' }}>~ {readingMinutes(pick.wordCount)} min</span>
-        ) : null}
-      </p>
-    </>
   )
 }
