@@ -149,6 +149,11 @@
      highlight on the top edge, a faint ink shade on the bottom. */
   --chip-bevel: inset 0 1px 0 rgba(255, 253, 248, 0.85), inset 0 -1px 0 rgba(30, 30, 25, 0.10), 0 1px 1px rgba(30, 30, 25, 0.06);
   --shadow-panel-drop: drop-shadow(0px 2px 0px rgba(30, 30, 25, 0.05)) drop-shadow(0px 22px 40px rgba(30, 30, 25, 0.35));
+  /* A lancet portrait raised under a pointer. A filter, not box-shadow, so the
+     shadow follows the pointed arch rather than its rectangular box. At rest
+     the portrait has no filter at all (one per card on /authors would cost a
+     paint layer each); `none` transitions to this list. */
+  --shadow-arch-lift:  drop-shadow(0px 1px 0px rgba(30, 30, 25, 0.08)) drop-shadow(0px 10px 14px rgba(30, 30, 25, 0.30));
 
   --serif:         "Junicode", "EB Garamond", Georgia, serif;
   --serif-display: "IM Fell English", "Junicode", Georgia, serif;
@@ -223,6 +228,7 @@
   --dur-flash:     1.6s;   /* a footnote's highlight when you jump back to it */
   --dur-orbit:     480s;   /* the celestial field's revolution */
   --lift-hover:    -2px;   /* how far a cover rises under a pointer */
+  --zoom-hover:    1.05;   /* how far a portrait moves in inside its fixed lancet frame */
 
   /* The speed-named tokens before 1 Dec 2026, kept as aliases so open branches
      still build. New code uses the purpose names above. */
@@ -1259,6 +1265,34 @@ a:has(.book-cover) .book-cover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .chip-link:active .chip-tag { scale: var(--press-scale); }
+}
+
+/* Lancet portraits that are links (author cards and grids, the seasonal
+   panel, the reader's author rail, and /today's byline once PR #287 lands). The frame keeps its size;
+   the picture inside moves in a little (`scale` on the <img>, composed with
+   any per-author framing zoom, which uses `transform`), and the arch lifts
+   with a shadow cut to its own shape. Keyboard focus gets the same. Under
+   reduced motion the zoom and the lift go and the shadow stays. A portrait
+   that is not a link (the author's own page) does not respond: a picture that
+   reacts to the pointer reads as clickable. */
+a .lancet {
+  transition: translate var(--dur-state) var(--ease-enter),
+    filter var(--dur-state) var(--ease-state),
+    scale var(--dur-press) var(--ease-press);
+}
+a .lancet-photo { transition: scale var(--dur-enter) var(--ease-enter); }
+a:focus-visible .lancet { filter: var(--shadow-arch-lift); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover .lancet { filter: var(--shadow-arch-lift); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:focus-visible .lancet { translate: 0 var(--lift-hover); }
+  a:focus-visible .lancet-photo { scale: var(--zoom-hover); }
+  a:active .lancet { scale: var(--press-scale-card); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:hover .lancet { translate: 0 var(--lift-hover); }
+  a:hover .lancet-photo { scale: var(--zoom-hover); }
 }
 
 /* The seasonal panel's plaque rises when its link is hovered or focused

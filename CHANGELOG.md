@@ -67,6 +67,32 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
 
 ---
 
+## 2026-12-04 — Author portraits respond to the pointer, and the reader's portrait is a link
+
+Card: none
+
+Keith asked for author portraits to zoom slightly on hover while the lancet frame keeps its size, for one
+lift-and-shadow treatment on the arch everywhere, and for the portrait on a text page to open the author page.
+
+- **One rule for every linked portrait** (`app/globals.css`, "Lancet portraits that are links"). LancetArch now
+  tags its root `.lancet` and its picture `.lancet-photo`; any `<a>` around one gets the treatment, so author
+  cards, the seasonal panel, the reader's rail and /today's byline (PR #287) need no per-caller code. The
+  picture zooms with the separate `scale` property (`--zoom-hover`, 1.05), which composes with the per-author
+  framing zoom on `transform`, inside the arch's existing clip; the arch rises `--lift-hover` and gains a
+  `drop-shadow` (`--shadow-arch-lift`), a filter rather than a box-shadow so the shadow follows the pointed
+  head. Hover sits inside `(hover: hover) and (pointer: fine)`; keyboard focus gets the same; a press shrinks
+  the arch to `--press-scale-card`. Reduced motion keeps the shadow and drops zoom, lift and press. At rest
+  there is no filter, so a grid of portraits costs no extra paint layers.
+- **AuthorCard** loses its `group-hover:opacity-80` fade, which the new treatment replaces.
+- **The reader's rail portrait links to the author page** (`AuthorAside`). It duplicates "Read More", so it is
+  `tabIndex=-1` and `aria-hidden`, and it sends the same `author-open` with `from=text-reader`. Wire-checked
+  with `verify-analytics --only=author-open` against a local build: 12 of 12 rows passed, and the
+  `text-reader` row clicks the first match in the rail, which is now the portrait.
+- A portrait that is not a link (the author's own page, admin, /design) does not respond, so nothing looks
+  clickable that isn't.
+
+---
+
 ## 2026-12-04 — Feast-day pick fires again
 
 Card: none
