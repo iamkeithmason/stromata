@@ -45,6 +45,34 @@ export default async function TodayPage() {
     : []
   const bySlug = new Map(rows.map((r) => [r.slug, r]))
 
+  // Which of the window's lesson chapters the library cites as a whole
+  // chapter, and by how many texts. The /scripture page for a chapter lists
+  // whole-chapter citations only, so a lesson links there only when that
+  // page has something on it. A few hundred small rows; no body.
+  const chapters = new Set(
+    window.flatMap((d) => [...d.morning.lessons, ...d.evening.lessons].flatMap((l) => l.chapters)),
+  )
+  const books = [...new Set([...chapters].map((c) => c.split('.')[0]))]
+  const refRows = books.length
+    ? (orThrow(
+        await createPublicClient()
+          .from('text_scripture_references')
+          .select('text_id, book, chapter, texts!inner(published)')
+          .in('book', books)
+          .is('verse_start', null)
+          .eq('texts.published', true),
+        'the today page',
+      ) as unknown as { text_id: string; book: string; chapter: number }[])
+    : []
+  const citing = new Map<string, Set<string>>()
+  for (const r of refRows) {
+    const key = `${r.book}.${r.chapter}`
+    if (!chapters.has(key)) continue
+    if (!citing.has(key)) citing.set(key, new Set())
+    citing.get(key)!.add(r.text_id)
+  }
+  const cites: Record<string, number> = Object.fromEntries([...citing].map(([k, v]) => [k, v.size]))
+
   // A pick whose text has since been unpublished is dropped, never linked.
   const days: TodayDay[] = window.map((d) => {
     const row = d.pick ? bySlug.get(d.pick.slug) : undefined
@@ -60,7 +88,7 @@ export default async function TodayPage() {
     <div className="page-vellum min-h-screen" style={{ paddingTop: '4rem' }}>
       <SiteHeader breadcrumb={null} />
       <main id="main-content" className="content-shell py-10 md:py-14">
-        <TodayView days={days} serverDate={window[1].date} />
+        <TodayView days={days} serverDate={window[1].date} cites={cites} />
       </main>
     </div>
   )

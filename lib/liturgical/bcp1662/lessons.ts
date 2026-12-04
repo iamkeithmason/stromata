@@ -101,18 +101,24 @@ export function readingsFor(date: Date): DayReadings {
   return { day, lessons, psalms }
 }
 
+/** The chapters one reference touches, as OSIS "Book.Chapter" keys. */
+export function chaptersOfRef(ref: string): string[] {
+  const out: string[] = []
+  for (const part of ref.split('; ')) {
+    const m = part.match(/^(\S+) (\d+)(?::\d+)?(?:-(?:(\d+):)?(?:\d+|end))?$/)
+    if (!m) continue
+    const [, book, from, to] = m
+    for (let c = Number(from); c <= Number(to ?? from); c++) out.push(`${book}.${c}`)
+  }
+  return out
+}
+
 /** The chapters a day's lessons touch, as OSIS "Book.Chapter" keys, for matching texts. */
 export function chaptersOf(readings: DayReadings): string[] {
   const out = new Set<string>()
   for (const slot of SLOTS) {
     const ref = readings.lessons[slot]?.ref
-    if (!ref) continue
-    for (const part of ref.split('; ')) {
-      const m = part.match(/^(\S+) (\d+)(?::\d+)?(?:-(?:(\d+):)?(?:\d+|end))?$/)
-      if (!m) continue
-      const [, book, from, to] = m
-      for (let c = Number(from); c <= Number(to ?? from); c++) out.add(`${book}.${c}`)
-    }
+    if (ref) chaptersOfRef(ref).forEach((c) => out.add(c))
   }
   return [...out]
 }

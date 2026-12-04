@@ -39,6 +39,17 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   `today-return` with `gap` (days since this browser last saw /today), once a day. The success test Keith set: at
   least 15% of /today visitors return within 7 days continues it; below 5% stops it.
 
+- **The year at a glance and Scripture links** (second round, design-team Reviewer mode). /today now draws the church
+  year from Advent Sunday to Advent Sunday as one band (`app/today/YearRibbon.tsx`, data in `ribbon.ts`, 5 tests):
+  seasons in the site's season colours, Whitsun week as its own stretch, a tick for each red-letter day and the great
+  moveable days with the next one gold, a needle at today, "day N of 364 in the church year" and a countdown to the
+  next season. The page says the colours are the site's; the Prayer Book names none. A lesson links to its
+  /scripture chapter page, with a count, when the library cites that chapter as a whole (the chapter page lists only
+  those); the click fires `scripture-lookup` with from `today-page`, verified on the wire against a local build. A
+  fresh QA reviewer found seven issues (the year's last weeks lost their countdown, Whitsunday said "Trinity in 1
+  day", ticks vanished at phone width, no colour key on phones, copy); all fixed and re-checked, review in
+  `design/qa/review-2026-12-04.md`. `next build` still shows /today as ○.
+
 ---
 
 ## 2026-12-04 — Feast-day pick fires again

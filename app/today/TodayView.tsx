@@ -8,6 +8,8 @@ import type { TodayEntry, TodayLesson } from '@/lib/liturgical/bcp1662/today'
 import type { Pick } from '@/lib/liturgical/bcp1662/picks'
 import { readingMinutes } from '@/lib/reading-time'
 import { whenTrackerReady } from '@/lib/analytics/track-when-ready'
+import { displayBookName } from '@/lib/scripture/books'
+import { YearRibbon } from './YearRibbon'
 
 export type TodayDay = Omit<TodayEntry, 'pick'> & {
   pick: (Pick & { summary: string | null; wordCount: number | null; authorSlug: string | null }) | null
@@ -20,7 +22,7 @@ const isoLondon = () => londonDate(new Date()).toISOString().slice(0, 10)
 const daysBetween = (a: string, b: string) =>
   Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
 
-export function TodayView({ days, serverDate }: { days: TodayDay[]; serverDate: string }) {
+export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serverDate: string; cites: Record<string, number> }) {
   const router = useRouter()
   const [date, setDate] = useState(serverDate)
   // The cached page carries yesterday to two days ahead. A copy older than
@@ -70,6 +72,8 @@ export function TodayView({ days, serverDate }: { days: TodayDay[]; serverDate: 
         <p key={n} className="font-serif text-sm mt-1" style={{ color: 'var(--ink-mute)' }}>{n}</p>
       ))}
 
+      <YearRibbon ribbon={day.ribbon} />
+
       {day.pick && (
         <section aria-labelledby="today-pick" className="mt-8 pt-6" style={{ borderTop: '1px solid var(--gold-rule)' }}>
           <p className="kicker-gold mb-3" id="today-pick">From the library</p>
@@ -109,8 +113,8 @@ export function TodayView({ days, serverDate }: { days: TodayDay[]; serverDate: 
       )}
 
       <div className="mt-10 grid gap-8 md:grid-cols-2">
-        <Office title="Morning Prayer" psalms={day.morning.psalms} proper={day.properPsalms} lessons={day.morning.lessons} />
-        <Office title="Evening Prayer" psalms={day.evening.psalms} proper={day.properPsalms} lessons={day.evening.lessons} />
+        <Office title="Morning Prayer" psalms={day.morning.psalms} proper={day.properPsalms} lessons={day.morning.lessons} cites={cites} />
+        <Office title="Evening Prayer" psalms={day.evening.psalms} proper={day.properPsalms} lessons={day.evening.lessons} cites={cites} />
       </div>
 
       <section className="mt-10 pt-6 font-serif" style={{ borderTop: '1px solid var(--rule)', color: 'var(--ink-soft)' }}>
@@ -141,7 +145,7 @@ export function TodayView({ days, serverDate }: { days: TodayDay[]; serverDate: 
   )
 }
 
-function Office({ title, psalms, proper, lessons }: { title: string; psalms: string; proper: boolean; lessons: TodayLesson[] }) {
+function Office({ title, psalms, proper, lessons, cites }: { title: string; psalms: string; proper: boolean; lessons: TodayLesson[]; cites: Record<string, number> }) {
   return (
     <section>
       <h2 className="font-serif italic text-lg mb-3" style={{ color: 'var(--ink)' }}>{title}</h2>
@@ -156,6 +160,23 @@ function Office({ title, psalms, proper, lessons }: { title: string; psalms: str
             <dd>
               {l.ref}
               {l.alternative && <span style={{ color: 'var(--ink-mute)' }}> or {l.alternative}</span>}
+              {l.chapters.filter((c) => cites[c]).map((c) => {
+                const [book, chapter] = c.split('.')
+                const name = `${displayBookName(book)} ${chapter}`
+                const n = cites[c]
+                return (
+                  <Link
+                    key={c}
+                    href={`/scripture/${encodeURIComponent(name)}`}
+                    className="flex items-center text-sm"
+                    style={{ color: 'var(--gold-ink)', minHeight: 44 }}
+                    data-umami-event="scripture-lookup"
+                    data-umami-event-from="today-page"
+                  >
+                    {n === 1 ? 'One text' : `${n} texts`} in the library on {name} →
+                  </Link>
+                )
+              })}
             </dd>
           </div>
         ))}

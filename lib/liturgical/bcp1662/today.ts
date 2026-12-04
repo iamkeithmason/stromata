@@ -9,7 +9,8 @@
 
 import picks2027 from './picks-2027.json'
 import { addDays, londonDate, nextHolyDay, type Fast } from './calendar'
-import { readingsFor, type Slot } from './lessons'
+import { chaptersOfRef, readingsFor, type Slot } from './lessons'
+import { ribbonFor, type Ribbon } from './ribbon'
 import type { Pick } from './picks'
 import { BOOKS } from './books'
 
@@ -18,7 +19,13 @@ export const LAUNCH = '2027-01-18'
 
 const PICKS = new Map<string, Pick>((picks2027.picks as Pick[]).map((p) => [p.date, p]))
 
-export type TodayLesson = { label: string; ref: string; alternative?: string }
+export type TodayLesson = {
+  label: string
+  ref: string
+  alternative?: string
+  /** OSIS chapter keys the lesson touches ('Gen.26'), for linking to /scripture. */
+  chapters: string[]
+}
 
 export type TodayEntry = {
   date: string             // 'YYYY-MM-DD'
@@ -31,6 +38,7 @@ export type TodayEntry = {
   properPsalms: boolean
   next: { name: string; dateLabel: string; inDays: number }
   pick: Pick | null
+  ribbon: Ribbon
 }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10)
@@ -76,7 +84,7 @@ export function todayEntry(date: Date): TodayEntry {
   const lesson = (slot: Slot, label: string): TodayLesson[] => {
     const l = r.lessons[slot]
     if (!l) return []
-    return [{ label, ref: displayRef(l.ref), ...(l.alternative ? { alternative: displayRef(l.alternative) } : {}) }]
+    return [{ label, ref: displayRef(l.ref), chapters: chaptersOfRef(l.ref), ...(l.alternative ? { alternative: displayRef(l.alternative) } : {}) }]
   }
   const next = nextHolyDay(date)
   return {
@@ -90,6 +98,7 @@ export function todayEntry(date: Date): TodayEntry {
     properPsalms: r.psalms.proper,
     next: { name: next.day.name, dateLabel: shortDate(next.date), inDays: next.inDays },
     pick: PICKS.get(iso(date)) ?? null,
+    ribbon: ribbonFor(date),
   }
 }
 
