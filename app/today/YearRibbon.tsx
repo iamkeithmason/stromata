@@ -41,7 +41,7 @@ export function YearRibbon({ ribbon }: { ribbon: Ribbon }) {
     (ribbon.nextSeason ? ` ${ribbon.nextSeason.label} begins in ${plural(ribbon.nextSeason.inDays, 'day')}.` : '')
 
   return (
-    <figure className="mt-6 mb-2">
+    <figure className="mt-10 mb-2">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2 font-serif text-sm" style={{ color: 'var(--ink-soft)' }}>
         <span>
           <span className="kicker mr-2">{ribbon.season}</span>

@@ -49,6 +49,10 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   fresh QA reviewer found seven issues (the year's last weeks lost their countdown, Whitsunday said "Trinity in 1
   day", ticks vanished at phone width, no colour key on phones, copy); all fixed and re-checked, review in
   `design/qa/review-2026-12-04.md`. `next build` still shows /today as ○.
+- **The pick as a book** (Keith, 4 Dec): the day's text shows its book cover (the shared `BookCover`, a
+  duplicate link hidden from the keyboard and screen readers) and the author's lancet-arch portrait beside their
+  name, which links to the author page (`author-open` from `today-page`, seen on the wire). The ribbon moved below
+  the pick, so the first phone screen is the day and its text.
 
 ---
 

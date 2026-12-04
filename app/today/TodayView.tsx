@@ -10,9 +10,17 @@ import { readingMinutes } from '@/lib/reading-time'
 import { whenTrackerReady } from '@/lib/analytics/track-when-ready'
 import { displayBookName } from '@/lib/scripture/books'
 import { YearRibbon } from './YearRibbon'
+import { BookCover } from '@/app/components/BookCover'
+import { LancetArch } from '@/app/components/LancetArch'
 
 export type TodayDay = Omit<TodayEntry, 'pick'> & {
-  pick: (Pick & { summary: string | null; wordCount: number | null; authorSlug: string | null }) | null
+  pick: (Pick & {
+    summary: string | null
+    wordCount: number | null
+    authorSlug: string | null
+    cover: { accessionNumber: number | null; genre: string | null; deathYear: number | null; traditionSlug: string | null }
+    portrait: { imageUrl: string | null; focusX: number | null; focusY: number | null; zoom: number | null; eraSlug: string | null }
+  }) | null
 }
 
 /** Where /today remembers the last London date this browser saw it. */
@@ -72,29 +80,53 @@ export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serve
         <p key={n} className="font-serif text-sm mt-1" style={{ color: 'var(--ink-mute)' }}>{n}</p>
       ))}
 
-      <YearRibbon ribbon={day.ribbon} />
-
       {day.pick && (
         <section aria-labelledby="today-pick" className="mt-8 pt-6" style={{ borderTop: '1px solid var(--gold-rule)' }}>
-          <p className="kicker-gold mb-3" id="today-pick">From the library</p>
-          <h2 className="font-serif text-2xl leading-snug">
+          <p className="kicker-gold mb-4" id="today-pick">From the library</p>
+          <div className="flex gap-5 md:gap-8 items-start">
+            {/* The cover is the same link as the title, so it is hidden from
+                assistive tech and the keyboard; the title carries the name. */}
             <Link
               href={`/texts/${day.pick.slug}`}
-              className="transition-opacity hover:opacity-70"
-              style={{ color: 'var(--ink)', textDecoration: 'none' }}
+              aria-hidden
+              tabIndex={-1}
+              className="shrink-0 w-[104px] md:w-[160px] transition-opacity hover:opacity-80"
               data-umami-event="text-open"
               data-umami-event-from="today-page"
               data-umami-event-text={day.pick.slug}
             >
-              {day.pick.title}
+              <BookCover
+                fluid
+                title={day.pick.title}
+                authorName={day.pick.author}
+                deathYear={day.pick.cover.deathYear}
+                accessionNumber={day.pick.cover.accessionNumber}
+                traditionSlug={day.pick.cover.traditionSlug}
+                genre={day.pick.cover.genre}
+                index={0}
+              />
             </Link>
-          </h2>
-          <p className="font-serif mt-1" style={{ color: 'var(--ink-soft)' }}>{day.pick.author}</p>
-          <p className="font-serif italic text-sm mt-3" style={{ color: 'var(--gold-ink)' }}>{day.pick.why}</p>
+            <div className="min-w-0">
+              <h2 className="font-serif text-2xl leading-snug">
+                <Link
+                  href={`/texts/${day.pick.slug}`}
+                  className="transition-opacity hover:opacity-70"
+                  style={{ color: 'var(--ink)', textDecoration: 'none' }}
+                  data-umami-event="text-open"
+                  data-umami-event-from="today-page"
+                  data-umami-event-text={day.pick.slug}
+                >
+                  {day.pick.title}
+                </Link>
+              </h2>
+              <Byline pick={day.pick} />
+              <p className="font-serif italic text-sm mt-3" style={{ color: 'var(--gold-ink)' }}>{day.pick.why}</p>
+            </div>
+          </div>
           {day.pick.summary && (
-            <p className="font-serif leading-relaxed mt-3" style={{ color: 'var(--ink-soft)' }}>{day.pick.summary}</p>
+            <p className="font-serif leading-relaxed mt-4" style={{ color: 'var(--ink-soft)' }}>{day.pick.summary}</p>
           )}
-          <p className="mt-4">
+          <p className="mt-3">
             <Link
               href={`/texts/${day.pick.slug}`}
               className="inline-flex items-center font-serif"
@@ -111,6 +143,8 @@ export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serve
           </p>
         </section>
       )}
+
+      <YearRibbon ribbon={day.ribbon} />
 
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <Office title="Morning Prayer" psalms={day.morning.psalms} proper={day.properPsalms} lessons={day.morning.lessons} cites={cites} />
@@ -182,5 +216,39 @@ function Office({ title, psalms, proper, lessons, cites }: { title: string; psal
         ))}
       </dl>
     </section>
+  )
+}
+
+/** The author's lancet-arch portrait beside their name, linking to their page. */
+function Byline({ pick }: { pick: NonNullable<TodayDay['pick']> }) {
+  const arch = (
+    <span aria-hidden className="shrink-0 block" style={{ width: 22, aspectRatio: '200 / 380' }}>
+      <LancetArch
+        initial={pick.author.charAt(0)}
+        label=""
+        imageUrl={pick.portrait.imageUrl}
+        focusX={pick.portrait.focusX}
+        focusY={pick.portrait.focusY}
+        zoom={pick.portrait.zoom}
+        eraSlug={pick.portrait.eraSlug}
+        seed={pick.authorSlug ?? pick.author}
+      />
+    </span>
+  )
+  if (!pick.authorSlug) {
+    return <p className="flex items-center gap-2.5 font-serif mt-2" style={{ color: 'var(--ink-soft)' }}>{arch}{pick.author}</p>
+  }
+  return (
+    <Link
+      href={`/authors/${pick.authorSlug}`}
+      className="flex items-center gap-2.5 font-serif mt-1 transition-opacity hover:opacity-70"
+      style={{ color: 'var(--ink-soft)', minHeight: 44, textDecoration: 'none' }}
+      data-umami-event="author-open"
+      data-umami-event-from="today-page"
+      data-umami-event-author={pick.author}
+    >
+      {arch}
+      {pick.author}
+    </Link>
   )
 }
