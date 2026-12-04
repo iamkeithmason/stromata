@@ -37,7 +37,7 @@ test("the ladder: feast, then hand pick, then lessons, then the season", () => {
   assert.equal(one(corpus.filter((t) => t.slug !== 'saint'), { '2027-01-02': 'chosen' }).slug, 'chosen')
   const lessons = one(corpus.filter((t) => t.slug !== 'saint'))
   assert.equal(lessons.slug, 'genesis')
-  assert.match(lessons.why, /Gen 1/)
+  assert.match(lessons.why, /Genesis 1/)
   assert.equal(one([text('floor'), text('weak', { chapters: { 'Gen.1': 1 } })]).rule, 'season')
 })
 

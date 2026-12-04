@@ -22,6 +22,8 @@ export const FROM_SURFACES = Object.freeze([
   'scripture-page', 'location-page',
   // Readings, an editor's selections across authors (migration 048)
   'reading-page', 'reading-band', 'readings-index',
+  // The 1662 Prayer Book day: its page and the homepage strip that links to it
+  'today-page', 'today-strip',
 ])
 
 const KNOWN = new Set(FROM_SURFACES)

@@ -7,6 +7,40 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-04 — Today in the Prayer Book: the 1662 calendar, /today and a homepage line
+
+Card: Daily reading: a reason to visit every day
+
+A daily page for the 1662 Book of Common Prayer, built to give readers a reason to come back each day. Launch is
+Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, and the homepage line stays hidden.
+
+- **The calendar** (`lib/liturgical/bcp1662/calendar.ts`) is pure date arithmetic: Sundays by the Prayer Book's names,
+  the red-letter days and their vigils (a Monday feast keeps its vigil on the Saturday), the black-letter names as
+  printed in an 1880 SPCK Prayer Book, the fasts (Lent, Ember and Rogation days, Fridays, vigils) and the 30-day
+  psalter. Where two holy days meet, the 1928 proposed book's rules decide (Keith, 4 Dec); on an ordinary Sunday we
+  keep the feast on its own date rather than move it to the Tuesday. St Matthias moves to 25 February in leap years.
+- **The lessons** (`lessons-1871.json`) are the 1871 Table of Lessons, keyed from an online transcription and then
+  checked day by day against scans of the 1880 book. 33 cells were wrong in the transcription and are corrected;
+  `_notation` in the file says how "to v. N" is stored. When the 1928 rules move a feast, its proper lessons are still
+  read on the vacated date, which the printed calendar leaves blank. 16 tests, including a sweep of every day from
+  2026 to 2032 and a check that every reference lands in a real KJV chapter.
+- **The picks** (`picks.ts`, `scripts/bcp/build-year.ts`) choose one library text a day: an author on their feast day,
+  then a hand pick (`hand-picks.json`, none yet), then the text that cites the day's lessons most (each chapter counts
+  at most three times, at least two citations), then the season's pick. No text returns within 30 days, and the
+  lessons rung rests an author for a week, because Cyril's lectures and Tertullian would otherwise take a quarter of
+  the year. The year from launch is in `picks-2027.json` for review: 280 days by lessons, 44 by feast days, 41 by the
+  season, 130 distinct texts. The build reads metadata only (about 1 MB of egress).
+- **The page** (`app/today`) shows the day's name, any commemoration, vigil or fast, the text from the library with the
+  reason it was chosen, the psalms and lessons for Morning and Evening Prayer (references only, no Prayer Book prose,
+  which is under Crown patent in the UK), tomorrow's name and the next holy day. It is cached for an hour (○ in the
+  build table) and carries yesterday to two days ahead, so the browser shows the London date. The homepage line
+  under the seasonal panel works the same way.
+- **Analytics**: `text-open` from `today-page`, `today-open` from `today-strip`, `today-page-view` on each visit, and
+  `today-return` with `gap` (days since this browser last saw /today), once a day. The success test Keith set: at
+  least 15% of /today visitors return within 7 days continues it; below 5% stops it.
+
+---
+
 ## 2026-12-04 — Feast-day pick fires again
 
 Card: none

@@ -18,6 +18,7 @@
 
 import { addDays } from './calendar'
 import { chaptersOf, readingsFor } from './lessons'
+import { BOOKS } from './books'
 import { resolveSeason, type Season } from '../year'
 
 export type CorpusText = {
@@ -107,7 +108,7 @@ export function buildYear(opts: {
       .sort((a, b) => b.score - a.score || readability(a.t) - readability(b.t) || a.t.slug.localeCompare(b.t.slug))
     if (scored[0]) {
       const t = scored[0].t
-      const cited = chapters.filter((c) => t.chapters[c]).map((c) => c.replace('.', ' ')).slice(0, 3)
+      const cited = chapters.filter((c) => t.chapters[c]).slice(0, 3).map((c) => { const [b, n] = c.split('.'); return `${BOOKS[b] ?? b} ${n}` })
       take(t, 'lessons', `Cites today's lessons (${cited.join(', ')}).`)
       continue
     }
