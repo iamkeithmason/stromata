@@ -70,6 +70,9 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   days' red-letter days, the 1662 calendar's remembrances, library authors' feast days (linked, `author-open` from
   `today-page`) and tomorrow's text (`upcomingDays` in `lib/liturgical/bcp1662/today.ts`, tested). The page
   reads under fifty author rows for it, no body, and stays ○; its first-load JS fell from 151 to 115 kB with the cover gone.
+  Keith asked for the list to be more visual: each day now carries a lancet (a library author's portrait on their
+  feast day, a cross on a red-letter day, the initial of a 1662 remembrance, else tomorrow's author), in a row on
+  phones and four across from md.
 
 ---
 

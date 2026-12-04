@@ -3,7 +3,7 @@ import { orThrow } from '@/lib/supabase/query'
 import { SiteHeader } from '@/app/components/SiteHeader'
 import { LAUNCH, todayWindow } from '@/lib/liturgical/bcp1662/today'
 import { londonDate } from '@/lib/liturgical/bcp1662/calendar'
-import { TodayView, type TodayDay } from './TodayView'
+import { TodayView, type TodayDay, type FeastAuthor } from './TodayView'
 
 // Hourly, like the home page. The day turns over at midnight in London, so the
 // page carries yesterday to two days ahead and the browser shows the right one
@@ -88,13 +88,22 @@ export default async function TodayPage() {
   const feastRows = orThrow(
     await createPublicClient()
       .from('authors')
-      .select('name, slug, feast_day')
+      .select('name, slug, feast_day, image_url, image_focus_x, image_focus_y, image_zoom, era:eras(slug)')
       .eq('draft', false)
       .in('feast_day', ddmms),
     'the today page',
-  ) as unknown as { name: string; slug: string; feast_day: string }[]
-  const feasts: Record<string, { name: string; slug: string }[]> = {}
-  for (const a of feastRows) (feasts[a.feast_day] ??= []).push({ name: a.name, slug: a.slug })
+  ) as unknown as {
+    name: string; slug: string; feast_day: string; image_url: string | null
+    image_focus_x: number | null; image_focus_y: number | null; image_zoom: number | null; era: { slug: string } | null
+  }[]
+  const feasts: Record<string, FeastAuthor[]> = {}
+  for (const a of feastRows) {
+    (feasts[a.feast_day] ??= []).push({
+      name: a.name,
+      slug: a.slug,
+      portrait: { imageUrl: a.image_url, focusX: a.image_focus_x, focusY: a.image_focus_y, zoom: a.image_zoom, eraSlug: a.era?.slug ?? null },
+    })
+  }
 
   // A pick whose text has since been unpublished is dropped, never linked.
   const days: TodayDay[] = window.map((d) => {

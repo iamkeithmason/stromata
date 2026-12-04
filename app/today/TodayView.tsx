@@ -10,6 +10,7 @@ import { whenTrackerReady } from '@/lib/analytics/track-when-ready'
 import { displayBookName } from '@/lib/scripture/books'
 import { YearRibbon } from './YearRibbon'
 import { PickPanel } from './PickPanel'
+import { LancetArch, LANCET_TIGHT_RATIO } from '@/app/components/LancetArch'
 
 export type TodayDay = Omit<TodayEntry, 'pick'> & {
   pick: (Pick & {
@@ -18,9 +19,12 @@ export type TodayDay = Omit<TodayEntry, 'pick'> & {
     authorSlug: string | null
     /** On an author's feast day, where the day is kept (authors.feast_day_note). */
     feastNote: string | null
-    portrait: { imageUrl: string | null; focusX: number | null; focusY: number | null; zoom: number | null; eraSlug: string | null }
+    portrait: Portrait
   }) | null
 }
+
+type Portrait = { imageUrl: string | null; focusX: number | null; focusY: number | null; zoom: number | null; eraSlug: string | null }
+export type FeastAuthor = { name: string; slug: string; portrait: Portrait }
 
 /** Where /today remembers the last London date this browser saw it. */
 const LAST_SEEN = 'stromata-today-last'
@@ -29,7 +33,7 @@ const isoLondon = () => londonDate(new Date()).toISOString().slice(0, 10)
 const daysBetween = (a: string, b: string) =>
   Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
 
-type Feasts = Record<string, { name: string; slug: string }[]>
+type Feasts = Record<string, FeastAuthor[]>
 
 export function TodayView({ days, serverDate, cites, feasts }: { days: TodayDay[]; serverDate: string; cites: Record<string, number>; feasts: Feasts }) {
   const router = useRouter()
@@ -147,9 +151,11 @@ function Office({ title, psalms, proper, lessons, cites }: { title: string; psal
 }
 
 /**
- * The week ahead: every day with a holy day, a remembrance in the 1662
- * calendar or a library author's feast, and tomorrow's text whatever the day.
- * A named day ahead is the page's reason to come back.
+ * The week ahead, as a row of lancets: every day with a holy day, a
+ * remembrance in the 1662 calendar or a library author's feast, and tomorrow's
+ * text whatever the day. A library author shows their portrait; a 1662
+ * remembrance with no author here shows their initial; a red-letter day shows
+ * a cross. A named day ahead is the page's reason to come back.
  */
 function ComingUp({ day, tomorrow, feasts }: { day: TodayDay; tomorrow: TodayDay | undefined; feasts: Feasts }) {
   const rows = day.upcoming.filter(
@@ -157,45 +163,54 @@ function ComingUp({ day, tomorrow, feasts }: { day: TodayDay; tomorrow: TodayDay
   )
   return (
     <section aria-labelledby="coming-up" className="mt-12 pt-6 font-serif" style={{ borderTop: '1px solid var(--rule)' }}>
-      <h2 id="coming-up" className="kicker mb-4">Coming up this week</h2>
-      <ol>
+      <h2 id="coming-up" className="kicker mb-5">Coming up this week</h2>
+      <ol className="grid gap-y-5 md:grid-cols-4 md:gap-x-6 md:gap-y-8">
         {rows.map((u) => {
           const authors = feasts[u.ddmm] ?? []
           const pick = u.inDays === 1 ? tomorrow?.pick : null
+          // The face for the day: a library author on their feast first.
+          // A holy day or remembrance outranks tomorrow's author, so a face
+          // never sits beside a name that is not theirs.
+          const blank = { imageUrl: null, focusX: null, focusY: null, zoom: null, eraSlug: null }
+          const face = authors[0]
+            ? { seed: authors[0].slug, initial: authors[0].name.charAt(0), ...authors[0].portrait }
+            : u.holyDay
+              ? { seed: u.date, initial: '✠', ...blank }
+              : u.remembers
+                ? { seed: u.date, initial: u.remembers.charAt(0), ...blank }
+                : pick
+                  ? { seed: pick.authorSlug ?? pick.author, initial: pick.author.charAt(0), ...pick.portrait }
+                  : { seed: u.date, initial: '✠', ...blank }
           return (
-            <li
-              key={u.date}
-              className="grid gap-x-6 gap-y-1 py-3 md:grid-cols-[11rem_minmax(0,1fr)]"
-              style={{ borderBottom: '1px solid var(--rule)' }}
-            >
-              <p className="caption" style={{ color: 'var(--ink-mute)' }}>
-                {u.inDays === 1 ? 'Tomorrow' : u.dateLabel}
-              </p>
-              <div style={{ color: 'var(--ink-soft)' }}>
-                {u.holyDay && <p style={{ color: 'var(--ink)', fontSize: 'var(--text-prose)' }}>{u.holyDay}</p>}
-                {u.remembers && <p className="italic">The calendar remembers {u.remembers}</p>}
+            <li key={u.date} className="flex items-start gap-4 md:flex-col md:gap-3">
+              <div aria-hidden className="w-[52px] shrink-0 md:w-[84px]" style={{ aspectRatio: LANCET_TIGHT_RATIO }}>
+                <LancetArch fit="tight" label="" initial={face.initial} imageUrl={face.imageUrl} focusX={face.focusX} focusY={face.focusY} zoom={face.zoom} eraSlug={face.eraSlug} seed={face.seed} />
+              </div>
+              <div className="min-w-0" style={{ color: 'var(--ink-soft)' }}>
+                <p className="caption mb-1" style={{ color: 'var(--ink-mute)' }}>
+                  {u.inDays === 1 ? 'Tomorrow' : u.dateLabel}
+                </p>
+                {u.holyDay && <p style={{ color: 'var(--ink)', fontSize: 'var(--text-prose)', lineHeight: 1.3 }}>{u.holyDay}</p>}
+                {u.remembers && <p className="italic">{u.remembers}</p>}
                 {authors.map((a) => (
                   <p key={a.slug}>
                     <Link
                       href={`/authors/${a.slug}`}
-                      className="inline-flex items-center gap-2"
-                      style={{ minHeight: 44, color: 'var(--ink)' }}
+                      className="inline-flex items-center"
+                      style={{ minHeight: 44, color: 'var(--ink)', fontSize: 'var(--text-prose)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--gold-rule)' }}
                       data-umami-event="author-open"
                       data-umami-event-from="today-page"
                       data-umami-event-author={a.name}
                     >
-                      <span aria-hidden style={{ color: 'var(--gold-ink)' }}>✠</span>
-                      <span>
-                        <span style={{ textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--gold-rule)' }}>{a.name}</span>
-                        <span style={{ color: 'var(--ink-mute)' }}> · feast day, in the library</span>
-                      </span>
+                      {a.name}
                     </Link>
+                    <span className="block text-sm" style={{ color: 'var(--gold-ink)' }}>Feast day · in the library</span>
                   </p>
                 ))}
                 {pick && (
-                  <p>
-                    <span style={{ color: 'var(--ink-mute)' }}>From the library: </span>
-                    <em style={{ color: 'var(--ink)' }}>{pick.title}</em>, {pick.author}
+                  <p className="mt-1">
+                    <em style={{ color: 'var(--ink)' }}>{pick.title}</em>
+                    <span style={{ color: 'var(--ink-mute)' }}>, {pick.author}</span>
                   </p>
                 )}
                 {u.inDays === 1 && !u.holyDay && !u.remembers && !authors.length && !pick && tomorrow && (
@@ -207,7 +222,7 @@ function ComingUp({ day, tomorrow, feasts }: { day: TodayDay; tomorrow: TodayDay
         })}
       </ol>
       {day.next.inDays > 7 && (
-        <p className="mt-4" style={{ color: 'var(--ink-soft)' }}>
+        <p className="mt-6" style={{ color: 'var(--ink-soft)' }}>
           <span className="kicker mr-2">Next holy day</span>
           {day.next.name}, {day.next.dateLabel}
           <span style={{ color: 'var(--ink-mute)' }}> · in {day.next.inDays} days</span>
