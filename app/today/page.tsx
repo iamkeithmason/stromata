@@ -26,17 +26,13 @@ type Row = {
   slug: string
   summary: string | null
   word_count: number | null
-  accession_number: number | null
-  genre: { name: string } | null
   author: {
     name: string
     slug: string | null
-    death_year: number | null
     image_url: string | null
     image_focus_x: number | null
     image_focus_y: number | null
     image_zoom: number | null
-    tradition: { slug: string } | null
     era: { slug: string } | null
   } | null
 }
@@ -49,7 +45,7 @@ export default async function TodayPage() {
     ? (orThrow(
         await createPublicClient()
           .from('texts')
-          .select('slug, summary, word_count, accession_number, genre:genres(name), author:authors(name, slug, death_year, image_url, image_focus_x, image_focus_y, image_zoom, tradition:traditions(slug), era:eras(slug))')
+          .select('slug, summary, word_count, author:authors(name, slug, image_url, image_focus_x, image_focus_y, image_zoom, era:eras(slug))')
           .eq('published', true)
           .in('slug', slugs),
         'the today page',
@@ -96,12 +92,6 @@ export default async function TodayPage() {
             summary: row.summary,
             wordCount: row.word_count,
             authorSlug: row.author?.slug ?? null,
-            cover: {
-              accessionNumber: row.accession_number,
-              genre: row.genre?.name ?? null,
-              deathYear: row.author?.death_year ?? null,
-              traditionSlug: row.author?.tradition?.slug ?? null,
-            },
             portrait: {
               imageUrl: row.author?.image_url ?? null,
               focusX: row.author?.image_focus_x ?? null,

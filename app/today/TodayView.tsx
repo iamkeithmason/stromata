@@ -16,7 +16,6 @@ export type TodayDay = Omit<TodayEntry, 'pick'> & {
     summary: string | null
     wordCount: number | null
     authorSlug: string | null
-    cover: { accessionNumber: number | null; genre: string | null; deathYear: number | null; traditionSlug: string | null }
     portrait: { imageUrl: string | null; focusX: number | null; focusY: number | null; zoom: number | null; eraSlug: string | null }
   }) | null
 }

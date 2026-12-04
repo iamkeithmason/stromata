@@ -60,6 +60,10 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   season colour (`app/today/PickPanel.tsx`: concave corners, inset gold keyline, cream type, "✠ From the library",
   "Read for the day"), with the book cover where the panel has its portrait. Unlike the panel it keeps separate
   links for the title, cover, author and "Begin reading"; `text-open` and `author-open` checked on the wire again.
+  Keith then asked for the homepage module's own layout: the cover is gone, the author's lancet portrait takes the
+  panel's portrait column (beside "Begin reading" on phones), and the whole plaque is one link to the text with the
+  same hover lift (`.seasonal-plaque`). The separate author link went with it (the author is one click away on the
+  text page); `text-open` from `today-page` checked on the wire. The query no longer fetches the cover's fields.
 
 ---
 
