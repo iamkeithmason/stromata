@@ -54,6 +54,8 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   name, which links to the author page (`author-open` from `today-page`, seen on the wire). The ribbon moved below
   the pick, so the first phone screen is the day and its text.
   On wide screens the summary and "Begin reading" sit beside the cover, and the portrait is larger (Keith).
+  An /impeccable polish pass then set the pick's title in the italic used by the homepage's feature slots, moved
+  the ribbon's small type onto the `--text-sm` token, and set a hairline rule above the ribbon; its detector found nothing.
 
 ---
 

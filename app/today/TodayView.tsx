@@ -107,7 +107,7 @@ export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serve
               />
             </Link>
             <div className="min-w-0">
-              <h2 className="font-serif text-2xl leading-snug">
+              <h2 className="font-serif italic" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 400, lineHeight: 1.2 }}>
                 <Link
                   href={`/texts/${day.pick.slug}`}
                   className="transition-opacity hover:opacity-70"

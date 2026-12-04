@@ -41,7 +41,7 @@ export function YearRibbon({ ribbon }: { ribbon: Ribbon }) {
     (ribbon.nextSeason ? ` ${ribbon.nextSeason.label} begins in ${plural(ribbon.nextSeason.inDays, 'day')}.` : '')
 
   return (
-    <figure className="mt-10 mb-2">
+    <figure className="mt-10 mb-2 pt-6" style={{ borderTop: '1px solid var(--rule)' }}>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2 font-serif text-sm" style={{ color: 'var(--ink-soft)' }}>
         <span>
           <span className="kicker mr-2">{ribbon.season}</span>
@@ -87,12 +87,12 @@ export function YearRibbon({ ribbon }: { ribbon: Ribbon }) {
         />
       </svg>
 
-      <div aria-hidden className="relative hidden md:block h-5 font-serif text-xs" style={{ color: 'var(--ink-mute)' }}>
+      <div aria-hidden className="relative hidden md:block h-5 font-serif" style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-mute)' }}>
         {ribbon.segments.filter((s) => s.to - s.from > 14).map((s) => (
           <span key={s.from} className="absolute" style={{ left: `${(x(s.from) / W) * 100}%`, top: 2 }}>{s.label}</span>
         ))}
       </div>
-      <ul aria-hidden className="md:hidden flex flex-wrap gap-x-4 gap-y-1 mt-1 font-serif text-xs" style={{ color: 'var(--ink-mute)' }}>
+      <ul aria-hidden className="md:hidden flex flex-wrap gap-x-4 gap-y-1 mt-1 font-serif" style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-mute)' }}>
         {KEY.map((k) => (
           <li key={k.label} className="flex items-center gap-1.5">
             <span className="inline-block w-3 h-3" style={{ background: k.fill }} />
@@ -101,7 +101,7 @@ export function YearRibbon({ ribbon }: { ribbon: Ribbon }) {
         ))}
       </ul>
 
-      <p className="font-serif text-xs mt-2" style={{ color: 'var(--ink-mute)' }}>
+      <p className="font-serif mt-2" style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-mute)' }}>
         Ticks mark the red-letter days, Ash Wednesday, Good Friday and Ascension Day
         {next ? <>; the <span style={{ color: 'var(--gold-ink)' }}>gold</span> tick is the next of them</> : null}.
         The colours are this site&rsquo;s; the Prayer Book names none.
