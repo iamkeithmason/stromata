@@ -271,7 +271,6 @@ export function transferTarget(key: RedLetterKey, own: Date): Date | null {
   const easter = easterSunday(y)
   const ash = ashWednesday(y)
   const passion = addDays(easter, -14)
-  const palm = addDays(easter, -7)
   const ascension = addDays(easter, 39)
   const whitsun = pentecost(y)
   const easterDay = easter.getUTCDate()
