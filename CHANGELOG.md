@@ -7,6 +7,22 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-04 — Feast-day pick fires again
+
+Card: none
+
+The homepage's editorial slot puts an author's text forward on their feast day, but it had never fired. The author
+form saves feast days as DD/MM ("12/03" for Gregory the Great, 12 March), and all 11 stored values use that form;
+`feastKey` in `lib/featured.ts` built MM-DD ("03-12"), following the comment in migration 012, so the homepage's
+exact match never found a row. `feastKey` now builds DD/MM, and a test reads the form's input `pattern` so the two
+cannot drift apart again. No data changed. Found while scoping the 1662 Prayer Book calendar, which will reuse the
+field.
+
+John of Damascus (4 December) was missed today. Once this is live, the next author to show is Gregory of Nyssa on
+10 January.
+
+---
+
 ## 2026-12-02 — Return poll at the end of each text
 
 Card: none
