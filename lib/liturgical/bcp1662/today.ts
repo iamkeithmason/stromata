@@ -8,7 +8,7 @@
  */
 
 import picks2027 from './picks-2027.json'
-import { addDays, londonDate, nextHolyDay, type Fast } from './calendar'
+import { addDays, londonDate, nextHolyDay, resolveBcpDay, type Fast } from './calendar'
 import { chaptersOfRef, readingsFor, type Slot } from './lessons'
 import { ribbonFor, type Ribbon } from './ribbon'
 import type { Pick } from './picks'
@@ -39,6 +39,33 @@ export type TodayEntry = {
   next: { name: string; dateLabel: string; inDays: number }
   pick: Pick | null
   ribbon: Ribbon
+  /** The next seven days, each with what the calendar keeps or remembers on it (may be neither). */
+  upcoming: UpcomingDay[]
+}
+
+export type UpcomingDay = {
+  date: string             // 'YYYY-MM-DD'
+  ddmm: string             // 'DD/MM', as authors.feast_day stores it
+  dateLabel: string        // 'Thursday 21 January'
+  inDays: number
+  holyDay: string | null   // a red-letter day or moveable feast kept that day
+  remembers: string | null // the black-letter name printed against it
+}
+
+/** The week ahead, for /today's "Coming up" list. */
+export function upcomingDays(date: Date, n = 7): UpcomingDay[] {
+  return Array.from({ length: n }, (_, k) => {
+    const d = addDays(date, k + 1)
+    const day = resolveBcpDay(d)
+    return {
+      date: iso(d),
+      ddmm: `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`,
+      dateLabel: shortDate(d),
+      inDays: k + 1,
+      holyDay: day.holyDay?.name ?? null,
+      remembers: day.commemoration,
+    }
+  })
 }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10)
@@ -99,6 +126,7 @@ export function todayEntry(date: Date): TodayEntry {
     next: { name: next.day.name, dateLabel: shortDate(next.date), inDays: next.inDays },
     pick: PICKS.get(iso(date)) ?? null,
     ribbon: ribbonFor(date),
+    upcoming: upcomingDays(date),
   }
 }
 

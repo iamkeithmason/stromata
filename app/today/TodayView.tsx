@@ -16,6 +16,8 @@ export type TodayDay = Omit<TodayEntry, 'pick'> & {
     summary: string | null
     wordCount: number | null
     authorSlug: string | null
+    /** On an author's feast day, where the day is kept (authors.feast_day_note). */
+    feastNote: string | null
     portrait: { imageUrl: string | null; focusX: number | null; focusY: number | null; zoom: number | null; eraSlug: string | null }
   }) | null
 }
@@ -27,7 +29,9 @@ const isoLondon = () => londonDate(new Date()).toISOString().slice(0, 10)
 const daysBetween = (a: string, b: string) =>
   Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
 
-export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serverDate: string; cites: Record<string, number> }) {
+type Feasts = Record<string, { name: string; slug: string }[]>
+
+export function TodayView({ days, serverDate, cites, feasts }: { days: TodayDay[]; serverDate: string; cites: Record<string, number>; feasts: Feasts }) {
   const router = useRouter()
   const [date, setDate] = useState(serverDate)
   // The cached page carries yesterday to two days ahead. A copy older than
@@ -91,24 +95,7 @@ export function TodayView({ days, serverDate, cites }: { days: TodayDay[]; serve
         <Office title="Evening Prayer" psalms={day.evening.psalms} proper={day.properPsalms} lessons={day.evening.lessons} cites={cites} />
       </div>
 
-      <section className="mt-10 pt-6 font-serif" style={{ borderTop: '1px solid var(--rule)', color: 'var(--ink-soft)' }}>
-        {tomorrow && (
-          <p className="mb-3">
-            <span className="kicker mr-2">Tomorrow</span>
-            {tomorrow.pick ? (
-              <>
-                <em style={{ color: 'var(--ink)' }}>{tomorrow.pick.title}</em>, {tomorrow.pick.author}
-                <span style={{ color: 'var(--ink-mute)' }}> · {tomorrow.heading}</span>
-              </>
-            ) : tomorrow.heading}
-          </p>
-        )}
-        <p>
-          <span className="kicker mr-2">Next holy day</span>
-          {day.next.name}, {day.next.dateLabel}
-          <span style={{ color: 'var(--ink-mute)' }}> · in {day.next.inDays} {day.next.inDays === 1 ? 'day' : 'days'}</span>
-        </p>
-      </section>
+      <ComingUp day={day} tomorrow={tomorrow} feasts={feasts} />
 
       <p className="font-serif text-sm mt-10 leading-relaxed" style={{ color: 'var(--ink-mute)' }}>
         Lessons from the 1871 Table of Lessons, checked against an 1880 Prayer Book; the psalms follow the
@@ -155,6 +142,77 @@ function Office({ title, psalms, proper, lessons, cites }: { title: string; psal
           </div>
         ))}
       </dl>
+    </section>
+  )
+}
+
+/**
+ * The week ahead: every day with a holy day, a remembrance in the 1662
+ * calendar or a library author's feast, and tomorrow's text whatever the day.
+ * A named day ahead is the page's reason to come back.
+ */
+function ComingUp({ day, tomorrow, feasts }: { day: TodayDay; tomorrow: TodayDay | undefined; feasts: Feasts }) {
+  const rows = day.upcoming.filter(
+    (u) => u.inDays === 1 || u.holyDay || u.remembers || feasts[u.ddmm]?.length,
+  )
+  return (
+    <section aria-labelledby="coming-up" className="mt-12 pt-6 font-serif" style={{ borderTop: '1px solid var(--rule)' }}>
+      <h2 id="coming-up" className="kicker mb-4">Coming up this week</h2>
+      <ol>
+        {rows.map((u) => {
+          const authors = feasts[u.ddmm] ?? []
+          const pick = u.inDays === 1 ? tomorrow?.pick : null
+          return (
+            <li
+              key={u.date}
+              className="grid gap-x-6 gap-y-1 py-3 md:grid-cols-[11rem_minmax(0,1fr)]"
+              style={{ borderBottom: '1px solid var(--rule)' }}
+            >
+              <p className="caption" style={{ color: 'var(--ink-mute)' }}>
+                {u.inDays === 1 ? 'Tomorrow' : u.dateLabel}
+              </p>
+              <div style={{ color: 'var(--ink-soft)' }}>
+                {u.holyDay && <p style={{ color: 'var(--ink)', fontSize: 'var(--text-prose)' }}>{u.holyDay}</p>}
+                {u.remembers && <p className="italic">The calendar remembers {u.remembers}</p>}
+                {authors.map((a) => (
+                  <p key={a.slug}>
+                    <Link
+                      href={`/authors/${a.slug}`}
+                      className="inline-flex items-center gap-2"
+                      style={{ minHeight: 44, color: 'var(--ink)' }}
+                      data-umami-event="author-open"
+                      data-umami-event-from="today-page"
+                      data-umami-event-author={a.name}
+                    >
+                      <span aria-hidden style={{ color: 'var(--gold-ink)' }}>✠</span>
+                      <span>
+                        <span style={{ textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--gold-rule)' }}>{a.name}</span>
+                        <span style={{ color: 'var(--ink-mute)' }}> · feast day, in the library</span>
+                      </span>
+                    </Link>
+                  </p>
+                ))}
+                {pick && (
+                  <p>
+                    <span style={{ color: 'var(--ink-mute)' }}>From the library: </span>
+                    <em style={{ color: 'var(--ink)' }}>{pick.title}</em>, {pick.author}
+                  </p>
+                )}
+                {u.inDays === 1 && !u.holyDay && !u.remembers && !authors.length && !pick && tomorrow && (
+                  <p>{tomorrow.heading}</p>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      {day.next.inDays > 7 && (
+        <p className="mt-4" style={{ color: 'var(--ink-soft)' }}>
+          <span className="kicker mr-2">Next holy day</span>
+          {day.next.name}, {day.next.dateLabel}
+          <span style={{ color: 'var(--ink-mute)' }}> · in {day.next.inDays} days</span>
+        </p>
+      )}
     </section>
   )
 }

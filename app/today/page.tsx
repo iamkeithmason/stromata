@@ -29,6 +29,7 @@ type Row = {
   author: {
     name: string
     slug: string | null
+    feast_day_note: string | null
     image_url: string | null
     image_focus_x: number | null
     image_focus_y: number | null
@@ -45,7 +46,7 @@ export default async function TodayPage() {
     ? (orThrow(
         await createPublicClient()
           .from('texts')
-          .select('slug, summary, word_count, author:authors(name, slug, image_url, image_focus_x, image_focus_y, image_zoom, era:eras(slug))')
+          .select('slug, summary, word_count, author:authors(name, slug, feast_day_note, image_url, image_focus_x, image_focus_y, image_zoom, era:eras(slug))')
           .eq('published', true)
           .in('slug', slugs),
         'the today page',
@@ -81,6 +82,20 @@ export default async function TodayPage() {
   }
   const cites: Record<string, number> = Object.fromEntries([...citing].map(([k, v]) => [k, v.size]))
 
+  // Library authors whose feast day falls in the window's week ahead, for the
+  // "Coming up" list. Under fifty small rows in all; no body.
+  const ddmms = [...new Set(window.flatMap((d) => d.upcoming.map((u) => u.ddmm)))]
+  const feastRows = orThrow(
+    await createPublicClient()
+      .from('authors')
+      .select('name, slug, feast_day')
+      .eq('draft', false)
+      .in('feast_day', ddmms),
+    'the today page',
+  ) as unknown as { name: string; slug: string; feast_day: string }[]
+  const feasts: Record<string, { name: string; slug: string }[]> = {}
+  for (const a of feastRows) (feasts[a.feast_day] ??= []).push({ name: a.name, slug: a.slug })
+
   // A pick whose text has since been unpublished is dropped, never linked.
   const days: TodayDay[] = window.map((d) => {
     const row = d.pick ? bySlug.get(d.pick.slug) : undefined
@@ -92,6 +107,7 @@ export default async function TodayPage() {
             summary: row.summary,
             wordCount: row.word_count,
             authorSlug: row.author?.slug ?? null,
+            feastNote: d.pick.rule === 'feast' ? row.author?.feast_day_note ?? null : null,
             portrait: {
               imageUrl: row.author?.image_url ?? null,
               focusX: row.author?.image_focus_x ?? null,
@@ -108,7 +124,7 @@ export default async function TodayPage() {
     <div className="page-vellum min-h-screen" style={{ paddingTop: '4rem' }}>
       <SiteHeader breadcrumb={null} />
       <main id="main-content" className="content-shell py-10 md:py-14">
-        <TodayView days={days} serverDate={window[1].date} cites={cites} />
+        <TodayView days={days} serverDate={window[1].date} cites={cites} feasts={feasts} />
       </main>
     </div>
   )

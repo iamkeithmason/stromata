@@ -38,6 +38,10 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
     .map((at) => `radial-gradient(circle at ${at}, transparent ${CORNER_R}px, ${ground} ${CORNER_R}px)`)
     .join(', ')
   const minutes = pick.wordCount ? `~ ${readingMinutes(pick.wordCount)} min` : null
+  // On a library author's feast day the panel leads with the person, and the
+  // text becomes the call to read (Keith, 4 Dec).
+  const feast = pick.rule === 'feast'
+  const cta = feast ? pick.title : 'Begin reading'
 
   return (
     <section aria-labelledby="today-pick" className="mt-8">
@@ -65,7 +69,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
           <div className="grid sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-[auto_1fr] sm:gap-x-10">
             <div className="min-w-0 sm:col-start-1 sm:row-start-1">
               <p id="today-pick" style={{ ...LABEL, fontSize: 'var(--text-base)', marginBottom: '1rem' }}>
-                ✠ From the library
+                {feast ? '✠ Today the church remembers' : '✠ From the library'}
               </p>
               <h2
                 style={{
@@ -78,7 +82,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
                   marginBottom: '0.5rem',
                 }}
               >
-                {pick.title}
+                {feast ? pick.author : pick.title}
               </h2>
               <p
                 style={{
@@ -90,7 +94,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
                   marginBottom: '1.5rem',
                 }}
               >
-                {pick.why}
+                {feast ? (pick.feastNote ? `Feast day · ${pick.feastNote}` : 'Feast day') : pick.why}
               </p>
             </div>
 
@@ -111,7 +115,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
                   />
                 </div>
                 <p
-                  className="mt-2 hidden text-center sm:block"
+                  className={feast ? 'hidden' : 'mt-2 hidden text-center sm:block'}
                   style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-sm)', color: 'var(--on-dark-mute)' }}
                 >
                   {pick.author}
@@ -122,11 +126,13 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
               <div className="min-w-0 sm:hidden">
                 <p style={{ ...LABEL, marginBottom: '0.4rem' }}>Read for the day</p>
                 <span style={{ ...CTA, fontSize: 'var(--text-prose)', lineHeight: 1.3 }}>
-                  Begin reading{' '}→
+                  {cta}{' '}→
                 </span>
-                <p style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-base)', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>
-                  {pick.author}
-                </p>
+                {!feast && (
+                  <p style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-base)', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>
+                    {pick.author}
+                  </p>
+                )}
                 {minutes && (
                   <p style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-sm)', color: 'var(--on-dark-mute)' }}>{minutes}</p>
                 )}
@@ -147,7 +153,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
               )}
               <div className="hidden sm:block" style={{ marginTop: '1.5rem' }}>
                 <p style={{ ...LABEL, marginBottom: '0.4rem' }}>Read for the day</p>
-                <span style={{ ...CTA, fontSize: 'var(--text-xl)' }}>Begin reading{' '}→</span>
+                <span style={{ ...CTA, fontSize: 'var(--text-xl)' }}>{cta}{' '}→</span>
                 {minutes && (
                   <span style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-sm)', color: 'var(--on-dark-mute)', marginLeft: '0.75rem' }}>
                     {minutes}

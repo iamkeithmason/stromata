@@ -64,6 +64,12 @@ Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, 
   panel's portrait column (beside "Begin reading" on phones), and the whole plaque is one link to the text with the
   same hover lift (`.seasonal-plaque`). The separate author link went with it (the author is one click away on the
   text page); `text-open` from `today-page` checked on the wire. The query no longer fetches the cover's fields.
+  Keith then chose to make more of who is commemorated. On a library author's feast day (44 days in 2027) the
+  panel leads with the person ("✠ Today the church remembers", the name, where the day is kept) and the text
+  becomes the call to read. The old Tomorrow and Next-holy-day lines became "Coming up this week": the next seven
+  days' red-letter days, the 1662 calendar's remembrances, library authors' feast days (linked, `author-open` from
+  `today-page`) and tomorrow's text (`upcomingDays` in `lib/liturgical/bcp1662/today.ts`, tested). The page
+  reads under fifty author rows for it, no body, and stays ○; its first-load JS fell from 151 to 115 kB with the cover gone.
 
 ---
 
