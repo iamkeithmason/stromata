@@ -161,6 +161,31 @@ the 21 Dec release is live.
 
 ---
 
+## 2026-12-01 — Twelve new themes from passage reads (ships after the next-reads test)
+
+Card: none
+
+The passage reads listed subjects texts treat that no theme covered. Keith accepted the 17 proposals and
+the recommendations on them (1 Dec): Heresy absorbs "Heresy and its refutation", Education absorbs
+"Catechetical instruction", Pride folds into `vice`, church history stays with the Chronicle genre, and
+Fortune and Happiness are dropped (Fortune tagged no text; Happiness overlapped `desire` and `rest`). That
+leaves twelve: `heresy`, `idolatry`, `allegory-and-typology`, `resurrection`, `free-will`,
+`christian-liberty` (Doctrine); `church-order`, `papal-authority`, `church-and-state`, `martyrdom` (The
+Church); `education`, `charity` (The Christian Life).
+
+- `supabase/migrations/049_passage_read_themes.sql` inserts the twelve themes and 325 reviewed tags. Tags
+  were matched from each text's passage-read topics, with false positives removed by hand (e.g. "divine
+  pedagogy" is not Education, Browne's *Hydriotaphia* is not Heresy). Each text's tags go in priority
+  order and stop at its free slots, so no text passes six themes; existing tags are never touched.
+- The vocabulary copies (`lib/constants.ts`, `lib/pipeline/vocab.ts`, `scripts/sourcer/vocab.ts`,
+  CLAUDE.md) list the new slugs.
+- **Timing.** Read-next picks by shared theme, so new tags would change the picks mid-test. Apply the
+  migration when the next-reads test window closes on Sun 20 Dec (Keith moved it from 24 Dec on 2 Dec), then merge this PR; the code must not ship before
+  the themes exist, or the admin forms would offer slugs the database lacks.
+- Review files: `/mnt/project-files/passage-reads/new-themes-draft.md` and `new-theme-tags.csv`.
+
+---
+
 ## 2026-12-01 — Collection and Reading introductions: an AI draft button and a backfill
 
 Card: none
