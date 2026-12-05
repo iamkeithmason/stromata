@@ -7,6 +7,75 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-04 — Today in the Prayer Book: the 1662 calendar, /today and a homepage line
+
+Card: Daily reading: a reason to visit every day
+
+A daily page for the 1662 Book of Common Prayer, built to give readers a reason to come back each day. Launch is
+Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, and the homepage line stays hidden.
+
+- **The calendar** (`lib/liturgical/bcp1662/calendar.ts`) is pure date arithmetic: Sundays by the Prayer Book's names,
+  the red-letter days and their vigils (a Monday feast keeps its vigil on the Saturday), the black-letter names as
+  printed in an 1880 SPCK Prayer Book, the fasts (Lent, Ember and Rogation days, Fridays, vigils) and the 30-day
+  psalter. Where two holy days meet, the 1928 proposed book's rules decide (Keith, 4 Dec); on an ordinary Sunday we
+  keep the feast on its own date rather than move it to the Tuesday. St Matthias moves to 25 February in leap years.
+- **The lessons** (`lessons-1871.json`) are the 1871 Table of Lessons, keyed from an online transcription and then
+  checked day by day against scans of the 1880 book. 33 cells were wrong in the transcription and are corrected;
+  `_notation` in the file says how "to v. N" is stored. When the 1928 rules move a feast, its proper lessons are still
+  read on the vacated date, which the printed calendar leaves blank. 16 tests, including a sweep of every day from
+  2026 to 2032 and a check that every reference lands in a real KJV chapter.
+- **The picks** (`picks.ts`, `scripts/bcp/build-year.ts`) choose one library text a day: an author on their feast day,
+  then a hand pick (`hand-picks.json`, none yet), then the text that cites the day's lessons most (each chapter counts
+  at most three times, at least two citations), then the season's pick. No text returns within 30 days, and the
+  lessons rung rests an author for a week, because Cyril's lectures and Tertullian would otherwise take a quarter of
+  the year. The year from launch is in `picks-2027.json` for review: 280 days by lessons, 44 by feast days, 41 by the
+  season, 130 distinct texts. The build reads metadata only (about 1 MB of egress).
+- **The page** (`app/today`) shows the day's name, any commemoration, vigil or fast, the text from the library with the
+  reason it was chosen, the psalms and lessons for Morning and Evening Prayer (references only, no Prayer Book prose,
+  which is under Crown patent in the UK), tomorrow's name and the next holy day. It is cached for an hour (○ in the
+  build table) and carries yesterday to two days ahead, so the browser shows the London date. The homepage line
+  under the seasonal panel works the same way.
+- **Analytics**: `text-open` from `today-page`, `today-open` from `today-strip`, `today-page-view` on each visit, and
+  `today-return` with `gap` (days since this browser last saw /today), once a day. The success test Keith set: at
+  least 15% of /today visitors return within 7 days continues it; below 5% stops it.
+
+- **The year at a glance and Scripture links** (second round, design-team Reviewer mode). /today now draws the church
+  year from Advent Sunday to Advent Sunday as one band (`app/today/YearRibbon.tsx`, data in `ribbon.ts`, 5 tests):
+  seasons in the site's season colours, Whitsun week as its own stretch, a tick for each red-letter day and the great
+  moveable days with the next one gold, a needle at today, "day N of 364 in the church year" and a countdown to the
+  next season. The page says the colours are the site's; the Prayer Book names none. A lesson links to its
+  /scripture chapter page, with a count, when the library cites that chapter as a whole (the chapter page lists only
+  those); the click fires `scripture-lookup` with from `today-page`, verified on the wire against a local build. A
+  fresh QA reviewer found seven issues (the year's last weeks lost their countdown, Whitsunday said "Trinity in 1
+  day", ticks vanished at phone width, no colour key on phones, copy); all fixed and re-checked, review in
+  `design/qa/review-2026-12-04.md`. `next build` still shows /today as ○.
+- **The pick as a book** (Keith, 4 Dec): the day's text shows its book cover (the shared `BookCover`, a
+  duplicate link hidden from the keyboard and screen readers) and the author's lancet-arch portrait beside their
+  name, which links to the author page (`author-open` from `today-page`, seen on the wire). The ribbon moved below
+  the pick, so the first phone screen is the day and its text.
+  On wide screens the summary and "Begin reading" sit beside the cover, and the portrait is larger (Keith).
+  An /impeccable polish pass then set the pick's title in the italic used by the homepage's feature slots, moved
+  the ribbon's small type onto the `--text-sm` token, and set a hairline rule above the ribbon; its detector found nothing.
+  Keith then asked for the pick to echo the homepage's Christian Year panel: it is now a plaque in the day's
+  season colour (`app/today/PickPanel.tsx`: concave corners, inset gold keyline, cream type, "✠ From the library",
+  "Read for the day"), with the book cover where the panel has its portrait. Unlike the panel it keeps separate
+  links for the title, cover, author and "Begin reading"; `text-open` and `author-open` checked on the wire again.
+  Keith then asked for the homepage module's own layout: the cover is gone, the author's lancet portrait takes the
+  panel's portrait column (beside "Begin reading" on phones), and the whole plaque is one link to the text with the
+  same hover lift (`.seasonal-plaque`). The separate author link went with it (the author is one click away on the
+  text page); `text-open` from `today-page` checked on the wire. The query no longer fetches the cover's fields.
+  Keith then chose to make more of who is commemorated. On a library author's feast day (44 days in 2027) the
+  panel leads with the person ("✠ Today the church remembers", the name, where the day is kept) and the text
+  becomes the call to read. The old Tomorrow and Next-holy-day lines became "Coming up this week": the next seven
+  days' red-letter days, the 1662 calendar's remembrances, library authors' feast days (linked, `author-open` from
+  `today-page`) and tomorrow's text (`upcomingDays` in `lib/liturgical/bcp1662/today.ts`, tested). The page
+  reads under fifty author rows for it, no body, and stays ○; its first-load JS fell from 151 to 115 kB with the cover gone.
+  Keith asked for the list to be more visual: each day now carries a lancet (a library author's portrait on their
+  feast day, a cross on a red-letter day, the initial of a 1662 remembrance, else tomorrow's author), in a row on
+  phones and four across from md.
+
+---
+
 ## 2026-12-04 — Author portraits respond to the pointer, and the reader's portrait is a link
 
 Card: none
