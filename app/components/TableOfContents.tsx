@@ -79,7 +79,7 @@ export default function TableOfContents({ headings, mobile = false }: Props) {
     >
       {/* ── Collapsed: dash minimap ── */}
       <div
-        className="flex flex-col items-end gap-1.5 transition-opacity duration-150"
+        className="flex flex-col items-end gap-1.5 transition-opacity"
         style={{
           opacity: expanded ? 0 : 1,
           pointerEvents: expanded ? 'none' : 'auto',
@@ -113,7 +113,7 @@ export default function TableOfContents({ headings, mobile = false }: Props) {
           opacity: expanded ? 1 : 0,
           pointerEvents: expanded ? 'auto' : 'none',
           transform: expanded ? 'translateX(0)' : 'translateX(4px)',
-          transition: 'opacity 150ms ease, transform 150ms ease',
+          transition: 'opacity var(--dur-state) var(--ease-state), transform var(--dur-state) var(--ease-enter)',
           background: 'var(--vellum)',
           border: '1px solid var(--rule)',
           borderRadius: 6,

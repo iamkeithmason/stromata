@@ -43,11 +43,11 @@ export type LiveSeasonPick = SeasonPick & {
 //   Set an entry as its text is chosen; `null` is a designed state, not a gap.
 // ────────────────────────────────────────────────────────────────────────────
 export const SEASON_PICKS: Record<Season, SeasonPick | null> = {
-  advent: null,
+  advent: { title: 'The Christian Year: Advent', author: 'John Keble', href: '/texts/the-christian-year-advent' },
   christmas: { title: 'Sermon 21 (On the Feast of the Nativity)', author: 'Leo the Great', href: '/texts/sermon-21-on-the-feast-of-the-nativity' },
-  epiphany: null,
-  lent: null,
-  eastertide: null,
+  epiphany: { title: 'Tractate 8 (John 2:1-4)', author: 'Augustine of Hippo', href: '/texts/tractate-8-john-21-4' },
+  lent: { title: 'Procatechesis (Prologue)', author: 'Cyril of Jerusalem', href: '/texts/procatechesis-prologue' },
+  eastertide: { title: 'A Sermon of the Paschal Lamb', author: 'Ælfric of Eynsham', href: '/texts/a-sermon-of-the-paschal-lamb' },
   trinitytide: { title: 'A Short Rule of Life', author: 'John Wycliffe', href: '/texts/a-short-rule-of-life' },
 }
 

@@ -32,14 +32,14 @@ export default function ScriptureSearch({ initialValue = '' }: { initialValue?: 
         className="flex items-center gap-3 px-0 py-3"
         style={{
           borderBottom: focused ? '2px solid var(--gold)' : '1px solid var(--gold-rule)',
-          transition: 'border-color 150ms ease, border-width 150ms ease',
+          transition: 'border-color var(--dur-state) var(--ease-state), border-width var(--dur-state) var(--ease-state)',
         }}
       >
         <svg
           aria-hidden="true"
           focusable="false"
           className="shrink-0"
-          style={{ color: 'var(--gold)', opacity: focused ? 1 : 0.75, transition: 'opacity 150ms ease', flexShrink: 0 }}
+          style={{ color: 'var(--gold)', opacity: focused ? 1 : 0.75, transition: 'opacity var(--dur-state) var(--ease-state)', flexShrink: 0 }}
           width="18"
           height="18"
           viewBox="0 0 24 24"

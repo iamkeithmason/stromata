@@ -10,6 +10,8 @@ import { NocturneField } from './components/NocturneField'
 import { ReadingHistorySection } from './components/ReadingHistorySection'
 import { FeaturedAuthors } from './components/FeaturedAuthors'
 import { SeasonalPanel } from './components/SeasonalPanel'
+import { TodayStrip } from './components/TodayStrip'
+import { LAUNCH, todayWindow } from '@/lib/liturgical/bcp1662/today'
 import { ChurchYearRow } from './components/ChurchYearRow'
 import { resolveSeason } from '@/lib/liturgical/year'
 import { readingMinutes } from '@/lib/reading-time'
@@ -253,6 +255,8 @@ export default async function Home() {
   const leadEntry = feed[0] ?? null
   const gridEntries = feed.slice(1, 9)
 
+  const prayerBookDays = todayWindow().map((d) => ({ date: d.date, heading: d.heading }))
+
   return (
     <div className="page-vellum min-h-screen" style={{ paddingTop: '4rem' }}>
 
@@ -303,6 +307,9 @@ export default async function Home() {
       <div className="pt-8">
         <SeasonalPanel season={season} />
       </div>
+
+      {/* ── Today in the Prayer Book (from launch, 18 Jan 2027) ──────────── */}
+      <TodayStrip days={prayerBookDays} serverDate={prayerBookDays[1].date} launch={LAUNCH} />
 
       {/* ── Church-year row ──────────────────────────────────────────────── */}
       <div className="pt-8">

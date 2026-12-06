@@ -26,6 +26,11 @@ export function dewittenbergBlockquote(markdown) {
     // of a line — covers both the single- and double-nested cases turndown
     // produces ("> " on the 95 Theses, "> > " on the catechism).
     .replace(/^(?:>\s?)+/gm, '')
+    // A divider that is the whole of a bold span on its own line
+    // (`**\_\_…\_**`, as on the Power and Primacy of the Pope). Dropped as a
+    // line here, because the general rule below would take only the
+    // underscores and leave an empty `****` in the body.
+    .replace(/^\*\*(?:\\_){6,}\*\*[ \t]*$/gm, '')
     // A run of 6+ turndown-escaped underscores, wherever it sits — the
     // site's other divider idiom, surviving here specifically because it was
     // glued to real content and so never became its own block. The optional
