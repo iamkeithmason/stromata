@@ -3,7 +3,7 @@ title: "Fifty Spiritual Homilies, Homilies XI–XX"
 slug: "fifty-spiritual-homilies-xi-xx"
 author: "Macarius of Egypt"
 genre: "Homily"
-themes: []
+themes: [christology, pneumatology, creation, spiritual-warfare, humility, salvation]
 collection: "fifty-spiritual-homilies-egypt"
 collection_order: 2
 source_url: "https://en.wikisource.org/wiki/Fifty_spiritual_homilies_of_St._Macarius_the_Egyptian/Homily_11"
@@ -13,7 +13,7 @@ translation_notes: "Arthur James Mason (1851–1928). Published 1921, before 192
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "\"The dead serpent overcame the live ones.\" So the eleventh homily reads the bronze serpent Moses raised on a pole, as Christ's body hung on the cross. Adam appears here before the fall, prompted by the Word as he names the world (\"Call this heaven, this sun, this moon\"), and the soul appears as a poor woman whom a king has chosen to marry. When a questioner objects that the cross has already condemned sin, the preacher answers with a soldier who has put up his chariot at a house and comes and goes there as he likes."
 ---
 
 ## Homily XI

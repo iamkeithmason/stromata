@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: Of Prayer (Chapter 20)"
 slug: "institutes-book-iii-of-prayer"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [prayer, liturgy, humility]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 7
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Why ask a God who already knows what we need, as if he were asleep until woken by our voice? Calvin's answer is brisk: \"It was not so much for his sake as for ours.\" Chapter 20, the longest in the Institutes, lays down four rules of right prayer, defends singing in church so long as the heart goes along with the voice, and works through the Lord's Prayer petition by petition. Even the first word is made to teach something: we are to call him not my Father but \"Our Father\", and so remember that all who pray are kin."
 ---
 
 ## Chapter 20. Of Prayer—A Perpetual Exercise of Faith. The Daily Benefits Derived from it

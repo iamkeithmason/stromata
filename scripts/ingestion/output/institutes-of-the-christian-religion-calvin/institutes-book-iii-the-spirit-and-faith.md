@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: The Spirit and Faith (Ch
 slug: "institutes-book-iii-the-spirit-and-faith"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [pneumatology, salvation, christology, scripture]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 3
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Everything Christ suffered and did is of no use at a distance: \"so long as we are without Christ and separated from him, nothing which he suffered and did for the salvation of the human race is of the least benefit to us.\" These two chapters, which open Book III, name what closes the gap: \"the Holy Spirit is the bond by which Christ effectually binds us to himself.\" The second chapter then builds the definition of faith that Reformed confessions took up, a firm and sure knowledge of God's favour, founded on a free promise and sealed on the heart, and the rest of the book unfolds from it."
 ---
 
 ## Chapter 1. The Benefits of Christ Made Available to us by the Secret Operation of the Spirit

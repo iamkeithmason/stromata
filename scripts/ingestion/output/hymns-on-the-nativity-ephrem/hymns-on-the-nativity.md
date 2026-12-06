@@ -3,7 +3,7 @@ title: "Hymns on the Nativity"
 slug: "hymns-on-the-nativity"
 author: "Ephrem the Syrian"
 genre: "Hymn"
-themes: [prayer, repentance, humility, suffering, liturgy]
+themes: [christology, liturgy, salvation, humility, creation]
 collection: "hymns-on-the-nativity-ephrem"
 collection_order: 1
 source_attribution: "Translated by J. B. Morris, revised by A. Edward Johnston. From Nicene and Post-Nicene Fathers, Second Series, Vol. 13, edited by Philip Schaff and Henry Wace (Buffalo, NY: Christian Literature Publishing Co., 1898). Revised and edited for New Advent by Kevin Knight."
@@ -12,10 +12,8 @@ translation_notes: "John Brande Morris (1812–1880); revision by A. Edward John
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "\"How shall I open the fountain of milk to You, O Fountain?\" Mary asks in the fourth of these hymns, nursing the child who feeds all creation. The nineteen are full of such reversals: shepherds offer \"a lamb of time to the Lamb of Truth\", Joseph wonders aloud who gave him the Son of the Most High for a son, and Herod is a fox crouching before a lion cub. The first lays down a rule for the holy night, no anger and no gloom, because God has come to sinners. Ephrem hears the season in the sky as well: the sun has been climbing for twelve days, and the darkness it overcomes is Satan overcome."
 ---
-
-<!-- EDITORIAL INTRO — write 2–4 sentences here explaining what this text is and why it matters. This appears above the text on the reader page. -->
 
 ## Hymn 1
 
@@ -571,7 +569,7 @@ And if it be not Your forming, being Just, You would not have healed it; Deutero
 
 ## Hymn 14
 
-(Resp .— _Blessed be he who became beyond measure low, that he might make us beyond measure great_)
+(Resp.— _Blessed be he who became beyond measure low, that he might make us beyond measure great_)
 
 1\. Of the Birth of the Firstborn, let us tell on His Feast-day. — He gives on His day, secret comforts.— If the unclean _King_ at his feast, in memory of his day — gave the gift of wrath, the head in a charger — how much more shall the Blessed, give blessings to him — who sings praise at His Feast!
 
@@ -627,7 +625,7 @@ And if it be not Your forming, being Just, You would not have healed it; Deutero
 
 ## Hymn 15
 
-Resp .— _Blessed is He above all in His Birth!_ (bis).
+Resp.— _Blessed is He above all in His Birth!_ (bis).
 
 1\. Celebrate, O nations, this feast, first fruits of all feasts;— recount the sufferings that were, and the wounds and pains — that we may know what plagues, He healed, the Son Who was sent.
 
@@ -795,7 +793,7 @@ _R., Blessed is He above all in His Birth!_
 
 ## Hymn 16
 
-(Resp .— _Glory to all of You from all of us!_ (bis.)
+(Resp.— _Glory to all of You from all of us!_ (bis.)
 
 1\. Who then that is mortal man, can declare concerning the All-Life giver — Who quitted the height of His Majesty, and abased Himself to humility?— _You_ Who exalts all in Your Birth, exalt my weak mind — to declare of Your Birth; not that I should search out Your Majesty, — but that I should proclaim Your grace.
 
@@ -855,7 +853,7 @@ _R., Glory to all of You from all of us!_
 
 ## Hymn 17
 
-(Resp ., _Praise to You from every mouth on this Day of Your Birth!_)
+(Resp., _Praise to You from every mouth on this Day of Your Birth!_)
 
 1\. Infants were slain because of Your Birth, You Giver of life to all — But because He Who was slain was a King, our Lord the Lord of Kingdoms — the tyrant in subtlety, gave for Him slain hostages — clad in the mysteries of His slaying: the ranks of heaven received — the hostages that they of earth offered.
 
@@ -943,7 +941,7 @@ _R., Praise be to You Who is like Your Father!_
 
 ## Hymn 18
 
-Resp .— _Praise be to Him Who sent Him!_ (bis)
+Resp.— _Praise be to Him Who sent Him!_ (bis)
 
 1\. _Blessed are_ you, O Church, for lo! In you is the sound — of the great feast the festival of the King!— Sion is deserted, her gates are sore thirsty — and forsaken of festivals. — Blessed your gates that are open yet not filled — and your halls that are enlarged yet suffice not!— In the midst of you lo! Is the sound, of the nations that cry out, and have put to silence the People.
 
@@ -981,7 +979,7 @@ Resp .— _Praise be to Him Who sent Him!_ (bis)
 
 ## Hymn 19
 
-(Resp .— _Blessed be your Birth that gladdens all creatures!_)
+(Resp.— _Blessed be your Birth that gladdens all creatures!_)
 
 1\. The first year wherein, our Saviour was born — is source of blessing, and ground of life — for by it are borne — manifold triumphs, the sum of all help:— as the first day of the beginning,— the great pillar of all creatures — bears the building of Creation;— so the year of the Firstborn _bears_ help for man.
 

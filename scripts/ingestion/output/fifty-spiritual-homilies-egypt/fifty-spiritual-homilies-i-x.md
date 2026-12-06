@@ -3,7 +3,7 @@ title: "Fifty Spiritual Homilies, Homilies I–X"
 slug: "fifty-spiritual-homilies-i-x"
 author: "Macarius of Egypt"
 genre: "Homily"
-themes: []
+themes: [contemplation, prayer, spiritual-warfare, salvation, desire]
 collection: "fifty-spiritual-homilies-egypt"
 collection_order: 1
 source_url: "https://en.wikisource.org/wiki/Fifty_spiritual_homilies_of_St._Macarius_the_Egyptian/Homily_1"
@@ -13,7 +13,7 @@ translation_notes: "Arthur James Mason (1851–1928). Published 1921, before 192
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Ezekiel's chariot of Cherubim, its living creatures \"all eye\", opens the book, and by the end of the first homily it has become the soul, a throne on which Christ rides and \"governs her with the reins of the Spirit\". The nine that follow keep the vision turned inward: one man flees a burning house naked while another goes back for the furniture and is caught, and prayer is to be made in quiet, not with \"unseemly outcries\". Tradition gave these sermons to Macarius of Egypt; scholars now place them with an unnamed Syrian monk of the late fourth century. His hearers talk back, wanting to know whether the thrones and crowns of heaven are real objects."
 ---
 
 ## Homily I

@@ -3,7 +3,7 @@ title: "Fifty Spiritual Homilies, Homilies XLI–L"
 slug: "fifty-spiritual-homilies-xli-l"
 author: "Macarius of Egypt"
 genre: "Homily"
-themes: []
+themes: [salvation, christology, humility, spiritual-warfare, scripture]
 collection: "fifty-spiritual-homilies-egypt"
 collection_order: 5
 source_url: "https://en.wikisource.org/wiki/Fifty_spiritual_homilies_of_St._Macarius_the_Egyptian/Homily_41"
@@ -13,7 +13,7 @@ translation_notes: "Arthur James Mason (1851–1928). Published 1921, before 192
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "\"Sheep cannot heal sheep.\" Only the Shepherd can, and the forty-fourth homily makes Christ the ship, the pilot and the wind that carry a soul over the bitter sea of sin. Against those who call fallen man \"dead once for all\", the forty-sixth points to a baby that cannot walk to its mother but rolls and cries until she comes to it. Near the close, the Exodus is read as the soul's own escape from Egypt, made in springtime, \"in the month of new blossoms\"."
 ---
 
 ## Homily XLI

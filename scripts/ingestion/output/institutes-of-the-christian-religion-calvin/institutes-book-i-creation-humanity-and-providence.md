@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book I: Creation, Humanity and Pro
 slug: "institutes-book-i-creation-humanity-and-providence"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [providence, creation, spiritual-warfare, suffering]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 2
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "A merchant strays from his companions in a forest, falls into a den of robbers and is murdered; to us it looks like chance, but Calvin insists the hour was fixed. Chapters 14–18 move from the six days of creation, angels and devils, through the soul and the image of God, to a providence that reaches \"to the very minutest, even to a sparrow.\" Chapter 17 turns the doctrine into consolation and common sense, since the traveller who avoids a road infested by robbers defies nothing. The last chapter takes the hardest case, God's use of the wicked."
 ---
 
 ## Chapter 14. In the Creation of the World, and all Things in it, the True God Distinguished by Certain Marks from Fictitious Gods

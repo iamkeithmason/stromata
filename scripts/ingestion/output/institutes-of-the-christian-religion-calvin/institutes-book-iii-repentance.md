@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: Repentance (Chapters 3â€
 slug: "institutes-book-iii-repentance"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [repentance, conscience, sacraments, salvation]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 4
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799â€“1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "\"Here, then, let these asses prick up their ears,\" Calvin writes, having produced Nectarius, a revered fourth-century bishop who abolished the practice of confession in his own church: awkward, if auricular confession were divine law. That mood governs chapters 4 and 5, a long assault on the schoolmen's penance, satisfaction, indulgences and purgatory. Chapter 3 comes first and is gentler. It defines repentance as \"A real conversion of our life unto God,\" made of two parts, the mortification of the flesh and the quickening of the Spirit, and asks of it a lifetime's unremitting care."
 ---
 
 ## Chapter 3. Regeneration by Faith. Of Repentance

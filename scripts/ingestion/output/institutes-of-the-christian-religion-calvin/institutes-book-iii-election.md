@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: Election (Chapters 21–
 slug: "institutes-book-iii-election"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [salvation, providence, humility, scripture]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 8
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "A line Calvin borrows from Augustine sets the terms: Scripture \"walks softly, as with a mother's step, in accommodation to our weakness,\" and these four chapters on predestination try to go exactly as far as it does and no further. Chapter 21 states the doctrine at its starkest, election to life and to destruction alike. Chapter 23 answers its critics and concedes that the decree is dreadful. The final chapter brings the question down to earth, tying election to God's calling, so that a believer seeks assurance in Christ and leaves the secret counsel alone."
 ---
 
 ## Chapter 21. Of the Eternal Election, by which God has Predestinated some to Salvation, and Others to Destruction

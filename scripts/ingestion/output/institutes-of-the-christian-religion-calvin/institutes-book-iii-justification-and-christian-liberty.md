@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: Justification and Christ
 slug: "institutes-book-iii-justification-and-christian-liberty"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [salvation, conscience, christology]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 6
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Once a conscience starts doubting whether linen sheets and napkins are lawful, it \"will not long be secure as to hemp, and will at last have doubts as to tow.\" That comic spiral comes from chapter 19, on Christian liberty, the end of a nine-chapter argument that begins from justification, \"the principal ground on which religion must be supported.\" In between, Calvin stands the reader before the judgment-seat of God, takes apart Osiander's \"essential righteousness\" at length, and answers the charge that free pardon makes good works pointless. Liberty, in the end, is what a justified conscience is set free to enjoy."
 ---
 
 ## Chapter 11. Of Justification by Faith. Both the Name and the Reality Defined

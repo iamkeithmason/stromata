@@ -3,7 +3,7 @@ title: "Fifty Spiritual Homilies, Homilies XXXI–XL"
 slug: "fifty-spiritual-homilies-xxxi-xl"
 author: "Macarius of Egypt"
 genre: "Homily"
-themes: []
+themes: [prayer, rest, virtue, scripture, eschatology]
 collection: "fifty-spiritual-homilies-egypt"
 collection_order: 4
 source_url: "https://en.wikisource.org/wiki/Fifty_spiritual_homilies_of_St._Macarius_the_Egyptian/Homily_31"
@@ -13,7 +13,7 @@ translation_notes: "Arthur James Mason (1851–1928). Published 1921, before 192
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Sheep and camels gulp their grass and bring it up later to chew the cud; in the same way, says the thirty-second homily, the glory the saints lay in now will cover and warm their bodies at the resurrection. The law's sabbath, which spared even the ox its yoke, becomes a soul left idle by evil thoughts, and Scripture becomes a king's letters of invitation, worth nothing to anyone who reads them and stays at home. Prayer stands first in a chain of linked virtues. Asked how prayer can be rest when some say they cannot pray, the preacher points to a brass vessel that goes off the boil once nobody feeds the fire beneath it."
 ---
 
 ## Homily XXXI

@@ -3,7 +3,7 @@ title: "Fifty Spiritual Homilies, Homilies XXI–XXX"
 slug: "fifty-spiritual-homilies-xxi-xxx"
 author: "Macarius of Egypt"
 genre: "Homily"
-themes: []
+themes: [salvation, death, repentance, spiritual-warfare, pneumatology]
 collection: "fifty-spiritual-homilies-egypt"
 collection_order: 3
 source_url: "https://en.wikisource.org/wiki/Fifty_spiritual_homilies_of_St._Macarius_the_Egyptian/Homily_21"
@@ -13,7 +13,7 @@ translation_notes: "Arthur James Mason (1851–1928). Published 1921, before 192
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "\"See how great the heaven and the earth are, and God was not satisfied with them, but only with thee.\" The soul's worth runs through these ten homilies: a royal pearl fit only for a child of the King, a lump of dough that sin has leavened and Christ leavens anew, a soul met at its death by angels or by devils according to what it served in life. Tears are counted as food. The last homily imagines God walking in the garden after the fall and weeping over Adam: \"How dark art thou now!\""
 ---
 
 ## Homily XXI

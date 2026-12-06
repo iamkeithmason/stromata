@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book I: The Knowledge of God (Chap
 slug: "institutes-book-i-the-knowledge-of-god"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [scripture, trinity, creation, pneumatology]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 1
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Scripture, in this book's most homely image, works like glasses for the aged: a page they could barely make out suddenly reads distinctly. Chapters 1–13 begin from the claim that wisdom \"consists almost entirely of two parts: the knowledge of God and of ourselves,\" then show that knowledge planted in every mind and smothered there, because \"the human mind is, so to speak, a perpetual forge of idols.\" Against idols and private revelations alike, Calvin rests the Bible's authority on the inner testimony of the Spirit, refusing to make the Church's judgment its warrant. The book closes on the Trinity, defended against Servetus by name."
 ---
 
 ## Chapter 1. The Knowledge of God and of Ourselves Mutually Connected.—Nature of the Connection

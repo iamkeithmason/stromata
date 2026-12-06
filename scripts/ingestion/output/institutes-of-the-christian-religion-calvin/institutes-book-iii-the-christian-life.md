@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: The Christian Life (Chap
 slug: "institutes-book-iii-the-christian-life"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [humility, suffering, obedience, vocation, virtue]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 5
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "\"We are not our own,\" Calvin writes, and repeats it, and repeats it again, before turning the phrase over: \"We are God's.\" These five chapters, 6 to 10, were often printed on their own, and they are the most devotional pages of the Institutes: self-denial, bearing the cross, meditating on the life to come. Then chapter 10 defends the pleasures of this one, wine and colour, ivory and marble. \"Has the Lord adorned flowers with all the beauty which spontaneously presents itself to the eye,\" he asks, and shall it be unlawful to enjoy them?"
 ---
 
 ## Chapter 6. The Life of a Christian Man. Scriptural Arguments Exhorting to it

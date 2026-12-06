@@ -3,7 +3,7 @@ title: "Institutes of the Christian Religion, Book III: The Last Resurrection (C
 slug: "institutes-book-iii-the-last-resurrection"
 author: "John Calvin"
 genre: "Treatise"
-themes: []
+themes: [eschatology, death, christology]
 collection: "institutes-of-the-christian-religion-calvin"
 collection_order: 9
 source_url: "https://ccel.org/ccel/c/calvin/institutes/cache/institutes.txt"
@@ -13,7 +13,7 @@ translation_notes: "Henry Beveridge (1799–1863), translation first published 1
 ocr_quality: "high"
 published: false
 copyright_safe: true
-note_draft: ""
+note_draft: "Even the word cemetery, Calvin notes, testifies to the resurrection: it means a sleeping-place, and only a body sleeps. Chapter 25, the close of Book III, argues that the same body which began to be mortal is the one raised, not new matter gathered from the four elements. Paul's seed that dies before it is quickened is his proof from nature. The Chiliasts, who limited the reign of Christ to a thousand years, get a single dismissive line: \"This fiction is too puerile to need or to deserve refutation.\""
 ---
 
 ## Chapter 25. Of the Last Resurrection
