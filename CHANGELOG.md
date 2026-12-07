@@ -7,6 +7,29 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight
+
+Card: none
+
+Keith ran `/jury` on the homepage (blind critic 7.0 on its strict scale, about 8 as a jury estimate; score card
+in the project files, `jury/homepage-scorecard.md`). This takes the fixes he approved, measured on a local
+production build of `main`:
+
+- **Contrast.** Book-cover band labels ("Stromata", "№ 593") move from `--on-dark-soft` to `--on-dark`: on the
+  early-church tan they read 3.4:1, and on the Anglican slate 4.46:1. The Ko-fi link in the footer sentence is
+  underlined, since gold on cream-on-navy text was only 1.19:1 apart. axe now reports no serious violations on `/`
+  (two before).
+- **Hovers.** The hero's "Start with" names were meant to underline on hover, but no underline was ever
+  shown: the rule changed `text-decoration-color` on a link with no decoration line, because preflight removes
+  it. The line is now set. A section header's onward link ("Under 10 min · All →") underlines in gold instead
+  of dimming (`.section-aside-link`). The arch-portrait lift the review also asked for was already in #288; the
+  season panel already lifts, and the review's tool had measured only its inner link.
+- **Portraits (data, not code).** `shrink-author-portraits.mjs --write` replaced 35 oversized portraits,
+  49 MB to 4.6 MB in total (Keble's 1.2 MB to 50 KB). Originals are kept. The heaviest page, `/authors`, went
+  from about 54 MB to 9.5 MB. Live pages pick the copies up on the next production deploy.
+
+---
+
 ## 2026-12-05 — /today joins the sitemap on its launch day
 
 Card: none

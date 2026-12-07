@@ -611,6 +611,10 @@
 
 .celestial-authors a {
   color: var(--on-dark-body);
+  /* The line has to be set for the hover's colour change to show anything:
+     preflight leaves links with no underline at all (jury review, 7 Dec 2026). */
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
   text-decoration-color: transparent;
   text-underline-offset: 0.22em;
   transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
@@ -624,7 +628,25 @@
 @media (hover: hover) and (pointer: fine) {
   .celestial-authors a:hover {
     color: var(--on-dark);
-    text-decoration-color: var(--on-dark-gold-soft);
+    text-decoration-color: var(--on-dark-gold);
+  }
+}
+
+/* A section header's onward link ("Under 10 min · All →"): an underline that
+   arrives on hover, so the link reads as a link and not only as a dimmed label.
+   Jury review, 7 Dec 2026 (h-06). */
+.section-aside-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
+}
+.section-aside-link:focus-visible { text-decoration-color: var(--gold-rule); }
+@media (hover: hover) and (pointer: fine) {
+  .section-aside-link:hover {
+    color: var(--gold-ink);
+    text-decoration-color: var(--gold-rule);
   }
 }
 
