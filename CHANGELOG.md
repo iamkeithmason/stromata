@@ -7,6 +7,18 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — Homepage email signup spans the column
+
+Card: none
+
+Keith noticed the homepage signup's top rule stopped short of the rules around it. The homepage wrapped the whole
+section in the reading measure (copied from the end-of-text placement, where the column is already that narrow),
+so the rule ended at about 66 characters. The measure now sits inside `EmailSignup`, on the words and the form, so
+the section and its rule span whatever column holds it: the full content width on the homepage, the text column at
+the end of a text (unchanged there).
+
+---
+
 ## 2026-12-07 — Reader-situation walkthroughs: where a newcomer gets stuck
 
 Card: Reader-situation walkthrough audit
