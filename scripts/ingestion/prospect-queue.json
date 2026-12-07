@@ -7051,6 +7051,85 @@
       "stage_3_themes": [],
       "rejection_reason": "",
       "notes": "Notion ID 239. Cleared edition URL (Wikisource) incomplete; archive.org backup named in the row used."
+    },
+    {
+      "id": "fourth-theological-oration-nazianzus",
+      "status": "imported",
+      "added": "2026-11-30",
+      "author": "Gregory of Nazianzus",
+      "death_year": 390,
+      "tradition": "patristic",
+      "era": "nicene-post-nicene",
+      "title": "Fourth Theological Oration (Oration 30, On the Son)",
+      "genre": "Sermon",
+      "source_type": "newadvent",
+      "source_url": "https://www.newadvent.org/fathers/310230.htm",
+      "collection_slug": "fourth-theological-oration-nazianzus",
+      "translation_copyright_clear": true,
+      "translator": "Charles Gordon Browne and James Edward Swallow",
+      "stage_1_notes": "[2026-11-30 weekly run] Source field: Notion Reference URL was the Select Orations index (fathers/3102.htm), as with Orations 27 and 31; pinned to the oration's own page fathers/310230.htm, verified 2026-11-30: HTTP 200, no redirect, <title> 'CHURCH FATHERS: Fourth Theological Oration (Oration 30) (Gregory Nazianzen)'. Copyright: Gregory d. 390; NPNF II/7 (1894), Browne & Swallow — same volume/translators as the imported Orations 27, 31 and 40; public domain by publication date. Stage 2: fetched 2026-11-30 via fetch-texts.mjs, all sections present (checked last section number against NPNF). Stage 3: themes christology, trinity, scripture, salvation; genre Sermon kept, as for Orations 27 and 31. Stage 4: ANTHROPIC_API_KEY not set in this container, so note_draft was written by the run agent against the NOTE_PROMPT rules; every quotation checked against the body by exact string match. Imported 1 text(s) on 2026-11-30. Auto-corrected: fourth-theological-oration-oration-30-on-the-son: stripped 1 source-chrome block(s) (leading-h1).",
+      "stage_2_output": "scripts/ingestion/output/fourth-theological-oration-nazianzus/",
+      "stage_3_themes": [
+        "christology",
+        "trinity",
+        "scripture",
+        "salvation"
+      ],
+      "rejection_reason": "",
+      "notes": "Synced from Notion Content Prospect List 2026-11-30 (userDefined:ID 46, score 0.67). Completes the Five Theological Orations alongside first- and fifth-theological-oration-nazianzus. Supabase checked: only Orations 27, 31 and 40 exist."
+    },
+    {
+      "id": "second-theological-oration-nazianzus",
+      "status": "imported",
+      "added": "2026-11-30",
+      "author": "Gregory of Nazianzus",
+      "death_year": 390,
+      "tradition": "patristic",
+      "era": "nicene-post-nicene",
+      "title": "Second Theological Oration (Oration 28)",
+      "genre": "Sermon",
+      "source_type": "newadvent",
+      "source_url": "https://www.newadvent.org/fathers/310228.htm",
+      "collection_slug": "second-theological-oration-nazianzus",
+      "translation_copyright_clear": true,
+      "translator": "Charles Gordon Browne and James Edward Swallow",
+      "stage_1_notes": "[2026-11-30 weekly run] Source field: Notion Reference URL was the Select Orations index (fathers/3102.htm), as with Orations 27 and 31; pinned to the oration's own page fathers/310228.htm, verified 2026-11-30: HTTP 200, no redirect, <title> 'CHURCH FATHERS: Second Theological Oration (Oration 28) (Gregory Nazianzen)'. Copyright: Gregory d. 390; NPNF II/7 (1894), Browne & Swallow — same volume/translators as the imported Orations 27, 31 and 40; public domain by publication date. Stage 2: fetched 2026-11-30 via fetch-texts.mjs, all sections present (checked last section number against NPNF). Stage 3: themes contemplation, humility, creation, trinity, providence; genre Sermon kept, as for Orations 27 and 31. Stage 4: ANTHROPIC_API_KEY not set in this container, so note_draft was written by the run agent against the NOTE_PROMPT rules; every quotation checked against the body by exact string match. Imported 1 text(s) on 2026-11-30.",
+      "stage_2_output": "scripts/ingestion/output/second-theological-oration-nazianzus/",
+      "stage_3_themes": [
+        "contemplation",
+        "humility",
+        "creation",
+        "trinity",
+        "providence"
+      ],
+      "rejection_reason": "",
+      "notes": "Synced from Notion Content Prospect List 2026-11-30 (userDefined:ID 44, score 0.67). Completes the Five Theological Orations alongside first- and fifth-theological-oration-nazianzus. Supabase checked: only Orations 27, 31 and 40 exist."
+    },
+    {
+      "id": "third-theological-oration-nazianzus",
+      "status": "imported",
+      "added": "2026-11-30",
+      "author": "Gregory of Nazianzus",
+      "death_year": 390,
+      "tradition": "patristic",
+      "era": "nicene-post-nicene",
+      "title": "Third Theological Oration (Oration 29, On the Son)",
+      "genre": "Sermon",
+      "source_type": "newadvent",
+      "source_url": "https://www.newadvent.org/fathers/310229.htm",
+      "collection_slug": "third-theological-oration-nazianzus",
+      "translation_copyright_clear": true,
+      "translator": "Charles Gordon Browne and James Edward Swallow",
+      "stage_1_notes": "[2026-11-30 weekly run] Source field: Notion Reference URL was the Select Orations index (fathers/3102.htm), as with Orations 27 and 31; pinned to the oration's own page fathers/310229.htm, verified 2026-11-30: HTTP 200, no redirect, <title> 'CHURCH FATHERS: Third Theological Oration (Oration 29) (Gregory Nazianzen)'. Copyright: Gregory d. 390; NPNF II/7 (1894), Browne & Swallow — same volume/translators as the imported Orations 27, 31 and 40; public domain by publication date. Stage 2: fetched 2026-11-30 via fetch-texts.mjs, all sections present (checked last section number against NPNF). Stage 3: themes christology, trinity, scripture, salvation; genre Sermon kept, as for Orations 27 and 31. Stage 4: ANTHROPIC_API_KEY not set in this container, so note_draft was written by the run agent against the NOTE_PROMPT rules; every quotation checked against the body by exact string match. Imported 1 text(s) on 2026-11-30. Auto-corrected: third-theological-oration-oration-29-on-the-son: stripped 1 source-chrome block(s) (leading-h1).",
+      "stage_2_output": "scripts/ingestion/output/third-theological-oration-nazianzus/",
+      "stage_3_themes": [
+        "christology",
+        "trinity",
+        "scripture",
+        "salvation"
+      ],
+      "rejection_reason": "",
+      "notes": "Synced from Notion Content Prospect List 2026-11-30 (userDefined:ID 45, score 0.67). Completes the Five Theological Orations alongside first- and fifth-theological-oration-nazianzus. Supabase checked: only Orations 27, 31 and 40 exist."
     }
   ]
 }
