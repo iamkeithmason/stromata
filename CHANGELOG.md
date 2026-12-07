@@ -22,6 +22,16 @@ never reaches Pneumatology); search always says "20 results" and matches titles 
 texts with no word on what the library holds. Five candidate cards are proposed for Keith to approve.
 Write-up: `docs/research/2026-12-07-reader-situation-walkthroughs.md`.
 
+## 2026-12-05 — /today joins the sitemap on its launch day
+
+Card: none
+
+Keith asked for this now rather than after launch. `app/sitemap.ts` lists `/today` (daily, priority 0.8) from
+18 January 2027 in London, the same test that lifts the page's `noindex`. The sitemap renders per request, so
+the page appears in it on the day with no deploy.
+
+---
+
 ## 2026-12-04 — Today in the Prayer Book: the 1662 calendar, /today and a homepage line
 
 Card: Daily reading: a reason to visit every day
