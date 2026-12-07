@@ -554,7 +554,7 @@ export default async function AuthorPage({ params }: Props) {
           {bio && (
             <div className={`author-bio author-intro-bio ${clampBio ? 'author-bio--clamp' : ''}`}>
               {clampBio && (
-                <input type="checkbox" id="author-bio-more" className="author-bio-toggle sr-only" />
+                <input type="checkbox" id="author-bio-more" className="author-bio-toggle sr-only" aria-label="Show the whole biography" />
               )}
               <div className="author-bio-body">
                 <MarkdownBody content={bio} numbered={false} />
