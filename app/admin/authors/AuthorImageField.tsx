@@ -155,7 +155,7 @@ export function AuthorImageField({
               // No portrait at all: the site draws the initial in the arch, so
               // that is what the placeholder shows.
               <div className="opacity-60">
-                <LancetArch initial={initial} label="No portrait — the arch shows the author's initial" />
+                <LancetArch initial={initial} label="No portrait – the arch shows the author's initial" />
               </div>
             )}
           </div>
@@ -209,7 +209,7 @@ export function AuthorImageField({
 
           {!value.imageUrl && candidateUrl && (
             <p className="text-xs text-stone-400">
-              Suggested from Wikipedia — confirm it’s the right figure and public domain before using.
+              Suggested from Wikipedia – confirm it’s the right figure and public domain before using.
             </p>
           )}
           {error && <p className="text-xs text-red-600">{error}</p>}
@@ -278,7 +278,7 @@ export function AuthorImageField({
           <div className="flex-1 space-y-3">
             <p className="text-xs text-stone-500">
               This is the real arch the site draws. Drag the portrait to reposition it, and zoom to
-              fill the opening — useful when the head sits near an edge or the figure is small in
+              fill the opening – useful when the head sits near an edge or the figure is small in
               frame. The dimmed area falls outside the arch and won’t be shown. Framing is stored
               separately; the image itself isn’t changed.
             </p>

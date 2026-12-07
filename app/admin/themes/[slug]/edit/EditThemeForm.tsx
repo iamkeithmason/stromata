@@ -57,7 +57,7 @@ export default function EditThemeForm({ slug, name, initialSubtitle }: Props) {
         </label>
         <p className="text-xs text-stone-400 mb-2">
           Optional. One sentence translating the formal theological term for a reader who doesn&apos;t
-          already know it — e.g. &ldquo;writings about who Christ is&rdquo; for Christology. Keeps the
+          already know it – e.g. &ldquo;writings about who Christ is&rdquo; for Christology. Keeps the
           formal term visible; this only glosses it. Shown beneath the theme name on the public theme page.
         </p>
         <textarea

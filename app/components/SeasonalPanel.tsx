@@ -52,37 +52,37 @@ const SEASON_COPY: Record<Season, SeasonConfig> = {
     name: 'Advent',
     subtitle: 'The weeks before the Nativity · Violet',
     colour: 'var(--season-advent-lent)',
-    note: 'The weeks of waiting before the Nativity — a season that begins at the end, with the last things, and only then turns toward the manger. A season for texts on watchfulness, on judgement and mercy, and on the long patience of hope.',
+    note: 'The weeks of waiting before the Nativity: a season that begins at the end, with the last things, and only then turns toward the manger. A season for texts on watchfulness, on judgement and mercy, and on the long patience of hope.',
   },
   christmas: {
     name: 'Christmastide',
     subtitle: 'The Twelve Days · White and gold',
     colour: 'var(--season-feast)',
-    note: 'The Twelve Days — the Word made flesh, and the Church’s oldest astonishment that God should be born. A season for the Nativity sermons, for hymns of the Incarnation, for texts that dwell on eternity entering time.',
+    note: 'The Twelve Days: the Word made flesh, and the Church’s oldest astonishment that God should be born. A season for the Nativity sermons, for hymns of the Incarnation, for texts that dwell on eternity entering time.',
   },
   epiphany: {
     name: 'Epiphanytide',
     subtitle: 'The showing-forth · White and gold',
     colour: 'var(--season-feast)',
-    note: 'The showing-forth — the light shown to the Gentiles, from the magi to the baptism in Jordan. A season for texts on manifestation and calling, on baptism, and on the slow work of recognising who has arrived.',
+    note: 'The showing-forth: the light shown to the Gentiles, from the magi to the baptism in Jordan. A season for texts on manifestation and calling, on baptism, and on the slow work of recognising who has arrived.',
   },
   lent: {
     name: 'Lent',
     subtitle: 'Forty days to the Passion · Violet',
     colour: 'var(--season-advent-lent)',
-    note: 'Forty days from the ashes to the tomb — the Church’s long turning, kept by fasting, almsgiving and prayer. A season for texts on repentance and self-examination, on the desert, and on the discipline that makes room for grace.',
+    note: 'Forty days from the ashes to the tomb, the Church’s long turning, kept by fasting, almsgiving and prayer. A season for texts on repentance and self-examination, on the desert, and on the discipline that makes room for grace.',
   },
   eastertide: {
     name: 'Eastertide',
     subtitle: 'From Easter to Pentecost · White and gold',
     colour: 'var(--season-eastertide)',
-    note: 'Fifty days from the empty tomb to the fire of Pentecost — the Church’s longest feast, kept standing rather than kneeling. A season for texts on resurrection and new life, on the sacraments of initiation, and on the Spirit given to the Church.',
+    note: 'Fifty days from the empty tomb to the fire of Pentecost, the Church’s longest feast, kept standing rather than kneeling. A season for texts on resurrection and new life, on the sacraments of initiation, and on the Spirit given to the Church.',
   },
   trinitytide: {
     name: 'Trinitytide',
     subtitle: 'The season after Pentecost · Green',
     colour: 'var(--season-trinitytide)',
-    note: 'We are in the long green season after Pentecost — the weeks after Trinity in which the Church tends its life in the world. A season for wisdom literature, for letters of counsel, for texts on the daily practice of virtue.',
+    note: 'We are in the long green season after Pentecost, the weeks after Trinity in which the Church tends its life in the world. A season for wisdom literature, for letters of counsel, for texts on the daily practice of virtue.',
   },
 }
 

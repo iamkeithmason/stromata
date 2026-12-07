@@ -19,7 +19,7 @@ const MARKDOWN_REFERENCE = [
   { syntax: '## Sub-heading',   result: 'Smaller section heading' },
   { syntax: '**bold**',         result: 'Bold text' },
   { syntax: '*italic*',         result: 'Italic text' },
-  { syntax: '> quoted text',    result: 'Blockquote — good for scripture' },
+  { syntax: '> quoted text',    result: 'Blockquote, good for scripture' },
   { syntax: '---',              result: 'Horizontal rule / section break' },
   { syntax: '- item',           result: 'Bullet list item' },
   { syntax: '1. item',          result: 'Numbered list item' },

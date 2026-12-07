@@ -134,7 +134,7 @@ function supabaseClient() {
     throw new Error(
       'Supabase credentials missing. Set ANALYTICS_SUPABASE_URL + ANALYTICS_SUPABASE_KEY ' +
         '(or SCOUT_SUPABASE_*, or NEXT_PUBLIC_SUPABASE_URL + a read key). A service-role or ' +
-        'dedicated read role is needed — RLS hides authors/texts from the anon key.'
+        'dedicated read role is needed – RLS hides authors/texts from the anon key.'
     )
   }
   return createClient(url, key, { auth: { persistSession: false } })
@@ -226,7 +226,7 @@ function buildKpis(stats: Record<string, unknown>): { kpis: Kpi[]; repeatRate: n
   }
 
   const kpis: Kpi[] = [
-    { key: 'repeat', label: 'Repeat visits', value: repeat, prev: pRepeat, higherIsBetter: true, format: 'int', hero: true, note: `${(repeatRate * 100).toFixed(0)}% of visits — North Star` },
+    { key: 'repeat', label: 'Repeat visits', value: repeat, prev: pRepeat, higherIsBetter: true, format: 'int', hero: true, note: `${(repeatRate * 100).toFixed(0)}% of visits – North Star` },
     { key: 'visitors', label: 'Visitors', value: visitors, prev: pVisitors, higherIsBetter: true, format: 'int' },
     { key: 'visits', label: 'Visits', value: visits, prev: pVisits, higherIsBetter: true, format: 'int' },
     { key: 'pageviews', label: 'Pageviews', value: pageviews, prev: p('pageviews'), higherIsBetter: true, format: 'int' },

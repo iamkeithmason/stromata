@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
     .eq('published', true)
     .single()
 
-  if (!data) return { title: 'Collection — The Stromata' }
+  if (!data) return { title: 'Collection – The Stromata' }
 
   // Derived from the collection's texts — `author_id` is only an override.
   const author =
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props) {
   // Format: "Collection Title — Author Name | The Stromata"
   // Omits the author segment when there are no texts to derive one from.
   const title = author
-    ? `${data.title} — ${author} | The Stromata`
+    ? `${data.title} – ${author} | The Stromata`
     : `${data.title} | The Stromata`
 
   // The editor's introduction, where there is one, is the better search snippet:
@@ -57,8 +57,8 @@ export async function generateMetadata({ params }: Props) {
   const description =
     metaDescriptionFrom(data.description as string | null) ??
     (author
-      ? `${data.title} by ${author} — a collection of freely readable texts at The Stromata.`
-      : `${data.title} — a collection of freely readable texts at The Stromata.`)
+      ? `${data.title} by ${author}, a collection of freely readable texts at The Stromata.`
+      : `${data.title}, a collection of freely readable texts at The Stromata.`)
   const canonical = `/collections/${slug}`
 
   return {

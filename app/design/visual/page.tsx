@@ -29,7 +29,7 @@ import { HERBAL_ORNAMENTS } from '@/lib/genres/ornaments'
 import { PUBLISHER_MARK } from '@/lib/brand/mark'
 
 export const metadata: Metadata = {
-  title: 'Making the library visual (exploration) — The Stromata',
+  title: 'Making the library visual (exploration) – The Stromata',
   robots: { index: false, follow: false },
 }
 

@@ -39,6 +39,7 @@
     "mark:icons": "tsx scripts/design/render-icons.mjs",
     "check:cards": "node scripts/check-card-names.mjs",
     "check:motion": "node scripts/check-motion.mjs",
+    "check:em-dashes": "node scripts/check-em-dashes.mjs",
     "in-flight": "node scripts/in-flight.mjs"
   },
   "dependencies": {

@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
 
   if (!data) return { title: 'Reading | The Stromata' }
 
-  const title = `${data.title} — A Stromata Reading`
+  const title = `${data.title} – A Stromata Reading`
   const description = data.subtitle
     ? `${data.subtitle}. An editor's selection of freely readable texts at The Stromata.`
     : `${data.title}: an editor's selection of freely readable texts at The Stromata.`

@@ -71,7 +71,7 @@ export default function AgentSchedule() {
 
   return (
     <p className="mt-2 text-xs text-stone-400">
-      Next agent run —{' '}
+      Next agent run –{' '}
       {items.map((it, i) => (
         <span key={it.label} title={it.title} className="cursor-help">
           {i > 0 && <span className="text-stone-300"> · </span>}

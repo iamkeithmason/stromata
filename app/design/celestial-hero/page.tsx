@@ -3,7 +3,7 @@ import { SiteHeader } from '@/app/components/SiteHeader'
 import { TreatmentExplorer } from './TreatmentExplorer'
 
 export const metadata: Metadata = {
-  title: 'Celestial hero study — The Stromata',
+  title: 'Celestial hero study – The Stromata',
   robots: { index: false, follow: false },
 }
 

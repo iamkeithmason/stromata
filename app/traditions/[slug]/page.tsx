@@ -37,10 +37,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const tradition = TRADITIONS.find(t => t.slug === slug)
-  if (!tradition) return { title: 'Tradition — The Stromata' }
+  if (!tradition) return { title: 'Tradition – The Stromata' }
   return {
     title: `${tradition.seoTitle} | The Stromata`,
-    description: `Browse texts from the ${tradition.name} tradition in the Stromata library — freely accessible writings from Christian history.`,
+    description: `Browse texts from the ${tradition.name} tradition in the Stromata library: freely accessible writings from Christian history.`,
     alternates: { canonical: `/traditions/${slug}` },
   }
 }

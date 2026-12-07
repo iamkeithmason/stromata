@@ -40,7 +40,7 @@ export default async function AdminDraftsPage() {
                 Drafts <span className="text-stone-400 font-normal text-sm">({rows.length})</span>
               </h2>
               <p className="text-xs text-stone-400 mt-0.5">
-                Unpublished texts awaiting review — most from the content pipeline. Review and publish from the text edit form.
+                Unpublished texts awaiting review – most from the content pipeline. Review and publish from the text edit form.
               </p>
             </div>
             <Link href="/admin/texts/new" className="text-sm text-stone-600 hover:text-stone-900">
@@ -97,7 +97,7 @@ export default async function AdminDraftsPage() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-stone-400">No drafts — everything is published.</p>
+            <p className="text-sm text-stone-400">No drafts – everything is published.</p>
           )}
         </section>
       </div>

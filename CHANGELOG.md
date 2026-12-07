@@ -7,6 +7,39 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — House style: no em dashes in the site's own copy
+
+Card: none
+
+The jury review flagged em dashes as a tell of machine-written copy, and Keith adopted a rule (7 Dec): in
+anything the site says in its own voice, use a comma, colon, brackets, full stop or ellipsis, and an en dash (–)
+only where a dash is unavoidable. The historical texts and their translators' punctuation are out of scope.
+
+- **The rule** is in CLAUDE.md ("House style: no em dashes in Stromata's own words").
+- **The check:** `npm run check:em-dashes` runs in CI. It parses every `.ts`/`.tsx` in `app/` and `lib/` and flags
+  an em dash in a string literal, template text or JSX text; comments and regex literals are never read. It also
+  checks the three prompts that write editorial copy. A deliberate one carries an `em-dash-ok` comment: three do
+  (the double-hyphen renderer for source texts, the title-separator list in `short-titles.ts`, and the gold rule
+  ornament in `ChurchYearRow`/`TodayStrip`). Tests: `scripts/lib/em-dash-check.test.mjs`.
+- **Public copy rewritten by hand:** About, Colophon, the error page, the scan notice on text pages, the seasonal
+  panel, page descriptions, RSS and llms.txt. Page titles now use an en dash ("About – The Stromata", "Augustine
+  of Hippo – Confessions | The Stromata"). The author meta description now reads "Read the works of … , Anglican. 12 texts
+  freely available …" rather than joining the clauses with a dash.
+- **Admin and `/design` strings** (Keith-only surfaces) had their em dashes swapped for en dashes mechanically,
+  in string nodes only.
+- **Prompts:** the note, summary and introduction prompts say "no em dashes", and `findBannedPhrases` treats one
+  as a banned pattern, so a generated note with one is regenerated.
+- **Database (done directly, backups in the project files `em-dashes/`):** the reader-facing part of 82
+  `translation_notes` (" — " → "; ", leaving the hidden pipeline clause untouched), two summaries, four
+  `provenance_notes`, four `source_attribution`s, four era descriptions, the Poem genre description and two theme
+  subtitles. Editors' notes, author bios, collection introductions and the Psychomachia featured note are Keith's
+  own voice and wait on his decision.
+
+Pages pick the data changes up within the week's cache window, or at the 14 Dec release, which empties the cache.
+Stored PDFs keep the old wording until they are rebuilt.
+
+---
+
 ## 2026-12-07 — Homepage email signup spans the column, centred
 
 Card: none

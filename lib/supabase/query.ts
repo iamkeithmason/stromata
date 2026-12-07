@@ -62,7 +62,7 @@ function readable(message: string): string {
   const flat = message.replace(/\s+/g, ' ').trim()
   if (/^<!DOCTYPE|^<html/i.test(flat)) {
     const title = /<title[^>]*>(.*?)<\/title>/i.exec(flat)?.[1]?.trim()
-    return `an HTML error page from the gateway, not a PostgREST error${title ? ` (\u201c${title}\u201d)` : ''} — Supabase was most likely unreachable`
+    return `an HTML error page from the gateway, not a PostgREST error${title ? ` (\u201c${title}\u201d)` : ''} – Supabase was most likely unreachable`
   }
   return flat.length > 300 ? `${flat.slice(0, 300)}…` : flat
 }
@@ -77,7 +77,7 @@ function readable(message: string): string {
 export function orThrow<T>({ data, error }: QueryResult<T>, what: string): T {
   if (error) {
     const code = error.code ? ` [${error.code}]` : ''
-    const details = error.details ? ` — ${readable(error.details)}` : ''
+    const details = error.details ? ` – ${readable(error.details)}` : ''
     throw new Error(`Supabase query failed for ${what}${code}: ${readable(error.message)}${details}`)
   }
   return data

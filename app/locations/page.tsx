@@ -9,9 +9,9 @@ import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 export const revalidate = 604800
 
 export const metadata = {
-  title: 'Locations — The Stromata',
+  title: 'Locations – The Stromata',
   description:
-    'Browse the authors of The Stromata by the places they lived and worked — a geography of Christian writing across the centuries.',
+    'Browse the authors of The Stromata by the places they lived and worked: a geography of Christian writing across the centuries.',
   alternates: { canonical: '/locations' },
 }
 

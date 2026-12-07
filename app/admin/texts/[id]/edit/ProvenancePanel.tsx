@@ -16,7 +16,7 @@ export default function ProvenancePanel(props: PanelInput) {
   const model = buildProvenancePanel(props)
   return (
     <section className={`mb-8 rounded border p-4 ${STATUS_CLASS[model.status]}`} aria-label="Source and provenance">
-      <h2 className="text-sm font-semibold text-stone-800 mb-3">Source &amp; provenance — {STATUS_LABEL[model.status]}</h2>
+      <h2 className="text-sm font-semibold text-stone-800 mb-3">Source &amp; provenance – {STATUS_LABEL[model.status]}</h2>
       {model.flags.length > 0 && (
         <ul className="mb-3 space-y-1 text-sm">
           {model.flags.map(f => (

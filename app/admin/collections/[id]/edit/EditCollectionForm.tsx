@@ -86,14 +86,14 @@ export default function EditCollectionForm({
           Author <span className="text-stone-400 font-normal">(inherited from texts)</span>
         </label>
         <select name="author_id" defaultValue={initialAuthorId} className={input}>
-          <option value="">— inherit from texts —</option>
+          <option value="">– inherit from texts –</option>
           {authors.map(a => (
             <option key={a.id} value={a.id}>{a.name}</option>
           ))}
         </select>
         <p className="text-xs text-stone-400 mt-1">
           Leave this on &ldquo;inherit&rdquo; unless the collection&rsquo;s own attribution
-          differs from its texts&rsquo; — a compiler or editor, say. Inheriting names every
+          differs from its texts&rsquo; – a compiler or editor, say. Inheriting names every
           author of the collection&rsquo;s texts; an override replaces them all.
         </p>
       </div>

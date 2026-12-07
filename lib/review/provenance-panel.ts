@@ -86,10 +86,10 @@ export function buildProvenancePanel(input: PanelInput): PanelModel {
       })
     }
   } else if (death == null) {
-    rights = 'Public domain claimed — author death year unknown'
+    rights = 'Public domain claimed – author death year unknown'
     flags.push({ severity: 'unsafe', message: 'Author death year is unknown, so public-domain status cannot be confirmed.' })
   } else if (death >= 1900) {
-    rights = `Author died ${death} — not clear by the 1900 rule`
+    rights = `Author died ${death} – not clear by the 1900 rule`
     flags.push({
       severity: 'unsafe',
       message: `Author died ${death}. Only publish if a translation_copyright_clear basis is recorded in the notes.`,
@@ -102,7 +102,7 @@ export function buildProvenancePanel(input: PanelInput): PanelModel {
   if (!host) {
     flags.push({
       severity: 'missing',
-      message: blank(input.sourceUrl) ? 'No source URL — nothing to check the text against.' : 'Source URL is not a valid http(s) link.',
+      message: blank(input.sourceUrl) ? 'No source URL – nothing to check the text against.' : 'Source URL is not a valid http(s) link.',
     })
   }
   if (!attribution) flags.push({ severity: 'missing', message: 'No source attribution (edition).' })
@@ -116,11 +116,11 @@ export function buildProvenancePanel(input: PanelInput): PanelModel {
   if (late != null) {
     flags.push({
       severity: 'note',
-      message: `Translation notes mention ${late} — confirm the edition was published before 1929.`,
+      message: `Translation notes mention ${late} – confirm the edition was published before 1929.`,
     })
   }
   if (input.ocrQuality === 'low') {
-    flags.push({ severity: 'note', message: 'OCR quality is low — expect scanning errors in the body.' })
+    flags.push({ severity: 'note', message: 'OCR quality is low – expect scanning errors in the body.' })
   }
   if (input.authorIsDraft) {
     flags.push({ severity: 'note', message: `${input.authorName || 'The author'} is still a draft stub.` })

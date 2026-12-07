@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { isPlaceholderAuthor, textPageFallbackDescription, textPageTitle } from './text-title'
 
 test('named authors keep the author-first title', () => {
-  assert.equal(textPageTitle('Confessions', 'Augustine of Hippo'), 'Augustine of Hippo — Confessions | The Stromata')
+  assert.equal(textPageTitle('Confessions', 'Augustine of Hippo'), 'Augustine of Hippo – Confessions | The Stromata')
 })
 
 test('placeholder and missing authors drop out of the title', () => {
