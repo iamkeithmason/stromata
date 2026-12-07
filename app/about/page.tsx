@@ -15,11 +15,11 @@ export default function AboutPage() {
 
       <main id="main-content" className="max-w-2xl mx-auto px-6 py-16">
 
-        <h1 className="font-serif text-3xl mb-10" style={{ color: '#1b1b1b' }}>
+        <h1 className="font-serif text-3xl mb-10" style={{ color: 'var(--ink)' }}>
           About The Stromata
         </h1>
 
-        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: '#1b1b1b' }}>
+        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: 'var(--ink)' }}>
 
           <p>
             The Stromata is a freely accessible library of out-of-print Christian texts — homilies,
@@ -43,10 +43,10 @@ export default function AboutPage() {
 
         {/* Section: Who it's for */}
         <div className="mt-12 mb-6">
-          <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+          <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
         </div>
-        <h2 className="font-serif text-lg mb-5" style={{ color: '#1b1b1b' }}>Who it&rsquo;s for</h2>
-        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: '#1b1b1b' }}>
+        <h2 className="font-serif text-lg mb-5" style={{ color: 'var(--ink)' }}>Who it&rsquo;s for</h2>
+        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: 'var(--ink)' }}>
           <p>
             You don&rsquo;t need a seminary degree to read these texts, and The Stromata
             doesn&rsquo;t assume you have one. The site is organised to help readers who know
@@ -60,10 +60,10 @@ export default function AboutPage() {
 
         {/* Section: What's here */}
         <div className="mt-12 mb-6">
-          <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+          <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
         </div>
-        <h2 className="font-serif text-lg mb-5" style={{ color: '#1b1b1b' }}>What&rsquo;s here and what isn&rsquo;t</h2>
-        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: '#1b1b1b' }}>
+        <h2 className="font-serif text-lg mb-5" style={{ color: 'var(--ink)' }}>What&rsquo;s here and what isn&rsquo;t</h2>
+        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: 'var(--ink)' }}>
           <p>
             The library is deliberately selective. Every author died before 1900 — this gives a
             clean safe harbour for copyright and keeps the scope manageable. The selection skews
@@ -79,10 +79,10 @@ export default function AboutPage() {
 
         {/* Section: Personal note */}
         <div className="mt-12 mb-6">
-          <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+          <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
         </div>
-        <h2 className="font-serif text-lg mb-5" style={{ color: '#1b1b1b' }}>A personal note</h2>
-        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: '#1b1b1b' }}>
+        <h2 className="font-serif text-lg mb-5" style={{ color: 'var(--ink)' }}>A personal note</h2>
+        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: 'var(--ink)' }}>
           <p>
             The Stromata was founded by Keith Mason. I started reading patristic texts as a teenager
             — not because anyone asked me to, but because I found them strange and alive in a way
@@ -104,10 +104,10 @@ export default function AboutPage() {
 
         {/* Section: Email */}
         <div className="mt-12 mb-6">
-          <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+          <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
         </div>
-        <h2 id="email" className="font-serif text-lg mb-5 scroll-mt-24" style={{ color: '#1b1b1b' }}>New texts by email</h2>
-        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: '#1b1b1b' }}>
+        <h2 id="email" className="font-serif text-lg mb-5 scroll-mt-24" style={{ color: 'var(--ink)' }}>New texts by email</h2>
+        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: 'var(--ink)' }}>
           <p>
             If you sign up for new texts by email, your address is held by Kit, the mailing service
             that sends the emails, and is used for nothing else. You are added only after you click
@@ -118,10 +118,10 @@ export default function AboutPage() {
 
         {/* Section: Support */}
         <div className="mt-12 mb-6">
-          <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+          <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
         </div>
-        <h2 className="font-serif text-lg mb-5" style={{ color: '#1b1b1b' }}>Support the library</h2>
-        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: '#1b1b1b' }}>
+        <h2 className="font-serif text-lg mb-5" style={{ color: 'var(--ink)' }}>Support the library</h2>
+        <div className="font-serif leading-loose space-y-6 text-base" style={{ color: 'var(--ink)' }}>
           <p>
             The Stromata is free to read and always will be. It has no advertising, no subscription,
             and no institutional funding. If you find it useful and would like to support its
@@ -134,7 +134,7 @@ export default function AboutPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 hover:opacity-70 transition-opacity"
-              style={{ color: '#1b1b1b' }}
+              style={{ color: 'var(--ink)' }}
             >
               Support on Ko-fi →
             </a>
@@ -145,24 +145,24 @@ export default function AboutPage() {
 
       <footer
         className="border-t px-8 py-8 text-center mt-8"
-        style={{ borderColor: '#e5e0d8' }}
+        style={{ borderColor: 'var(--rule-soft)' }}
       >
-        <p className="text-xs" style={{ color: '#6f6a60' }}>
+        <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
           The Stromata — freely accessible texts from the Christian tradition
         </p>
         <p className="text-xs mt-2">
           <Link
             href="/colophon"
-            className="hover:opacity-70 transition-opacity"
-            style={{ color: '#6f6a60' }}
+            className="inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity"
+            style={{ color: 'var(--ink-faint)' }}
           >
             Colophon
           </Link>
-          <span style={{ color: '#c8c3bb' }}> &middot; </span>
+          <span aria-hidden="true" style={{ color: 'var(--rule)' }}> &middot; </span>
           <a
             href="/rss"
-            className="hover:opacity-70 transition-opacity"
-            style={{ color: '#c8c3bb' }}
+            className="inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity"
+            style={{ color: 'var(--ink-faint)' }}
           >
             RSS feed
           </a>

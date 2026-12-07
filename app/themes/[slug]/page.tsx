@@ -208,7 +208,7 @@ export default async function ThemePage({ params }: Props) {
 
       <main id="main-content" className="content-shell py-12">
         <div className="mb-10">
-          <h1 className="font-serif text-3xl mb-2" style={{ color: '#1b1b1b' }}>{theme.name}</h1>
+          <h1 className="font-serif text-3xl mb-2" style={{ color: 'var(--ink)' }}>{theme.name}</h1>
           {theme.plain_language_subtitle && (
             <p className="text-sm italic" style={{ color: 'var(--ink-mute)' }}>{theme.plain_language_subtitle}</p>
           )}
@@ -216,7 +216,7 @@ export default async function ThemePage({ params }: Props) {
 
         {theme.description && (
           <div className="mb-10">
-            <p className="font-serif leading-relaxed" style={{ color: '#1b1b1b' }}>{theme.description}</p>
+            <p className="font-serif leading-relaxed" style={{ color: 'var(--ink)' }}>{theme.description}</p>
           </div>
         )}
 
@@ -224,17 +224,17 @@ export default async function ThemePage({ params }: Props) {
           <div>
             <div className="mb-6">
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>
+                <h2 className="font-serif italic text-base" style={{ color: 'var(--ink)' }}>
                   Texts in the library
                 </h2>
-                <span className="smallcaps" style={{ color: '#6f6a60' }}>
+                <span className="smallcaps" style={{ color: 'var(--ink-faint)' }}>
                   {texts.length}
                 </span>
               </div>
-              <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+              <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
             </div>
 
-            <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
+            <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
               {entries.map(entry => {
                 if (entry.kind === 'text') {
                   const t = entry.text
@@ -248,22 +248,22 @@ export default async function ThemePage({ params }: Props) {
                           <div>
                             <span
                               className="font-serif group-hover:opacity-70 transition-opacity"
-                              style={{ color: '#1b1b1b' }}
+                              style={{ color: 'var(--ink)' }}
                             >
                               {t.title}
                             </span>
                             {t.author && (
-                              <span className="text-xs ml-3" style={{ color: '#6f6a60' }}>
+                              <span className="text-xs ml-3" style={{ color: 'var(--ink-faint)' }}>
                                 {t.author.name}
                                 {t.author.tradition && ` · ${t.author.tradition.name}`}
                               </span>
                             )}
                           </div>
-                          <div className="text-xs mt-0.5" style={{ color: '#9c9589' }}>
+                          <div className="text-xs mt-0.5" style={{ color: 'var(--ink-mute)' }}>
                             approx. {readingMinutes(t.word_count)} min read
                           </div>
                         </div>
-                        <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: '#6f6a60' }}>
+                        <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: 'var(--ink-faint)' }}>
                           {t.genre?.name}
                         </span>
                       </Link>
@@ -281,25 +281,25 @@ export default async function ThemePage({ params }: Props) {
                       <div>
                         <span
                           className="font-serif group-hover:opacity-70 transition-opacity"
-                          style={{ color: '#1b1b1b' }}
+                          style={{ color: 'var(--ink)' }}
                         >
                           {entry.title}
                         </span>
                         {author && (
-                          <span className="text-xs ml-3" style={{ color: '#6f6a60' }}>
+                          <span className="text-xs ml-3" style={{ color: 'var(--ink-faint)' }}>
                             {author.name}
                             {author.tradition && ` · ${author.tradition.name}`}
                           </span>
                         )}
                       </div>
-                      <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: '#6f6a60' }}>
+                      <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: 'var(--ink-faint)' }}>
                         {entry.matched.length} of {entry.totalCount} books
                       </span>
                     </Link>
-                    <div className="flex flex-wrap gap-x-1.5 gap-y-1 mt-2">
+                    <div className="flex flex-wrap gap-x-1.5 gap-y-0 mt-1">
                       {entry.matched.map((m, i) => (
-                        <span key={m.id} className="text-xs" style={{ color: '#9c9589' }}>
-                          <Link data-umami-event="text-open" data-umami-event-from="theme-page" data-umami-event-text={m.slug} href={`/texts/${m.slug}`} className="hover:opacity-70 transition-opacity" style={{ textDecoration: 'underline', textDecorationColor: '#d6d0c8' }}>
+                        <span key={m.id} className="text-xs" style={{ color: 'var(--ink-mute)' }}>
+                          <Link data-umami-event="text-open" data-umami-event-from="theme-page" data-umami-event-text={m.slug} href={`/texts/${m.slug}`} className="inline-block py-1.5 hover:opacity-70 transition-opacity" style={{ textDecoration: 'underline', textDecorationColor: 'var(--rule-soft)' }}>
                             {m.title}
                           </Link>
                           {i < entry.matched.length - 1 ? ' ·' : ''}
@@ -314,7 +314,7 @@ export default async function ThemePage({ params }: Props) {
         )}
 
         {texts.length === 0 && (
-          <p className="text-sm" style={{ color: '#6f6a60' }}>No texts published yet.</p>
+          <p className="text-sm" style={{ color: 'var(--ink-faint)' }}>No texts published yet.</p>
         )}
       </main>
       <TrackPageEvent event="theme-page-view" data={{ theme: theme.name }} />

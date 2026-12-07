@@ -7,6 +7,35 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — Site-wide accessibility fixes from the jury review
+
+Card: none
+
+A second jury pass, over the whole site rather than the homepage, found the same handful of faults repeated across
+pages. Keith chose (7 Dec) one PR for the clear-cut fixes and backlog cards for the matters of taste. This is the PR.
+
+- **One h1 per text page.** A body's `#` headings rendered as h1 (16 on Ignatius to the Smyrnaeans); MarkdownBody
+  now renders them as h2, keeping their ids, and the print-only title is a `<p>`.
+- **Contrast.** The theme page's reading-time and sub-link grey (2.6:1) and the About page's RSS link (1.5:1) are
+  now tokens. Both files had only pre-rule literals, so they are off the `legacyRawColour` ratchet.
+- **Names.** The author-bio "Continue reading" checkbox has an accessible name; the era strip's link names start
+  with the words they show (WCAG 2.5.3); the reading header, slid away mid-text, is `inert` rather than only
+  `aria-hidden`, so its menu button leaves the tab order. Focus now returns to the sheet's opener after the close
+  has rendered (it was dropping to `<body>`).
+- **Tap targets.** Library and Authors sort buttons and the About footer links are 44px; the PDF link is 44px wide;
+  breadcrumb links get 44px of tap height without moving the line; the theme page's collection sub-links are 28px
+  (AA, not the house 44px: they are a wrapped inline list).
+- **Verse turnovers** (`lib/markdown/rehype-verse-lines.ts`): each hard-broken line of a stanza is its own block
+  with a hanging indent, so a line too long for a phone turns over indented instead of reading as the next line.
+  Poems lose the drop cap, which pushed lines inward the same way. Any paragraph with two or more hard breaks counts.
+- **The reading pill** gets a short fade of the page ground behind it, so text no longer runs under it.
+- **Pipeline wording.** About 270 published translation notes end "— copyright pre-verified (author pre-1900; …)",
+  an import log line. `lib/provenance/public-note.ts` drops it from the text page, the markdown download and the
+  PDF; the stored rows keep it as the record of the check. All 675 text and 49 collection PDFs were rebuilt on 7 Dec
+  (Keith approved; about 88 MB written to Blob, about 30 MB of Supabase egress).
+
+---
+
 ## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight, email signup
 
 Card: none
