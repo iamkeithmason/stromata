@@ -31,6 +31,12 @@ production build of `main`:
   end of a text, with `from` = `homepage-signup` (new in the vocabulary, `from-surfaces.mjs` and the Events
   Register), and `verify-analytics.mjs` now checks both forms. The form's title is now an h2, so heading
   navigation finds it, and its placeholder uses `--ink-mute` for AA contrast; both apply on text pages too.
+- **Tap targets and focus (Keith asked for the quick wins before merging).** The wordmark, the hero's "Start
+  with" names and "Begin reading" are 44px tall on phones (the remaining short ones are author names inside a
+  byline, which WCAG 2.5.8 exempts as inline). A designed focus ring replaces the browser's black box site-wide:
+  `--focus-ring`, `--gold-ink` on paper and `--on-dark-gold` on the hero, the dark footer and the season panel,
+  at zero specificity (`:where`) so every component's own treatment still wins. The theme section's bottom
+  padding drops to `pb-10` on phones, trimming the empty band above the footer.
 
 ---
 
