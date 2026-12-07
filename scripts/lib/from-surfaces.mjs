@@ -9,7 +9,7 @@ export const FROM_SURFACES = Object.freeze([
   // Homepage ('featured-lead' is the pre-2026-11-09 name of 'recency-lead', kept so
   // older Umami data still checks)
   'seasonal-panel', 'recency-lead', 'featured-lead', 'editorial-pick', 'homepage-grid',
-  'featured-band', 'reading-history', 'short-reads',
+  'featured-band', 'reading-history', 'short-reads', 'homepage-signup',
   // Reader
   'text-reader', 'text-page', 'related-figures', 'read-next',
   // Reader: phone header and its sheet (PR #187)

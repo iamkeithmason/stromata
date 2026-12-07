@@ -1,5 +1,15 @@
 # Intake questions
 
+## Homepage email signup (7 Dec 2026, PR #292)
+
+Brief: put the existing "New texts by email" form (Kit, free plan) on the homepage, from the jury review. Goal: a way back for first-time visitors, who see no Reading history yet.
+
+| Question | Proposed default | Keith's answer (7 Dec) |
+|---|---|---|
+| Placement | Below Recently added, where the promise of new texts is easiest to believe; first screen unchanged | Below Recently added |
+| Collisions | Next-reads test closes 20 Dec, fake doors and poll run 21 Dec–17 Jan, all on text pages; the homepage signup has its own `from` (`homepage-signup`), so it stays separable | (default) |
+| Accessibility | WCAG 2.2 AA; the form's title becomes an h2 so heading navigation finds it | (default) |
+
 ## /today redesign (4 Dec 2026, PR #287)
 
 Brief: make /today (the day in the 1662 Prayer Book) more visual, with a view of progress through the church year, and link each lesson to /scripture. Goal: a reason to come back daily. Launch 18 Jan 2027.
