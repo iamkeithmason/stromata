@@ -20,6 +20,7 @@ import { SectionHeader } from './components/SectionHeader'
 import { MIN_WORDS, TEN_MINUTES, rankTenMinuteTexts, variedRow, type TenMinuteText } from '@/lib/ten-minutes'
 import { feastKey, pickEditorial } from '@/lib/featured'
 import { EditorNote } from './components/EditorNote'
+import { EmailSignup } from './components/EmailSignup'
 
 // Incremental Static Regeneration: cache the rendered home page and revalidate
 // hourly. Safe given the manual publish cadence — newly published texts appear
@@ -380,13 +381,22 @@ export default async function Home() {
         </section>
       )}
 
+      {/* ── New texts by email ────────────────────────────────────────────── */}
+      {/* Straight after the newest texts, where the promise ("an email when new
+          texts join") is easiest to believe. Keith chose the place, 7 Dec 2026. */}
+      <div className="content-shell">
+        <div style={{ maxWidth: 'var(--reading-measure)' }}>
+          <EmailSignup from="homepage-signup" />
+        </div>
+      </div>
+
       {/* ── Featured authors ─────────────────────────────────────────────── */}
       {/* After the texts, not before (4 Nov critique): the homepage's job is the
           next text, and authors are a way to browse, not the first thing to find. */}
       <FeaturedAuthors />
 
       {/* ── Browse by theme ──────────────────────────────────────────────── */}
-      <section className="content-shell pb-20">
+      <section className="content-shell pb-10 sm:pb-20">
         <SectionHeader title="Browse by theme" aside="Five rooms of the library" />
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
           {THEME_CLUSTERS.map(cluster => (
@@ -409,7 +419,7 @@ export default async function Home() {
       </main>
 
       {/* ── Dark footer ──────────────────────────────────────────────────── */}
-      <footer style={{ background: 'var(--dark)' }}>
+      <footer className="site-footer-dark" style={{ background: 'var(--dark)' }}>
         <div className="content-shell py-16">
           <div
             style={{
@@ -460,7 +470,7 @@ export default async function Home() {
             </div>
             <div style={{ fontStyle: 'italic', color: 'var(--on-dark-mute)', maxWidth: '44ch', lineHeight: 1.65, fontSize: 'var(--text-label)' }}>
               Public-domain texts, edited for legibility. Stromata has no investors and no advertising. If the texts here have been useful to you,{' '}
-              <a href="https://ko-fi.com/stromata" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70" style={{ color: 'var(--gold)', textDecoration: 'none' }} data-umami-event="ko-fi-click" data-umami-event-source="homepage">
+              <a href="https://ko-fi.com/stromata" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70" style={{ color: 'var(--gold)', textDecoration: 'underline', textDecorationColor: 'var(--on-dark-gold-soft)', textUnderlineOffset: '0.22em' }} data-umami-event="ko-fi-click" data-umami-event-source="homepage">
                 a small contribution helps keep the lights on →
               </a>
             </div>
@@ -524,8 +534,9 @@ function TextLead({
           {truncateAtWord(editorialPara, 280)}
         </LeadPara>
         <div className="flex flex-wrap items-center gap-3">
-          <Link href={`/texts/${text.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none', borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }} className="hover:opacity-70 transition-opacity" data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
-            Begin reading →
+          {/* The link box is 44px tall for a thumb; the underline stays on the words. */}
+          <Link href={`/texts/${text.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none' }} className="inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity" data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
+            <span style={{ borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }}>Begin reading →</span>
           </Link>
           <span style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)', fontFamily: 'var(--serif)' }}>
             ~ {readingMinutes(text.word_count)} min

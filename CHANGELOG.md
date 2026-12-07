@@ -7,6 +7,93 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — Reader-situation walkthroughs: where a newcomer gets stuck
+
+Card: Reader-situation walkthrough audit
+
+Research only; no code, schema or data changed. Ten reader situations (curious newcomer, question-led,
+ten minutes, student, devotional, grieving, seasonal, expects a modern author, doctrine in plain words, search
+arrival on a text) walked at 390px against a local build reading the live database. Name-led readers land in
+one step and `/ten-minutes` works well; readers who arrive with a question or a feeling in plain words do not.
+Five recurring barriers: search matches theme names but never their plain-language subtitles ("holy spirit"
+never reaches Pneumatology); search always says "20 results" and matches titles inside words ("lent" finds
+"Excellent"); themes have no index page, sit seven phone screens down the homepage and have no descriptions
+(0 of 35); era and tradition labels are unglossed on every card; the zero-results state shows the four newest
+texts with no word on what the library holds. Five candidate cards are proposed for Keith to approve.
+Write-up: `docs/research/2026-12-07-reader-situation-walkthroughs.md`.
+
+## 2026-12-07 — Site-wide accessibility fixes from the jury review
+
+Card: none
+
+A second jury pass, over the whole site rather than the homepage, found the same handful of faults repeated across
+pages. Keith chose (7 Dec) one PR for the clear-cut fixes and backlog cards for the matters of taste. This is the PR.
+
+- **One h1 per text page.** A body's `#` headings rendered as h1 (16 on Ignatius to the Smyrnaeans); MarkdownBody
+  now renders them as h2, keeping their ids, and the print-only title is a `<p>`.
+- **Contrast.** The theme page's reading-time and sub-link grey (2.6:1) and the About page's RSS link (1.5:1) are
+  now tokens. Both files had only pre-rule literals, so they are off the `legacyRawColour` ratchet.
+- **Names.** The author-bio "Continue reading" checkbox has an accessible name; the era strip's link names start
+  with the words they show (WCAG 2.5.3); the reading header, slid away mid-text, is `inert` rather than only
+  `aria-hidden`, so its menu button leaves the tab order. Focus now returns to the sheet's opener after the close
+  has rendered (it was dropping to `<body>`).
+- **Tap targets.** Library and Authors sort buttons and the About footer links are 44px; the PDF link is 44px wide;
+  breadcrumb links get 44px of tap height without moving the line; the theme page's collection sub-links are 28px
+  (AA, not the house 44px: they are a wrapped inline list).
+- **Verse turnovers** (`lib/markdown/rehype-verse-lines.ts`): each hard-broken line of a stanza is its own block
+  with a hanging indent, so a line too long for a phone turns over indented instead of reading as the next line.
+  Poems lose the drop cap, which pushed lines inward the same way. Any paragraph with two or more hard breaks counts.
+- **The reading pill** gets a short fade of the page ground behind it, so text no longer runs under it.
+- **Pipeline wording.** About 270 published translation notes end "— copyright pre-verified (author pre-1900; …)",
+  an import log line. `lib/provenance/public-note.ts` drops it from the text page, the markdown download and the
+  PDF; the stored rows keep it as the record of the check. All 675 text and 49 collection PDFs were rebuilt on 7 Dec
+  (Keith approved; about 88 MB written to Blob, about 30 MB of Supabase egress).
+
+---
+
+## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight, email signup
+
+Card: none
+
+Keith ran `/jury` on the homepage (blind critic 7.0 on its strict scale, about 8 as a jury estimate; score card
+in the project files, `jury/homepage-scorecard.md`). This takes the fixes he approved, measured on a local
+production build of `main`:
+
+- **Contrast.** Book-cover band labels ("Stromata", "№ 593") move from `--on-dark-soft` to `--on-dark`: on the
+  early-church tan they read 3.4:1, and on the Anglican slate 4.46:1. The Ko-fi link in the footer sentence is
+  underlined, since gold on cream-on-navy text was only 1.19:1 apart. axe now reports no serious violations on `/`
+  (two before).
+- **Hovers.** The hero's "Start with" names were meant to underline on hover, but no underline was ever
+  shown: the rule changed `text-decoration-color` on a link with no decoration line, because preflight removes
+  it. The line is now set. A section header's onward link ("Under 10 min · All →") underlines in gold instead
+  of dimming (`.section-aside-link`). The arch-portrait lift the review also asked for was already in #288; the
+  season panel already lifts, and the review's tool had measured only its inner link.
+- **Portraits (data, not code).** `shrink-author-portraits.mjs --write` replaced 35 oversized portraits,
+  49 MB to 4.6 MB in total (Keble's 1.2 MB to 50 KB). Originals are kept. The heaviest page, `/authors`, went
+  from about 54 MB to 9.5 MB. Live pages pick the copies up on the next production deploy.
+- **Email signup on the homepage.** Keith chose the place: below Recently added. It is the same Kit form as the
+  end of a text, with `from` = `homepage-signup` (new in the vocabulary, `from-surfaces.mjs` and the Events
+  Register), and `verify-analytics.mjs` now checks both forms. The form's title is now an h2, so heading
+  navigation finds it, and its placeholder uses `--ink-mute` for AA contrast; both apply on text pages too.
+- **Tap targets and focus (Keith asked for the quick wins before merging).** The wordmark, the hero's "Start
+  with" names and "Begin reading" are 44px tall on phones (the remaining short ones are author names inside a
+  byline, which WCAG 2.5.8 exempts as inline). A designed focus ring replaces the browser's black box site-wide:
+  `--focus-ring`, `--gold-ink` on paper and `--on-dark-gold` on the hero, the dark footer and the season panel,
+  at zero specificity (`:where`) so every component's own treatment still wins. The theme section's bottom
+  padding drops to `pb-10` on phones, trimming the empty band above the footer.
+
+---
+
+## 2026-12-05 — /today joins the sitemap on its launch day
+
+Card: none
+
+Keith asked for this now rather than after launch. `app/sitemap.ts` lists `/today` (daily, priority 0.8) from
+18 January 2027 in London, the same test that lifts the page's `noindex`. The sitemap renders per request, so
+the page appears in it on the day with no deploy.
+
+---
+
 ## 2026-12-04 — Today in the Prayer Book: the 1662 calendar, /today and a homepage line
 
 Card: Daily reading: a reason to visit every day
@@ -302,6 +389,22 @@ Epiphany showings (chosen by Keith on 1 Dec, with Keble's *Epiphany* and Gregory
 alternatives). It shows from 6 January. `SEASON_PICKS.lent` points at Cyril of Jerusalem's *Procatechesis*, his opening address to candidates keeping Lent
 before Easter baptism, and `SEASON_PICKS.eastertide` at Ælfric's *A Sermon of the Paschal Lamb*, an Easter Day homily
 (both chosen by Keith on 1 Dec). Every season now has a pick. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
+
+---
+
+## 2026-11-30 — Read-next proposals, round two: picks for six landers that have none
+
+Card: Hand-curated next reads for top landing texts
+
+A docs-only review file, `docs/editorial/read-next-proposals-2026-11-30.md`, in the same shape as the 19 Nov round
+(PR #239). It lists the `/texts/*` entry pages for 16–30 Nov from Umami, marks which already carry an editorial
+pick (`texts.read_next_text_id`), and proposes a pick, a one-sentence reason and an alternate for the six that do
+not: Luther's *Secular Authority*, *1 Clement*, Cassian's Conference 2, *The Examination of William Thorpe*, Jane
+Grey's *Conference with Feckenham* and Gregory of Nyssa's *On the Soul and the Resurrection*. Every pick is
+published and outside its lander's collection, and every reason was checked against both bodies. Nothing was
+written to `texts`: the picks are editorial calls, so Keith approves them before they are entered. The same pull
+confirms the Vainglory redirect works: its 12 entries all fall before the 26 Nov release, and Homily 21 has taken
+the arrivals since.
 
 ---
 
