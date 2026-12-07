@@ -7,6 +7,21 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — Reader-situation walkthroughs: where a newcomer gets stuck
+
+Card: Reader-situation walkthrough audit
+
+Research only; no code, schema or data changed. Ten reader situations (curious newcomer, question-led,
+ten minutes, student, devotional, grieving, seasonal, expects a modern author, doctrine in plain words, search
+arrival on a text) walked at 390px against a local build reading the live database. Name-led readers land in
+one step and `/ten-minutes` works well; readers who arrive with a question or a feeling in plain words do not.
+Five recurring barriers: search matches theme names but never their plain-language subtitles ("holy spirit"
+never reaches Pneumatology); search always says "20 results" and matches titles inside words ("lent" finds
+"Excellent"); themes have no index page, sit seven phone screens down the homepage and have no descriptions
+(0 of 35); era and tradition labels are unglossed on every card; the zero-results state shows the four newest
+texts with no word on what the library holds. Five candidate cards are proposed for Keith to approve.
+Write-up: `docs/research/2026-12-07-reader-situation-walkthroughs.md`.
+
 ## 2026-12-07 — Site-wide accessibility fixes from the jury review
 
 Card: none
