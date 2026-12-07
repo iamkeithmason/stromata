@@ -20,6 +20,7 @@ import { SectionHeader } from './components/SectionHeader'
 import { MIN_WORDS, TEN_MINUTES, rankTenMinuteTexts, variedRow, type TenMinuteText } from '@/lib/ten-minutes'
 import { feastKey, pickEditorial } from '@/lib/featured'
 import { EditorNote } from './components/EditorNote'
+import { EmailSignup } from './components/EmailSignup'
 
 // Incremental Static Regeneration: cache the rendered home page and revalidate
 // hourly. Safe given the manual publish cadence — newly published texts appear
@@ -379,6 +380,15 @@ export default async function Home() {
           )}
         </section>
       )}
+
+      {/* ── New texts by email ────────────────────────────────────────────── */}
+      {/* Straight after the newest texts, where the promise ("an email when new
+          texts join") is easiest to believe. Keith chose the place, 7 Dec 2026. */}
+      <div className="content-shell">
+        <div style={{ maxWidth: 'var(--reading-measure)' }}>
+          <EmailSignup from="homepage-signup" />
+        </div>
+      </div>
 
       {/* ── Featured authors ─────────────────────────────────────────────── */}
       {/* After the texts, not before (4 Nov critique): the homepage's job is the

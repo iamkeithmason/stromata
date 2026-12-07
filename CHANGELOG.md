@@ -7,7 +7,7 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
-## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight
+## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight, email signup
 
 Card: none
 
@@ -27,6 +27,10 @@ production build of `main`:
 - **Portraits (data, not code).** `shrink-author-portraits.mjs --write` replaced 35 oversized portraits,
   49 MB to 4.6 MB in total (Keble's 1.2 MB to 50 KB). Originals are kept. The heaviest page, `/authors`, went
   from about 54 MB to 9.5 MB. Live pages pick the copies up on the next production deploy.
+- **Email signup on the homepage.** Keith chose the place: below Recently added. It is the same Kit form as the
+  end of a text, with `from` = `homepage-signup` (new in the vocabulary, `from-surfaces.mjs` and the Events
+  Register), and `verify-analytics.mjs` now checks both forms. The form's title is now an h2, so heading
+  navigation finds it, and its placeholder uses `--ink-mute` for AA contrast; both apply on text pages too.
 
 ---
 
