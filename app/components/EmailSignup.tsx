@@ -17,7 +17,7 @@ export function EmailSignup({ from }: { from: string }) {
   if (!action) return null
   return (
     <section aria-labelledby="email-signup-heading" className="mb-12 pt-6 border-t print:hidden" style={{ borderColor: 'var(--rule)' }}>
-      <p id="email-signup-heading" className="kicker-gold" style={{ marginBottom: '0.75rem' }}>New texts by email</p>
+      <h2 id="email-signup-heading" className="kicker-gold" style={{ marginBottom: '0.75rem' }}>New texts by email</h2>
       <p className="font-serif" style={{ color: 'var(--ink-soft)', lineHeight: 1.55 }}>
         An occasional email when new texts join the library, now and then with a letter from the editor.
       </p>
@@ -30,7 +30,7 @@ export function EmailSignup({ from }: { from: string }) {
           required
           autoComplete="email"
           placeholder="Your email address"
-          className="font-serif flex-1 min-w-0 px-4 border"
+          className="font-serif flex-1 min-w-0 px-4 border placeholder:[color:var(--ink-mute)]"
           style={{ minHeight: '44px', borderColor: 'var(--rule)', background: 'var(--paper)', color: 'var(--ink)', fontSize: '1rem' }}
         />
         <button
