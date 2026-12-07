@@ -9,7 +9,7 @@ export const FROM_SURFACES = Object.freeze([
   // Homepage ('featured-lead' is the pre-2026-11-09 name of 'recency-lead', kept so
   // older Umami data still checks)
   'seasonal-panel', 'recency-lead', 'featured-lead', 'editorial-pick', 'homepage-grid',
-  'featured-band', 'reading-history', 'short-reads',
+  'featured-band', 'reading-history', 'short-reads', 'homepage-signup',
   // Reader
   'text-reader', 'text-page', 'related-figures', 'read-next',
   // Reader: phone header and its sheet (PR #187)
@@ -22,6 +22,8 @@ export const FROM_SURFACES = Object.freeze([
   'scripture-page', 'location-page',
   // Readings, an editor's selections across authors (migration 048)
   'reading-page', 'reading-band', 'readings-index',
+  // The 1662 Prayer Book day: its page and the homepage strip that links to it
+  'today-page', 'today-strip',
 ])
 
 const KNOWN = new Set(FROM_SURFACES)

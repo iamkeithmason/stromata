@@ -18,7 +18,7 @@ export function SiteHeader({ breadcrumb }: { breadcrumb?: React.ReactNode }) {
         {breadcrumb && (
           <span className="flex items-baseline gap-4 min-w-0">
             <span className="shrink-0">/</span>
-            <span className="truncate">{breadcrumb}</span>
+            <span className="site-breadcrumb truncate">{breadcrumb}</span>
           </span>
         )}
       </div>

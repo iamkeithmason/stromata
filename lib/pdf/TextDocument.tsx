@@ -1,3 +1,4 @@
+import { publicTranslationNote } from '@/lib/provenance/public-note'
 import React from 'react'
 import type { Document as DocumentT, Page as PageT, Text as TextT, View as ViewT, StyleSheet as StyleSheetT } from '@react-pdf/renderer'
 import { SITE_URL } from '@/lib/metadata'
@@ -234,7 +235,7 @@ function TextPages({ text, showColophon }: { text: DownloadableText; showColopho
   const provenance = [
     text.source_attribution ? `Source: ${text.source_attribution}` : null,
     text.provenance_notes,
-    text.translation_notes ? `Translation: ${text.translation_notes}` : null,
+    publicTranslationNote(text.translation_notes) ? `Translation: ${publicTranslationNote(text.translation_notes)}` : null,
   ].filter(Boolean) as string[]
 
   const introBlocks = text.editorial_introduction ? parseMarkdownBlocks(text.editorial_introduction) : []

@@ -41,8 +41,8 @@ export function SectionHeader({
           (asideHref ? (
             <Link
               href={asideHref}
-              className={`${asideClass} transition-opacity hover:opacity-70`}
-              style={{ ...asideStyle, textDecoration: 'none' }}
+              className={`${asideClass} section-aside-link`}
+              style={asideStyle}
               {...asideEvent}
             >
               {aside}
