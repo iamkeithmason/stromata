@@ -17,7 +17,7 @@
 // plain <a href> (a full request), not next/link.
 
 // 44px tall: the phone checklist's minimum tap target (CLAUDE.md, mobile-first).
-const TARGET = 'inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity'
+const TARGET = 'inline-flex items-center min-h-[44px] min-w-[44px] justify-center hover:opacity-70 transition-opacity'
 const LINK_STYLE: React.CSSProperties = { color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 2 }
 
 function Sep() {

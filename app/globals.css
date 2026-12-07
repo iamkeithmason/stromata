@@ -1676,7 +1676,7 @@ article.prose-body > div:first-of-type > p::first-letter {
     border-bottom: 0.5pt solid #bbb;
     color: #111;
   }
-  .print-title h1 {
+  .print-title .print-title-name {
     font-family: var(--serif-display);
     font-size: 22pt;
     line-height: 1.15;
@@ -1878,4 +1878,31 @@ article.prose-body > div:first-of-type > p::first-letter {
 }
 @media (min-width: 768px) {
   .begin-with { grid-template-columns: 218px minmax(0, 1fr); column-gap: 2.5rem; }
+}
+
+/* Verse: each line is its own block (lib/markdown/rehype-verse-lines.ts), so a line
+   too long for the measure turns over indented, and is never mistaken for the next
+   line of the poem. */
+.verse-line {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+/* Breadcrumb links are inline (so a long title still ends in an ellipsis), but a
+   20px line is too small to tap. Vertical padding on an inline link widens its tap
+   area without moving the line; the wrapper's matching padding keeps the
+   ellipsis's overflow clip from cutting that area off. */
+.site-breadcrumb { padding-block: 13px; }
+.site-breadcrumb a { padding-block: 13px; }
+
+/* No drop cap on a poem: the floated capital pushes the next lines inward, and an
+   indented line reads as a turnover of the one above (see .verse-line). */
+article.prose-body > div:first-of-type > p:has(.verse-line)::first-letter {
+  float: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
 }

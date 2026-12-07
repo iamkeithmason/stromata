@@ -99,11 +99,26 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
     openerRef.current = document.activeElement as HTMLElement | null
     setOpen(true)
   }, [])
+  const restoreFocusRef = useRef(false)
   const closeSheet = useCallback(() => {
     setOpen(false)
     setExpanded(false)
-    openerRef.current?.focus?.({ preventScroll: true })
+    restoreFocusRef.current = true
   }, [])
+  // Focus goes back to the opener after the close has rendered: while the sheet is
+  // open the header is inert (and the pill unmounted), so focusing in closeSheet
+  // itself would fail and drop focus on <body>. If the opener has gone (the pill
+  // re-mounts as a new element), the pill now on screen takes it.
+  useEffect(() => {
+    if (open || !restoreFocusRef.current) return
+    restoreFocusRef.current = false
+    const id = requestAnimationFrame(() => {
+      const opener = openerRef.current
+      const target = opener?.isConnected ? opener : pillRef.current
+      target?.focus?.({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(id)
+  }, [open])
 
   useEffect(() => {
     setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -250,6 +265,9 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
       {active && (
         <div
           aria-hidden={!showHead}
+          // inert, not just aria-hidden: the menu button inside stayed focusable while
+          // the header was slid away (axe aria-hidden-focus, jury review 7 Dec).
+          inert={!showHead}
           style={{
             position: 'fixed', top: 0, left: 0, right: 0, height: HEADER, zIndex: 49,
             background: 'var(--paper)', borderBottom: '1px solid var(--rule)',
@@ -284,6 +302,19 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
 
       {/* While the header is away, the slim pill keeps the way on in sight. Its fill is
           progress through the current section; with no contents, through the text. */}
+      {/* The pill floats over the text, and words ran straight under it (jury review,
+          7 Dec). A short fade of the page ground sits behind it, so the line passing
+          under the pill dims out rather than colliding with it. */}
+      {showPill && (
+        <div
+          aria-hidden
+          className="pointer-events-none"
+          style={{
+            position: 'fixed', top: 0, left: 0, right: 0, height: 52, zIndex: 53,
+            background: 'linear-gradient(var(--paper) 60%, transparent)',
+          }}
+        />
+      )}
       {showPill && (
         <button
           ref={pillRef}
