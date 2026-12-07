@@ -385,9 +385,7 @@ export default async function Home() {
       {/* Straight after the newest texts, where the promise ("an email when new
           texts join") is easiest to believe. Keith chose the place, 7 Dec 2026. */}
       <div className="content-shell">
-        <div style={{ maxWidth: 'var(--reading-measure)' }}>
-          <EmailSignup from="homepage-signup" />
-        </div>
+        <EmailSignup from="homepage-signup" centered />
       </div>
 
       {/* ── Featured authors ─────────────────────────────────────────────── */}
