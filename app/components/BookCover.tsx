@@ -116,7 +116,7 @@ export function BookCover({
             fontFamily: 'var(--serif-display)',
             fontSize: sz('0.5rem', '4cqi'),
             letterSpacing: '0.24em',
-            color: 'var(--on-dark-soft)',
+            color: 'var(--on-dark)',
             textTransform: 'uppercase',
           }}
         >
@@ -128,7 +128,7 @@ export function BookCover({
             style={{
               fontFamily: 'monospace',
               fontSize: sz('0.5rem', '4cqi'),
-              color: 'var(--on-dark-soft)',
+              color: 'var(--on-dark)',
               letterSpacing: '0.04em',
             }}
           >

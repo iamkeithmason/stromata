@@ -606,11 +606,19 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.2rem 0;
+  gap: 0;
 }
 
 .celestial-authors a {
+  /* 44px tap targets on phones (mobile-first rule; jury review, 7 Dec 2026). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--on-dark-body);
+  /* The line has to be set for the hover's colour change to show anything:
+     preflight leaves links with no underline at all (jury review, 7 Dec 2026). */
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
   text-decoration-color: transparent;
   text-underline-offset: 0.22em;
   transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
@@ -624,7 +632,25 @@
 @media (hover: hover) and (pointer: fine) {
   .celestial-authors a:hover {
     color: var(--on-dark);
-    text-decoration-color: var(--on-dark-gold-soft);
+    text-decoration-color: var(--on-dark-gold);
+  }
+}
+
+/* A section header's onward link ("Under 10 min · All →"): an underline that
+   arrives on hover, so the link reads as a link and not only as a dimmed label.
+   Jury review, 7 Dec 2026 (h-06). */
+.section-aside-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
+}
+.section-aside-link:focus-visible { text-decoration-color: var(--gold-rule); }
+@media (hover: hover) and (pointer: fine) {
+  .section-aside-link:hover {
+    color: var(--gold-ink);
+    text-decoration-color: var(--gold-rule);
   }
 }
 
@@ -1905,4 +1931,20 @@ article.prose-body > div:first-of-type > p:has(.verse-line)::first-letter {
   line-height: inherit;
   padding: 0;
   color: inherit;
+}
+
+/* =============================================================
+   Focus ring — one designed default for every interactive element
+   =============================================================
+   Keyboard focus used to fall back to the browser's black box (jury review,
+   7 Dec 2026, k-03/k-04). :where() keeps this at zero specificity, so every
+   component's own :focus-visible treatment still wins. On a dark ground the
+   ring switches to the reversed gold, because --gold-ink is too dark there. */
+:root { --focus-ring: var(--gold-ink); }
+.celestial-hero,
+.site-footer-dark,
+.seasonal-plaque { --focus-ring: var(--on-dark-gold); }
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }

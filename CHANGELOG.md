@@ -31,7 +31,41 @@ pages. Keith chose (7 Dec) one PR for the clear-cut fixes and backlog cards for 
 - **The reading pill** gets a short fade of the page ground behind it, so text no longer runs under it.
 - **Pipeline wording.** About 270 published translation notes end "— copyright pre-verified (author pre-1900; …)",
   an import log line. `lib/provenance/public-note.ts` drops it from the text page, the markdown download and the
-  PDF; the stored rows keep it as the record of the check. Stored PDFs keep it until they are rebuilt.
+  PDF; the stored rows keep it as the record of the check. All 675 text and 49 collection PDFs were rebuilt on 7 Dec
+  (Keith approved; about 88 MB written to Blob, about 30 MB of Supabase egress).
+
+---
+
+## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight, email signup
+
+Card: none
+
+Keith ran `/jury` on the homepage (blind critic 7.0 on its strict scale, about 8 as a jury estimate; score card
+in the project files, `jury/homepage-scorecard.md`). This takes the fixes he approved, measured on a local
+production build of `main`:
+
+- **Contrast.** Book-cover band labels ("Stromata", "№ 593") move from `--on-dark-soft` to `--on-dark`: on the
+  early-church tan they read 3.4:1, and on the Anglican slate 4.46:1. The Ko-fi link in the footer sentence is
+  underlined, since gold on cream-on-navy text was only 1.19:1 apart. axe now reports no serious violations on `/`
+  (two before).
+- **Hovers.** The hero's "Start with" names were meant to underline on hover, but no underline was ever
+  shown: the rule changed `text-decoration-color` on a link with no decoration line, because preflight removes
+  it. The line is now set. A section header's onward link ("Under 10 min · All →") underlines in gold instead
+  of dimming (`.section-aside-link`). The arch-portrait lift the review also asked for was already in #288; the
+  season panel already lifts, and the review's tool had measured only its inner link.
+- **Portraits (data, not code).** `shrink-author-portraits.mjs --write` replaced 35 oversized portraits,
+  49 MB to 4.6 MB in total (Keble's 1.2 MB to 50 KB). Originals are kept. The heaviest page, `/authors`, went
+  from about 54 MB to 9.5 MB. Live pages pick the copies up on the next production deploy.
+- **Email signup on the homepage.** Keith chose the place: below Recently added. It is the same Kit form as the
+  end of a text, with `from` = `homepage-signup` (new in the vocabulary, `from-surfaces.mjs` and the Events
+  Register), and `verify-analytics.mjs` now checks both forms. The form's title is now an h2, so heading
+  navigation finds it, and its placeholder uses `--ink-mute` for AA contrast; both apply on text pages too.
+- **Tap targets and focus (Keith asked for the quick wins before merging).** The wordmark, the hero's "Start
+  with" names and "Begin reading" are 44px tall on phones (the remaining short ones are author names inside a
+  byline, which WCAG 2.5.8 exempts as inline). A designed focus ring replaces the browser's black box site-wide:
+  `--focus-ring`, `--gold-ink` on paper and `--on-dark-gold` on the hero, the dark footer and the season panel,
+  at zero specificity (`:where`) so every component's own treatment still wins. The theme section's bottom
+  padding drops to `pb-10` on phones, trimming the empty band above the footer.
 
 ---
 
