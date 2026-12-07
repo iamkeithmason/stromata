@@ -7,7 +7,7 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
-## 2026-12-07 — Homepage email signup spans the column
+## 2026-12-07 — Homepage email signup spans the column, centred
 
 Card: none
 
@@ -16,6 +16,10 @@ section in the reading measure (copied from the end-of-text placement, where the
 so the rule ended at about 66 characters. The measure now sits inside `EmailSignup`, on the words and the form, so
 the section and its rule span whatever column holds it: the full content width on the homepage, the text column at
 the end of a text (unchanged there).
+
+Keith then asked (same day) for the homepage field to be the length of a typical address and centred. A `centered`
+prop, used only on the homepage, centres the heading, line, form and note, and sets the field to 20rem (about 30
+characters). On a phone the field and button stay full width, stacked. The end-of-text signup is unchanged.
 
 ---
 
