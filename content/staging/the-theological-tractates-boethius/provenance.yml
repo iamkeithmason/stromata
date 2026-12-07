@@ -1,0 +1,16 @@
+# provenance.yml — copied verbatim from the human clearance record.
+# Values copied verbatim from the human clearance record on the Content Prospect List, not synthesised by the Sourcer. Copyright and translation-rights judgement remain the editor’s.
+
+cleared_edition_url: https://archive.org/stream/theologicaltract00boet/theologicaltract00boet_djvu.txt
+fetched_url: https://archive.org/stream/theologicaltract00boet/theologicaltract00boet_djvu.txt
+translator: null
+edition_year: 1918
+publication_year: 1918
+pd_basis: |-
+  The Loeb Classical Library edition (H.F. Stewart &amp; E.K. Rand, 1918) pairs the Tractates with the Consolation and is old enough to be public domain in the US; exact Archive.org identifier needs Sourcer confirmation. Complexity 1 assuming that scan is located; flag for a fallback CCEL/Wikisource check if not.
+  
+  UNVERIFIED agent proposal. Source, copyright status, and translation provenance are triage hints only and require editorial confirmation before any sourcing or import.
+ocr_source: archive.org
+fetched_at: 2026-12-02T04:06:14.813Z
+sourcer_version: sourcer-agent v0
+provenance_note: Values copied verbatim from the human clearance record on the Content Prospect List, not synthesised by the Sourcer. Copyright and translation-rights judgement remain the editor’s.
