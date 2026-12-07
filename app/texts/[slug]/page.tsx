@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicTranslationNote } from '@/lib/provenance/public-note'
 import { EditorNote } from '@/app/components/EditorNote'
 import { notFound } from 'next/navigation'
 import { textPageFallbackDescription, textPageTitle } from '@/lib/text-title'
@@ -30,6 +31,9 @@ import { ContinueExploring } from '@/app/components/ContinueExploring'
 import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { EmailSignup } from '@/app/components/EmailSignup'
+import { InterestTest } from '@/app/components/InterestTest'
+import { ReturnPoll } from '@/app/components/ReturnPoll'
+import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
 import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
 import { buildOutline, readSections, showsRunningHead, type SectionsDoc } from '@/lib/reader/outline'
@@ -349,7 +353,8 @@ export default async function TextPage({ params }: Props) {
       {/* Paper only: what a printout or a saved PDF opens with. The hero above
           is a dark screen ground and is not printed (globals.css, "Print"). */}
       <header className="print-only print-title">
-        <h1>{text.title}</h1>
+        {/* Not an h1: the hero's title is the page's one h1, and this copy exists only on paper. */}
+        <p className="print-title-name">{text.title}</p>
         {author && <p className="print-author">{author.name}{lifespan(author.birth_year, author.death_year)}</p>}
         {text.source_attribution && <p className="print-source">Source: {text.source_attribution}</p>}
       </header>
@@ -497,6 +502,9 @@ export default async function TextPage({ params }: Props) {
               )}
             </p>
 
+            {/* Interest test, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <InterestTest slug={slug} />
+
             {themes.length > 0 && (
               <div className="hidden lg:flex flex-wrap gap-x-2">
                 {themes.map(theme => (
@@ -587,7 +595,7 @@ export default async function TextPage({ params }: Props) {
                       <p>{text.source_attribution}</p>
                     )
                   )}
-                  {text.translation_notes && <p>Translation: {text.translation_notes}</p>}
+                  {publicTranslationNote(text.translation_notes) && <p>Translation: {publicTranslationNote(text.translation_notes)}</p>}
                   {/* Long provenance notes are an editor's working account — worth
                       keeping, but not worth a rail of small type before the
                       reader has started. Short ones stay in view. */}
@@ -682,14 +690,15 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {/* Body */}
-            <article className="prose-body mb-16">
+            <article id="text-body" className="prose-body mb-16">
               <MarkdownBody content={body} sections={locatedSections} />
             </article>
+            <TrackPassageCopy slug={slug} bodySelector="#text-body" />
 
             {/* Paper only: where the printout came from, and the terms. */}
             <p className="print-only print-colophon">
               {COLOPHON} {SITE_URL}/texts/{slug}
-              {text.translation_notes ? <><br />Translation: {text.translation_notes}</> : null}
+              {publicTranslationNote(text.translation_notes) ? <><br />Translation: {publicTranslationNote(text.translation_notes)}</> : null}
             </p>
 
             {/* Prev / next within collection */}
@@ -759,6 +768,8 @@ export default async function TextPage({ params }: Props) {
             )}
             <ReadingBand places={readingPlaces} />
             <ContinueExploring picks={readNext} />
+            {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <ReturnPoll slug={slug} />
             <EmailSignup from="text-page" />
           </main>
       </div>

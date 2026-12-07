@@ -149,6 +149,11 @@
      highlight on the top edge, a faint ink shade on the bottom. */
   --chip-bevel: inset 0 1px 0 rgba(255, 253, 248, 0.85), inset 0 -1px 0 rgba(30, 30, 25, 0.10), 0 1px 1px rgba(30, 30, 25, 0.06);
   --shadow-panel-drop: drop-shadow(0px 2px 0px rgba(30, 30, 25, 0.05)) drop-shadow(0px 22px 40px rgba(30, 30, 25, 0.35));
+  /* A lancet portrait raised under a pointer. A filter, not box-shadow, so the
+     shadow follows the pointed arch rather than its rectangular box. At rest
+     the portrait has no filter at all (one per card on /authors would cost a
+     paint layer each); `none` transitions to this list. */
+  --shadow-arch-lift:  drop-shadow(0px 1px 0px rgba(30, 30, 25, 0.08)) drop-shadow(0px 10px 14px rgba(30, 30, 25, 0.30));
 
   --serif:         "Junicode", "EB Garamond", Georgia, serif;
   --serif-display: "IM Fell English", "Junicode", Georgia, serif;
@@ -223,6 +228,7 @@
   --dur-flash:     1.6s;   /* a footnote's highlight when you jump back to it */
   --dur-orbit:     480s;   /* the celestial field's revolution */
   --lift-hover:    -2px;   /* how far a cover rises under a pointer */
+  --zoom-hover:    1.05;   /* how far a portrait moves in inside its fixed lancet frame */
 
   /* The speed-named tokens before 1 Dec 2026, kept as aliases so open branches
      still build. New code uses the purpose names above. */
@@ -600,11 +606,19 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.2rem 0;
+  gap: 0;
 }
 
 .celestial-authors a {
+  /* 44px tap targets on phones (mobile-first rule; jury review, 7 Dec 2026). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--on-dark-body);
+  /* The line has to be set for the hover's colour change to show anything:
+     preflight leaves links with no underline at all (jury review, 7 Dec 2026). */
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
   text-decoration-color: transparent;
   text-underline-offset: 0.22em;
   transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
@@ -618,7 +632,25 @@
 @media (hover: hover) and (pointer: fine) {
   .celestial-authors a:hover {
     color: var(--on-dark);
-    text-decoration-color: var(--on-dark-gold-soft);
+    text-decoration-color: var(--on-dark-gold);
+  }
+}
+
+/* A section header's onward link ("Under 10 min · All →"): an underline that
+   arrives on hover, so the link reads as a link and not only as a dimmed label.
+   Jury review, 7 Dec 2026 (h-06). */
+.section-aside-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color var(--dur-state) var(--ease-state), text-decoration-color var(--dur-state) var(--ease-state);
+}
+.section-aside-link:focus-visible { text-decoration-color: var(--gold-rule); }
+@media (hover: hover) and (pointer: fine) {
+  .section-aside-link:hover {
+    color: var(--gold-ink);
+    text-decoration-color: var(--gold-rule);
   }
 }
 
@@ -1261,6 +1293,34 @@ a:has(.book-cover) .book-cover {
   .chip-link:active .chip-tag { scale: var(--press-scale); }
 }
 
+/* Lancet portraits that are links (author cards and grids, the seasonal
+   panel, the reader's author rail, and /today's byline once PR #287 lands). The frame keeps its size;
+   the picture inside moves in a little (`scale` on the <img>, composed with
+   any per-author framing zoom, which uses `transform`), and the arch lifts
+   with a shadow cut to its own shape. Keyboard focus gets the same. Under
+   reduced motion the zoom and the lift go and the shadow stays. A portrait
+   that is not a link (the author's own page) does not respond: a picture that
+   reacts to the pointer reads as clickable. */
+a .lancet {
+  transition: translate var(--dur-state) var(--ease-enter),
+    filter var(--dur-state) var(--ease-state),
+    scale var(--dur-press) var(--ease-press);
+}
+a .lancet-photo { transition: scale var(--dur-enter) var(--ease-enter); }
+a:focus-visible .lancet { filter: var(--shadow-arch-lift); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover .lancet { filter: var(--shadow-arch-lift); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:focus-visible .lancet { translate: 0 var(--lift-hover); }
+  a:focus-visible .lancet-photo { scale: var(--zoom-hover); }
+  a:active .lancet { scale: var(--press-scale-card); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:hover .lancet { translate: 0 var(--lift-hover); }
+  a:hover .lancet-photo { scale: var(--zoom-hover); }
+}
+
 /* The seasonal panel's plaque rises when its link is hovered or focused
    (SeasonalPanel: why the lift sits on the plaque, not the link). */
 .seasonal-plaque { transition: transform var(--dur-state) var(--ease-enter); }
@@ -1642,7 +1702,7 @@ article.prose-body > div:first-of-type > p::first-letter {
     border-bottom: 0.5pt solid #bbb;
     color: #111;
   }
-  .print-title h1 {
+  .print-title .print-title-name {
     font-family: var(--serif-display);
     font-size: 22pt;
     line-height: 1.15;
@@ -1844,4 +1904,47 @@ article.prose-body > div:first-of-type > p::first-letter {
 }
 @media (min-width: 768px) {
   .begin-with { grid-template-columns: 218px minmax(0, 1fr); column-gap: 2.5rem; }
+}
+
+/* Verse: each line is its own block (lib/markdown/rehype-verse-lines.ts), so a line
+   too long for the measure turns over indented, and is never mistaken for the next
+   line of the poem. */
+.verse-line {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+/* Breadcrumb links are inline (so a long title still ends in an ellipsis), but a
+   20px line is too small to tap. Vertical padding on an inline link widens its tap
+   area without moving the line; the wrapper's matching padding keeps the
+   ellipsis's overflow clip from cutting that area off. */
+.site-breadcrumb { padding-block: 13px; }
+.site-breadcrumb a { padding-block: 13px; }
+
+/* No drop cap on a poem: the floated capital pushes the next lines inward, and an
+   indented line reads as a turnover of the one above (see .verse-line). */
+article.prose-body > div:first-of-type > p:has(.verse-line)::first-letter {
+  float: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+/* =============================================================
+   Focus ring — one designed default for every interactive element
+   =============================================================
+   Keyboard focus used to fall back to the browser's black box (jury review,
+   7 Dec 2026, k-03/k-04). :where() keeps this at zero specificity, so every
+   component's own :focus-visible treatment still wins. On a dark ground the
+   ring switches to the reversed gold, because --gold-ink is too dark there. */
+:root { --focus-ring: var(--gold-ink); }
+.celestial-hero,
+.site-footer-dark,
+.seasonal-plaque { --focus-ring: var(--on-dark-gold); }
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }

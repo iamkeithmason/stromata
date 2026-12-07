@@ -3,6 +3,8 @@
  */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { feastKey, isoDay, pickEditorial, type FeaturedCandidate } from './featured'
 
 const t = (id: string, featured_from: string | null, created_at = '2026-01-01T00:00:00Z'): FeaturedCandidate => ({
@@ -10,10 +12,19 @@ const t = (id: string, featured_from: string | null, created_at = '2026-01-01T00
 })
 const today = new Date('2026-11-09T11:00:00Z')
 
-test('feastKey is zero-padded MM-DD in UTC, as authors.feast_day is stored', () => {
-  assert.equal(feastKey(new Date('2026-01-07T23:59:00Z')), '01-07')
-  assert.equal(feastKey(new Date('2026-11-09T00:00:00Z')), '11-09')
+test('feastKey is zero-padded DD/MM in UTC, as the author form stores authors.feast_day', () => {
+  assert.equal(feastKey(new Date('2026-01-07T23:59:00Z')), '07/01')
+  assert.equal(feastKey(new Date('2026-11-09T00:00:00Z')), '09/11')
+  // Gregory the Great is stored as '12/03' (12 March), not 3 December.
+  assert.equal(feastKey(new Date('2027-03-12T09:00:00Z')), '12/03')
   assert.equal(isoDay(today), '2026-11-09')
+})
+
+test('feastKey matches the author form\'s input pattern, so a saved feast day can match', () => {
+  const form = readFileSync(join(process.cwd(), 'app/admin/authors/[id]/edit/EditAuthorForm.tsx'), 'utf8')
+  const pattern = form.match(/name="feast_day"[\s\S]*?pattern="([^"]+)"/)?.[1]
+  assert.ok(pattern, 'feast_day input pattern not found in EditAuthorForm')
+  assert.match(feastKey(new Date('2026-12-04T00:00:00Z')), new RegExp(`^${pattern}$`))
 })
 
 test('nothing featured and no feast: no pick', () => {

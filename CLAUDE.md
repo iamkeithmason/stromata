@@ -284,7 +284,7 @@ Two traps worth knowing:
 
 | Property | Meaning | Value form |
 |---|---|---|
-| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`. Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
+| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`, `homepage-signup` (the email signup form below Recently added; from 7 Dec 2026). Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. The 1662 Prayer Book day (the /today page, from 18 Jan 2027): `today-page` (its text from the library, on text-open, and its lesson links, on scripture-lookup), `today-strip` (the homepage line, on the today-open event). **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
 | `text` | which text was opened | **slug**, never the title |
 | `collection` | which collection was opened | **slug** |
 | `reading` | which Reading (an editor's selection, `reading-open`, `reading-view`, and `text-open` from `reading-page`/`reading-band`) | **slug** |
@@ -292,6 +292,10 @@ Two traps worth knowing:
 | `country` | which location | display name |
 | `depth` | how many distinct texts this session has reached | integer, `1` or `2` only (`text-session-depth`) |
 | `pick` | which rule chose a `read-next` pick, or the editor | `editorial` \| `author` \| `theme` \| `genre` (on `text-open` from `read-next` and `text-sheet-read-next` only) |
+| `feature` | which not-yet-built feature a reader asked for (`feature-interest`, the interest test, 21 Dec 2026 – 17 Jan 2027) | `save` \| `reading-plan` |
+| `answer` | which return lever a reader picked in the end-of-text poll (`return-poll`, 21 Dec 2026 – 17 Jan 2027) | `next-text` \| `saving` \| `new-texts` \| `reading-plan` \| `scripture-index` |
+| `gap` | days since this browser last saw `/today` (`today-return`, a threshold event with no `from`: fires once a day when there was an earlier visit; `today-page-view` counts every visit, so the week-return rate is visitors with `gap` ≤ 7 over `today-page-view` visitors) | integer |
+| `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
 | `state`, `direction` | qualifiers | short enum-ish string |
 
 Rules:
@@ -461,6 +465,15 @@ Two lessons the loop taught, worth keeping:
 
 Relevant files: `scripts/design/critic-loop.mjs`; `app/design/liturgical-wheel/page.tsx` as a worked
 example (a NOINDEX exploration, not linked in nav).
+
+---
+
+## Design work: ask first, review fresh
+Installed 4 Dec 2026 by the design-team skill (reviewer). The QA agent is in `.claude/agents/qa.md`.
+- Before planning any substantial design or UI build, put every question whose answer would change the build to Keith in one message, each with a default. Always cover running tests, flags or date windows it could collide with; evidence outside `design/evidence/`; where the traffic actually lands; what must stay reachable; and scope edges. Log them in `design/questions.md`.
+- After building, ask the qa subagent to review. Fix what it finds, then ask qa to re-check only the fixes. Reviews go in `design/qa/`.
+- Never remove a way in (links, a nav item, a route) without asking. In a public repo, nothing quoting `design/evidence/` goes into a tracked file.
+- Accessibility target: WCAG 2.2 AA.
 
 ---
 

@@ -116,7 +116,6 @@ const noRawColourSelectors = [
 // NB: `[` and `]` are escaped so ESLint's glob matcher reads them as literal
 // path characters (Next dynamic-route dirs) rather than character classes.
 const legacyRawColour = [
-  'app/about/page.tsx',
   'app/components/MarkdownEditor.tsx',
   'app/components/ReaderSettings.tsx',
   'app/components/TableOfContents.tsx',
@@ -126,7 +125,6 @@ const legacyRawColour = [
   'app/scripture/page.tsx',
   'app/search/page.tsx',
   'app/texts/\\[slug\\]/page.tsx',
-  'app/themes/\\[slug\\]/page.tsx',
 ]
 
 module.exports = {

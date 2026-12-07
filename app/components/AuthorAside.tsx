@@ -39,15 +39,37 @@ export function AuthorAside({ name, slug, birthYear, deathYear, locationName, er
   // middots' word boundaries when long.
   const meta = [years, locationName, eraName].filter(Boolean) as string[]
 
+  const arch = (
+    <LancetArch fit="tight" initial={initial} label={`Initial ${initial} for ${name}`} imageUrl={imageUrl} focusX={imageFocusX} focusY={imageFocusY} zoom={imageZoom} eraSlug={eraSlug} seed={slug ?? name} />
+  )
+
   return (
     <section>
       {/* The portrait leads the block: the name below is its heading, so the
           "The Author" eyebrow it used to carry said the same thing twice.
           `tight` crops the arch's box to the arch, so nothing blank sits over
           it; it fills the rail column (capped when the rail stacks). */}
-      <div className="author-rail-arch" style={{ aspectRatio: LANCET_TIGHT_RATIO, marginBottom: '1.25rem' }}>
-        <LancetArch fit="tight" initial={initial} label={`Initial ${initial} for ${name}`} imageUrl={imageUrl} focusX={imageFocusX} focusY={imageFocusY} zoom={imageZoom} eraSlug={eraSlug} seed={slug ?? name} />
-      </div>
+      {/* The portrait links to the author's page too (Keith, 4 Dec 2026). It
+          duplicates "Read More" below, so it stays out of the tab order and
+          the accessibility tree; a pointer or a tap takes it. The same `from` as "Read More": one surface, the rail. */}
+      {slug ? (
+        <Link
+          href={`/authors/${slug}`}
+          tabIndex={-1}
+          aria-hidden
+          className="author-rail-arch block"
+          style={{ aspectRatio: LANCET_TIGHT_RATIO, marginBottom: '1.25rem' }}
+          data-umami-event="author-open"
+          data-umami-event-from="text-reader"
+          data-umami-event-author={name}
+        >
+          {arch}
+        </Link>
+      ) : (
+        <div className="author-rail-arch" style={{ aspectRatio: LANCET_TIGHT_RATIO, marginBottom: '1.25rem' }}>
+          {arch}
+        </div>
+      )}
 
       <h2
         style={{ fontFamily: 'var(--serif-display)', fontSize: 'var(--text-xl)', color: 'var(--ink)', lineHeight: 1.2 }}

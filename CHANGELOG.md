@@ -7,6 +7,232 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 — Site-wide accessibility fixes from the jury review
+
+Card: none
+
+A second jury pass, over the whole site rather than the homepage, found the same handful of faults repeated across
+pages. Keith chose (7 Dec) one PR for the clear-cut fixes and backlog cards for the matters of taste. This is the PR.
+
+- **One h1 per text page.** A body's `#` headings rendered as h1 (16 on Ignatius to the Smyrnaeans); MarkdownBody
+  now renders them as h2, keeping their ids, and the print-only title is a `<p>`.
+- **Contrast.** The theme page's reading-time and sub-link grey (2.6:1) and the About page's RSS link (1.5:1) are
+  now tokens. Both files had only pre-rule literals, so they are off the `legacyRawColour` ratchet.
+- **Names.** The author-bio "Continue reading" checkbox has an accessible name; the era strip's link names start
+  with the words they show (WCAG 2.5.3); the reading header, slid away mid-text, is `inert` rather than only
+  `aria-hidden`, so its menu button leaves the tab order. Focus now returns to the sheet's opener after the close
+  has rendered (it was dropping to `<body>`).
+- **Tap targets.** Library and Authors sort buttons and the About footer links are 44px; the PDF link is 44px wide;
+  breadcrumb links get 44px of tap height without moving the line; the theme page's collection sub-links are 28px
+  (AA, not the house 44px: they are a wrapped inline list).
+- **Verse turnovers** (`lib/markdown/rehype-verse-lines.ts`): each hard-broken line of a stanza is its own block
+  with a hanging indent, so a line too long for a phone turns over indented instead of reading as the next line.
+  Poems lose the drop cap, which pushed lines inward the same way. Any paragraph with two or more hard breaks counts.
+- **The reading pill** gets a short fade of the page ground behind it, so text no longer runs under it.
+- **Pipeline wording.** About 270 published translation notes end "— copyright pre-verified (author pre-1900; …)",
+  an import log line. `lib/provenance/public-note.ts` drops it from the text page, the markdown download and the
+  PDF; the stored rows keep it as the record of the check. All 675 text and 49 collection PDFs were rebuilt on 7 Dec
+  (Keith approved; about 88 MB written to Blob, about 30 MB of Supabase egress).
+
+---
+
+## 2026-12-07 — Homepage fixes from a jury review: contrast, hovers, portrait weight, email signup
+
+Card: none
+
+Keith ran `/jury` on the homepage (blind critic 7.0 on its strict scale, about 8 as a jury estimate; score card
+in the project files, `jury/homepage-scorecard.md`). This takes the fixes he approved, measured on a local
+production build of `main`:
+
+- **Contrast.** Book-cover band labels ("Stromata", "№ 593") move from `--on-dark-soft` to `--on-dark`: on the
+  early-church tan they read 3.4:1, and on the Anglican slate 4.46:1. The Ko-fi link in the footer sentence is
+  underlined, since gold on cream-on-navy text was only 1.19:1 apart. axe now reports no serious violations on `/`
+  (two before).
+- **Hovers.** The hero's "Start with" names were meant to underline on hover, but no underline was ever
+  shown: the rule changed `text-decoration-color` on a link with no decoration line, because preflight removes
+  it. The line is now set. A section header's onward link ("Under 10 min · All →") underlines in gold instead
+  of dimming (`.section-aside-link`). The arch-portrait lift the review also asked for was already in #288; the
+  season panel already lifts, and the review's tool had measured only its inner link.
+- **Portraits (data, not code).** `shrink-author-portraits.mjs --write` replaced 35 oversized portraits,
+  49 MB to 4.6 MB in total (Keble's 1.2 MB to 50 KB). Originals are kept. The heaviest page, `/authors`, went
+  from about 54 MB to 9.5 MB. Live pages pick the copies up on the next production deploy.
+- **Email signup on the homepage.** Keith chose the place: below Recently added. It is the same Kit form as the
+  end of a text, with `from` = `homepage-signup` (new in the vocabulary, `from-surfaces.mjs` and the Events
+  Register), and `verify-analytics.mjs` now checks both forms. The form's title is now an h2, so heading
+  navigation finds it, and its placeholder uses `--ink-mute` for AA contrast; both apply on text pages too.
+- **Tap targets and focus (Keith asked for the quick wins before merging).** The wordmark, the hero's "Start
+  with" names and "Begin reading" are 44px tall on phones (the remaining short ones are author names inside a
+  byline, which WCAG 2.5.8 exempts as inline). A designed focus ring replaces the browser's black box site-wide:
+  `--focus-ring`, `--gold-ink` on paper and `--on-dark-gold` on the hero, the dark footer and the season panel,
+  at zero specificity (`:where`) so every component's own treatment still wins. The theme section's bottom
+  padding drops to `pb-10` on phones, trimming the empty band above the footer.
+
+---
+
+## 2026-12-05 — /today joins the sitemap on its launch day
+
+Card: none
+
+Keith asked for this now rather than after launch. `app/sitemap.ts` lists `/today` (daily, priority 0.8) from
+18 January 2027 in London, the same test that lifts the page's `noindex`. The sitemap renders per request, so
+the page appears in it on the day with no deploy.
+
+---
+
+## 2026-12-04 — Today in the Prayer Book: the 1662 calendar, /today and a homepage line
+
+Card: Daily reading: a reason to visit every day
+
+A daily page for the 1662 Book of Common Prayer, built to give readers a reason to come back each day. Launch is
+Monday 18 January 2027; until then /today exists but is `noindex` and unlinked, and the homepage line stays hidden.
+
+- **The calendar** (`lib/liturgical/bcp1662/calendar.ts`) is pure date arithmetic: Sundays by the Prayer Book's names,
+  the red-letter days and their vigils (a Monday feast keeps its vigil on the Saturday), the black-letter names as
+  printed in an 1880 SPCK Prayer Book, the fasts (Lent, Ember and Rogation days, Fridays, vigils) and the 30-day
+  psalter. Where two holy days meet, the 1928 proposed book's rules decide (Keith, 4 Dec); on an ordinary Sunday we
+  keep the feast on its own date rather than move it to the Tuesday. St Matthias moves to 25 February in leap years.
+- **The lessons** (`lessons-1871.json`) are the 1871 Table of Lessons, keyed from an online transcription and then
+  checked day by day against scans of the 1880 book. 33 cells were wrong in the transcription and are corrected;
+  `_notation` in the file says how "to v. N" is stored. When the 1928 rules move a feast, its proper lessons are still
+  read on the vacated date, which the printed calendar leaves blank. 16 tests, including a sweep of every day from
+  2026 to 2032 and a check that every reference lands in a real KJV chapter.
+- **The picks** (`picks.ts`, `scripts/bcp/build-year.ts`) choose one library text a day: an author on their feast day,
+  then a hand pick (`hand-picks.json`, none yet), then the text that cites the day's lessons most (each chapter counts
+  at most three times, at least two citations), then the season's pick. No text returns within 30 days, and the
+  lessons rung rests an author for a week, because Cyril's lectures and Tertullian would otherwise take a quarter of
+  the year. The year from launch is in `picks-2027.json` for review: 280 days by lessons, 44 by feast days, 41 by the
+  season, 130 distinct texts. The build reads metadata only (about 1 MB of egress).
+- **The page** (`app/today`) shows the day's name, any commemoration, vigil or fast, the text from the library with the
+  reason it was chosen, the psalms and lessons for Morning and Evening Prayer (references only, no Prayer Book prose,
+  which is under Crown patent in the UK), tomorrow's name and the next holy day. It is cached for an hour (○ in the
+  build table) and carries yesterday to two days ahead, so the browser shows the London date. The homepage line
+  under the seasonal panel works the same way.
+- **Analytics**: `text-open` from `today-page`, `today-open` from `today-strip`, `today-page-view` on each visit, and
+  `today-return` with `gap` (days since this browser last saw /today), once a day. The success test Keith set: at
+  least 15% of /today visitors return within 7 days continues it; below 5% stops it.
+
+- **The year at a glance and Scripture links** (second round, design-team Reviewer mode). /today now draws the church
+  year from Advent Sunday to Advent Sunday as one band (`app/today/YearRibbon.tsx`, data in `ribbon.ts`, 5 tests):
+  seasons in the site's season colours, Whitsun week as its own stretch, a tick for each red-letter day and the great
+  moveable days with the next one gold, a needle at today, "day N of 364 in the church year" and a countdown to the
+  next season. The page says the colours are the site's; the Prayer Book names none. A lesson links to its
+  /scripture chapter page, with a count, when the library cites that chapter as a whole (the chapter page lists only
+  those); the click fires `scripture-lookup` with from `today-page`, verified on the wire against a local build. A
+  fresh QA reviewer found seven issues (the year's last weeks lost their countdown, Whitsunday said "Trinity in 1
+  day", ticks vanished at phone width, no colour key on phones, copy); all fixed and re-checked, review in
+  `design/qa/review-2026-12-04.md`. `next build` still shows /today as ○.
+- **The pick as a book** (Keith, 4 Dec): the day's text shows its book cover (the shared `BookCover`, a
+  duplicate link hidden from the keyboard and screen readers) and the author's lancet-arch portrait beside their
+  name, which links to the author page (`author-open` from `today-page`, seen on the wire). The ribbon moved below
+  the pick, so the first phone screen is the day and its text.
+  On wide screens the summary and "Begin reading" sit beside the cover, and the portrait is larger (Keith).
+  An /impeccable polish pass then set the pick's title in the italic used by the homepage's feature slots, moved
+  the ribbon's small type onto the `--text-sm` token, and set a hairline rule above the ribbon; its detector found nothing.
+  Keith then asked for the pick to echo the homepage's Christian Year panel: it is now a plaque in the day's
+  season colour (`app/today/PickPanel.tsx`: concave corners, inset gold keyline, cream type, "✠ From the library",
+  "Read for the day"), with the book cover where the panel has its portrait. Unlike the panel it keeps separate
+  links for the title, cover, author and "Begin reading"; `text-open` and `author-open` checked on the wire again.
+  Keith then asked for the homepage module's own layout: the cover is gone, the author's lancet portrait takes the
+  panel's portrait column (beside "Begin reading" on phones), and the whole plaque is one link to the text with the
+  same hover lift (`.seasonal-plaque`). The separate author link went with it (the author is one click away on the
+  text page); `text-open` from `today-page` checked on the wire. The query no longer fetches the cover's fields.
+  Keith then chose to make more of who is commemorated. On a library author's feast day (44 days in 2027) the
+  panel leads with the person ("✠ Today the church remembers", the name, where the day is kept) and the text
+  becomes the call to read. The old Tomorrow and Next-holy-day lines became "Coming up this week": the next seven
+  days' red-letter days, the 1662 calendar's remembrances, library authors' feast days (linked, `author-open` from
+  `today-page`) and tomorrow's text (`upcomingDays` in `lib/liturgical/bcp1662/today.ts`, tested). The page
+  reads under fifty author rows for it, no body, and stays ○; its first-load JS fell from 151 to 115 kB with the cover gone.
+  Keith asked for the list to be more visual: each day now carries a lancet (a library author's portrait on their
+  feast day, a cross on a red-letter day, the initial of a 1662 remembrance, else tomorrow's author), in a row on
+  phones and four across from md.
+
+---
+
+## 2026-12-04 — Author portraits respond to the pointer, and the reader's portrait is a link
+
+Card: none
+
+Keith asked for author portraits to zoom slightly on hover while the lancet frame keeps its size, for one
+lift-and-shadow treatment on the arch everywhere, and for the portrait on a text page to open the author page.
+
+- **One rule for every linked portrait** (`app/globals.css`, "Lancet portraits that are links"). LancetArch now
+  tags its root `.lancet` and its picture `.lancet-photo`; any `<a>` around one gets the treatment, so author
+  cards, the seasonal panel, the reader's rail and /today's byline (PR #287) need no per-caller code. The
+  picture zooms with the separate `scale` property (`--zoom-hover`, 1.05), which composes with the per-author
+  framing zoom on `transform`, inside the arch's existing clip; the arch rises `--lift-hover` and gains a
+  `drop-shadow` (`--shadow-arch-lift`), a filter rather than a box-shadow so the shadow follows the pointed
+  head. Hover sits inside `(hover: hover) and (pointer: fine)`; keyboard focus gets the same; a press shrinks
+  the arch to `--press-scale-card`. Reduced motion keeps the shadow and drops zoom, lift and press. At rest
+  there is no filter, so a grid of portraits costs no extra paint layers.
+- **AuthorCard** loses its `group-hover:opacity-80` fade, which the new treatment replaces.
+- **The reader's rail portrait links to the author page** (`AuthorAside`). It duplicates "Read More", so it is
+  `tabIndex=-1` and `aria-hidden`, and it sends the same `author-open` with `from=text-reader`. Wire-checked
+  with `verify-analytics --only=author-open` against a local build: 12 of 12 rows passed, and the
+  `text-reader` row clicks the first match in the rail, which is now the portrait.
+- A portrait that is not a link (the author's own page, admin, /design) does not respond, so nothing looks
+  clickable that isn't.
+
+---
+
+## 2026-12-04 — Feast-day pick fires again
+
+Card: none
+
+The homepage's editorial slot puts an author's text forward on their feast day, but it had never fired. The author
+form saves feast days as DD/MM ("12/03" for Gregory the Great, 12 March), and all 11 stored values use that form;
+`feastKey` in `lib/featured.ts` built MM-DD ("03-12"), following the comment in migration 012, so the homepage's
+exact match never found a row. `feastKey` now builds DD/MM, and a test reads the form's input `pattern` so the two
+cannot drift apart again. No data changed. Found while scoping the 1662 Prayer Book calendar, which will reuse the
+field.
+
+John of Damascus (4 December) was missed today. Once this is live, the next author to show is Gregory of Nyssa on
+10 January.
+
+---
+
+## 2026-12-02 — Return poll at the end of each text
+
+Card: none
+
+A third measure beside the interest-test buttons and `passage-copy` (entry below): one question after the text,
+"What would bring you back to the Stromata most often?", with one answer per return lever (next-text suggestions,
+saving texts and lists, hearing about new texts, a reading plan or daily rhythm, a Scripture index). A tap fires
+`return-poll` (`from: text-page`, `answer`, `text`) and shows a short thank-you. One vote per visitor
+(localStorage); the answers are shuffled per visitor so their order can't tilt the vote. It runs in the same
+window as the buttons, 21 Dec 2026 to 17 Jan 2027 (`lib/interest-test/window.ts`), so the next-reads test, which
+uses the same end-of-text area until 20 Dec, is untouched. Remove it with the buttons after 17 Jan.
+
+Checked on `next dev` with the tracker stubbed: absent today, on 20 Dec and on 18 Jan; on 22 Dec it shows at 390px
+and 1440px, a tap sends one event with the right answer, and it stays hidden on the visitor's next page.
+
+---
+
+## 2026-12-02 — Interest test buttons, and tracking copied passages
+
+Card: none
+
+Readers come back too rarely, and five ideas compete to fix it (plan: "Which return lever pulls hardest", 2 Dec).
+Keith chose two cheap ways to measure demand before building anything.
+
+- **Interest test ("fake doors").** Every text page's header gets two buttons, "Save this text" and "Follow a
+  reading plan", for features that do not exist. A click fires `feature-interest` (`from: text-page`, `feature:
+  save | reading-plan`, `text`), once per feature per session, and shows an honest note: "Thanks for your interest.
+  We're gauging interest in possible future features, and this one isn't built yet." The buttons show only from
+  21 Dec 2026 to 17 Jan 2027, decided in the browser (`lib/interest-test/window.ts`), so shipping early cannot
+  overlap the next-reads test (closes 20 Dec) and the test ends without a deploy. Read it as clicks per 1,000
+  `text-view`s; remove the component after 17 Jan.
+- **`passage-copy`.** When a reader copies part of a text body (keyboard, right-click or phone Copy), the page
+  sends `from: text-reader`, `text`, `words` (the selection's word count) and `section` (the id of the nearest
+  heading or editorial section above, or empty). The copied words are never sent. At most 20 per session.
+  A signal for highlights and saved passages.
+
+Both checked locally on `next dev` with the tracker stubbed: the buttons are absent today, on 20 Dec and on 18 Jan,
+present on 22 Dec at 390px and 1440px, and a double click on one button sends one event; a copy inside the body
+sends one event with the right section, a copy of the title sends none. The production wire check is owed once
+the 21 Dec release is live.
+
+---
+
 ## 2026-12-01 — Collection and Reading introductions: an AI draft button and a backfill
 
 Card: none
@@ -199,6 +425,64 @@ plain endnotes at the foot of the page. They now sit beside the words they gloss
   to push a staged file with fewer notes than the live body, since staged files predate the notes.
 - **On the Priesthood's 67 notes were written** to the six published books the same day, with Keith's approval
   (run log 2026-11-28).
+
+---
+
+## 2026-11-28 — Passage reads: a factual read of each text, from its body alone
+
+Card: none
+
+Keith asked (28 Nov) to build passage reads for the library after the ten-text trial in Notion (Field Notes,
+"Passage-read trial: ten Stromata texts"). A read gives a text's argument, the questions it answers, its moves,
+the people and places it names, the Scripture it cites and quotes without citing, lines worth quoting, provenance
+and text-quality flags, and a check of its current themes.
+
+- **Rules, all Keith's:** Haiku (`claude-haiku-5-5`), one text per call (batching put a verse from one text into
+  another's read in the trial), and the body only: the call never sees `editorial_introduction`, `note_draft` or
+  `summary`, which are not even selected.
+- **The check** (`checkRead` in `scripts/lib/passage-reads.mjs`, unit-tested): a cited verse is kept only if the
+  body prints that reference (parsed with `lib/scripture`); an uncited quotation only if its words are in the body;
+  quotable lines word for word; names only if the body holds them; themes and moves only from the vocabularies.
+  Everything removed is stored in `dropped` with its reason.
+- **Storage:** its own table, `passage_reads` (migration 045, applied 28 Nov), so no listing on `texts` can pull it.
+  RLS on, no policies; no public page reads it, so it changes nothing readers see, including the next-reads test.
+  `passage_read_candidates()` hashes bodies in the database, so a re-run reads only new or changed texts.
+- **Script:** `npx tsx scripts/generate-passage-reads.ts` (`--dry-run`, `--limit=`, `--slug=`, `--force`,
+  `--report=`; `--export`/`--answers` to have a Haiku outside the API answer the same prompts in a session with no
+  API key). Dry run on 28 Nov: 572 texts, 5.6M words, about $1.25 at Haiku 5.5 list prices.
+- **First batch:** the trial's ten texts, read 28 Nov through `--export`/`--answers` (no API key in the cloud
+  session). 10 written, 2 items dropped (a name and an "Exod 20" cited without being printed).
+- **Full run:** 28 Nov on Keith's Mac, 562 written, 0 failed, $1.69 measured.
+- **Round two (Keith's brief, 28 Nov):**
+  - *Vulgate numbering.* The parser checks verse numbers against modern numbering, so it threw out references
+    the body really prints ("Psalm 77:34", "Canticles 8:13", "3 Kings"). `printedLiterally` now keeps any
+    reference printed as written, allowing the Psalm chapter to be one off; such a reference carries a note, since
+    it is either Vulgate numbering or a misprint in the edition (City of God XIV prints "1 John 8:36"). `--recheck`
+    re-applied the check to the stored reads with no API call: 73 references back across 38 texts.
+  - *Extra fields:* form, a one-line summary, people (author, subject, addressee or mentioned, each "stated" in the
+    text or "recognised"; one marked stated that the body does not name is relabelled), works quoted or concerned,
+    period, and one to three themes for the text's centre.
+  - *Section reads:* a text over 10,000 words also gets one call per section of about 5,000 words (cut on its
+    headings, else at paragraph breaks, by `splitSections`): a summary, one to three themes, up to three free
+    topics and its own checked Scripture, stored in `passage_reads.section_reads` and rolled up by words covered as
+    `read.theme_rollup`. `--sections` adds them to texts already read whole. `texts.sections` is empty on all 186
+    long texts, so it is not used. Nothing public reads any of this before the next-reads test ends (~24 Dec).
+  - *Theme proposals:* `theme_proposals` (migration 046, applied 28 Nov) holds proposed themes for Keith to accept
+    or refuse; accepting one changes nothing in `themes`. Seeded with the eight from the trials and six clusters from
+    the full run's gaps. The view `theme_gap_counts` counts every free topic the reads name, live.
+  - *Babylonian Captivity, 1916:* the published body does not match its stated edition (Steinhaeuser, 1916); it
+    matches the 1959 *Luther's Works* revision. Steinhaeuser's text is staged from the Archive.org scan
+    `worksofmartinlut02luth` (djvu XML) at `scripts/ingestion/output/babylonian-captivity-1916.md`, with running
+    heads, footnotes and marginal references removed by position (`scripts/ingestion/staging-tools/`). It replaces
+    nothing until Keith approves the swap. **Swapped 28 Nov (Keith approved)** after a hand pass over the opening
+    and about 140 scan errors (checked against the page images where the scan dropped a word). The old body and
+    its notes are kept in `text_body_backups` (migration 047, applied), so the swap can be undone.
+  - *Pastoral Rule (Keith approved):* the four parts' titles now use a colon ("Book of Pastoral Rule: Part III"),
+    and they have themes for the first time, 22 in all, drafted from their passage reads.
+  - *Round-two full run (Keith approved, 28 Nov; finished 1 Dec):* all 675 published texts re-read with the new
+    fields, and 215 long texts got section reads, 865 sections in all. It cost $3.20 at list prices. The first
+    attempt stopped when the Mac slept, so `--resume` now reads only texts whose stored read predates the current
+    fields.
 
 ---
 
