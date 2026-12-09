@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicTranslationNote } from '@/lib/provenance/public-note'
 import { EditorNote } from '@/app/components/EditorNote'
 import { notFound } from 'next/navigation'
 import { textPageFallbackDescription, textPageTitle } from '@/lib/text-title'
@@ -27,7 +28,12 @@ import { CitationButton } from '@/app/components/CitationButton'
 import { resolveLicense } from '@/lib/licenses'
 import { PROVENANCE_INLINE_MAX, hostLabel, isBareUrl } from '@/lib/edition'
 import { ContinueExploring } from '@/app/components/ContinueExploring'
+import { ReadingBand } from '@/app/components/ReadingBand'
+import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { EmailSignup } from '@/app/components/EmailSignup'
+import { InterestTest } from '@/app/components/InterestTest'
+import { ReturnPoll } from '@/app/components/ReturnPoll'
+import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
 import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
 import { buildOutline, readSections, showsRunningHead, type SectionsDoc } from '@/lib/reader/outline'
@@ -272,7 +278,7 @@ export default async function TextPage({ params }: Props) {
   const editorialPick = editorialRow.error || !editorialRow.data
     ? null
     : { candidate: toCand(editorialRow.data as unknown as CandRow), note: text.read_next_note ?? null }
-  const readNext = pickReadNext({
+  const readNextPicks = pickReadNext({
     editorial: editorialPick,
     self: { id: text.id, collectionId: collection ? text.collection_id : null, authorId: text.author_id, wordCount: text.word_count },
     authorName: author?.name ?? null,
@@ -282,6 +288,13 @@ export default async function TextPage({ params }: Props) {
     sameGenre: genrePool.map(r => toCand(r)),
     sameTheme: [...themeByText.values()].map(e => toCand(e.row, e.slugs)),
   })
+
+  // Readings this text belongs to (an editor's selection across authors,
+  // migration 048). Their next text leads the end of the page, so "Read next"
+  // drops it rather than offering the same text twice.
+  const readingPlaces = await fetchReadingPlaces(supabase, text.id)
+  const readingNextSlugs = new Set(readingPlaces.map(p => p.next?.slug).filter(Boolean))
+  const readNext = readNextPicks.filter(p => !readingNextSlugs.has(p.slug))
 
   // ── Structured data — built from real fields only (no null values) ──────────
   const canonicalUrl = `${SITE_URL}/texts/${slug}`
@@ -340,7 +353,8 @@ export default async function TextPage({ params }: Props) {
       {/* Paper only: what a printout or a saved PDF opens with. The hero above
           is a dark screen ground and is not printed (globals.css, "Print"). */}
       <header className="print-only print-title">
-        <h1>{text.title}</h1>
+        {/* Not an h1: the hero's title is the page's one h1, and this copy exists only on paper. */}
+        <p className="print-title-name">{text.title}</p>
         {author && <p className="print-author">{author.name}{lifespan(author.birth_year, author.death_year)}</p>}
         {text.source_attribution && <p className="print-source">Source: {text.source_attribution}</p>}
       </header>
@@ -488,6 +502,9 @@ export default async function TextPage({ params }: Props) {
               )}
             </p>
 
+            {/* Interest test, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <InterestTest slug={slug} />
+
             {themes.length > 0 && (
               <div className="hidden lg:flex flex-wrap gap-x-2">
                 {themes.map(theme => (
@@ -508,6 +525,20 @@ export default async function TextPage({ params }: Props) {
                 {collection.title} →
               </Link>
             )}
+
+            {readingPlaces.map(p => (
+              <Link
+                key={p.reading.slug}
+                href={`/readings/${p.reading.slug}`}
+                className="font-serif hover:opacity-70 transition-opacity"
+                style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-soft)', textDecoration: 'none' }}
+                data-umami-event="reading-open"
+                data-umami-event-from="text-page"
+                data-umami-event-reading={p.reading.slug}
+              >
+                A Stromata Reading: <span className="italic">{p.reading.title}</span> →
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -564,7 +595,7 @@ export default async function TextPage({ params }: Props) {
                       <p>{text.source_attribution}</p>
                     )
                   )}
-                  {text.translation_notes && <p>Translation: {text.translation_notes}</p>}
+                  {publicTranslationNote(text.translation_notes) && <p>Translation: {publicTranslationNote(text.translation_notes)}</p>}
                   {/* Long provenance notes are an editor's working account — worth
                       keeping, but not worth a rail of small type before the
                       reader has started. Short ones stay in view. */}
@@ -659,14 +690,15 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {/* Body */}
-            <article className="prose-body mb-16">
+            <article id="text-body" className="prose-body mb-16">
               <MarkdownBody content={body} sections={locatedSections} />
             </article>
+            <TrackPassageCopy slug={slug} bodySelector="#text-body" />
 
             {/* Paper only: where the printout came from, and the terms. */}
             <p className="print-only print-colophon">
               {COLOPHON} {SITE_URL}/texts/{slug}
-              {text.translation_notes ? <><br />Translation: {text.translation_notes}</> : null}
+              {publicTranslationNote(text.translation_notes) ? <><br />Translation: {publicTranslationNote(text.translation_notes)}</> : null}
             </p>
 
             {/* Prev / next within collection */}
@@ -734,7 +766,10 @@ export default async function TextPage({ params }: Props) {
                 ) : <span />}
               </nav>
             )}
+            <ReadingBand places={readingPlaces} />
             <ContinueExploring picks={readNext} />
+            {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <ReturnPoll slug={slug} />
             <EmailSignup from="text-page" />
           </main>
       </div>
