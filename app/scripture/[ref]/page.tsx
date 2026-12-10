@@ -4,7 +4,10 @@ import { SiteHeader } from '@/app/components/SiteHeader'
 import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 import { readingMinutes } from '@/lib/reading-time'
 import { parseReferenceQuery } from '@/lib/scripture'
+import { bookChapters, getChapter } from '@/lib/scripture/chapters'
+import { buildGloss, type GlossRow } from '@/lib/scripture/gloss'
 import ScriptureSearch from '../ScriptureSearch'
+import ChapterReader from './ChapterReader'
 
 // Incremental Static Regeneration: serve a cached render and refresh it at most
 // daily, so a crawler sweep costs one Supabase query per page per day rather
@@ -59,8 +62,14 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: `${label} – The Stromata`,
     // Canonical to the normalised reference label so aliases (e.g. "Rom. 8:28"
-    // and "Romans 8:28") fold into one indexed URL.
-    alternates: { canonical: `/scripture/${encodeURIComponent(label)}` },
+    // and "Romans 8:28") fold into one indexed URL. Where the chapter reader
+    // shows the text, a verse URL renders its whole chapter, so it points at
+    // the chapter's URL instead: one indexed page per chapter, not per verse.
+    alternates: {
+      canonical: `/scripture/${encodeURIComponent(
+        q && getChapter(q.book, q.chapter) ? referenceLabel(q.bookName, q.chapter, null) : label,
+      )}`,
+    },
   }
 }
 
@@ -95,6 +104,10 @@ export default async function ScriptureLookupPage({ params }: Props) {
 
   const supabase = createPublicClient({ revalidate: CACHE_SECONDS })
   const label = referenceLabel(query.bookName, query.chapter, query.verse)
+  const chapterLabel = referenceLabel(query.bookName, query.chapter, null)
+  // The chapter in the Revised Version, when the bundle has it (every canonical
+  // and apocryphal chapter does; a chapter number past the end does not).
+  const chapter = getChapter(query.book, query.chapter)
 
   // Reverse lookup. Exact-verse match: a text cites this verse if it has a
   // reference in the same book+chapter whose span covers the verse. Whole-chapter
@@ -107,7 +120,9 @@ export default async function ScriptureLookupPage({ params }: Props) {
     .eq('chapter', query.chapter)
 
   if (query.verse == null) {
-    refFilter = refFilter.is('verse_start', null)
+    // With the chapter on the page, list every text citing anything in it;
+    // without, only whole-chapter citations, as before.
+    if (!chapter) refFilter = refFilter.is('verse_start', null)
   } else {
     refFilter = refFilter.lte('verse_start', query.verse).or(`verse_start.eq.${query.verse},verse_end.gte.${query.verse}`)
   }
@@ -129,6 +144,49 @@ export default async function ScriptureLookupPage({ params }: Props) {
       .eq('published', true)
       .order('title')
     texts = (data ?? []) as unknown as TextRow[]
+  }
+
+  // The margin gloss: every citation anywhere in the chapter, with its verse span.
+  let reader: React.ReactNode = null
+  if (chapter) {
+    const { data: chapterRefs } = await supabase
+      .from('text_scripture_references')
+      .select('text_id, verse_start, verse_end, raw')
+      .eq('book', query.book)
+      .eq('chapter', query.chapter)
+    const refs = (chapterRefs ?? []) as { text_id: string; verse_start: number | null; verse_end: number | null; raw: string }[]
+    const ids = [...new Set(refs.map(r => r.text_id))]
+    const glossTexts = new Map<string, GlossRow['text']>()
+    if (ids.length > 0) {
+      const { data } = await supabase
+        .from('texts')
+        .select('id, title, slug, genre:genres(name), author:authors(name)')
+        .in('id', ids)
+        .eq('published', true)
+      for (const t of (data ?? []) as unknown as { id: string; title: string; slug: string; genre: { name: string } | null; author: { name: string } | null }[]) {
+        glossTexts.set(t.id, { slug: t.slug, title: t.title, author: t.author?.name ?? null, genre: t.genre?.name ?? null })
+      }
+    }
+    const gloss = buildGloss(
+      refs.flatMap(r => {
+        const text = glossTexts.get(r.text_id)
+        return text ? [{ verse_start: r.verse_start, verse_end: r.verse_end, raw: r.raw, text }] : []
+      }),
+    )
+    const chapters = bookChapters(query.book)
+    const at = chapters.indexOf(query.chapter)
+    const nav = (n: number | undefined) =>
+      n == null ? null : { label: query.book === 'Ps' ? `Psalm ${n}` : referenceLabel(query.bookName, n, null), href: `/scripture/${encodeURIComponent(referenceLabel(query.bookName, n, null))}` }
+    reader = (
+      <ChapterReader
+        chapter={chapter}
+        label={query.book === 'Ps' ? `Psalm ${query.chapter}` : chapterLabel}
+        gloss={gloss}
+        targetVerse={query.verse}
+        prev={nav(at > 0 ? chapters[at - 1] : undefined)}
+        next={nav(at >= 0 && at < chapters.length - 1 ? chapters[at + 1] : undefined)}
+      />
+    )
   }
 
   // Roll multi-chapter collections up into a single entry, as the themes page does.
@@ -176,19 +234,23 @@ export default async function ScriptureLookupPage({ params }: Props) {
 
   return shell(
     <>
-      <div className="mb-8">
-        <div className="smallcaps mb-2" style={{ color: '#6f6a60' }}>
-          Texts citing
+      {reader ?? (
+        <div className="mb-8">
+          <div className="smallcaps mb-2" style={{ color: '#6f6a60' }}>
+            Texts citing
+          </div>
+          <h1 className="font-serif text-3xl mb-4" style={{ color: '#1b1b1b' }}>{label}</h1>
+          <ScriptureSearch initialValue={raw} />
         </div>
-        <h1 className="font-serif text-3xl mb-4" style={{ color: '#1b1b1b' }}>{label}</h1>
-        <ScriptureSearch initialValue={raw} />
-      </div>
+      )}
 
       {texts.length > 0 ? (
-        <div>
+        <div className={reader ? 'mt-16' : undefined}>
           <div className="mb-6">
             <div className="flex items-baseline justify-between mb-3">
-              <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>Referenced in</h2>
+              <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>
+                {reader ? `Every text citing ${label}` : 'Referenced in'}
+              </h2>
               <span className="smallcaps" style={{ color: '#6f6a60' }}>{texts.length}</span>
             </div>
             <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
@@ -257,10 +319,16 @@ export default async function ScriptureLookupPage({ params }: Props) {
             })}
           </ul>
         </div>
-      ) : (
+      ) : reader ? null : (
         <p className="text-sm" style={{ color: '#6f6a60' }}>
           No texts in the library cite {label} yet.
         </p>
+      )}
+
+      {reader && (
+        <div className="mt-12">
+          <ScriptureSearch initialValue={label} />
+        </div>
       )}
 
       <TrackPageEvent event="scripture-lookup-view" data={{ from: 'scripture-lookup', osis: query.osis }} />
