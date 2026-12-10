@@ -48,7 +48,7 @@ Brief: direction B2. A card for each Kalendar name (picture, dates, why, where) 
 | Question | Proposed default | Keith's answer (10 Dec) |
 |---|---|---|
 | Order on the day | Person card first, then the library's text | Person first (Keith) |
-| Card wording | 91 drafts for Keith's review (people-review.md); nothing merges until he approves | Review pending |
+| Card wording | 91 drafts for Keith's review (people-review.md); nothing merges until he approves | Approved as drafted |
 | Portraits | Public-domain works from Wikimedia Commons, served from our own copies at display size, credited and linked to Commons | Default |
 | Map | Our own plate from Natural Earth land (public domain); no map service, no tiles, nothing fetched by the browser | No third-party map (Keith) |
 | A place off the map (Mylapore) | Listed as "off the map" | Default |

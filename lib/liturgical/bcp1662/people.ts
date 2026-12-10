@@ -1,7 +1,7 @@
 /**
  * Who the 1662 Kalendar remembers: a short card for each red-letter holy day
  * and black-letter name, for a reader arriving cold (Keith, 10 Dec 2026).
- * Written as drafts and reviewed by the editor; the words live in
+ * Drafted, then approved by the editor (Keith, 10 Dec 2026); the words live in
  * people.json, keyed by the red-letter key or the black-letter 'MM-DD'.
  *
  * A card shows on the day the calendar keeps the name: a red-letter day on

@@ -17,7 +17,7 @@ their places. It sits before the library's text, on /today and on every day page
 
 - **The cards** are `lib/liturgical/bcp1662/people.json`, one per red-letter day and black-letter name
   (91), looked up by `rememberedOn(date)` in `people.ts`, so a feast moved by the 1928 rules takes its card
-  with it and a name set aside by a Sunday shows none. The words are drafts awaiting Keith's review.
+  with it and a name set aside by a Sunday shows none. Keith approved the wording as drafted on 10 Dec.
   Types and display helpers live in `people-shared.ts`, which keeps the JSON out of /today's browser bundle.
 - **Portraits** are public-domain works on Wikimedia Commons (75 of 91), cut to 288×360 WebP by
   `scripts/bcp/people-portraits.mjs` into `public/people/` (1.7 MB), credited under the picture with a
