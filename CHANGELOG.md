@@ -35,6 +35,30 @@ library texts that cite each verse. Keith chose direction C, "Text and gloss", f
 
 ---
 
+## 2026-12-10 — The Prayer Book calendar: the lessons reader
+
+Card: Daily reading: a reason to visit every day
+
+Part 4 of direction B2, the last. Each day of the calendar now has its psalms and lessons as text, in
+the order Morning and Evening Prayer read them, at `/today/<date>/lessons`, linked from /today and every
+day page ("Read the psalms and lessons in order →").
+
+- **The words** are the Revised Version (NT 1881, OT 1885, Apocrypha 1895, public domain) from the bundle
+  PR #303 added (`lib/scripture/chapters.ts`). `lib/liturgical/bcp1662/passages.ts` turns the 1871 table's
+  references and the psalter's day into passages; its test checks that every reading of every day in range
+  (29 Nov 2026 to 17 Jan 2028) has text. The psalms are given in the RV too, with a note that the Prayer
+  Book sings Coverdale's.
+- **Worked through in order:** a list of the six readings at the top, ticked as a reader marks each one
+  ("Mark as read, on to the first lesson"), which moves them to the next. Ticks live in this browser only
+  (`localStorage['stromata-lessons']`). Without script the page reads straight through. A verse to a line,
+  because the RV bundle marks paragraphs only at chapter starts.
+- **Cached:** rendered on the server into a page cached for the week (● in `next build`), noindex, so the
+  day page is the one search finds. About 20 KB gzipped a page.
+- **Analytics:** `lessons-open` (from today-page or today-day, with date), `lessons-complete` (threshold,
+  date, once per day per browser), and `today-open` back to the day from the new surface `today-lessons`.
+  Wire-checked on a local build.
+- QA (design/qa/2026-12-10-today-lessons-reader.md): fix, then ship on re-check.
+
 ## 2026-12-10 — The Prayer Book calendar: who is remembered, and where
 
 Card: Daily reading: a reason to visit every day

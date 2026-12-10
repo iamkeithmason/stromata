@@ -94,6 +94,19 @@ export function DayArticle({ day, tomorrow, cites, feasts, from }: {
         <Office title="Evening Prayer" psalms={day.evening.psalms} proper={day.properPsalms} lessons={day.evening.lessons} cites={cites} from={from} />
       </div>
 
+      <p className="mt-6">
+        <Link
+          href={`/today/${day.date}/lessons`}
+          className="font-serif inline-flex items-center min-h-[44px] underline underline-offset-2"
+          style={{ color: 'var(--accent)' }}
+          data-umami-event="lessons-open"
+          data-umami-event-from={from}
+          data-umami-event-date={day.date}
+        >
+          Read the psalms and lessons in order →
+        </Link>
+      </p>
+
       <ComingUp day={day} tomorrow={tomorrow} feasts={feasts} from={from} />
 
       <DayNav day={day} from={from} />
