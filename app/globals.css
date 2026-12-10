@@ -58,6 +58,8 @@
 :root {
   --paper:        #F5F0E6;
   --paper-deep:   #EDE6D6;
+  --map-land:     #DFD2B5;   /* land on the calendar map plate (/today) */
+  --map-sea:      #F6F2E9;   /* sea on the calendar map plate */
   --paper-edge:   #E2D9C4;
   --vellum:       #FAF6EC;
 
