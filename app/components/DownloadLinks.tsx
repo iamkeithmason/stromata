@@ -13,10 +13,16 @@
 // Nothing here renders a PDF on request. (From 18 to 20 Nov 2026 a text's PDF
 // was the browser's Print / Save as PDF, tracked as format=print.)
 //
+// While PDFS_AVAILABLE is false (the PDF store is suspended), only Markdown is offered.
+//
 // Download targets are Route Handlers that return or redirect to a file, so
 // plain <a href> (a full request), not next/link.
 
 // 44px tall: the phone checklist's minimum tap target (CLAUDE.md, mobile-first).
+import { PDFS_AVAILABLE } from '@/lib/pdf/availability'
+
+const FORMATS = PDFS_AVAILABLE ? (['markdown', 'pdf'] as const) : (['markdown'] as const)
+
 const TARGET = 'inline-flex items-center min-h-[44px] min-w-[44px] justify-center hover:opacity-70 transition-opacity'
 const LINK_STYLE: React.CSSProperties = { color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 2 }
 
@@ -81,7 +87,7 @@ export function DownloadLinks({
         {textSlug && (
           <li className="flex flex-wrap items-center gap-x-2">
             <span style={{ color: 'var(--ink-mute)' }}>{collectionSlug ? 'This text' : 'Text'}</span>
-            {(['markdown', 'pdf'] as const).map((format, i) => (
+            {FORMATS.map((format, i) => (
               <span key={format} className="flex items-center gap-x-2">
                 {i > 0 && <Sep />}
                 <FileLink
@@ -100,7 +106,7 @@ export function DownloadLinks({
         {collectionSlug && (
           <li className="flex flex-wrap items-center gap-x-2">
             <span style={{ color: 'var(--ink-mute)' }}>{textSlug ? 'Whole collection' : 'Collection'}</span>
-            {(['markdown', 'pdf'] as const).map((format, i) => (
+            {FORMATS.map((format, i) => (
               <span key={format} className="flex items-center gap-x-2">
                 {i > 0 && <Sep />}
                 <FileLink

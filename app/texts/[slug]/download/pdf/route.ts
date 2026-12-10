@@ -1,5 +1,7 @@
 import { textPdfPathname, textPdfUrl } from '@/lib/pdf/text-pdf'
 
+import { PDFS_AVAILABLE } from '@/lib/pdf/availability'
+
 export const runtime = 'nodejs'
 
 // GET /texts/[slug]/download/pdf
@@ -15,6 +17,16 @@ export const runtime = 'nodejs'
 // file is removed, so its redirect lands on the store's 404.
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  // The PDF store is suspended (lib/pdf/availability.ts): send the reader to
+  // the Markdown file rather than a URL that answers 403. Not cached, so the
+  // PDF comes back the moment the flag does.
+  if (!PDFS_AVAILABLE) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: `/texts/${slug}/download/markdown`, 'Cache-Control': 'no-store' },
+    })
+  }
+
   const url = textPdfUrl(slug)
 
   if (!url) {

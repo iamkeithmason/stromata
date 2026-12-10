@@ -7,6 +7,20 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-07 – PDF downloads hidden while the PDF store is suspended
+
+Card: none
+
+The Vercel Blob store that holds every text and collection PDF was suspended on 7 Dec for exceeding the Hobby
+plan's monthly allowance, after the full set was rebuilt twice that day (the second time by the em-dash cleanup,
+which also refused all 49 collection PDFs mid-run). Every PDF URL then answered 403. `lib/pdf/availability.ts`
+holds one flag, `PDFS_AVAILABLE`, now false: the download links offer Markdown only, and the two PDF routes
+redirect to the Markdown file, uncached. Shipped straight to `release` as a broken-site fix.
+
+**To undo:** once the store is active again, set the flag to true, ship it, and run
+`build-collection-pdfs.ts --write`. Before any full rebuild, check the store's usage first: one full run is about
+725 uploads.
+
 ## 2026-12-10 – Scripture tooltips stay open, and italic-book references are found
 
 Card: none
