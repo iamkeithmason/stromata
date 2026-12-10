@@ -1600,6 +1600,16 @@ article.prose-body > div:first-of-type > p::first-letter {
   white-space: normal;
   text-align: left;
 }
+/* An invisible strip over the gap between the reference and the popover, so the
+   pointer stays "inside" the reference while it travels down to the link. */
+.scripture-popover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 0.5rem;
+}
 .scripture-popover-ref {
   display: block;
   font-family: var(--serif);
@@ -1626,6 +1636,13 @@ article.prose-body > div:first-of-type > p::first-letter {
   text-decoration: none;
   border-bottom: 1px solid var(--gold-rule);
   transition: border-color var(--dur-state) var(--ease-state);
+  position: relative;
+}
+/* A tap target of at least 44px on phones, without moving the text. */
+.scripture-popover-link::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem -0.5rem;
 }
 @media (hover: hover) and (pointer: fine) {
   .scripture-popover-link:hover { border-bottom-color: var(--gold); }
