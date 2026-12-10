@@ -93,7 +93,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   if (!existing) return NextResponse.json({ error: 'Not found.' }, { status: 404 })
   if ((existing as { published: boolean }).published) {
     return NextResponse.json(
-      { error: 'Already published — reload the queue.', reason: 'already_published' },
+      { error: 'Already published – reload the queue.', reason: 'already_published' },
       { status: 409 }
     )
   }

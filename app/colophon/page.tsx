@@ -3,9 +3,9 @@ import type { Metadata } from 'next'
 import { SiteHeader } from '@/app/components/SiteHeader'
 
 export const metadata: Metadata = {
-  title: 'Colophon — The Stromata',
+  title: 'Colophon – The Stromata',
   description:
-    'The types, the page, and the editorial method behind The Stromata — what the site is set in, and how its texts are sourced and checked.',
+    'The types, the page, and the editorial method behind The Stromata: what the site is set in, and how its texts are sourced and checked.',
   alternates: { canonical: '/colophon' },
 }
 
@@ -94,7 +94,7 @@ export default function ColophonPage() {
         <Prose>
           <p>
             The convention is worth keeping. A library that presents other people&rsquo;s words owes
-            its readers an account of the hands those words passed through on the way — which
+            its readers an account of the hands those words passed through on the way, which
             edition, which translator, which scan, and what was changed. That account is kept on
             each text, under its provenance note. This page records the rest: the type the site is
             set in, the reasoning behind the page itself, and the editorial method.
@@ -125,7 +125,7 @@ export default function ColophonPage() {
             <p>
               The digital revival is Igino Marini&rsquo;s, made between 2000 and 2007. It reproduces
               the types as they were actually inked and impressed onto paper rather than as they
-              were drawn — which is why the letters here look slightly worn, and why they are used
+              were drawn, which is why the letters here look slightly worn, and why they are used
               for titles rather than for reading.
             </p>
           </TypeEntry>
@@ -133,8 +133,8 @@ export default function ColophonPage() {
           <TypeEntry name="Junicode" stack="var(--serif)" role="Everything you read, and the labels above it">
             <p>
               Peter Baker began Junicode in the late 1990s because medievalists had no type that
-              could set what they needed to set — the thorns and yoghs and abbreviation marks of
-              Old English and Latin manuscripts — and it remains the face that scholarship in this
+              could set what they needed to set: the thorns and yoghs and abbreviation marks of
+              Old English and Latin manuscripts. It remains the face that scholarship in this
               period is actually printed in. Its letterforms follow the Renaissance humanist
               romans of the late fifteenth century, which is roughly the tradition the earliest
               printed editions of these texts belonged to.
@@ -145,7 +145,7 @@ export default function ColophonPage() {
               why the section labels on this site are set in them rather than in the letterspaced
               capitals most websites use as a substitute. Small capitals are drawn at the height
               of the lowercase with matching stem weights, so a label sits inside the page rather
-              than shouting above it — the difference between a typographic form and an imitation
+              than shouting above it: the difference between a typographic form and an imitation
               of one.
             </p>
           </TypeEntry>
@@ -182,7 +182,7 @@ export default function ColophonPage() {
         <Prose>
           <p>
             Every author here died before 1900, and every translation used is out of copyright. That
-            is not a formality — it is checked per text, against a named translator and a dated
+            is not a formality; it is checked per text, against a named translator and a dated
             edition, before anything is published. Where the rule and the reality differ, the
             reality governs: a translation published before 1929 is in the public domain in the
             United States whatever became of its translator afterwards, and several texts here rest

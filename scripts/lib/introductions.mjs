@@ -39,6 +39,7 @@ You will be given the collection's title, its author, and the editorial notes wr
 - Do not list the chapters. Do not say how many there are.
 - No marketing register, no evaluation of importance, no instructions to the reader about how to read it.
 - Do not end with "Expect…", "Read it…", or an "X rather than Y" contrast.
+- No em dashes (\u2014). Use a comma, colon, brackets or a full stop; where a dash is truly unavoidable, an en dash (–).
 
 Return only the introduction, with no preamble. End on a complete sentence.`;
 
@@ -52,6 +53,7 @@ You will be given the Reading's title and subtitle, and for each text in order i
 - Open with something concrete about the subject, not with the title or "This Reading".
 - Plain, exact prose for a general reader. No marketing register, no claims about importance, no instructions on how to read.
 - Do not end with "Expect…", "Read it…", or an "X rather than Y" contrast.
+- No em dashes (\u2014). Use a comma, colon, brackets or a full stop; where a dash is truly unavoidable, an en dash (–).
 
 Return only the introduction, with no preamble or heading. End on a complete sentence.`;
 

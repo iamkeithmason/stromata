@@ -80,10 +80,10 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const supabase = createPublicClient()
   const { data } = await supabase.from('themes').select('name').eq('slug', slug).single()
-  if (!data) return { title: 'Theme — The Stromata' }
+  if (!data) return { title: 'Theme – The Stromata' }
   return {
-    title: `${data.name} — The Stromata`,
-    description: `Texts on ${data.name} from across Christian history — freely readable in The Stromata.`,
+    title: `${data.name} – The Stromata`,
+    description: `Texts on ${data.name} from across Christian history, freely readable in The Stromata.`,
     alternates: { canonical: `/themes/${slug}` },
   }
 }

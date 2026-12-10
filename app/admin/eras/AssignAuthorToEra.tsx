@@ -38,7 +38,7 @@ export default function AssignAuthorToEra({
         onChange={e => setSelectedId(e.target.value)}
         className="text-xs border border-stone-200 rounded px-2 py-1 text-stone-600 bg-white"
       >
-        <option value="">— assign author —</option>
+        <option value="">– assign author –</option>
         {unassignedAuthors.map(a => (
           <option key={a.id} value={a.id}>{a.name}</option>
         ))}

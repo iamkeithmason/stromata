@@ -149,7 +149,7 @@ export default function NewAuthorForm() {
       <div>
         <label className={label}>
           Slug <span className="text-red-500">*</span>{' '}
-          <span className="text-stone-400 font-normal">(used in the URL — auto-generated)</span>
+          <span className="text-stone-400 font-normal">(used in the URL – auto-generated)</span>
         </label>
         <input
           type="text"
@@ -188,7 +188,7 @@ export default function NewAuthorForm() {
       <div>
         <label className={label}>Era <span className="text-stone-400 font-normal">(optional)</span></label>
         <select name="era_slug" className={input}>
-          <option value="">— not set —</option>
+          <option value="">– not set –</option>
           {ERAS.map(e => (
             <option key={e.slug} value={e.slug}>{e.label}</option>
           ))}
@@ -227,11 +227,11 @@ export default function NewAuthorForm() {
           <div>
             <label className={label}>Country / region <span className="text-stone-400 font-normal">(optional)</span></label>
             <select value={locationId} onChange={e => setLocationId(e.target.value)} className={input}>
-              <option value="">— select location —</option>
+              <option value="">– select location –</option>
               {locationOptions.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
             </select>
             {locationOptions.length === 0 && (
-              <p className="mt-1 text-xs text-stone-400">No locations yet — <a href="/admin/locations/new" className="underline">add one first</a>.</p>
+              <p className="mt-1 text-xs text-stone-400">No locations yet – <a href="/admin/locations/new" className="underline">add one first</a>.</p>
             )}
           </div>
           <div>

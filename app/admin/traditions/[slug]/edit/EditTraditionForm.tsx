@@ -56,7 +56,7 @@ export default function EditTraditionForm({ slug, name, initialDescription }: Pr
           Editorial description
         </label>
         <p className="text-xs text-stone-400 mb-2">
-          A short paragraph introducing this tradition to readers — what it is, who belongs to it, and why the texts here matter. Shown on the public tradition page above the text list.
+          A short paragraph introducing this tradition to readers – what it is, who belongs to it, and why the texts here matter. Shown on the public tradition page above the text list.
         </p>
         <textarea
           id="description"

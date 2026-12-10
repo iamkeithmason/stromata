@@ -42,7 +42,7 @@ export function ChurchYearRow({ currentSeason }: Props) {
       >
         <span className="kicker shrink-0">Texts through the year</span>
 
-        <span aria-hidden style={{ color: 'var(--gold)', fontSize: 'var(--text-sm)', userSelect: 'none' }}>—</span>
+        <span aria-hidden style={{ color: 'var(--gold)', fontSize: 'var(--text-sm)', userSelect: 'none' }}>{/* em-dash-ok: a gold rule ornament, not punctuation */}—</span>
 
         {SEASONS.map((season, i) => {
           const isActive = season.slug === currentSeason

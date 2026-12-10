@@ -47,7 +47,7 @@ const SYSTEM = `You are a research assistant for a curated library of PUBLIC-DOM
 Given a source web page, extract bibliographic metadata and assess whether the text is safe to use on
 copyright grounds. Be conservative: US public-domain rule of thumb is that the WORK's author died before
 1900 OR the specific English TRANSLATION was published before 1929. Modern (post-1928) translations of
-older works are typically STILL IN COPYRIGHT even though the original is ancient — flag these as HOLD.
+older works are typically STILL IN COPYRIGHT even though the original is ancient – flag these as HOLD.
 
 Return ONLY a single JSON object, no prose, with these keys:
 {
@@ -66,7 +66,7 @@ Return ONLY a single JSON object, no prose, with these keys:
 TRADITIONS (slug): ${TRADITIONS.map(t => t.slug).join(', ')}
 ERAS (slug): ${ERAS.map(e => e.slug).join(', ')}
 GENRES (name): ${GENRES.join(', ')}
-If a field is unknown, use "" or null — never guess a death year you don't actually know. When unsure about
+If a field is unknown, use "" or null – never guess a death year you don't actually know. When unsure about
 copyright, choose HOLD.`
 
 export async function POST(request: NextRequest) {

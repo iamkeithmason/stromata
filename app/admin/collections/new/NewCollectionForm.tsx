@@ -74,7 +74,7 @@ export default function NewCollectionForm() {
       <div>
         <label className={label}>
           Slug <span className="text-red-500">*</span>{' '}
-          <span className="text-stone-400 font-normal">(auto-generated — used in the URL)</span>
+          <span className="text-stone-400 font-normal">(auto-generated – used in the URL)</span>
         </label>
         <input
           type="text"
@@ -91,14 +91,14 @@ export default function NewCollectionForm() {
           Author <span className="text-stone-400 font-normal">(inherited from texts)</span>
         </label>
         <select name="author_id" className={input}>
-          <option value="">— inherit from texts —</option>
+          <option value="">– inherit from texts –</option>
           {authors.map(a => (
             <option key={a.id} value={a.id}>{a.name}</option>
           ))}
         </select>
         <p className="text-xs text-stone-400 mt-1">
           Leave this on &ldquo;inherit&rdquo; unless the collection&rsquo;s own attribution
-          differs from its texts&rsquo; — a compiler or editor, say. Inheriting names every
+          differs from its texts&rsquo; – a compiler or editor, say. Inheriting names every
           author of the collection&rsquo;s texts; an override replaces them all.
         </p>
       </div>
@@ -111,7 +111,7 @@ export default function NewCollectionForm() {
           name="description"
           rows={4}
           className={input}
-          placeholder="A brief note about this collection — its context, significance, or editorial provenance…"
+          placeholder="A brief note about this collection – its context, significance, or editorial provenance…"
         />
       </div>
 

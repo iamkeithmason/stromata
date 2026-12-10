@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props) {
     .eq('published', true)
     .single()
 
-  if (!data) return { title: 'Text — The Stromata' }
+  if (!data) return { title: 'Text – The Stromata' }
 
   const author = (data.author as unknown as { name: string } | null)?.name
   // "Author — Title | The Stromata", or "Title | The Stromata" when the author is
@@ -443,7 +443,7 @@ export default async function TextPage({ params }: Props) {
                   style={{ margin: 0, paddingLeft: '1rem', borderLeft: '2px solid var(--on-dark-gold-soft)', maxWidth: '30rem' }}
                 >
                   <EditorNote note={featuredNote} linkColor="var(--on-dark-gold)" style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--on-dark-body)' }} />
-                  <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>— the editor</footer>
+                  <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>– the editor</footer>
                 </blockquote>
               )}
               {summary && (
@@ -653,7 +653,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ color: 'var(--notice-text)', background: 'var(--notice-bg)', borderColor: 'var(--notice-border)' }}
               >
                 This text was digitised from a scan and reviewed for accuracy, though as a rougher
-                scan some errors may remain — if you spot one, do let us know.
+                scan some errors may remain. If you spot one, do let us know.
               </p>
             )}
             {text.ocr_quality === 'medium' && (
@@ -662,7 +662,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ color: 'var(--ink-mute)', background: 'var(--paper-deep)', borderColor: 'var(--rule)' }}
               >
                 This text was digitised from a scan and reviewed for accuracy. As with any scanned
-                source, an occasional error may have slipped through — if you spot one, do let us know.
+                source, an occasional error may have slipped through. If you spot one, do let us know.
               </p>
             )}
 

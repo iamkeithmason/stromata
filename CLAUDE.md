@@ -468,6 +468,28 @@ example (a NOINDEX exploration, not linked in nav).
 
 ---
 
+## House style: no em dashes in Stromata's own words
+
+Adopted by Keith on 7 Dec 2026, after the jury review flagged em dashes as a tell of machine-written copy.
+**In anything the site says in its own voice, don't use an em dash (—).** Use a comma, a colon, brackets, a full
+stop or an ellipsis. Where a dash is truly unavoidable (a range, a title separator, an attribution), use an en
+dash (–).
+
+- **In scope:** interface copy and page metadata in `app/` and `lib/`, editors' notes and `note_draft`s,
+  summaries, collection and Reading introductions, author bios, era/theme/tradition descriptions, the reader-facing
+  part of `translation_notes` and `provenance_notes`, emails, X posts and anything else written for readers.
+- **Out of scope:** the historical texts and their translators' punctuation (bodies, translators' footnotes,
+  titles as printed). Those dashes belong to the texts. Code comments are out of scope too.
+- **Enforced in CI:** `npm run check:em-dashes` (`scripts/check-em-dashes.mjs`, judgement in
+  `scripts/lib/em-dash-check.mjs`) fails on an em dash in a string literal or JSX text in `app/` or `lib/`, or in
+  the prompts that write editorial copy. A string that must hold one on purpose (code that handles a source text's
+  own dashes, a decorative rule) carries an `em-dash-ok` comment with its reason, on its line or the line above.
+- **The prompts carry the rule** (`note-prompt.mjs`, `summary-prompt.mjs`, `introductions.mjs`), and
+  `findBannedPhrases` treats an em dash as a banned pattern, so a generated draft with one is regenerated. Copy
+  written by hand in the admin forms is not checked; follow the rule there too.
+
+---
+
 ## Design work: ask first, review fresh
 Installed 4 Dec 2026 by the design-team skill (reviewer). The QA agent is in `.claude/agents/qa.md`.
 - Before planning any substantial design or UI build, put every question whose answer would change the build to Keith in one message, each with a default. Always cover running tests, flags or date windows it could collide with; evidence outside `design/evidence/`; where the traffic actually lands; what must stay reachable; and scope edges. Log them in `design/questions.md`.

@@ -14,7 +14,7 @@ export function isPlaceholderAuthor(name: string | null | undefined): boolean {
 }
 
 export function textPageTitle(title: string, author: string | null | undefined): string {
-  return isPlaceholderAuthor(author) ? `${title} | The Stromata` : `${author} — ${title} | The Stromata`
+  return isPlaceholderAuthor(author) ? `${title} | The Stromata` : `${author} – ${title} | The Stromata`
 }
 
 /** The description used when a text has no summary. */

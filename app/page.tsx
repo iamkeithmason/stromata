@@ -97,7 +97,7 @@ type FeedEntry =
 
 
 export const metadata = {
-  title: 'The Stromata — A reading room for the works of the ages',
+  title: 'The Stromata: A reading room for the works of the ages',
   alternates: { canonical: '/' },
 }
 
@@ -640,7 +640,7 @@ function EditorsLine({ note }: { note: string }) {
       style={{ margin: '0 0 1rem', paddingLeft: '1rem', borderLeft: '2px solid var(--gold-rule)' }}
     >
       <EditorNote note={note} style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--ink)' }} />
-      <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--ink-mute)', marginTop: '0.5rem' }}>— the editor</footer>
+      <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--ink-mute)', marginTop: '0.5rem' }}>– the editor</footer>
     </blockquote>
   )
 }

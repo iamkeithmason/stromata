@@ -137,7 +137,7 @@ function NewTextFormInner() {
       {/* Duplicate notice */}
       {duplicatedFrom && (
         <p className="text-xs px-3 py-2 rounded border bg-amber-50 border-amber-200 text-amber-700">
-          Metadata duplicated from <strong>{duplicatedFrom}</strong>. Enter a new title and body — all other fields are pre-filled.
+          Metadata duplicated from <strong>{duplicatedFrom}</strong>. Enter a new title and body – all other fields are pre-filled.
         </p>
       )}
 
@@ -156,7 +156,7 @@ function NewTextFormInner() {
       <div>
         <label className={label}>
           Slug <span className="text-red-500">*</span>{' '}
-          <span className="text-stone-400 font-normal">(auto-generated — edit if needed)</span>
+          <span className="text-stone-400 font-normal">(auto-generated – edit if needed)</span>
         </label>
         <input
           type="text"
@@ -182,7 +182,7 @@ function NewTextFormInner() {
         </select>
         {authors.length === 0 && (
           <p className="text-xs text-stone-400 mt-1">
-            No authors yet —{' '}
+            No authors yet –{' '}
             <a href="/admin/authors/new" className="underline">add one first</a>.
           </p>
         )}
@@ -214,14 +214,14 @@ function NewTextFormInner() {
             onChange={e => setCollectionId(e.target.value)}
             className={input}
           >
-            <option value="">— not part of a collection —</option>
+            <option value="">– not part of a collection –</option>
             {collections.map(c => (
               <option key={c.id} value={c.id}>{c.title}</option>
             ))}
           </select>
           {collections.length === 0 && (
             <p className="text-xs text-stone-400 mt-1">
-              No collections yet —{' '}
+              No collections yet –{' '}
               <a href="/admin/collections/new" className="underline">create one first</a>.
             </p>
           )}
@@ -318,7 +318,7 @@ function NewTextFormInner() {
           onChange={e => setOcrQuality(e.target.value)}
           className={input}
         >
-          <option value="">— not assessed —</option>
+          <option value="">– not assessed –</option>
           <option value="high">High</option>
           <option value="medium">Medium</option>
           <option value="low">Low</option>
@@ -328,7 +328,7 @@ function NewTextFormInner() {
       <div>
         <label className={label}>
           Editorial introduction{' '}
-          <span className="text-stone-400 font-normal">(optional — your editorial voice, shown above the text)</span>
+          <span className="text-stone-400 font-normal">(optional – your editorial voice, shown above the text)</span>
         </label>
         <MarkdownEditor name="editorial_introduction" value={editorialIntroduction} onChange={setEditorialIntroduction} rows={6} />
       </div>

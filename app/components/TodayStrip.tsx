@@ -29,7 +29,7 @@ export function TodayStrip({ days, serverDate, launch }: { days: StripDay[]; ser
         data-umami-event-from="today-strip"
       >
         <span className="kicker shrink-0">Today in the Prayer Book</span>
-        <span aria-hidden style={{ color: 'var(--gold)', fontSize: 'var(--text-sm)' }}>—</span>
+        <span aria-hidden style={{ color: 'var(--gold)', fontSize: 'var(--text-sm)' }}>{/* em-dash-ok: a gold rule ornament, not punctuation */}—</span>
         <span style={{ fontStyle: 'italic' }}>{day.heading}</span>
         <span aria-hidden style={{ color: 'var(--gold-ink)' }}>→</span>
       </Link>

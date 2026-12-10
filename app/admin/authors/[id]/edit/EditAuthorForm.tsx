@@ -128,7 +128,7 @@ export default function EditAuthorForm({
     if (filled.length === 0) {
       setWikiNote({
         type: 'warn',
-        text: `Found "${s.title}", but every field it could fill already has content — nothing changed. Clear a field first if you want the Wikipedia version.`,
+        text: `Found "${s.title}", but every field it could fill already has content – nothing changed. Clear a field first if you want the Wikipedia version.`,
       })
       return
     }
@@ -246,7 +246,7 @@ export default function EditAuthorForm({
       <div>
         <label className={label}>Era <span className="text-stone-400 font-normal">(optional)</span></label>
         <select name="era_slug" defaultValue={initialEraSlug} className={input}>
-          <option value="">— not set —</option>
+          <option value="">– not set –</option>
           {ERAS.map(e => (
             <option key={e.slug} value={e.slug}>{e.label}</option>
           ))}
@@ -283,7 +283,7 @@ export default function EditAuthorForm({
           <div>
             <label className={label}>Country / region <span className="text-stone-400 font-normal">(optional)</span></label>
             <select name="location_id" value={locationId} onChange={e => setLocationId(e.target.value)} className={input}>
-              <option value="">— select location —</option>
+              <option value="">– select location –</option>
               {locationOptions.map(l => <option key={l.id} value={String(l.id)}>{l.name}</option>)}
             </select>
           </div>
@@ -333,7 +333,7 @@ export default function EditAuthorForm({
             className="w-4 h-4 rounded border-stone-300 accent-amber-600"
           />
           <div>
-            <span className="text-sm font-medium text-stone-700">Draft — needs review</span>
+            <span className="text-sm font-medium text-stone-700">Draft – needs review</span>
             <p className="text-xs text-stone-400 mt-0.5">
               Draft authors are hidden from the public site. Uncheck when the bio is complete and the author is ready to publish.
             </p>

@@ -31,7 +31,7 @@ import Link from 'next/link'
 import { createPublicClient } from '@/lib/supabase/public'
 
 export const metadata: Metadata = {
-  title: 'Liturgical Wheel (exploration) — The Stromata',
+  title: 'Liturgical Wheel (exploration) – The Stromata',
   robots: { index: false, follow: false },
 }
 
@@ -123,7 +123,7 @@ export default async function LiturgicalWheelPreview() {
   }
 
   const note =
-    'The weeks after Pentecost, when the Church tends its life in the world — a season for wisdom literature, letters of counsel, and the daily practice of virtue.'
+    'The weeks after Pentecost, when the Church tends its life in the world – a season for wisdom literature, letters of counsel, and the daily practice of virtue.'
   const dropInitial = note.charAt(0)
   const noteRest = note.slice(1)
 

@@ -13,7 +13,7 @@ export const revalidate = 3600
 export function generateMetadata() {
   const live = londonDate().toISOString().slice(0, 10) >= LAUNCH
   return {
-    title: 'Today in the Prayer Book — The Stromata',
+    title: 'Today in the Prayer Book – The Stromata',
     description:
       "The day in the 1662 Book of Common Prayer: its name, its psalms and lessons, and a text from the library to read with them.",
     alternates: { canonical: '/today' },

@@ -105,10 +105,10 @@ function buildMetaDescription(
   let desc = `Read the works of ${name}`
   if (dates) desc += ` (${dates})`
   if (tradition) desc += `, ${tradition}`
-  desc += ' — '
+  desc += '. '
   desc += textCount > 0
     ? `${textCount} text${textCount === 1 ? '' : 's'} freely available, edited for legibility.`
-    : 'works freely available in this library.'
+    : 'Works freely available in this library.'
 
   // Append bio first sentence if there's room
   if (bio && desc.length < 120) {
@@ -134,7 +134,7 @@ export async function generateMetadata({ params }: Props) {
     .eq('slug', slug)
     .single()
 
-  if (!author) return { title: 'Author — The Stromata' }
+  if (!author) return { title: 'Author – The Stromata' }
 
   // Count published texts for this author
   const { count: textCount } = await supabase
@@ -148,7 +148,7 @@ export async function generateMetadata({ params }: Props) {
 
   // Draft authors are hidden UNLESS they have published texts whose bylines
   // link here (see the page component for the full rationale).
-  if (author.draft && (textCount ?? 0) === 0) return { title: 'Author — The Stromata' }
+  if (author.draft && (textCount ?? 0) === 0) return { title: 'Author – The Stromata' }
 
   const tradition = (author.tradition as unknown as { name: string } | null)?.name ?? null
   const eraLabel = (author.era as unknown as { label: string } | null)?.label ?? null
@@ -159,7 +159,7 @@ export async function generateMetadata({ params }: Props) {
   const descriptor = tradition ?? eraShort
   const namePart = dates ? `${author.name} (${dates})` : author.name
   const title = descriptor
-    ? `${namePart} — ${descriptor} | The Stromata`
+    ? `${namePart} – ${descriptor} | The Stromata`
     : `${namePart} | The Stromata`
 
   const description = buildMetaDescription(

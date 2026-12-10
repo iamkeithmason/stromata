@@ -4,7 +4,7 @@ import { LancetArch } from '@/app/components/LancetArch'
 import { ColourSwatch, TokenValue } from './LiveToken'
 
 export const metadata: Metadata = {
-  title: 'Design Reference — The Stromata',
+  title: 'Design Reference – The Stromata',
   robots: { index: false, follow: false },
 }
 
@@ -133,7 +133,7 @@ export default function DesignPage() {
             </div>
           </SubSection>
 
-          <SubSection title="Reversed-out — cream text/rules on a dark or liturgical ground">
+          <SubSection title="Reversed-out – cream text/rules on a dark or liturgical ground">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <ColourSwatch token="--on-dark" backdrop="--season-trinitytide" label="Primary reversed heading" />
               <ColourSwatch token="--on-dark-body" backdrop="--season-trinitytide" label="Reversed body" />
@@ -160,7 +160,7 @@ export default function DesignPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <ColourSwatch token="--season-advent-lent" label="Advent / Lent (violet)" />
               <ColourSwatch token="--season-eastertide" label="Eastertide (gold-ochre)" />
-              <ColourSwatch token="--season-trinitytide" label="Trinitytide (green) — current" />
+              <ColourSwatch token="--season-trinitytide" label="Trinitytide (green) – current" />
               <ColourSwatch token="--season-feast" label="Feast days (dark ochre)" />
             </div>
           </SubSection>
@@ -215,8 +215,8 @@ export default function DesignPage() {
         <Section title="Font families">
           {[
             { token: '--serif', family: 'Junicode', role: 'Body text and everything read at length', sample: 'The works of John Chrysostom, c. 407' },
-            { token: '--serif-display', family: 'IM Fell English', role: 'Page titles, wordmark, cover imprints (roman only — no italic woff2 loaded)', sample: 'On the Priesthood' },
-            { token: '--serif-smallcaps', family: 'Junicode (smcp)', role: 'Section labels — REAL small caps from Junicode\u2019s own OpenType smcp table. Same family as --serif, so the token alone is NOT enough: without font-feature-settings it renders ordinary lowercase and fails silently. Use .kicker / .kicker-gold / .smallcaps, which set both. Labels are authored in sentence case \u2014 smcp does not substitute capitals.', sample: 'Texts through the year' },
+            { token: '--serif-display', family: 'IM Fell English', role: 'Page titles, wordmark, cover imprints (roman only – no italic woff2 loaded)', sample: 'On the Priesthood' },
+            { token: '--serif-smallcaps', family: 'Junicode (smcp)', role: 'Section labels – REAL small caps from Junicode\u2019s own OpenType smcp table. Same family as --serif, so the token alone is NOT enough: without font-feature-settings it renders ordinary lowercase and fails silently. Use .kicker / .kicker-gold / .smallcaps, which set both. Labels are authored in sentence case \u2014 smcp does not substitute capitals.', sample: 'Texts through the year' },
           ].map(({ token, family, role, sample }) => (
             <div key={token} className="py-5" style={{ borderBottom: '1px solid var(--rule-soft)' }}>
               <div className="flex gap-8 items-baseline mb-2 flex-wrap">
@@ -342,7 +342,7 @@ export default function DesignPage() {
         {/* ── 5. Component gallery ──────────────────────────────────────── */}
         <Section title="Component gallery">
 
-          <SubSection title="BookCover — colour by tradition">
+          <SubSection title="BookCover – colour by tradition">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               {[
                 { title: 'On the Priesthood', authorName: 'John Chrysostom', deathYear: 407, accessionNumber: 99, traditionSlug: 'patristic', index: 0, genre: 'Treatise' },
@@ -358,7 +358,7 @@ export default function DesignPage() {
             </div>
           </SubSection>
 
-          <SubSection title="LancetArch — featured author arches">
+          <SubSection title="LancetArch – featured author arches">
             <div className="grid grid-cols-4 sm:grid-cols-6 gap-6">
               {['A', 'B', 'J', 'T', 'C', '§'].map(initial => (
                 <div key={initial} style={{ maxWidth: 100, aspectRatio: '200 / 380' }}>
@@ -385,11 +385,11 @@ export default function DesignPage() {
               review cannot see: LancetArch's two variants used to size
               differently, so a portrait could vanish while the initial in the
               same slot still drew. ─────────────────────────────────────────── */}
-          <SubSection title="LancetArch — sizing guard (keep)">
+          <SubSection title="LancetArch – sizing guard (keep)">
             <p className="mb-4 text-sm" style={{ color: 'var(--ink-mute)', maxWidth: '68ch' }}>
               Every arch below must render, and the two arches in each pair must be the same height.
               The portrait variant is a <code>div</code> whose children are all absolutely positioned,
-              so it collapsed to 0px in any auto-height parent — while the initial variant, an{' '}
+              so it collapsed to 0px in any auto-height parent – while the initial variant, an{' '}
               <code>svg</code> with an intrinsic ratio, kept drawing and hid the fault until an
               author first had a photo (the seasonal panel, 2026-09-15). An empty column here, or a
               pair whose heights disagree, means that regression is back.
@@ -404,7 +404,7 @@ export default function DesignPage() {
                 <div key={caption}>
                   <div style={{ maxWidth: 100, aspectRatio: '200 / 380' }}>
                     <div>
-                      <LancetArch initial="P" label={`Sizing guard — ${caption}`} imageUrl={imageUrl} />
+                      <LancetArch initial="P" label={`Sizing guard – ${caption}`} imageUrl={imageUrl} />
                     </div>
                   </div>
                   <p className="caption mt-2">{caption}</p>
@@ -419,7 +419,7 @@ export default function DesignPage() {
               ].map(({ imageUrl, caption }) => (
                 <div key={caption}>
                   <div style={{ maxWidth: 100 }}>
-                    <LancetArch initial="P" label={`Sizing guard — ${caption}`} imageUrl={imageUrl} />
+                    <LancetArch initial="P" label={`Sizing guard – ${caption}`} imageUrl={imageUrl} />
                   </div>
                   <p className="caption mt-2">{caption}</p>
                 </div>

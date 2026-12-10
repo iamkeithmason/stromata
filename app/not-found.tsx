@@ -8,7 +8,7 @@ import SearchBar from '@/app/SearchBar'
 // not be found.") with no header and no way back; the first screens-reference
 // render caught it. Next sends the 404 status and a noindex robots tag itself.
 export const metadata = {
-  title: 'Page not found — The Stromata',
+  title: 'Page not found – The Stromata',
 }
 
 const LINKS = [

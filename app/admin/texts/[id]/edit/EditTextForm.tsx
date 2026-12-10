@@ -249,7 +249,7 @@ export default function EditTextForm({
             onChange={e => setCollectionId(e.target.value)}
             className={input}
           >
-            <option value="">— not part of a collection —</option>
+            <option value="">– not part of a collection –</option>
             {collections.map(c => (
               <option key={c.id} value={c.id}>{c.title}</option>
             ))}
@@ -327,7 +327,7 @@ export default function EditTextForm({
       <div>
         <label className={label}>
           Source URL{' '}
-          <span className="text-stone-400 font-normal">(link to the original — appears as the source document link above)</span>
+          <span className="text-stone-400 font-normal">(link to the original – appears as the source document link above)</span>
         </label>
         <input name="source_url" type="url" value={sourceUrl}
           onChange={e => setSourceUrl(e.target.value)} className={input}
@@ -356,7 +356,7 @@ export default function EditTextForm({
       <div>
         <label className={label}>OCR quality</label>
         <select name="ocr_quality" defaultValue={initialOcrQuality} className={input}>
-          <option value="">— not assessed —</option>
+          <option value="">– not assessed –</option>
           <option value="high">High</option>
           <option value="medium">Medium</option>
           <option value="low">Low</option>
@@ -432,7 +432,7 @@ export default function EditTextForm({
       <div>
         <label className={label}>
           Editorial introduction{' '}
-          <span className="text-stone-400 font-normal">(optional — your editorial voice, shown above the text)</span>
+          <span className="text-stone-400 font-normal">(optional – your editorial voice, shown above the text)</span>
         </label>
         <MarkdownEditor
           name="editorial_introduction"
@@ -473,7 +473,7 @@ export default function EditTextForm({
           </label>
         </div>
         <p className="text-xs text-stone-400 -mt-2">
-          One text is shown at a time — the most recently featured wins. Feast days take priority over editorial picks.
+          One text is shown at a time – the most recently featured wins. Feast days take priority over editorial picks.
         </p>
         <div>
           <label className={label} htmlFor="featured_from">Featured from</label>
