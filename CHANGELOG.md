@@ -38,6 +38,35 @@ only where a dash is unavoidable. The historical texts and their translators' pu
 Pages pick the data changes up within the week's cache window, or at the 14 Dec release, which empties the cache.
 Stored PDFs keep the old wording until they are rebuilt.
 
+## 2026-12-10 – Scripture tooltips stay open, and italic-book references are found
+
+Card: none
+
+Keith reported two faults in the reader's scripture references (10 Dec).
+
+**The tooltip could not be used.** Hovering a reference showed the verse and a "Cited elsewhere" link, but the
+popover sat a few pixels below the reference, so moving the pointer down to it crossed a gap and closed it. Worse,
+the reference's own click handler called `preventDefault()` on every click inside it, the link included, so even a
+reader who reached the link (or tapped it on a phone) could not follow it. `ScriptureRef` now closes after a short
+delay rather than at once, an invisible strip covers the gap, clicks inside the popover are left alone, tabbing
+from the reference into its link keeps it open, Escape from the link closes it, and on touch a tap anywhere else
+closes it. On a phone a tap used to fire focus (opening it) and then click (toggling it shut); the click now
+toggles from the state before the tap. A reference near the right of a phone screen pushed the popover off the
+side; it is now nudged back inside. The link's tap area is at least 44px. Checked with Playwright on a local build:
+hover, travel to the link and click navigates at 1440px; tap, tap the link navigates at 390px; second tap and a tap
+elsewhere close it; Tab reaches the link and Escape returns to the reference.
+
+**References with an italic book name were missed.** Keble's *Christian Year* and several other editions set the
+book in italics and the numbers in roman type (`*Romans* xiii 11`, `*St. Luke* xi. 28.`, `*Mat*. 22. 21`). The
+rehype pass parsed one text node at a time, so the book and its chapter never met. `rehype-scripture.ts` now parses
+each run of plain text and simple inline formatting (`em`, `i`, `strong`, `b`) as one string and keeps the italics
+in the output. The roman-numeral pass in `normalize.ts` also learnt full book names ("Romans xiii", "1 Corinthians
+xiii"), Keble's "Lament." for Lamentations, and that "1 St. John" is 1 John. Measured on the 271 published texts with
+italics in their bodies: 7,765 references before, 7,918 after, 153 gained across 18 texts (every part of *The
+Christian Year*, Herbert's *Country Parson*, five chapters of the *Great Didactic*) and none lost. Three edge cases
+the first run turned up are now tests: a reference at the very end of a paragraph, a verse range followed by an
+italic "*a third*", and a reference set hard against an italic phrase ("*of God*Romans 8:19").
+
 ---
 
 ## 2026-12-07 — Homepage email signup spans the column, centred
