@@ -1,10 +1,38 @@
 'use client'
 import { useState, useId, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { BACK_KEY } from '@/lib/scripture/back-link'
 
 // How long the popover waits after the pointer leaves before it closes, so a
 // reader can travel from the reference into the popover (and its link) without
 // it vanishing on the way.
 const CLOSE_DELAY_MS = 180
+
+/**
+ * The verse's own page, which shows the whole chapter with the verse marked,
+ * plus a fragment so the browser scrolls to it ("Romans 13:11" →
+ * /scripture/Romans%2013%3A11#v11).
+ */
+export function chapterHref(reference: string): string {
+  const verse = /:(\d+)/.exec(reference)?.[1]
+  return `/scripture/${encodeURIComponent(reference)}${verse ? `#v${verse}` : ''}`
+}
+
+/**
+ * Remember the text the reader left, for the chapter page's "Back to" link.
+ * Kept in sessionStorage so the chapter page itself stays cached and the same
+ * for everyone.
+ */
+function rememberText(e: React.MouseEvent<HTMLAnchorElement>) {
+  try {
+    if (!location.pathname.startsWith('/texts/')) return
+    const h1 = document.querySelector('h1')?.textContent?.trim()
+    const title = h1 || document.title.replace(/\s*\|\s*The Stromata$/, '')
+    const to = new URL(e.currentTarget.href, location.href).pathname
+    sessionStorage.setItem(BACK_KEY, JSON.stringify({ href: location.pathname, title, to }))
+  } catch {
+    // Storage blocked: the chapter page simply shows no back link.
+  }
+}
 
 /**
  * An inline scripture reference in the reader. Shows the KJV verse text in a
@@ -133,12 +161,13 @@ export default function ScriptureRef({
           <span className="scripture-popover-ref">{reference}</span>
           <span className="scripture-popover-text">{verse}</span>
           <a
-            href={`/scripture/${encodeURIComponent(reference)}`}
+            href={chapterHref(reference)}
             className="scripture-popover-link"
             data-umami-event="scripture-lookup"
             data-umami-event-from="text-reader"
+            onClick={rememberText}
           >
-            Cited elsewhere →
+            Read in context →
           </a>
         </span>
       )}

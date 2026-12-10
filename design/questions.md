@@ -1,5 +1,18 @@
 # Intake questions
 
+## Scripture chapter reader (10 Dec 2026)
+
+Brief: following a scripture reference from a text should open the passage in an immersive layout, with the library texts that cite it beside it (inspired by Tidings, lab.mektxt.com/tidings). Card "Scripture chapter reader with citation gloss".
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Layout | Three wireframes: A open book, B three columns, C text and gloss (recommended) | C, text and gloss |
+| Translation | A public-domain translation, not the KJV (Crown patent in the UK) | The 1885 Revised Version |
+| Collisions | Fake doors and return poll run 21 Dec–17 Jan on text pages; this changes only the tooltip's link there, not the tested surfaces | (default) |
+| Where traffic lands | Readers reach it from the tooltip in texts, the /scripture index, /today lessons and search; one cached page per chapter serves all of them | (default) |
+| Must stay reachable | The list of texts citing a reference, and the reference search | (default) |
+| Accessibility | WCAG 2.2 AA | (default) |
+
 ## Homepage email signup (7 Dec 2026, PR #292)
 
 Brief: put the existing "New texts by email" form (Kit, free plan) on the homepage, from the jury review. Goal: a way back for first-time visitors, who see no Reading history yet.

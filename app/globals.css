@@ -1651,6 +1651,176 @@ article.prose-body > div:first-of-type > p::first-letter {
 }
 
 /* =============================================================
+   Scripture chapter reader — "Text and gloss" (/scripture/[ref])
+   One column of Revised Version text; each verse a library text cites
+   carries a gloss. Phone first: the gloss sits under its verse. From md
+   up it moves into a margin beside the verse. The verse a reader came for
+   is marked by .is-target (a verse URL, server-side) or :target (#v15).
+   ============================================================ */
+.chapter-reader { max-width: var(--content-area); }
+.chapter-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.75rem;
+  font-family: var(--serif);
+  font-size: var(--text-label);
+  color: var(--gold-ink);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chapter-back:hover { text-decoration: underline; text-decoration-color: var(--gold-rule); }
+}
+.chapter-head { margin-bottom: 2rem; max-width: var(--reading-measure); }
+.chapter-kicker { color: var(--gold-ink); margin-bottom: 0.5rem; }
+.chapter-title { font-size: 1.875rem; line-height: 1.2; color: var(--ink); margin-bottom: 0.5rem; }
+.chapter-psalm-title { font-family: var(--serif); font-style: italic; color: var(--ink-soft); margin-bottom: 0.5rem; }
+.chapter-count { font-family: var(--serif); font-size: var(--text-label); color: var(--ink-mute); }
+.chapter-whole {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--serif);
+  font-size: var(--text-label);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.chapter-whole-label { color: var(--ink-mute); }
+
+.chapter-verses { list-style: none; margin: 0; padding: 0; }
+.chapter-verse {
+  scroll-margin-top: 6rem;
+  padding: 0.15rem 0.5rem;
+  margin-inline: -0.5rem;
+  border-left: 2px solid transparent;
+  transition: background-color var(--dur-state) var(--ease-state), border-color var(--dur-state) var(--ease-state);
+}
+.chapter-verse.is-para { margin-top: 1rem; }
+.chapter-verse.is-target,
+.chapter-verse:target {
+  background: var(--highlight);
+  border-left-color: var(--gold);
+}
+.chapter-verse-text {
+  font-family: var(--serif);
+  font-size: var(--text-prose);
+  line-height: 1.65;
+  color: var(--ink);
+}
+.chapter-verse-num {
+  font-family: var(--serif);
+  font-size: var(--text-sm);
+  color: var(--gold-ink);
+  margin-right: 0.35em;
+  vertical-align: 0.35em;
+  font-variant-numeric: lining-nums;
+}
+.chapter-verse-text.is-poetry { position: relative; padding-left: 1.75em; }
+.chapter-verse-text.is-poetry .chapter-verse-num { position: absolute; left: 0; top: 0.35em; vertical-align: baseline; }
+.chapter-verse-text.is-poetry .chapter-line { display: block; padding-left: 1em; text-indent: -1em; }
+/* On the highlight, the muted and gold inks fall below 4.5:1; darken them. */
+.chapter-verse.is-target .chapter-verse-num,
+.chapter-verse:target .chapter-verse-num,
+.chapter-verse.is-target .chapter-gloss-cited,
+.chapter-verse:target .chapter-gloss-cited,
+.chapter-verse.is-target .chapter-gloss-span,
+.chapter-verse:target .chapter-gloss-span { color: var(--ink-soft); }
+.chapter-verse.is-target .chapter-gloss summary::before,
+.chapter-verse:target .chapter-gloss summary::before { border-color: var(--ink-soft); }
+
+.chapter-gloss {
+  margin: 0.25rem 0 0.75rem;
+  font-family: var(--serif);
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.chapter-gloss summary {
+  display: block;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.chapter-gloss summary::-webkit-details-marker { display: none; }
+.chapter-gloss summary::before {
+  content: '';
+  display: inline-block;
+  margin: 0 0.5rem 0.1em 0.1rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1px solid var(--gold-ink);
+  border-bottom: 1px solid var(--gold-ink);
+  transform: rotate(-45deg);
+  transition: transform var(--dur-state) var(--ease-state);
+}
+.chapter-gloss[open] summary::before { transform: rotate(45deg); }
+.chapter-gloss summary:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.chapter-gloss-cited { color: var(--ink-mute); }
+.chapter-gloss ul { list-style: none; margin: 0; padding: 0 0 0.25rem 0.9rem; border-left: 1px solid var(--gold-rule); }
+.chapter-gloss li { padding: 0.15rem 0; }
+.chapter-gloss-link {
+  display: inline-block;
+  padding: 0.6rem 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-rule);
+  text-underline-offset: 0.15em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chapter-gloss-link:hover { text-decoration-color: var(--gold); }
+}
+.chapter-gloss-span { color: var(--ink-mute); }
+.chapter-whole .chapter-gloss-link { display: inline; padding: 0; }
+
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif);
+  max-width: var(--reading-measure);
+}
+.chapter-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold-ink);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chapter-nav a:hover { text-decoration: underline; text-decoration-color: var(--gold-rule); }
+}
+.chapter-source {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-size: var(--text-sm);
+  color: var(--ink-mute);
+  max-width: var(--reading-measure);
+}
+
+/* Wider screens: the gloss moves into a margin beside its verse. */
+@media (min-width: 768px) {
+  .chapter-verse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .chapter-gloss {
+    margin: 0;
+    padding-top: 0.2rem;
+    border-left: 1px solid var(--rule-soft);
+    padding-left: 0.9rem;
+  }
+  .chapter-gloss summary { padding: 0.2rem 0 0.2rem 1.1rem; text-indent: -1.1rem; }
+  .chapter-gloss ul { border-left: none; padding-left: 0; }
+  .chapter-gloss-link { padding: 0.3rem 0; }
+}
+
+/* =============================================================
    Print — the text page as a printable reader (replaces the server PDF)
    =============================================================
 

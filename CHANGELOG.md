@@ -7,6 +7,34 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-10 — Scripture chapter reader with citation gloss
+
+Card: Scripture chapter reader with citation gloss
+
+Following a scripture reference out of a text (the tooltip's "Read in context") now opens the whole
+chapter at `/scripture/<ref>`, in the 1885 Revised Version, verse by verse, with a gloss naming the
+library texts that cite each verse. Keith chose direction C, "Text and gloss", from three wireframes
+(Figma, page "5 · Scripture reader") and the RV over the KJV (Crown letters patent in the UK) on 10 Dec.
+
+- **One RV copy, shared.** `scripts/build-rv-data.ts` builds `lib/scripture/data/rv.json` (~5.5 MB,
+  36,836 verses, 80 books including the Apocrypha) from eBible.org's public-domain USFM. The parser is
+  `lib/scripture/usfm.ts` (pure, tested); `lib/scripture/chapters.ts` gives `getChapter` and
+  `getPassage`, which the church calendar's lessons reader will use too. The RV prints the Letter of
+  Jeremiah as Baruch 6; it is keyed as `EpJer`, as our parser emits it. Tooltips still quote the KJV.
+- **Still cached.** One page per chapter URL, ISR daily as before (● in `next build`). The verse a reader
+  came for is marked server-side for a verse URL and by `:target` for `#vN`; a verse URL's canonical is
+  its chapter. "Back to <text>" comes from sessionStorage, set by the tooltip and matched to the page it
+  sent the reader to, never from searchParams.
+- **Gloss** (`lib/scripture/gloss.ts`): a range is listed at its first verse and under every verse it
+  covers when opened; whole-chapter citations head the page. Phone: under the verse. 768px up: a margin.
+- The old list of citing texts stays at the foot, now listing every text citing the chapter.
+- Fresh review: `design/qa/2026-12-10-scripture-chapter-reader.md`. Fixed from it: contrast on the
+  highlight, summary vs list mismatch, a stale back link, poetry layout, screen-reader verse numbers,
+  phone tap targets, "Psalm 23". Left open: a range in the URL highlights only its first verse; the
+  gloss and foot list share `from=scripture-page`.
+
+---
+
 ## 2026-12-10 — The Prayer Book calendar: who is remembered, and where
 
 Card: Daily reading: a reason to visit every day
