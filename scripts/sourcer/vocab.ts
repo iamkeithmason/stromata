@@ -47,6 +47,8 @@ export const THEME_SLUGS = [
   'obedience',
   'marriage',
   'work',
+  'education',
+  'charity',
   // Doctrine
   'trinity',
   'christology',
@@ -56,6 +58,12 @@ export const THEME_SLUGS = [
   'creation',
   'scripture',
   'providence',
+  'heresy',
+  'idolatry',
+  'allegory-and-typology',
+  'resurrection',
+  'free-will',
+  'christian-liberty',
   // The Church
   'liturgy',
   'sacraments',
@@ -63,6 +71,10 @@ export const THEME_SLUGS = [
   'monasticism',
   'preaching',
   'tradition',
+  'church-order',
+  'papal-authority',
+  'church-and-state',
+  'martyrdom',
   // Moral & Ethical
   'justice',
   'virtue',

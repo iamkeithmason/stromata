@@ -38,9 +38,9 @@ export const GENRES = [
 // Theme clusters — max 6 per text (enforced in CLAUDE.md).
 export const THEME_CLUSTERS: Record<string, string[]> = {
   'The Interior Life': ['prayer', 'repentance', 'contemplation', 'humility', 'suffering', 'spiritual-warfare', 'desire', 'rest'],
-  'The Christian Life': ['vocation', 'community', 'hospitality', 'fasting', 'poverty', 'obedience', 'marriage', 'work'],
-  'Doctrine': ['trinity', 'christology', 'pneumatology', 'salvation', 'eschatology', 'creation', 'scripture', 'providence'],
-  'The Church': ['liturgy', 'sacraments', 'ministry', 'monasticism', 'preaching', 'tradition'],
+  'The Christian Life': ['vocation', 'community', 'hospitality', 'fasting', 'poverty', 'obedience', 'marriage', 'work', 'education', 'charity'],
+  'Doctrine': ['trinity', 'christology', 'pneumatology', 'salvation', 'eschatology', 'creation', 'scripture', 'providence', 'heresy', 'idolatry', 'allegory-and-typology', 'resurrection', 'free-will', 'christian-liberty'],
+  'The Church': ['liturgy', 'sacraments', 'ministry', 'monasticism', 'preaching', 'tradition', 'church-order', 'papal-authority', 'church-and-state', 'martyrdom'],
   'Moral & Ethical': ['justice', 'virtue', 'vice', 'death', 'conscience'],
 }
 
