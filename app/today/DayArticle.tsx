@@ -5,6 +5,7 @@ import type { WeekDay } from '@/lib/liturgical/bcp1662/month'
 import { displayBookName } from '@/lib/scripture/books'
 import { YearRibbon } from './YearRibbon'
 import { PickPanel } from './PickPanel'
+import { PersonCard } from './PersonCard'
 import { LancetArch, LANCET_TIGHT_RATIO } from '@/app/components/LancetArch'
 
 /**
@@ -69,10 +70,13 @@ export function DayArticle({ day, tomorrow, cites, feasts, from }: {
         <p key={n} className="font-serif text-sm mt-1" style={{ color: 'var(--ink-mute)' }}>{n}</p>
       ))}
 
+      {day.remembered && <PersonCard person={day.remembered} from={from} />}
+
       {day.pick && (
         <PickPanel
           pick={day.pick}
           from={from}
+          afterPerson={!!day.remembered}
           season={day.ribbon.segments.find((g) => g.from <= day.ribbon.at && day.ribbon.at <= g.to)!.season}
         />
       )}

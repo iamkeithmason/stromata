@@ -33,7 +33,7 @@ const CORNER_R = 14
  * are visual affordances only and a click sends exactly one text-open.
  * The author's page stays one click away from the text page itself.
  */
-export function PickPanel({ pick, season, from }: { pick: Pick; season: Season; from: TodaySurface }) {
+export function PickPanel({ pick, season, from, afterPerson = false }: { pick: Pick; season: Season; from: TodaySurface; afterPerson?: boolean }) {
   const ground = SEASON_FILL[season]
   const concave = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
     .map((at) => `radial-gradient(circle at ${at}, transparent ${CORNER_R}px, ${ground} ${CORNER_R}px)`)
@@ -41,7 +41,8 @@ export function PickPanel({ pick, season, from }: { pick: Pick; season: Season; 
   const minutes = pick.wordCount ? `~ ${readingMinutes(pick.wordCount)} min` : null
   // On a library author's feast day the panel leads with the person, and the
   // text becomes the call to read (Keith, 4 Dec).
-  const feast = pick.rule === 'feast'
+  // After the person card, the person has been named: the panel offers the text.
+  const feast = pick.rule === 'feast' && !afterPerson
   const cta = feast ? pick.title : 'Begin reading'
 
   return (
@@ -95,7 +96,7 @@ export function PickPanel({ pick, season, from }: { pick: Pick; season: Season; 
                   marginBottom: '1.5rem',
                 }}
               >
-                {feast ? (pick.feastNote ? `Feast day · ${pick.feastNote}` : 'Feast day') : from === 'today-page' ? pick.why : pick.why.replace(/\btoday's\b/g, "the day's").replace(/\bToday's\b/g, "The day's")}
+                {feast ? (pick.feastNote ? `Feast day · ${pick.feastNote}` : 'Feast day') : afterPerson && pick.rule === 'feast' ? 'Chosen for the feast day.' : from === 'today-page' ? pick.why : pick.why.replace(/\btoday's\b/g, "the day's").replace(/\bToday's\b/g, "The day's")}
               </p>
             </div>
 

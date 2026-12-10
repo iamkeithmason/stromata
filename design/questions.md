@@ -40,3 +40,18 @@ Brief: direction B2 from the wireframes (Figma "Stromata · Church calendar wire
 | Collisions | Fake doors and return poll run 21 Dec–17 Jan on text pages; nothing here touches text pages; today-page-view and today-return stay on /today only, so the 15% return measure is unchanged | Default |
 | Analytics | Day pages get their own surface (today-day), the month page today-month; the week strip and day links keep the page as surface and name the control in state | Default |
 | Accessibility | WCAG 2.2 AA | Default |
+
+## /today days, months and people, parts 2 and 3: who is remembered, and the map (10 Dec 2026)
+
+Brief: direction B2. A card for each Kalendar name (picture, dates, why, where) before the library's text, and a map of the person's places on phone and desktop.
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Order on the day | Person card first, then the library's text | Person first (Keith) |
+| Card wording | 91 drafts for Keith's review (people-review.md); nothing merges until he approves | Review pending |
+| Portraits | Public-domain works from Wikimedia Commons, served from our own copies at display size, credited and linked to Commons | Default |
+| Map | Our own plate from Natural Earth land (public domain); no map service, no tiles, nothing fetched by the browser | No third-party map (Keith) |
+| A place off the map (Mylapore) | Listed as "off the map" | Default |
+| Links out | Places link to the library's country page; a library author links to their page | Default |
+| Analytics | Existing events reused: location-country-click and author-open, with from today-page or today-day | Default |
+| Accessibility | WCAG 2.2 AA | Default |

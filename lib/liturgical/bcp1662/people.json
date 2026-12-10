@@ -1,0 +1,2748 @@
+{
+ "_note": "Draft cards for the 1662 Kalendar names, 10 Dec 2026. Awaiting the editor's review: /mnt/project-files/church-calendar/part-2/people-review.md. Edit the wording here.",
+ "people": [
+  {
+   "key": "circumcision",
+   "date": "01-01",
+   "letter": "red",
+   "kind": "event",
+   "name": "The Circumcision of Christ",
+   "lived": null,
+   "summary": "This feast keeps the eighth day after Christmas, when Jesus was circumcised according to the law of Moses and given the name Jesus, as Luke records (Luke 2:21). It marks his entry into the covenant of Israel and his first shedding of blood. In the 1662 book it falls on New Year's Day.",
+   "places": [
+    {
+     "name": "Bethlehem",
+     "lat": 31.7,
+     "lng": 35.2,
+     "role": "event",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Bellini-circumcision-NG1455-fm.jpg/500px-Bellini-circumcision-NG1455-fm.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bellini-circumcision-NG1455-fm.jpg",
+    "artist": "Giovanni Bellini (workshop)",
+    "work_date": "c. 1500",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/40/Bellini-circumcision-NG1455-fm.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "epiphany",
+   "date": "01-06",
+   "letter": "red",
+   "kind": "event",
+   "name": "The Epiphany",
+   "lived": null,
+   "summary": "Epiphany, meaning 'showing forth', keeps the visit of the wise men from the East, who followed a star to Bethlehem and worshipped the child Jesus with gifts of gold, frankincense and myrrh (Matthew 2:1–12). The western church reads it as Christ made known to the Gentiles, the nations beyond Israel. It closes the twelve days of Christmas.",
+   "places": [
+    {
+     "name": "Bethlehem",
+     "lat": 31.7,
+     "lng": 35.2,
+     "role": "event",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Giotto_-_Scrovegni_-_-18-_-_Adoration_of_the_Magi.jpg/500px-Giotto_-_Scrovegni_-_-18-_-_Adoration_of_the_Magi.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-18-_-_Adoration_of_the_Magi.jpg",
+    "artist": "Giotto",
+    "work_date": "c. 1305",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Giotto_-_Scrovegni_-_-18-_-_Adoration_of_the_Magi.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "01-08",
+   "date": "01-08",
+   "letter": "black",
+   "kind": "person",
+   "name": "Lucian of Beauvais",
+   "lived": "d. c. 290",
+   "summary": "Lucian was a missionary to northern Gaul in the third century. Tradition says he came from Rome with Denis of Paris, preached around Beauvais, and was beheaded nearby with two companions in about 290. Little is known beyond the legend, but Beauvais has honoured him as its first bishop and apostle since early medieval times.",
+   "places": [
+    {
+     "name": "Beauvais",
+     "lat": 49.43,
+     "lng": 2.08,
+     "role": "shrine",
+     "country": "france"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "01-13",
+   "date": "01-13",
+   "letter": "black",
+   "kind": "person",
+   "name": "Hilary of Poitiers",
+   "lived": "c. 315–367",
+   "summary": "Hilary was a convert from paganism who became Bishop of Poitiers around 350. He defended the Nicene teaching that the Son is fully God, was exiled to Phrygia for it in 356, and there wrote his work On the Trinity. He was one of the first Latin hymn writers. The Hilary terms at Oxford and in the English courts are named after his feast.",
+   "places": [
+    {
+     "name": "Poitiers",
+     "lat": 46.58,
+     "lng": 0.34,
+     "role": "bishop",
+     "country": "france"
+    },
+    {
+     "name": "Phrygia (place of exile)",
+     "lat": 38.9,
+     "lng": 30.5,
+     "role": "lived",
+     "country": "turkey"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Hilaryofpoitiers.jpg/500px-Hilaryofpoitiers.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Hilaryofpoitiers.jpg",
+    "artist": "Richard de Montbaston and collaborators",
+    "work_date": "14th century",
+    "licence": "Public domain (PD-old)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/18/Hilaryofpoitiers.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "01-18",
+   "date": "01-18",
+   "letter": "black",
+   "kind": "person",
+   "name": "Prisca of Rome",
+   "lived": "date unknown, perhaps 3rd century",
+   "summary": "Prisca was a young Roman Christian remembered as a martyr. Tradition says she was a girl of about thirteen, put to death for refusing to sacrifice to the gods, and that a lion loosed on her lay down at her feet. Almost nothing about her is certain. The church of Santa Prisca on Rome's Aventine Hill bears her name.",
+   "places": [
+    {
+     "name": "Santa Prisca, Aventine Hill, Rome",
+     "lat": 41.88,
+     "lng": 12.48,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "01-20",
+   "date": "01-20",
+   "letter": "black",
+   "kind": "person",
+   "name": "Fabian, Bishop of Rome",
+   "lived": "d. 250",
+   "summary": "Fabian was Bishop of Rome from 236 until his death in 250. Eusebius records that he was a layman when a dove settled on his head during the election, and the people took it as a sign. He organised the Roman church into districts and died early in the persecution of the Emperor Decius. His tomb survives in the Catacomb of Callixtus.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.5,
+     "role": "bishop",
+     "country": "italy"
+    },
+    {
+     "name": "Catacomb of Callixtus, Rome",
+     "lat": 41.86,
+     "lng": 12.51,
+     "role": "buried",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Saints_Fabian_and_Sebastian_-_Giovanni_di_Paolo.png/500px-Saints_Fabian_and_Sebastian_-_Giovanni_di_Paolo.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saints_Fabian_and_Sebastian_-_Giovanni_di_Paolo.png",
+    "artist": "Giovanni di Paolo",
+    "work_date": "1475",
+    "licence": "Public domain",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/51/Saints_Fabian_and_Sebastian_-_Giovanni_di_Paolo.png"
+   },
+   "library_author": null
+  },
+  {
+   "key": "01-21",
+   "date": "01-21",
+   "letter": "black",
+   "kind": "person",
+   "name": "Agnes of Rome",
+   "lived": "d. c. 304",
+   "summary": "Agnes was a Roman girl of about twelve or thirteen who was put to death for her faith, probably in the persecution under Diocletian around 304. Ambrose and Pope Damasus both wrote of her within a century, and later legends added more detail. She was buried on the Via Nomentana, where a basilica stands over her tomb, and the lamb became her emblem.",
+   "places": [
+    {
+     "name": "Sant'Agnese fuori le mura, Rome",
+     "lat": 41.92,
+     "lng": 12.52,
+     "role": "buried",
+     "country": "italy"
+    },
+    {
+     "name": "Piazza Navona, Rome",
+     "lat": 41.9,
+     "lng": 12.47,
+     "role": "died",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/2872-saint-agnes-domenichino.jpg/500px-2872-saint-agnes-domenichino.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2872-saint-agnes-domenichino.jpg",
+    "artist": "Domenichino",
+    "work_date": "1620",
+    "licence": "Public domain (PD-Art, PD-US-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/69/2872-saint-agnes-domenichino.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "01-22",
+   "date": "01-22",
+   "letter": "black",
+   "kind": "person",
+   "name": "Vincent of Saragossa",
+   "lived": "d. 304",
+   "summary": "Vincent was a deacon of the church at Saragossa in Spain, serving under Bishop Valerius. In the persecution of Diocletian he was taken to Valencia, tortured, and died in prison in 304. The poet Prudentius and Augustine both praised him, and he became the best-known martyr of Spain. Cape St Vincent in Portugal takes its name from his relics.",
+   "places": [
+    {
+     "name": "Zaragoza",
+     "lat": 41.65,
+     "lng": -0.88,
+     "role": "lived",
+     "country": "spain"
+    },
+    {
+     "name": "Valencia",
+     "lat": 39.47,
+     "lng": -0.38,
+     "role": "died",
+     "country": "spain"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Vicente_de_Zaragoza_by_Tom%C3%A1s_Giner%2C_1462%E2%80%931466.jpg/500px-Vicente_de_Zaragoza_by_Tom%C3%A1s_Giner%2C_1462%E2%80%931466.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Vicente_de_Zaragoza_by_Tom%C3%A1s_Giner,_1462%E2%80%931466.jpg",
+    "artist": "Tomás Giner",
+    "work_date": "c. 1462–1466",
+    "licence": "Public domain (PD-Art)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Vicente_de_Zaragoza_by_Tom%C3%A1s_Giner%2C_1462%E2%80%931466.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "conversion_paul",
+   "date": "01-25",
+   "letter": "red",
+   "kind": "person",
+   "name": "Paul the Apostle",
+   "lived": "d. c. 64–67",
+   "summary": "Paul, a Jew of Tarsus and a Pharisee, persecuted the first Christians until, on the road to Damascus, he saw the risen Christ and was converted (Acts 9). This day marks that moment. He became the great missionary to the Gentiles, founding churches across Asia Minor and Greece, and his letters fill much of the New Testament. Tradition says he was beheaded in Rome.",
+   "places": [
+    {
+     "name": "Tarsus",
+     "lat": 36.92,
+     "lng": 34.89,
+     "role": "born",
+     "country": "turkey"
+    },
+    {
+     "name": "Damascus",
+     "lat": 33.51,
+     "lng": 36.29,
+     "role": "event",
+     "country": "syria"
+    },
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.48,
+     "role": "died",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Rubens_apostel_paulus_grt.jpg/500px-Rubens_apostel_paulus_grt.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_paulus_grt.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/62/Rubens_apostel_paulus_grt.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "purification",
+   "date": "02-02",
+   "letter": "red",
+   "kind": "event",
+   "name": "The Presentation of Christ in the Temple",
+   "lived": null,
+   "summary": "Forty days after his birth, Mary and Joseph brought Jesus to the Temple in Jerusalem to present him to God and to make the offering for Mary's purification under the law of Moses. There the aged Simeon took the child in his arms and sang the Nunc Dimittis (Luke 2:22–40). Candles blessed on this day gave it the English name Candlemas.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ambrogio_Lorenzetti_-_The_Presentation_in_the_Temple_-_WGA13480.jpg/500px-Ambrogio_Lorenzetti_-_The_Presentation_in_the_Temple_-_WGA13480.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_The_Presentation_in_the_Temple_-_WGA13480.jpg",
+    "artist": "Ambrogio Lorenzetti",
+    "work_date": "1342",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/84/Ambrogio_Lorenzetti_-_The_Presentation_in_the_Temple_-_WGA13480.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "02-03",
+   "date": "02-03",
+   "letter": "black",
+   "kind": "person",
+   "name": "Blaise of Sebaste",
+   "lived": "d. c. 316",
+   "summary": "Blaise was Bishop of Sebaste in Armenia, now Sivas in Turkey, and is said to have been martyred around 316. His story survives only in later legend: he healed a boy choking on a fish bone, which led to the blessing of throats on his day, and he was torn with iron combs, which made him patron of England's wool-combers.",
+   "places": [
+    {
+     "name": "Sivas (ancient Sebaste)",
+     "lat": 39.75,
+     "lng": 37.02,
+     "role": "bishop",
+     "country": "turkey"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Saint_Blaise_Louvre_OAR504.jpg/500px-Saint_Blaise_Louvre_OAR504.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Blaise_Louvre_OAR504.jpg",
+    "artist": "Unknown",
+    "work_date": "medieval (date not given on Commons)",
+    "licence": "Public domain (PD-self, photograph of a medieval work in the Louvre)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/23/Saint_Blaise_Louvre_OAR504.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "02-05",
+   "date": "02-05",
+   "letter": "black",
+   "kind": "person",
+   "name": "Agatha of Sicily",
+   "lived": "d. c. 251",
+   "summary": "Agatha was a young Christian woman of Catania in Sicily, martyred probably in the persecution under Decius around 251. Her legend says she refused the advances of the Roman governor and was tortured, her breasts cut off, before she died in prison. Her veil was later carried in procession against the eruptions of Mount Etna, and she is patron of Catania.",
+   "places": [
+    {
+     "name": "Catania",
+     "lat": 37.5,
+     "lng": 15.09,
+     "role": "died",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Lorenzo_Lippi_-_Saint_Agatha_-_Google_Art_Project.jpg/500px-Lorenzo_Lippi_-_Saint_Agatha_-_Google_Art_Project.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Lorenzo_Lippi_-_Saint_Agatha_-_Google_Art_Project.jpg",
+    "artist": "Lorenzo Lippi",
+    "work_date": "1638–1644",
+    "licence": "Public domain (PD-Art, PD-US-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/Lorenzo_Lippi_-_Saint_Agatha_-_Google_Art_Project.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "02-14",
+   "date": "02-14",
+   "letter": "black",
+   "kind": "person",
+   "name": "Valentine",
+   "lived": "d. c. 269",
+   "summary": "Valentine was a Christian martyred on the Via Flaminia near Rome in the late third century. Early records name both a Roman priest and a Bishop of Terni called Valentine on this day, and they may be one man. The 1662 book calls him bishop. His link with lovers dates from Chaucer's time, not from anything known of his life.",
+   "places": [
+    {
+     "name": "Terni",
+     "lat": 42.56,
+     "lng": 12.65,
+     "role": "bishop",
+     "country": "italy"
+    },
+    {
+     "name": "Via Flaminia, Rome",
+     "lat": 41.93,
+     "lng": 12.47,
+     "role": "buried",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Matija_Brada%C5%A1ka_-_Sv._Valentin.jpg/500px-Matija_Brada%C5%A1ka_-_Sv._Valentin.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Matija_Brada%C5%A1ka_-_Sv._Valentin.jpg",
+    "artist": "Matija Bradaška",
+    "work_date": "c. 1900",
+    "licence": "Public domain",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Matija_Brada%C5%A1ka_-_Sv._Valentin.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "matthias",
+   "date": "02-24",
+   "letter": "red",
+   "kind": "person",
+   "name": "Matthias the Apostle",
+   "lived": "1st century",
+   "summary": "Matthias was chosen by lot to take the place of Judas Iscariot among the twelve apostles, between the Ascension and Pentecost, as Acts 1:15–26 records. He had followed Jesus from his baptism onwards. Nothing more is known for certain. Later traditions place his preaching in Judaea or Cappadocia and say he died a martyr; Trier claims his relics.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "event",
+     "country": "israel"
+    },
+    {
+     "name": "Trier",
+     "lat": 49.75,
+     "lng": 6.64,
+     "role": "shrine",
+     "country": "germany"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Rubens_apostle_Matthias_grt.jpg/500px-Rubens_apostle_Matthias_grt.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostle_Matthias_grt.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Rubens_apostle_Matthias_grt.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "03-01",
+   "date": "03-01",
+   "letter": "black",
+   "kind": "person",
+   "name": "David of Wales",
+   "lived": "d. c. 589",
+   "summary": "David was a sixth-century Welsh bishop and monastic founder, and is the patron saint of Wales. He founded a community at Mynyw in Pembrokeshire, now St Davids, known for hard work and plain living: tradition says the monks drank only water. His earliest Life was written five centuries later, so much of his story is legend. He died around 589.",
+   "places": [
+    {
+     "name": "St Davids, Pembrokeshire",
+     "lat": 51.88,
+     "lng": -5.27,
+     "role": "bishop",
+     "country": null
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "03-02",
+   "date": "03-02",
+   "letter": "black",
+   "kind": "person",
+   "name": "Chad of Mercia",
+   "lived": "d. 672",
+   "summary": "Chad was an Anglo-Saxon monk trained at Lindisfarne under Aidan. He was made Bishop of York, but when Archbishop Theodore found his consecration irregular he stepped aside without complaint. Theodore then sent him to be bishop of the Mercians, and he settled the see at Lichfield, where he died of plague in 672. Bede describes his humility and his travels on foot.",
+   "places": [
+    {
+     "name": "Lichfield",
+     "lat": 52.68,
+     "lng": -1.83,
+     "role": "bishop",
+     "country": "england"
+    },
+    {
+     "name": "Lindisfarne",
+     "lat": 55.67,
+     "lng": -1.8,
+     "role": "lived",
+     "country": "england"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "03-07",
+   "date": "03-07",
+   "letter": "black",
+   "kind": "person",
+   "name": "Perpetua of Carthage",
+   "lived": "c. 181–203",
+   "summary": "Perpetua was a young married noblewoman of Carthage, still nursing her baby, who was arrested as a Christian catechumen and killed in the arena in 203 with the slave Felicity and others. Her own prison diary, with its visions, survives within the account of their martyrdom, making it one of the earliest writings by a Christian woman.",
+   "places": [
+    {
+     "name": "Carthage",
+     "lat": 36.85,
+     "lng": 10.32,
+     "role": "died",
+     "country": "north-africa"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg/500px-Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Perpetua,_Felicitas,_Revocatus,_Saturninus_and_Secundulus_(Menologion_of_Basil_II).jpg",
+    "artist": "Illuminators of the Menologion of Basil II",
+    "work_date": "c. 985",
+    "licence": "Public domain (PD-Art, PD-US-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "03-12",
+   "date": "03-12",
+   "letter": "black",
+   "kind": "person",
+   "name": "Gregory the Great",
+   "lived": "c. 540–604",
+   "summary": "Gregory was a Roman aristocrat who gave up public office to become a monk, and was elected Pope in 590. He governed Rome through plague and war, wrote the Pastoral Rule, a guide for bishops read for centuries, and in 596 sent Augustine and about forty monks to preach to the English. Bede calls him the apostle of the English.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.45,
+     "role": "bishop",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Francisco_de_Goya_-_Saint_Gregory_the_Great%2C_Pope_-_Google_Art_Project.jpg/500px-Francisco_de_Goya_-_Saint_Gregory_the_Great%2C_Pope_-_Google_Art_Project.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Saint_Gregory_the_Great,_Pope_-_Google_Art_Project.jpg",
+    "artist": "Francisco Goya",
+    "work_date": "1796–1799",
+    "licence": "Public domain (PD-Art)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/60/Francisco_de_Goya_-_Saint_Gregory_the_Great%2C_Pope_-_Google_Art_Project.jpg"
+   },
+   "library_author": "gregory-the-great"
+  },
+  {
+   "key": "03-18",
+   "date": "03-18",
+   "letter": "black",
+   "kind": "person",
+   "name": "Edward the Martyr",
+   "lived": "c. 962–978",
+   "summary": "Edward became King of England as a teenager in 975, on the death of his father Edgar. In 978 he was killed at Corfe in Dorset while visiting his stepmother, whose son Æthelred then took the throne. Who planned the murder is uncertain. Reports of miracles at his grave soon followed, and his body was moved to Shaftesbury Abbey.",
+   "places": [
+    {
+     "name": "Corfe Castle, Dorset",
+     "lat": 50.64,
+     "lng": -2.06,
+     "role": "died",
+     "country": "england"
+    },
+    {
+     "name": "Shaftesbury Abbey",
+     "lat": 51.0,
+     "lng": -2.2,
+     "role": "shrine",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg/500px-Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg",
+    "artist": "Unknown",
+    "work_date": "14th century",
+    "licence": "Public domain (PD-Art-two, PD-1923)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "03-21",
+   "date": "03-21",
+   "letter": "black",
+   "kind": "person",
+   "name": "Benedict of Nursia",
+   "lived": "c. 480–c. 547",
+   "summary": "Benedict was born at Nursia in central Italy and left his studies in Rome to live as a hermit at Subiaco. Disciples gathered, and around 529 he founded the monastery of Monte Cassino. There he wrote his Rule for monks, which balances prayer, work and reading and shaped Western monastic life for fifteen centuries. His life is known from Gregory the Great.",
+   "places": [
+    {
+     "name": "Norcia (Nursia)",
+     "lat": 42.79,
+     "lng": 13.09,
+     "role": "born",
+     "country": "italy"
+    },
+    {
+     "name": "Subiaco",
+     "lat": 41.92,
+     "lng": 13.09,
+     "role": "lived",
+     "country": "italy"
+    },
+    {
+     "name": "Monte Cassino",
+     "lat": 41.49,
+     "lng": 13.81,
+     "role": "died",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Memling%2C_Trittico_di_Benedetto_Portinari%2C_San_Benedetto.jpg/500px-Memling%2C_Trittico_di_Benedetto_Portinari%2C_San_Benedetto.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Memling,_Trittico_di_Benedetto_Portinari,_San_Benedetto.jpg",
+    "artist": "Hans Memling",
+    "work_date": "1487",
+    "licence": "Public domain (PD-Art, PD-US-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Memling%2C_Trittico_di_Benedetto_Portinari%2C_San_Benedetto.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "annunciation",
+   "date": "03-25",
+   "letter": "red",
+   "kind": "event",
+   "name": "The Annunciation",
+   "lived": null,
+   "summary": "This feast keeps the day the angel Gabriel came to Mary at Nazareth and told her she would bear a son, to be called Jesus, and Mary consented (Luke 1:26–38). It falls nine months before Christmas. In England it was called Lady Day, a quarter day, and was the first day of the legal year until 1752.",
+   "places": [
+    {
+     "name": "Nazareth",
+     "lat": 32.7,
+     "lng": 35.3,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Fra_Angelico_-_The_Annunciation_-_WGA00555.jpg/500px-Fra_Angelico_-_The_Annunciation_-_WGA00555.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_The_Annunciation_-_WGA00555.jpg",
+    "artist": "Fra Angelico",
+    "work_date": "1438–1450",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Fra_Angelico_-_The_Annunciation_-_WGA00555.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "04-03",
+   "date": "04-03",
+   "letter": "black",
+   "kind": "person",
+   "name": "Richard of Chichester",
+   "lived": "1197–1253",
+   "summary": "Richard of Wych was born at Droitwich in Worcestershire and became Chancellor of Oxford University. Elected Bishop of Chichester in 1244, he was kept from his see for two years by Henry III, who backed another man. He lived plainly and gave to the poor. The prayer to know Christ more clearly, love him more dearly and follow him more nearly is attributed to him.",
+   "places": [
+    {
+     "name": "Chichester",
+     "lat": 50.84,
+     "lng": -0.78,
+     "role": "bishop",
+     "country": "england"
+    },
+    {
+     "name": "Droitwich",
+     "lat": 52.27,
+     "lng": -2.15,
+     "role": "born",
+     "country": "england"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "04-04",
+   "date": "04-04",
+   "letter": "black",
+   "kind": "person",
+   "name": "Ambrose of Milan",
+   "lived": "c. 339–397",
+   "summary": "Ambrose was the Roman governor at Milan when, in 374, the people demanded him as their bishop, though he was not yet baptised. He became a forceful preacher, defended the church against imperial pressure, wrote hymns still sung today, and baptised Augustine in 387. He also made the Emperor Theodosius do public penance for a massacre at Thessalonica.",
+   "places": [
+    {
+     "name": "Milan",
+     "lat": 45.46,
+     "lng": 9.18,
+     "role": "bishop",
+     "country": "italy"
+    },
+    {
+     "name": "Trier",
+     "lat": 49.75,
+     "lng": 6.64,
+     "role": "born",
+     "country": "germany"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/AmbroseOfMilan.jpg/500px-AmbroseOfMilan.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:AmbroseOfMilan.jpg",
+    "artist": "Unknown",
+    "work_date": "late 4th or 5th century",
+    "licence": "Public domain (PD-1996)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9a/AmbroseOfMilan.jpg"
+   },
+   "library_author": "ambrose-of-milan"
+  },
+  {
+   "key": "04-19",
+   "date": "04-19",
+   "letter": "black",
+   "kind": "person",
+   "name": "Alphege of Canterbury",
+   "lived": "c. 953–1012",
+   "summary": "Alphege was a monk of Deerhurst and Bath who became Bishop of Winchester and, in 1006, Archbishop of Canterbury. When a Danish army took Canterbury in 1011 he was held for ransom, but he refused to let his people be taxed to pay it. His drunken captors killed him at Greenwich in 1012. Anselm later argued that he died a martyr for justice.",
+   "places": [
+    {
+     "name": "Canterbury",
+     "lat": 51.28,
+     "lng": 1.08,
+     "role": "bishop",
+     "country": "england"
+    },
+    {
+     "name": "Greenwich",
+     "lat": 51.48,
+     "lng": 0.0,
+     "role": "died",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Alphege.jpg/500px-Alphege.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Alphege.jpg",
+    "artist": "Charles Robinson",
+    "work_date": "early 20th century",
+    "licence": "Public domain (PD-US)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Alphege.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "04-23",
+   "date": "04-23",
+   "letter": "black",
+   "kind": "person",
+   "name": "George",
+   "lived": "d. c. 303",
+   "summary": "George is believed to have been a soldier martyred at Lydda in Palestine, perhaps in the persecution of Diocletian around 303. Almost nothing about him is certain, and the story of the dragon appears only in the Middle Ages. Crusaders helped spread his cult in the West, and by the fourteenth century he had become England's patron saint.",
+   "places": [
+    {
+     "name": "Lod (Lydda)",
+     "lat": 31.95,
+     "lng": 34.89,
+     "role": "shrine",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Raphael_-_Saint_George_and_the_Dragon_-_Google_Art_Project.jpg/500px-Raphael_-_Saint_George_and_the_Dragon_-_Google_Art_Project.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Raphael_-_Saint_George_and_the_Dragon_-_Google_Art_Project.jpg",
+    "artist": "Raphael",
+    "work_date": "c. 1506",
+    "licence": "Public domain (PD-Art, PD-US-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Raphael_-_Saint_George_and_the_Dragon_-_Google_Art_Project.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "mark",
+   "date": "04-25",
+   "letter": "red",
+   "kind": "person",
+   "name": "Mark the Evangelist",
+   "lived": "1st century",
+   "summary": "Tradition names Mark as author of the second Gospel, probably the earliest written, and identifies him with John Mark of Acts, who travelled with Paul and Barnabas. Early writers say he set down Peter's preaching in Rome. Tradition also makes him first bishop of Alexandria and a martyr there; in 828 Venetian merchants took his supposed relics to Venice.",
+   "places": [
+    {
+     "name": "Alexandria",
+     "lat": 31.2,
+     "lng": 29.92,
+     "role": "bishop",
+     "country": "egypt"
+    },
+    {
+     "name": "Venice",
+     "lat": 45.43,
+     "lng": 12.34,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Andrea_Mantegna_-_St._Mark_the_Evangelist_-_Google_Art_Project.jpg/500px-Andrea_Mantegna_-_St._Mark_the_Evangelist_-_Google_Art_Project.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_St._Mark_the_Evangelist_-_Google_Art_Project.jpg",
+    "artist": "Andrea Mantegna",
+    "work_date": "c. 1450",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Andrea_Mantegna_-_St._Mark_the_Evangelist_-_Google_Art_Project.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "philip_james",
+   "date": "05-01",
+   "letter": "red",
+   "kind": "people",
+   "name": "Philip and James, Apostles",
+   "lived": "1st century",
+   "summary": "Philip, from Bethsaida in Galilee, was among the first disciples Jesus called, and he brought Nathanael to him (John 1:43–46). James, son of Alphaeus, is named in the lists of the twelve and almost nothing more is told of him. Tradition says Philip died at Hierapolis. Their relics were placed together in the church of the Holy Apostles in Rome, dedicated on 1 May.",
+   "places": [
+    {
+     "name": "Bethsaida",
+     "lat": 32.91,
+     "lng": 35.63,
+     "role": "born",
+     "country": "israel"
+    },
+    {
+     "name": "Hierapolis",
+     "lat": 37.93,
+     "lng": 29.13,
+     "role": "died",
+     "country": "turkey"
+    },
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.48,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Rubens_apostel_philippus.jpg/500px-Rubens_apostel_philippus.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_philippus.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/52/Rubens_apostel_philippus.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "05-03",
+   "date": "05-03",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Finding of the Holy Cross",
+   "lived": null,
+   "summary": "This day keeps the finding of the cross of Christ in Jerusalem. Tradition, recorded from the late fourth century, says that Helena, mother of the Emperor Constantine, searched for it around 326 and that it was found near the site of the crucifixion. Invention here means finding, from the Latin invenire. The Church of the Holy Sepulchre was built over the place.",
+   "places": [
+    {
+     "name": "Church of the Holy Sepulchre, Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "05-06",
+   "date": "05-06",
+   "letter": "black",
+   "kind": "event",
+   "name": "Saint John before the Latin Gate",
+   "lived": null,
+   "summary": "This day recalls a story about John the Apostle and Evangelist. Tertullian, writing around 200, says John was plunged into boiling oil at Rome and came out unharmed; later tradition placed this at the Latin Gate under the Emperor Domitian. A small church, San Giovanni a Porta Latina, marks the spot. The story is tradition, not scripture.",
+   "places": [
+    {
+     "name": "Porta Latina, Rome",
+     "lat": 41.87,
+     "lng": 12.5,
+     "role": "event",
+     "country": "italy"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "05-19",
+   "date": "05-19",
+   "letter": "black",
+   "kind": "person",
+   "name": "Dunstan of Canterbury",
+   "lived": "c. 909–988",
+   "summary": "Dunstan was born near Glastonbury and became abbot there around 940, reviving monastic life under the Benedictine Rule. As Archbishop of Canterbury from 959 he worked with King Edgar to reform the English church and its monasteries. He was also a metalworker and musician; the tale of his seizing the devil's nose with tongs is later legend. He died in 988.",
+   "places": [
+    {
+     "name": "Glastonbury",
+     "lat": 51.15,
+     "lng": -2.71,
+     "role": "lived",
+     "country": "england"
+    },
+    {
+     "name": "Canterbury",
+     "lat": 51.28,
+     "lng": 1.08,
+     "role": "bishop",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Dunstan3.jpg/500px-Dunstan3.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Dunstan3.jpg",
+    "artist": "Possibly Dunstan himself",
+    "work_date": "10th century",
+    "licence": "Public domain",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Dunstan3.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "05-26",
+   "date": "05-26",
+   "letter": "black",
+   "kind": "person",
+   "name": "Augustine of Canterbury",
+   "lived": "d. c. 604",
+   "summary": "Augustine was prior of a monastery in Rome when Pope Gregory the Great sent him with about forty monks to preach to the English. They landed in Kent in 597, where King Æthelberht, whose wife was already a Christian, let them settle and was soon baptised. Augustine became the first Archbishop of Canterbury and died there around 604.",
+   "places": [
+    {
+     "name": "Canterbury",
+     "lat": 51.28,
+     "lng": 1.08,
+     "role": "bishop",
+     "country": "england"
+    },
+    {
+     "name": "Rome",
+     "lat": 41.89,
+     "lng": 12.49,
+     "role": "lived",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/LeningradBedeHiRes.jpg/500px-LeningradBedeHiRes.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:LeningradBedeHiRes.jpg",
+    "artist": "Wearmouth-Jarrow scriptorium",
+    "work_date": "c. 746",
+    "licence": "Public domain (PD-Art, PD-Art-100-1923)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/4f/LeningradBedeHiRes.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "05-27",
+   "date": "05-27",
+   "letter": "black",
+   "kind": "person",
+   "name": "Bede",
+   "lived": "c. 673–735",
+   "summary": "Bede was a monk of the twin monastery of Wearmouth and Jarrow in Northumbria, where he spent almost his whole life. He wrote commentaries on scripture, works on time and the calendar, and the Ecclesiastical History of the English People, finished in 731, still the main source for the conversion of England. He died at Jarrow in 735.",
+   "places": [
+    {
+     "name": "Jarrow",
+     "lat": 54.98,
+     "lng": -1.48,
+     "role": "lived",
+     "country": "england"
+    },
+    {
+     "name": "Durham",
+     "lat": 54.77,
+     "lng": -1.58,
+     "role": "buried",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/E-codices_bke-0047_001v_medium_%28cropped%29.jpg/500px-E-codices_bke-0047_001v_medium_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:E-codices_bke-0047_001v_medium_(cropped).jpg",
+    "artist": "Unknown",
+    "work_date": "12th century",
+    "licence": "Public domain (PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0d/E-codices_bke-0047_001v_medium_%28cropped%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "06-01",
+   "date": "06-01",
+   "letter": "black",
+   "kind": "person",
+   "name": "Nicomede",
+   "lived": "1st century (traditionally)",
+   "summary": "Nicomede was an early Roman martyr whose story survives only as legend. Tradition says he was a priest who buried the virgin martyr Felicula and was beaten to death for refusing to sacrifice to the gods, perhaps under Domitian. His grave lay on the Via Nomentana outside Rome, where a church in his name was restored in the 7th century.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.5,
+     "role": "died",
+     "country": "italy"
+    },
+    {
+     "name": "Via Nomentana, Rome",
+     "lat": 41.92,
+     "lng": 12.52,
+     "role": "buried",
+     "country": "italy"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "06-05",
+   "date": "06-05",
+   "letter": "black",
+   "kind": "person",
+   "name": "Boniface",
+   "lived": "c. 675–754",
+   "summary": "Boniface, born Wynfrith in Wessex, was an English monk who left home to preach to the Germanic peoples. Made a bishop by the pope, he organised the church in Hesse, Thuringia and Bavaria, founded the abbey of Fulda and became archbishop of Mainz. In 754 he and his companions were killed by raiders at Dokkum in Frisia.",
+   "places": [
+    {
+     "name": "Mainz",
+     "lat": 50.0,
+     "lng": 8.27,
+     "role": "bishop",
+     "country": "germany"
+    },
+    {
+     "name": "Dokkum",
+     "lat": 53.33,
+     "lng": 6.0,
+     "role": "died",
+     "country": null
+    },
+    {
+     "name": "Fulda",
+     "lat": 50.55,
+     "lng": 9.68,
+     "role": "buried",
+     "country": "germany"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Saint_Boniface_by_Cornelis_Bloemaert.jpg/500px-Saint_Boniface_by_Cornelis_Bloemaert.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Boniface_by_Cornelis_Bloemaert.jpg",
+    "artist": "Cornelis Bloemaert",
+    "work_date": "c. 1630",
+    "licence": "Public domain (PD-Art, PD-old-auto)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Saint_Boniface_by_Cornelis_Bloemaert.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "barnabas",
+   "date": "06-11",
+   "letter": "red",
+   "kind": "person",
+   "name": "Barnabas the Apostle",
+   "lived": "1st century",
+   "summary": "Barnabas, a Levite from Cyprus named Joseph, sold a field and gave the money to the apostles in Jerusalem, who called him Barnabas, 'son of encouragement' (Acts 4:36–37). He vouched for the newly converted Paul, worked with him at Antioch and travelled with him on the first missionary journey. Tradition says he was martyred at Salamis in Cyprus.",
+   "places": [
+    {
+     "name": "Antioch",
+     "lat": 36.2,
+     "lng": 36.16,
+     "role": "lived",
+     "country": "turkey"
+    },
+    {
+     "name": "Salamis, Cyprus",
+     "lat": 35.18,
+     "lng": 33.9,
+     "role": "died",
+     "country": null
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "06-17",
+   "date": "06-17",
+   "letter": "black",
+   "kind": "person",
+   "name": "Alban",
+   "lived": "d. c. 304 (date disputed)",
+   "summary": "Alban is the first recorded Christian martyr in Britain. According to Bede, he was a citizen of Verulamium who sheltered a priest fleeing persecution, became a Christian, and gave himself up dressed in the priest's cloak. He was beheaded on the hill where St Albans Abbey now stands. His death is dated anywhere from about 209 to 304.",
+   "places": [
+    {
+     "name": "St Albans",
+     "lat": 51.75,
+     "lng": -0.34,
+     "role": "died",
+     "country": "england"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "06-20",
+   "date": "06-20",
+   "letter": "black",
+   "kind": "person",
+   "name": "Edward the Martyr",
+   "lived": "c. 962–978",
+   "summary": "Edward became king of the English in 975 while still a youth and was murdered at Corfe in Dorset in 978 by men loyal to his half-brother Æthelred; later writers blamed his stepmother. Miracles were reported, and his body, first buried at Wareham, was moved to Shaftesbury Abbey and enshrined there in 1001. This day marks that translation.",
+   "places": [
+    {
+     "name": "Corfe Castle",
+     "lat": 50.64,
+     "lng": -2.06,
+     "role": "died",
+     "country": "england"
+    },
+    {
+     "name": "Shaftesbury",
+     "lat": 51.01,
+     "lng": -2.2,
+     "role": "shrine",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg/500px-Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg",
+    "artist": "Unknown",
+    "work_date": "14th century",
+    "licence": "Public domain (PD-Art-two, PD-old-100, PD-1923)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Edward_the_Martyr_-_MS_Royal_14_B_VI.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "john_baptist",
+   "date": "06-24",
+   "letter": "red",
+   "kind": "person",
+   "name": "John the Baptist",
+   "lived": "d. c. 30",
+   "summary": "John, son of the priest Zechariah and Elizabeth, preached repentance in the wilderness and baptised Jesus in the Jordan. Herod Antipas imprisoned and beheaded him for condemning his marriage. This day keeps his birth, told in Luke 1, six months before Christmas: the church marks the birth of few saints, and his for his part in preparing the way for Christ.",
+   "places": [
+    {
+     "name": "Ein Karem",
+     "lat": 31.77,
+     "lng": 35.16,
+     "role": "born",
+     "country": "israel"
+    },
+    {
+     "name": "River Jordan, near Bethany beyond the Jordan",
+     "lat": 31.84,
+     "lng": 35.55,
+     "role": "event",
+     "country": null
+    },
+    {
+     "name": "Machaerus",
+     "lat": 31.56,
+     "lng": 35.63,
+     "role": "died",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Leonardo_da_Vinci_-_St_John_the_Baptist_-_WGA12723.jpg/500px-Leonardo_da_Vinci_-_St_John_the_Baptist_-_WGA12723.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_St_John_the_Baptist_-_WGA12723.jpg",
+    "artist": "Leonardo da Vinci",
+    "work_date": "1513–1516",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/Leonardo_da_Vinci_-_St_John_the_Baptist_-_WGA12723.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "peter",
+   "date": "06-29",
+   "letter": "red",
+   "kind": "person",
+   "name": "Peter the Apostle",
+   "lived": "d. c. 64",
+   "summary": "Simon, a fisherman of Galilee, was called by Jesus, who named him Peter, 'rock'. He was leader and spokesman of the twelve, denied Jesus on the night of his arrest, and after the Resurrection led the church in Jerusalem. Early tradition says he went to Rome and was crucified there under Nero. Two letters of the New Testament bear his name.",
+   "places": [
+    {
+     "name": "Capernaum",
+     "lat": 32.88,
+     "lng": 35.58,
+     "role": "lived",
+     "country": "israel"
+    },
+    {
+     "name": "Rome (Vatican Hill)",
+     "lat": 41.9,
+     "lng": 12.45,
+     "role": "died",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Pope-peter_pprubens.jpg/500px-Pope-peter_pprubens.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pope-peter_pprubens.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1610–1612",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Pope-peter_pprubens.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "07-02",
+   "date": "07-02",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Visitation of the Blessed Virgin Mary",
+   "lived": null,
+   "summary": "The Visitation keeps the visit of Mary, newly pregnant with Jesus, to her kinswoman Elizabeth, then expecting John the Baptist, as told in Luke 1:39–56. Elizabeth greets her as the mother of her Lord, and Mary answers with the song now called the Magnificat. The feast spread through the Western church in the late 14th century.",
+   "places": [
+    {
+     "name": "Ein Karem",
+     "lat": 31.77,
+     "lng": 35.16,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pontormo-visitation-after-restorationRGB.jpg/500px-Pontormo-visitation-after-restorationRGB.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pontormo-visitation-after-restorationRGB.jpg",
+    "artist": "Pontormo",
+    "work_date": "1528",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/30/Pontormo-visitation-after-restorationRGB.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "07-04",
+   "date": "07-04",
+   "letter": "black",
+   "kind": "person",
+   "name": "Martin of Tours",
+   "lived": "c. 316–397",
+   "summary": "Martin was a Roman soldier from Pannonia who, tradition says, cut his cloak in half for a beggar at Amiens and later left the army. He founded a monastery at Ligugé, became bishop of Tours in 371 and preached through the countryside of Gaul. This day marks the moving of his body to a new basilica at Tours, around 470.",
+   "places": [
+    {
+     "name": "Szombathely (Savaria)",
+     "lat": 47.23,
+     "lng": 16.62,
+     "role": "born",
+     "country": null
+    },
+    {
+     "name": "Ligugé",
+     "lat": 46.52,
+     "lng": 0.33,
+     "role": "lived",
+     "country": "france"
+    },
+    {
+     "name": "Tours",
+     "lat": 47.39,
+     "lng": 0.69,
+     "role": "bishop",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Simone_Martini_040.jpg/500px-Simone_Martini_040.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Simone_Martini_040.jpg",
+    "artist": "Simone Martini",
+    "work_date": "1322–1326",
+    "licence": "Public domain (PD-Art-YorckProject, PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Simone_Martini_040.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "07-15",
+   "date": "07-15",
+   "letter": "black",
+   "kind": "person",
+   "name": "Swithun",
+   "lived": "d. 863",
+   "summary": "Swithun was bishop of Winchester from 852 until his death in 863. Little is reliably known of his life. Tradition says he asked to be buried outside the Old Minster, where passers-by would walk over his grave and rain fall on it. On 15 July 971 his remains were moved inside, and the saying about forty days of rain grew from that day.",
+   "places": [
+    {
+     "name": "Winchester",
+     "lat": 51.06,
+     "lng": -1.31,
+     "role": "bishop",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/St_Swithun%2C_Benedictional_of_%C3%86thelwold%2C_London%2C_BL%2C_Ms_Add._19598%2C_Fol_90V.jpg/500px-St_Swithun%2C_Benedictional_of_%C3%86thelwold%2C_London%2C_BL%2C_Ms_Add._19598%2C_Fol_90V.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:St_Swithun,_Benedictional_of_%C3%86thelwold,_London,_BL,_Ms_Add._19598,_Fol_90V.jpg",
+    "artist": "Unknown",
+    "work_date": "c. 963–984",
+    "licence": "Public domain (PD-Art, PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/34/St_Swithun%2C_Benedictional_of_%C3%86thelwold%2C_London%2C_BL%2C_Ms_Add._19598%2C_Fol_90V.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "07-20",
+   "date": "07-20",
+   "letter": "black",
+   "kind": "person",
+   "name": "Margaret of Antioch",
+   "lived": "d. c. 304 (traditionally)",
+   "summary": "Margaret of Antioch is known only from legend. Tradition says she was a young Christian of Antioch in Pisidia who refused marriage to a Roman governor, was swallowed by the devil in the form of a dragon and burst out unharmed, and was then beheaded. She was among the most popular saints in medieval England, invoked by women in childbirth.",
+   "places": [
+    {
+     "name": "Antioch in Pisidia",
+     "lat": 38.31,
+     "lng": 31.19,
+     "role": "died",
+     "country": "turkey"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Margaret_the_Virgin.jpg/500px-Margaret_the_Virgin.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Margaret_the_Virgin.jpg",
+    "artist": "Lazaros",
+    "work_date": "1857",
+    "licence": "Public domain (PD-Art, PD-old-70, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Margaret_the_Virgin.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "07-22",
+   "date": "07-22",
+   "letter": "black",
+   "kind": "person",
+   "name": "Mary Magdalene",
+   "lived": "1st century",
+   "summary": "Mary Magdalene, from Magdala on the Sea of Galilee, followed Jesus after he freed her from seven demons, according to Luke. The gospels place her at the cross and make her the first to see the risen Christ. Western tradition later merged her with the sinful woman of Luke 7, an identification the gospels themselves do not make.",
+   "places": [
+    {
+     "name": "Magdala",
+     "lat": 32.82,
+     "lng": 35.52,
+     "role": "born",
+     "country": "israel"
+    },
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/TINTORETTO_-_Magdalena_penitente_%28Musei_Capitolini%2C_Roma%2C_1598-1602%29_-_copia.jpg/500px-TINTORETTO_-_Magdalena_penitente_%28Musei_Capitolini%2C_Roma%2C_1598-1602%29_-_copia.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:TINTORETTO_-_Magdalena_penitente_(Musei_Capitolini,_Roma,_1598-1602)_-_copia.jpg",
+    "artist": "Domenico Tintoretto",
+    "work_date": "c. 1598–1602",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/TINTORETTO_-_Magdalena_penitente_%28Musei_Capitolini%2C_Roma%2C_1598-1602%29_-_copia.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "james",
+   "date": "07-25",
+   "letter": "red",
+   "kind": "person",
+   "name": "James the Great",
+   "lived": "d. 44",
+   "summary": "James, son of Zebedee and brother of John, was a Galilean fisherman and one of the three disciples closest to Jesus. He was the first of the twelve to die for his faith, put to the sword by Herod Agrippa I in Jerusalem about the year 44 (Acts 12:2). Medieval tradition places his body at Santiago de Compostela, a great pilgrimage shrine.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "died",
+     "country": "israel"
+    },
+    {
+     "name": "Santiago de Compostela",
+     "lat": 42.88,
+     "lng": -8.54,
+     "role": "shrine",
+     "country": "spain"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg/500px-Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1612–1613",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "07-26",
+   "date": "07-26",
+   "letter": "black",
+   "kind": "person",
+   "name": "Anne, mother of the Virgin Mary",
+   "lived": "1st century BC (tradition)",
+   "summary": "Anne is honoured as the mother of the Virgin Mary and grandmother of Jesus. The gospels do not name her: her name and story come from the 2nd-century Protevangelium of James, which tells how she and her husband Joachim, long childless, were promised a child. Her cult began in the East and became popular in late medieval England.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "lived",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Chanter_Angelos_Akotandos_-_St_Anne_with_the_Virgin_-_Google_Art_Project.jpg/500px-Chanter_Angelos_Akotandos_-_St_Anne_with_the_Virgin_-_Google_Art_Project.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chanter_Angelos_Akotandos_-_St_Anne_with_the_Virgin_-_Google_Art_Project.jpg",
+    "artist": "Angelos Akotantos",
+    "work_date": "c. 1440–1460",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Chanter_Angelos_Akotandos_-_St_Anne_with_the_Virgin_-_Google_Art_Project.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "08-01",
+   "date": "08-01",
+   "letter": "black",
+   "kind": "event",
+   "name": "Lammas Day",
+   "lived": null,
+   "summary": "Lammas, from the Old English hlafmæsse, 'loaf mass', was the day in Anglo-Saxon England when bread baked from the first ripe wheat of the harvest was brought to church and blessed. It is an English custom, not a scriptural feast, and the 1662 Kalendar kept the name. In many parishes common 'Lammas lands' opened to grazing on this day.",
+   "places": [],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "08-06",
+   "date": "08-06",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Transfiguration of Christ",
+   "lived": null,
+   "summary": "The Transfiguration keeps the moment when Jesus, on a mountain with Peter, James and John, was changed in appearance before them and seen talking with Moses and Elijah, as told in Matthew 17, Mark 9 and Luke 9. A voice from a cloud named him God's beloved Son. Tradition places the scene on Mount Tabor in Galilee.",
+   "places": [
+    {
+     "name": "Mount Tabor",
+     "lat": 32.69,
+     "lng": 35.39,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Transfiguration_Raphael.jpg/500px-Transfiguration_Raphael.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
+    "artist": "Raphael",
+    "work_date": "1516–1520",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/51/Transfiguration_Raphael.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "08-07",
+   "date": "08-07",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Name of Jesus",
+   "lived": null,
+   "summary": "The feast of the Name of Jesus honours the name given to Jesus at his circumcision, as told in Luke 2:21, and the reverence for it urged in Philippians 2:9–10. It grew from a late medieval devotion that was strong in England, where the Sarum calendar kept it on 7 August. The 1662 book retained it as a black-letter day.",
+   "places": [
+    {
+     "name": "Salisbury",
+     "lat": 51.07,
+     "lng": -1.79,
+     "role": "event",
+     "country": "england"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "08-10",
+   "date": "08-10",
+   "letter": "black",
+   "kind": "person",
+   "name": "Lawrence of Rome",
+   "lived": "d. 258",
+   "summary": "Lawrence was one of the seven deacons of Rome, in charge of the church's alms, and was put to death in the persecution of Valerian in 258, days after Pope Sixtus II. Tradition says that when ordered to hand over the church's treasures he presented the poor, and that he was roasted on a gridiron, though he was probably beheaded.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.5,
+     "role": "died",
+     "country": "italy"
+    },
+    {
+     "name": "San Lorenzo fuori le Mura, Rome",
+     "lat": 41.9,
+     "lng": 12.52,
+     "role": "buried",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Lawrence-before-Valerianus.jpg/500px-Lawrence-before-Valerianus.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Lawrence-before-Valerianus.jpg",
+    "artist": "Fra Angelico",
+    "work_date": "1447–1450",
+    "licence": "Public domain (PD-Art-YorckProject, PD-old-100, PD-US)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/Lawrence-before-Valerianus.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "bartholomew",
+   "date": "08-24",
+   "letter": "red",
+   "kind": "person",
+   "name": "Bartholomew the Apostle",
+   "lived": "1st century",
+   "summary": "Bartholomew is named in all the lists of the twelve but nowhere else in the Gospels, and he is often identified with Nathanael of John's Gospel. Little is known beyond that. Tradition sends him preaching in India and Armenia and says he was flayed alive, which is why painters show him holding a knife.",
+   "places": [
+    {
+     "name": "Rome (San Bartolomeo all'Isola)",
+     "lat": 41.89,
+     "lng": 12.48,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Rubens_apostel_bartolomeus_grt.jpg/500px-Rubens_apostel_bartolomeus_grt.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_bartolomeus_grt.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Rubens_apostel_bartolomeus_grt.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "08-28",
+   "date": "08-28",
+   "letter": "black",
+   "kind": "person",
+   "name": "Augustine of Hippo",
+   "lived": "354–430",
+   "summary": "Augustine was born at Thagaste in North Africa, taught rhetoric in Carthage, Rome and Milan, and after years of searching was baptised by Ambrose in 387, as his Confessions recounts. As bishop of Hippo for over thirty years he wrote City of God, On the Trinity and hundreds of sermons and letters, and his thought shaped Western theology for centuries.",
+   "places": [
+    {
+     "name": "Thagaste (Souk Ahras)",
+     "lat": 36.29,
+     "lng": 7.95,
+     "role": "born",
+     "country": "north-africa"
+    },
+    {
+     "name": "Milan",
+     "lat": 45.46,
+     "lng": 9.19,
+     "role": "lived",
+     "country": "italy"
+    },
+    {
+     "name": "Hippo Regius (Annaba)",
+     "lat": 36.88,
+     "lng": 7.75,
+     "role": "bishop",
+     "country": "north-africa"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Saint_Augustine_by_Philippe_de_Champaigne.jpg/500px-Saint_Augustine_by_Philippe_de_Champaigne.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
+    "artist": "Philippe de Champaigne",
+    "work_date": "c. 1645–1650",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Saint_Augustine_by_Philippe_de_Champaigne.jpg"
+   },
+   "library_author": "augustine-of-hippo"
+  },
+  {
+   "key": "08-29",
+   "date": "08-29",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Beheading of John the Baptist",
+   "lived": null,
+   "summary": "This day keeps the death of John the Baptist, imprisoned by Herod Antipas for condemning his marriage to Herodias, his brother's wife. As told in Mark 6 and Matthew 14, Herod promised Herodias's daughter anything she asked after she danced at his birthday feast, and at her mother's prompting she asked for John's head. Josephus places his death at Machaerus.",
+   "places": [
+    {
+     "name": "Machaerus",
+     "lat": 31.56,
+     "lng": 35.63,
+     "role": "event",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Salome_with_the_Head_of_John_the_Baptist-Caravaggio_%281610%29.jpg/500px-Salome_with_the_Head_of_John_the_Baptist-Caravaggio_%281610%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Salome_with_the_Head_of_John_the_Baptist-Caravaggio_(1610).jpg",
+    "artist": "Caravaggio",
+    "work_date": "c. 1610",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Salome_with_the_Head_of_John_the_Baptist-Caravaggio_%281610%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "09-01",
+   "date": "09-01",
+   "letter": "black",
+   "kind": "person",
+   "name": "Giles",
+   "lived": "d. c. 710",
+   "summary": "Giles was a hermit in Provence of whom little is known for certain. Legend says he lived in a forest near the Rhône, fed by the milk of a hind, until a royal hunter's arrow wounded him as he protected her. He founded a monastery at what became Saint-Gilles, a great pilgrim stop, and many English churches at town gates bear his name.",
+   "places": [
+    {
+     "name": "Saint-Gilles",
+     "lat": 43.68,
+     "lng": 4.43,
+     "role": "shrine",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Saint_Giles_closeup.jpg/500px-Saint_Giles_closeup.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Giles_closeup.jpg",
+    "artist": "Master of Saint Giles",
+    "work_date": "c. 1500",
+    "licence": "Public domain (PD-Art, PD-old-100-expired, PD-art-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Saint_Giles_closeup.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "09-07",
+   "date": "09-07",
+   "letter": "black",
+   "kind": "person",
+   "name": "Evurtius of Orléans",
+   "lived": "d. c. 340",
+   "summary": "Evurtius was an early bishop of Orléans, remembered as the builder of its first cathedral. Little is known beyond legend: a later Life says he was a subdeacon from Rome, chosen bishop when a dove settled on his head. He died around 340, and the abbey of Saint-Euverte in Orléans grew up over his grave.",
+   "places": [
+    {
+     "name": "Orléans",
+     "lat": 47.9,
+     "lng": 1.91,
+     "role": "bishop",
+     "country": "france"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "09-08",
+   "date": "09-08",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Nativity of the Blessed Virgin Mary",
+   "lived": null,
+   "summary": "This day keeps the birth of the Virgin Mary. The gospels say nothing of it; the story comes from the 2nd-century Protevangelium of James, which names her parents as Joachim and Anne. The feast began in the East, probably at Jerusalem, and was kept at Rome by the late 7th century. The feast of her Conception falls nine months earlier, on 8 December.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Giotto_-_Scrovegni_-_-07-_-_The_Birth_of_the_Virgin.jpg/500px-Giotto_-_Scrovegni_-_-07-_-_The_Birth_of_the_Virgin.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-07-_-_The_Birth_of_the_Virgin.jpg",
+    "artist": "Giotto",
+    "work_date": "1303–1305",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Giotto_-_Scrovegni_-_-07-_-_The_Birth_of_the_Virgin.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "09-14",
+   "date": "09-14",
+   "letter": "black",
+   "kind": "event",
+   "name": "Holy Cross Day",
+   "lived": null,
+   "summary": "Holy Cross Day keeps the dedication in 335 of Constantine's basilica over the site of Christ's death and burial in Jerusalem, and the showing of the cross that the empress Helena was said to have found there. In the West it also recalled the cross's return to Jerusalem under the emperor Heraclius in 630, after its capture by the Persians.",
+   "places": [
+    {
+     "name": "Church of the Holy Sepulchre, Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Feast_of_the_Cross.jpg/500px-Feast_of_the_Cross.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Feast_of_the_Cross.jpg",
+    "artist": "Gury Nikitin",
+    "work_date": "1680",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Feast_of_the_Cross.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "09-17",
+   "date": "09-17",
+   "letter": "black",
+   "kind": "person",
+   "name": "Lambert of Maastricht",
+   "lived": "c. 635–c. 705",
+   "summary": "Lambert was bishop of Maastricht from about 670. Exiled for seven years to the abbey of Stavelot after a change of rulers, he was restored and preached among the still pagan people of Toxandria. He was killed at Liège around 705 in a feud with a local family; his successor Hubert moved his relics there, and Liège grew into a bishop's city.",
+   "places": [
+    {
+     "name": "Maastricht",
+     "lat": 50.85,
+     "lng": 5.69,
+     "role": "bishop",
+     "country": null
+    },
+    {
+     "name": "Stavelot",
+     "lat": 50.39,
+     "lng": 5.93,
+     "role": "lived",
+     "country": null
+    },
+    {
+     "name": "Liège",
+     "lat": 50.64,
+     "lng": 5.57,
+     "role": "died",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Diptyque_de_Palude%2C_Martyre_de_saint_Lambert.jpg/500px-Diptyque_de_Palude%2C_Martyre_de_saint_Lambert.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Diptyque_de_Palude,_Martyre_de_saint_Lambert.jpg",
+    "artist": "Jan van Brussel (or workshop)",
+    "work_date": "c. 1490",
+    "licence": "Public domain (PD-Art, PD-old)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Diptyque_de_Palude%2C_Martyre_de_saint_Lambert.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "matthew",
+   "date": "09-21",
+   "letter": "red",
+   "kind": "person",
+   "name": "Matthew the Apostle",
+   "lived": "1st century",
+   "summary": "Matthew was a tax collector at Capernaum whom Jesus called from his customs table to follow him (Matthew 9:9). Early tradition names him as author of the first Gospel, though most scholars now doubt it. Later accounts of his preaching and martyrdom, in Ethiopia or Persia, vary and cannot be confirmed. Salerno Cathedral claims his relics.",
+   "places": [
+    {
+     "name": "Capernaum",
+     "lat": 32.88,
+     "lng": 35.58,
+     "role": "lived",
+     "country": "israel"
+    },
+    {
+     "name": "Salerno",
+     "lat": 40.68,
+     "lng": 14.76,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rubens_apostel_mattheus_grt.jpg/500px-Rubens_apostel_mattheus_grt.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_mattheus_grt.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rubens_apostel_mattheus_grt.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "09-26",
+   "date": "09-26",
+   "letter": "black",
+   "kind": "person",
+   "name": "Cyprian of Carthage",
+   "lived": "c. 200–258",
+   "summary": "Cyprian was a wealthy teacher of rhetoric in Carthage who became a Christian in middle age and was bishop of the city within three years. He led the church through persecution and plague, wrote on the unity of the Church, and argued over how to receive back those who had lapsed. He was beheaded in 258.",
+   "places": [
+    {
+     "name": "Carthage",
+     "lat": 36.85,
+     "lng": 10.32,
+     "role": "bishop",
+     "country": "north-africa"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Cyprian_von_Karthago2.jpg/500px-Cyprian_von_Karthago2.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Cyprian_von_Karthago2.jpg",
+    "artist": "Unknown",
+    "work_date": "undated",
+    "licence": "Public domain (PD-old)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cyprian_von_Karthago2.jpg"
+   },
+   "library_author": "cyprian-of-carthage"
+  },
+  {
+   "key": "michael",
+   "date": "09-29",
+   "letter": "red",
+   "kind": "event",
+   "name": "Michael and All Angels",
+   "lived": null,
+   "summary": "This feast honours the archangel Michael and with him all the angels. Scripture names Michael as a great prince who protects God's people (Daniel 12:1) and as leader of the heavenly host that casts down the dragon (Revelation 12:7–9). The date recalls the dedication of a church to him near Rome in the fifth century. In England it is Michaelmas, a quarter day.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.48,
+     "role": "event",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/GuidoReni_MichaelDefeatsSatan.jpg/500px-GuidoReni_MichaelDefeatsSatan.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:GuidoReni_MichaelDefeatsSatan.jpg",
+    "artist": "Guido Reni",
+    "work_date": "c. 1630–1635",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7a/GuidoReni_MichaelDefeatsSatan.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "09-30",
+   "date": "09-30",
+   "letter": "black",
+   "kind": "person",
+   "name": "Jerome",
+   "lived": "c. 347–420",
+   "summary": "Jerome was a scholar from the Adriatic hinterland who studied in Rome, lived as a hermit in Syria and settled in Bethlehem in 386. There he translated most of the Bible from Hebrew and Greek into Latin; his version became the basis of the Vulgate, the Western Church's Bible for a thousand years. He also wrote commentaries and sharp-tongued letters.",
+   "places": [
+    {
+     "name": "Bethlehem",
+     "lat": 31.7,
+     "lng": 35.2,
+     "role": "lived",
+     "country": null
+    },
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.5,
+     "role": "lived",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/MatthiasStom-SaintJerome-Nantes.jpg/500px-MatthiasStom-SaintJerome-Nantes.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:MatthiasStom-SaintJerome-Nantes.jpg",
+    "artist": "Matthias Stom",
+    "work_date": "first half of the 17th century",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5f/MatthiasStom-SaintJerome-Nantes.jpg"
+   },
+   "library_author": "jerome"
+  },
+  {
+   "key": "10-01",
+   "date": "10-01",
+   "letter": "black",
+   "kind": "person",
+   "name": "Remigius of Reims",
+   "lived": "c. 437–533",
+   "summary": "Remigius became bishop of Reims at about twenty-two and held the see for more than seventy years. Around 496 he baptised Clovis, king of the Franks, with thousands of his warriors, which brought the Frankish kingdom into the Catholic Church. Later legend added the holy ampulla of oil used to anoint French kings. He is buried at Reims.",
+   "places": [
+    {
+     "name": "Reims",
+     "lat": 49.26,
+     "lng": 4.03,
+     "role": "bishop",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Chlodwigs_taufe.jpg/500px-Chlodwigs_taufe.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chlodwigs_taufe.jpg",
+    "artist": "Master of Saint Giles",
+    "work_date": "c. 1500",
+    "licence": "Public domain (PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/65/Chlodwigs_taufe.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "10-06",
+   "date": "10-06",
+   "letter": "black",
+   "kind": "person",
+   "name": "Faith of Agen",
+   "lived": "d. c. 303",
+   "summary": "Faith (Foy in French) was a young Christian of Agen in south-western Gaul. Tradition says she was roasted on a brazier and then beheaded under the persecution of Diocletian; little is known beyond the legend. Her relics were stolen in the ninth century by a monk of Conques, whose abbey became a great pilgrimage church on the road to Compostela.",
+   "places": [
+    {
+     "name": "Agen",
+     "lat": 44.2,
+     "lng": 0.62,
+     "role": "died",
+     "country": "france"
+    },
+    {
+     "name": "Conques",
+     "lat": 44.6,
+     "lng": 2.4,
+     "role": "shrine",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Santa_Fe_%28cropped%29.jpg/500px-Santa_Fe_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Santa_Fe_(cropped).jpg",
+    "artist": "Unknown",
+    "work_date": "12th century",
+    "licence": "Public domain (PD-US)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/19/Santa_Fe_%28cropped%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "10-09",
+   "date": "10-09",
+   "letter": "black",
+   "kind": "person",
+   "name": "Denis of Paris",
+   "lived": "d. c. 250",
+   "summary": "Denis was sent from Rome to the Gauls and became the first bishop of Paris. He was beheaded during a persecution in the mid third century, according to Gregory of Tours. Legend says he walked from Montmartre carrying his own head. The abbey of Saint-Denis grew over his grave and became the burial church of the French kings.",
+   "places": [
+    {
+     "name": "Paris",
+     "lat": 48.86,
+     "lng": 2.35,
+     "role": "bishop",
+     "country": "france"
+    },
+    {
+     "name": "Saint-Denis",
+     "lat": 48.94,
+     "lng": 2.36,
+     "role": "buried",
+     "country": "france"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "10-13",
+   "date": "10-13",
+   "letter": "black",
+   "kind": "person",
+   "name": "Edward the Confessor",
+   "lived": "c. 1003–1066",
+   "summary": "Edward was the son of Æthelred and spent his youth in exile in Normandy before becoming king of England in 1042. He rebuilt Westminster Abbey and was buried there days before the Norman Conquest. He was canonised in 1161, and on 13 October 1163 Thomas Becket moved his body to a new shrine. This day marks that translation.",
+   "places": [
+    {
+     "name": "Westminster Abbey",
+     "lat": 51.5,
+     "lng": -0.13,
+     "role": "shrine",
+     "country": "england"
+    },
+    {
+     "name": "Islip",
+     "lat": 51.82,
+     "lng": -1.24,
+     "role": "born",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Bayeux_Tapestry_scene1_EDWARD_REX.jpg/500px-Bayeux_Tapestry_scene1_EDWARD_REX.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene1_EDWARD_REX.jpg",
+    "artist": "Unknown",
+    "work_date": "c. 1070s",
+    "licence": "Public domain (PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/35/Bayeux_Tapestry_scene1_EDWARD_REX.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "10-17",
+   "date": "10-17",
+   "letter": "black",
+   "kind": "person",
+   "name": "Etheldreda of Ely",
+   "lived": "c. 636–679",
+   "summary": "Etheldreda (Æthelthryth) was an East Anglian princess, married twice for alliances, who kept a vow of virginity and left her second husband, King Ecgfrith of Northumbria, to become a nun. In 673 she founded a double monastery at Ely. Bede tells that her body was found uncorrupted when her sister Seaxburh moved it in 695, which this day recalls.",
+   "places": [
+    {
+     "name": "Ely",
+     "lat": 52.4,
+     "lng": 0.26,
+     "role": "shrine",
+     "country": "england"
+    },
+    {
+     "name": "Exning",
+     "lat": 52.27,
+     "lng": 0.37,
+     "role": "born",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/St-aethelthryth.jpg/500px-St-aethelthryth.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:St-aethelthryth.jpg",
+    "artist": "Unknown (Benedictional of St Æthelwold)",
+    "work_date": "10th century",
+    "licence": "Public domain (PD-Art, PD-US)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/St-aethelthryth.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "luke",
+   "date": "10-18",
+   "letter": "red",
+   "kind": "person",
+   "name": "Luke the Evangelist",
+   "lived": "1st century",
+   "summary": "Luke wrote the third Gospel and its sequel, the Acts of the Apostles, together about a quarter of the New Testament. Paul names him as a physician (Colossians 4:14), and he travelled with Paul. Tradition from the second century makes him a Gentile from Antioch who died in Greece; a later legend says he painted Mary. Padua claims his relics.",
+   "places": [
+    {
+     "name": "Antioch",
+     "lat": 36.2,
+     "lng": 36.16,
+     "role": "born",
+     "country": "turkey"
+    },
+    {
+     "name": "Padua",
+     "lat": 45.4,
+     "lng": 11.88,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Guercino_-_St_Luke_Displaying_a_Painting_of_the_Virgin_-_WGA10948.jpg/500px-Guercino_-_St_Luke_Displaying_a_Painting_of_the_Virgin_-_WGA10948.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Guercino_-_St_Luke_Displaying_a_Painting_of_the_Virgin_-_WGA10948.jpg",
+    "artist": "Guercino",
+    "work_date": "1652–1653",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Guercino_-_St_Luke_Displaying_a_Painting_of_the_Virgin_-_WGA10948.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "10-25",
+   "date": "10-25",
+   "letter": "black",
+   "kind": "people",
+   "name": "Crispin and Crispinian",
+   "lived": "d. c. 286",
+   "summary": "Crispin and Crispinian were, by tradition, brothers from Rome who preached in Gaul, made shoes by night and were martyred at Soissons under Maximian. Little is known beyond the legend; an English story places them at Faversham in Kent. They are patrons of shoemakers, and Shakespeare's Henry V names their day, the day of Agincourt in 1415.",
+   "places": [
+    {
+     "name": "Soissons",
+     "lat": 49.38,
+     "lng": 3.32,
+     "role": "died",
+     "country": "france"
+    },
+    {
+     "name": "Faversham",
+     "lat": 51.32,
+     "lng": 0.89,
+     "role": "lived",
+     "country": "england"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "simon_jude",
+   "date": "10-28",
+   "letter": "red",
+   "kind": "people",
+   "name": "Simon and Jude, Apostles",
+   "lived": "1st century",
+   "summary": "Simon, called the Zealot, and Jude, also called Thaddaeus, are named among the twelve, and the Gospels tell almost nothing more of them. Jude, 'not Iscariot', asks Jesus one question at the Last Supper (John 14:22). Western tradition says the two preached together in Persia and were martyred there, so they share a feast.",
+   "places": [
+    {
+     "name": "Rome (St Peter's Basilica)",
+     "lat": 41.9,
+     "lng": 12.45,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Rubens_apostel_simon.jpg/500px-Rubens_apostel_simon.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_simon.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Rubens_apostel_simon.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "all_saints",
+   "date": "11-01",
+   "letter": "red",
+   "kind": "event",
+   "name": "All Saints' Day",
+   "lived": null,
+   "summary": "This feast honours all the saints, known and unknown, who have died in the faith. It grew from early commemorations of the martyrs: in Rome the Pantheon was dedicated to Mary and all martyrs about 609, and a feast of all saints on 1 November spread through the western church from the eighth and ninth centuries.",
+   "places": [
+    {
+     "name": "Rome (Pantheon)",
+     "lat": 41.9,
+     "lng": 12.48,
+     "role": "event",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/All-Saints.jpg/500px-All-Saints.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:All-Saints.jpg",
+    "artist": "Fra Angelico",
+    "work_date": "1420s",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e0/All-Saints.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-06",
+   "date": "11-06",
+   "letter": "black",
+   "kind": "person",
+   "name": "Leonard of Noblac",
+   "lived": "6th century",
+   "summary": "Leonard is said to have been a Frankish noble of the court of Clovis, baptised by Remigius, who became a hermit near Limoges. Tradition says the king granted him land at Noblac and the right to free prisoners. His life was written only in the eleventh century, and little is certain. He became the patron of prisoners and of women in childbirth.",
+   "places": [
+    {
+     "name": "Saint-Léonard-de-Noblat",
+     "lat": 45.84,
+     "lng": 1.49,
+     "role": "shrine",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/German_School_-_Saint_Leonard_-_YORAG_%2C_776.b_-_York_Art_Gallery.jpg/500px-German_School_-_Saint_Leonard_-_YORAG_%2C_776.b_-_York_Art_Gallery.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:German_School_-_Saint_Leonard_-_YORAG_,_776.b_-_York_Art_Gallery.jpg",
+    "artist": "Unknown (German school)",
+    "work_date": "1470–1510",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/German_School_-_Saint_Leonard_-_YORAG_%2C_776.b_-_York_Art_Gallery.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-11",
+   "date": "11-11",
+   "letter": "black",
+   "kind": "person",
+   "name": "Martin of Tours",
+   "lived": "c. 316–397",
+   "summary": "Martin was a Roman soldier from Pannonia who, at Amiens, cut his cloak in half to clothe a beggar. He left the army, founded the first monastery in Gaul at Ligugé and became bishop of Tours in 371, living as a monk and preaching in the countryside. His disciple Sulpicius Severus wrote his life, which made him the West's model saint.",
+   "places": [
+    {
+     "name": "Tours",
+     "lat": 47.39,
+     "lng": 0.69,
+     "role": "bishop",
+     "country": "france"
+    },
+    {
+     "name": "Amiens",
+     "lat": 49.89,
+     "lng": 2.3,
+     "role": "event",
+     "country": "france"
+    },
+    {
+     "name": "Szombathely (Savaria)",
+     "lat": 47.23,
+     "lng": 16.62,
+     "role": "born",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Simone_Martini_040.jpg/500px-Simone_Martini_040.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Simone_Martini_040.jpg",
+    "artist": "Simone Martini",
+    "work_date": "1322–1326",
+    "licence": "Public domain (PD-Art, Yorck Project)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Simone_Martini_040.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-13",
+   "date": "11-13",
+   "letter": "black",
+   "kind": "person",
+   "name": "Brice of Tours",
+   "lived": "c. 370–444",
+   "summary": "Brice was brought up by Martin at Marmoutier and was, by Gregory of Tours's account, a proud and troublesome pupil, yet succeeded him as bishop of Tours in 397. Accused of misconduct, he was driven out and spent some years in Rome before being restored. In England his day is also remembered for Æthelred's massacre of Danes in 1002.",
+   "places": [
+    {
+     "name": "Tours",
+     "lat": 47.39,
+     "lng": 0.69,
+     "role": "bishop",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Saintbrice.jpg/500px-Saintbrice.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saintbrice.jpg",
+    "artist": "Richard de Montbaston and collaborators",
+    "work_date": "14th century",
+    "licence": "Public domain (PD-old)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Saintbrice.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-15",
+   "date": "11-15",
+   "letter": "black",
+   "kind": "person",
+   "name": "Malo",
+   "lived": "6th century",
+   "summary": "Malo (Machutus) was a Welsh-born monk who crossed to Brittany and became the first bishop of Aleth, near the town that now bears his name. His medieval lives place him among the voyagers with Brendan; little is known for certain. Driven out by opponents, he is said to have died near Saintes. His cult reached England through Breton monks.",
+   "places": [
+    {
+     "name": "Saint-Malo",
+     "lat": 48.65,
+     "lng": -2.01,
+     "role": "bishop",
+     "country": "france"
+    },
+    {
+     "name": "Saintes",
+     "lat": 45.75,
+     "lng": -0.63,
+     "role": "died",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Saint_Malo_%28engraving%29.jpg/500px-Saint_Malo_%28engraving%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Malo_(engraving).jpg",
+    "artist": "Adriaen Collaert",
+    "work_date": "c. 1560",
+    "licence": "Public domain (PD-Art, PD-old-70)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/35/Saint_Malo_%28engraving%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-17",
+   "date": "11-17",
+   "letter": "black",
+   "kind": "person",
+   "name": "Hugh of Lincoln",
+   "lived": "c. 1140–1200",
+   "summary": "Hugh was a Burgundian Carthusian monk whom Henry II brought to England to run his new charterhouse at Witham in Somerset. As bishop of Lincoln from 1186 he rebuilt the cathedral after an earthquake, defended Jews from mob violence and stood up to three kings. A wild swan famously attached itself to him. He died in London on 16 November 1200.",
+   "places": [
+    {
+     "name": "Lincoln",
+     "lat": 53.23,
+     "lng": -0.54,
+     "role": "bishop",
+     "country": "england"
+    },
+    {
+     "name": "Witham Friary",
+     "lat": 51.16,
+     "lng": -2.37,
+     "role": "lived",
+     "country": "england"
+    },
+    {
+     "name": "Avalon, Isère",
+     "lat": 45.43,
+     "lng": 6.02,
+     "role": "born",
+     "country": "france"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Hug-lin-pi.jpg/500px-Hug-lin-pi.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Hug-lin-pi.jpg",
+    "artist": "Unknown",
+    "work_date": "c. 1490–1500",
+    "licence": "Public domain (PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hug-lin-pi.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-20",
+   "date": "11-20",
+   "letter": "black",
+   "kind": "person",
+   "name": "Edmund of East Anglia",
+   "lived": "d. 869",
+   "summary": "Edmund was king of the East Angles when the Danish Great Army invaded in 869. He was killed by the Danes, and a century later Abbo of Fleury told how he refused to renounce his faith, was shot with arrows and beheaded. His shrine at Bury St Edmunds became one of England's great abbeys, and he was long a patron saint of England.",
+   "places": [
+    {
+     "name": "Bury St Edmunds",
+     "lat": 52.25,
+     "lng": 0.71,
+     "role": "shrine",
+     "country": "england"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Edmundbeingmartyred05.jpg/500px-Edmundbeingmartyred05.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Edmundbeingmartyred05.jpg",
+    "artist": "Unknown",
+    "work_date": "c. 1130",
+    "licence": "Public domain (PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/28/Edmundbeingmartyred05.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-22",
+   "date": "11-22",
+   "letter": "black",
+   "kind": "person",
+   "name": "Cecilia",
+   "lived": "d. c. 230",
+   "summary": "Cecilia was a Roman martyr whose name was attached to a church in Trastevere by the fifth century. Her story is legend: a noblewoman vowed to virginity, she converted her husband Valerian and was beheaded after surviving an attempt to suffocate her. Because her acts say she sang to God in her heart, she became the patron saint of music.",
+   "places": [
+    {
+     "name": "Santa Cecilia in Trastevere, Rome",
+     "lat": 41.89,
+     "lng": 12.48,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Guercino_-_St._Cecilia_-_Google_Art_Project.jpg/500px-Guercino_-_St._Cecilia_-_Google_Art_Project.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Guercino_-_St._Cecilia_-_Google_Art_Project.jpg",
+    "artist": "Guercino",
+    "work_date": "1649",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Guercino_-_St._Cecilia_-_Google_Art_Project.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "11-23",
+   "date": "11-23",
+   "letter": "black",
+   "kind": "person",
+   "name": "Clement of Rome",
+   "lived": "d. c. 99",
+   "summary": "Clement led the church in Rome late in the first century; later lists make him its third or fourth bishop after Peter. Around 96 he wrote to the church at Corinth urging an end to a quarrel, one of the oldest Christian writings outside the New Testament. Tradition says he died in exile in the Crimea, drowned with an anchor.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.5,
+     "role": "bishop",
+     "country": "italy"
+    },
+    {
+     "name": "Chersonesus, Crimea",
+     "lat": 44.61,
+     "lng": 33.49,
+     "role": "died",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Clemens_Romanus.jpg/500px-Clemens_Romanus.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Clemens_Romanus.jpg",
+    "artist": "Unknown",
+    "work_date": "11th century",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Clemens_Romanus.jpg"
+   },
+   "library_author": "clement-of-rome"
+  },
+  {
+   "key": "11-25",
+   "date": "11-25",
+   "letter": "black",
+   "kind": "person",
+   "name": "Catherine of Alexandria",
+   "lived": "early 4th century (traditional)",
+   "summary": "Tradition says Catherine was a learned young woman of Alexandria who outargued the emperor's philosophers, was condemned to be broken on a spiked wheel that shattered at her touch, and was then beheaded. No early source mentions her, and her story is legend. Her relics are said to rest at the monastery on Mount Sinai, and she became patron of scholars.",
+   "places": [
+    {
+     "name": "Alexandria",
+     "lat": 31.2,
+     "lng": 29.92,
+     "role": "lived",
+     "country": "egypt"
+    },
+    {
+     "name": "Saint Catherine's Monastery, Sinai",
+     "lat": 28.56,
+     "lng": 33.98,
+     "role": "shrine",
+     "country": "egypt"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Saint_Catherine_of_Alexandria_%28Caravaggio%29.jpg/500px-Saint_Catherine_of_Alexandria_%28Caravaggio%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Catherine_of_Alexandria_(Caravaggio).jpg",
+    "artist": "Caravaggio",
+    "work_date": "c. 1598",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/da/Saint_Catherine_of_Alexandria_%28Caravaggio%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "andrew",
+   "date": "11-30",
+   "letter": "red",
+   "kind": "person",
+   "name": "Andrew the Apostle",
+   "lived": "1st century",
+   "summary": "Andrew, a fisherman of Bethsaida and brother of Simon Peter, was a disciple of John the Baptist before he followed Jesus, and he brought his brother to him (John 1:40–42). Tradition says he preached around the Black Sea and in Greece and was crucified at Patras. He is patron saint of Scotland, where St Andrews claimed his relics.",
+   "places": [
+    {
+     "name": "Bethsaida",
+     "lat": 32.91,
+     "lng": 35.63,
+     "role": "born",
+     "country": "israel"
+    },
+    {
+     "name": "Patras",
+     "lat": 38.25,
+     "lng": 21.73,
+     "role": "died",
+     "country": null
+    },
+    {
+     "name": "St Andrews",
+     "lat": 56.34,
+     "lng": -2.8,
+     "role": "shrine",
+     "country": "scotland"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Rubens_apostel_andreas_grt.jpg/500px-Rubens_apostel_andreas_grt.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_andreas_grt.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1611",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/53/Rubens_apostel_andreas_grt.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "12-06",
+   "date": "12-06",
+   "letter": "black",
+   "kind": "person",
+   "name": "Nicholas of Myra",
+   "lived": "d. c. 343",
+   "summary": "Nicholas was bishop of Myra in Lycia, on the south coast of modern Turkey, in the fourth century. Little is known for certain; tradition tells that he secretly gave dowries to three poor girls and saved men unjustly condemned. Sailors from Bari carried his relics to Italy in 1087. He is the patron of children and sailors, and the origin of Santa Claus.",
+   "places": [
+    {
+     "name": "Myra (Demre)",
+     "lat": 36.24,
+     "lng": 29.98,
+     "role": "bishop",
+     "country": "turkey"
+    },
+    {
+     "name": "Bari",
+     "lat": 41.13,
+     "lng": 16.87,
+     "role": "shrine",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Jaroslav_%C4%8Cerm%C3%A1k_%281831_-_1878%29_-_Sv._Mikul%C3%A1%C5%A1_%28cropped%29.jpg/500px-Jaroslav_%C4%8Cerm%C3%A1k_%281831_-_1878%29_-_Sv._Mikul%C3%A1%C5%A1_%28cropped%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jaroslav_%C4%8Cerm%C3%A1k_(1831_-_1878)_-_Sv._Mikul%C3%A1%C5%A1_(cropped).jpg",
+    "artist": "Jaroslav Čermák",
+    "work_date": "19th century",
+    "licence": "Public domain (PD-Art, PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Jaroslav_%C4%8Cerm%C3%A1k_%281831_-_1878%29_-_Sv._Mikul%C3%A1%C5%A1_%28cropped%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "12-08",
+   "date": "12-08",
+   "letter": "black",
+   "kind": "event",
+   "name": "The Conception of the Blessed Virgin Mary",
+   "lived": null,
+   "summary": "This day keeps the conception of Mary by her parents, Joachim and Anne, nine months before her birthday on 8 September. The story of their long childlessness comes from the second-century Protevangelium of James, not scripture. England was one of the first places in the West to keep the feast, before the Conquest; the Prayer Book keeps the day without the later Roman doctrine.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.24,
+     "role": "event",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Giotto_-_Scrovegni_-_-06-_-_Meeting_at_the_Golden_Gate.jpg/500px-Giotto_-_Scrovegni_-_-06-_-_Meeting_at_the_Golden_Gate.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-06-_-_Meeting_at_the_Golden_Gate.jpg",
+    "artist": "Giotto",
+    "work_date": "1303–1305",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/42/Giotto_-_Scrovegni_-_-06-_-_Meeting_at_the_Golden_Gate.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "12-13",
+   "date": "12-13",
+   "letter": "black",
+   "kind": "person",
+   "name": "Lucy of Syracuse",
+   "lived": "d. 304",
+   "summary": "Lucy was a young Christian of Syracuse in Sicily, put to death in the persecution of Diocletian. Her early cult is well attested, but her story is legend: she gave her dowry to the poor and was denounced by the man she refused. Her name means light, and before 1752 her day fell near the shortest day of the English year.",
+   "places": [
+    {
+     "name": "Syracuse",
+     "lat": 37.08,
+     "lng": 15.29,
+     "role": "died",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg/500px-Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg",
+    "artist": "Niccolò di Segna",
+    "work_date": "c. 1340",
+    "licence": "Public domain (PD-old-100)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/be/Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "12-16",
+   "date": "12-16",
+   "letter": "black",
+   "kind": "event",
+   "name": "O Sapientia",
+   "lived": null,
+   "summary": "O Sapientia ('O Wisdom') is the first of the great Advent antiphons sung with the Magnificat at evening prayer in the days before Christmas, each calling on Christ by a title from the Old Testament. This one draws on Ecclesiasticus 24 and Wisdom 8. The English Sarum use began them on 16 December, a day earlier than Rome, and the Kalendar kept the name.",
+   "places": [
+    {
+     "name": "Salisbury",
+     "lat": 51.07,
+     "lng": -1.79,
+     "role": "event",
+     "country": "england"
+    }
+   ],
+   "portrait": null,
+   "library_author": null
+  },
+  {
+   "key": "thomas",
+   "date": "12-21",
+   "letter": "red",
+   "kind": "person",
+   "name": "Thomas the Apostle",
+   "lived": "1st century",
+   "summary": "Thomas, called the Twin, was one of the twelve. John's Gospel shows him doubting the Resurrection until he saw the risen Christ, when he confessed him 'My Lord and my God' (John 20:24–29). Ancient tradition says he took the gospel to India, where the Thomas Christians of Kerala trace their origins, and died a martyr near Madras (Chennai).",
+   "places": [
+    {
+     "name": "Mylapore, Chennai",
+     "lat": 13.03,
+     "lng": 80.27,
+     "role": "died",
+     "country": null
+    },
+    {
+     "name": "Edessa (Urfa)",
+     "lat": 37.16,
+     "lng": 38.79,
+     "role": "shrine",
+     "country": "turkey"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Rubens_apostel_thomas.jpg/500px-Rubens_apostel_thomas.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_thomas.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1610–1612",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Rubens_apostel_thomas.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "christmas",
+   "date": "12-25",
+   "letter": "red",
+   "kind": "event",
+   "name": "Christmas Day",
+   "lived": null,
+   "summary": "Christmas keeps the birth of Jesus at Bethlehem, told in Matthew 1–2 and Luke 2: Mary laid him in a manger, and shepherds came after angels announced his birth. The church in Rome was keeping the feast on 25 December by 336. It begins the twelve days of Christmas, which end at Epiphany.",
+   "places": [
+    {
+     "name": "Bethlehem",
+     "lat": 31.7,
+     "lng": 35.2,
+     "role": "event",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Giotto_-_Scrovegni_-_-17-_-_Nativity%2C_Birth_of_Jesus.jpg/500px-Giotto_-_Scrovegni_-_-17-_-_Nativity%2C_Birth_of_Jesus.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-17-_-_Nativity,_Birth_of_Jesus.jpg",
+    "artist": "Giotto",
+    "work_date": "c. 1305",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Giotto_-_Scrovegni_-_-17-_-_Nativity%2C_Birth_of_Jesus.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "stephen",
+   "date": "12-26",
+   "letter": "red",
+   "kind": "person",
+   "name": "Stephen the First Martyr",
+   "lived": "d. c. 34",
+   "summary": "Stephen was one of seven men the apostles appointed to oversee the daily distribution of food in the Jerusalem church (Acts 6). Accused of speaking against the Temple and the law, he made a long defence before the council and was stoned to death outside the city, with the young Saul, later Paul, looking on (Acts 7). He is counted the first Christian martyr.",
+   "places": [
+    {
+     "name": "Jerusalem",
+     "lat": 31.78,
+     "lng": 35.23,
+     "role": "died",
+     "country": "israel"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Stephen_%28Carlo_Crivelli%29.jpg/500px-Saint_Stephen_%28Carlo_Crivelli%29.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Stephen_(Carlo_Crivelli).jpg",
+    "artist": "Carlo Crivelli",
+    "work_date": "1476",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/85/Saint_Stephen_%28Carlo_Crivelli%29.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "john",
+   "date": "12-27",
+   "letter": "red",
+   "kind": "person",
+   "name": "John the Apostle and Evangelist",
+   "lived": "1st century",
+   "summary": "John, son of Zebedee and brother of James, was a Galilean fisherman and one of the three disciples closest to Jesus. Tradition identifies him with the 'disciple whom Jesus loved' and names him as author of the fourth Gospel, three letters and Revelation, though scholars debate this. Early writers say he lived to old age at Ephesus.",
+   "places": [
+    {
+     "name": "Patmos",
+     "lat": 37.31,
+     "lng": 26.55,
+     "role": "lived",
+     "country": null
+    },
+    {
+     "name": "Ephesus",
+     "lat": 37.94,
+     "lng": 27.34,
+     "role": "died",
+     "country": "turkey"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Rubens_apostel_johannes_grt.jpg/500px-Rubens_apostel_johannes_grt.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_johannes_grt.jpg",
+    "artist": "Peter Paul Rubens",
+    "work_date": "c. 1610–1612",
+    "licence": "Public domain (PD-Art, PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/79/Rubens_apostel_johannes_grt.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "innocents",
+   "date": "12-28",
+   "letter": "red",
+   "kind": "event",
+   "name": "The Holy Innocents",
+   "lived": null,
+   "summary": "This day remembers the children of Bethlehem whom King Herod ordered killed in his attempt to destroy the infant Jesus, as told in Matthew 2:16–18. The church honours them as the first to die for Christ, though without knowing it. No other ancient source records the massacre. In England the day was also called Childermas.",
+   "places": [
+    {
+     "name": "Bethlehem",
+     "lat": 31.7,
+     "lng": 35.2,
+     "role": "event",
+     "country": null
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Giotto_-_Scrovegni_-_-21-_-_Massacre_of_the_Innocents.jpg/500px-Giotto_-_Scrovegni_-_-21-_-_Massacre_of_the_Innocents.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-21-_-_Massacre_of_the_Innocents.jpg",
+    "artist": "Giotto",
+    "work_date": "1304–1306",
+    "licence": "Public domain (PD-Art, PD-old-auto-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/79/Giotto_-_Scrovegni_-_-21-_-_Massacre_of_the_Innocents.jpg"
+   },
+   "library_author": null
+  },
+  {
+   "key": "12-31",
+   "date": "12-31",
+   "letter": "black",
+   "kind": "person",
+   "name": "Silvester I",
+   "lived": "d. 335",
+   "summary": "Silvester was bishop of Rome from 314 to 335, the years when Constantine made the Church free and favoured, and the first great Roman basilicas were built. Little is known of him in fact. Legend says he cured and baptised Constantine, and the forged Donation of Constantine claimed the emperor gave him rule over the West. He was buried in the Catacomb of Priscilla.",
+   "places": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lng": 12.5,
+     "role": "bishop",
+     "country": "italy"
+    }
+   ],
+   "portrait": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Pape_St_Sylvestre_%E2%80%93_BnF%2C_ms_16251%2C_fol._87.jpg/500px-Pape_St_Sylvestre_%E2%80%93_BnF%2C_ms_16251%2C_fol._87.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pape_St_Sylvestre_%E2%80%93_BnF,_ms_16251,_fol._87.jpg",
+    "artist": "Unknown",
+    "work_date": "c. 1285",
+    "licence": "Public domain (PD-old-100-expired)",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/32/Pape_St_Sylvestre_%E2%80%93_BnF%2C_ms_16251%2C_fol._87.jpg"
+   },
+   "library_author": null
+  }
+ ]
+}

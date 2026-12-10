@@ -7,6 +7,32 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-10 — The Prayer Book calendar: who is remembered, and where
+
+Card: Daily reading: a reason to visit every day
+
+Parts 2 and 3 of direction B2. Every day the 1662 Kalendar keeps a name now opens with a card for a
+reader arriving cold: a picture, when they lived, a short account of why they are kept, and a map of
+their places. It sits before the library's text, on /today and on every day page.
+
+- **The cards** are `lib/liturgical/bcp1662/people.json`, one per red-letter day and black-letter name
+  (91), looked up by `rememberedOn(date)` in `people.ts`, so a feast moved by the 1928 rules takes its card
+  with it and a name set aside by a Sunday shows none. The words are drafts awaiting Keith's review.
+  Types and display helpers live in `people-shared.ts`, which keeps the JSON out of /today's browser bundle.
+- **Portraits** are public-domain works on Wikimedia Commons (75 of 91), cut to 288×360 WebP by
+  `scripts/bcp/people-portraits.mjs` into `public/people/` (1.7 MB), credited under the picture with a
+  link to the Commons page. `upload.wikimedia.org` answers 429 to shared cloud addresses; the script
+  fetches the same thumbnails from `thumb.wikimedia.org`.
+- **The map** (`app/today/MapPlate.tsx`) is our own plate: Natural Earth 1:50m land (public domain),
+  clipped and simplified once into `map-land.ts`, cropped round the person's places, numbered pins that
+  match a list, close pins spread apart with a leader to the true spot. No map service; nothing loads in
+  the browser. New tokens `--map-land` and `--map-sea` (on /design).
+- **Links and analytics:** each place links to the library's country page (`location-country-click`), and
+  a library author's card links to their page (`author-open`), both with `from` today-page or today-day.
+  Wire-checked on a local build. When the card shows, a feast-day pick no longer names the person again:
+  it offers the text, "Chosen for the feast day."
+- QA (design/qa/2026-12-10-today-person-card-and-map.md): fix, then ship on re-check.
+
 ## 2026-12-10 — The Prayer Book calendar by day and by month
 
 Card: Daily reading: a reason to visit every day

@@ -89,6 +89,8 @@ export default function DesignPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <ColourSwatch token="--paper" label="Primary background" />
               <ColourSwatch token="--paper-deep" label="Inset / deeper" />
+              <ColourSwatch token="--map-land" label="Map plate land" />
+              <ColourSwatch token="--map-sea" label="Map plate sea" />
               <ColourSwatch token="--paper-edge" label="Borders, card edges" />
               <ColourSwatch token="--vellum" label="Lifted surfaces" />
             </div>
