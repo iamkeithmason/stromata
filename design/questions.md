@@ -68,3 +68,17 @@ Brief: direction B2. A card for each Kalendar name (picture, dates, why, where) 
 | Links out | Places link to the library's country page; a library author links to their page | Default |
 | Analytics | Existing events reused: location-country-click and author-open, with from today-page or today-day | Default |
 | Accessibility | WCAG 2.2 AA | Default |
+
+## /today days, months and people, part 4: the lessons reader (10 Dec 2026)
+
+Brief: direction B2. The day's psalms and lessons as text, in a reader worked through in order.
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Translation | Revised Version (1881/1885/1895), public domain; the psalms in the RV too, with a note that the Prayer Book sings Coverdale | RV (Keith) |
+| Where the reader lives | Its own page per day, /today/2027-01-25/lessons, linked from /today and each day page, so /today stays light | Default |
+| Order | Morning psalms, first and second lessons, then the same for Evening Prayer | In order (Keith) |
+| Progress | Ticks kept in this browser only (localStorage), the last fortnight of days | Default |
+| Search | The lessons pages are noindex; the day page is the one to be found | Default |
+| Analytics | lessons-open (from today-page or today-day, date), lessons-complete (threshold, date), today-open back to the day from today-lessons | Default |
+| Accessibility | WCAG 2.2 AA; without script the page reads straight through | Default |
