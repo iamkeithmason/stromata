@@ -24,6 +24,8 @@ export const FROM_SURFACES = Object.freeze([
   'reading-page', 'reading-band', 'readings-index',
   // The 1662 Prayer Book day: its page and the homepage strip that links to it
   'today-page', 'today-strip',
+  // Its day and month pages (/today/2027-01-25, /today/january)
+  'today-day', 'today-month',
 ])
 
 const KNOWN = new Set(FROM_SURFACES)

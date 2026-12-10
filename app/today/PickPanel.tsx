@@ -3,6 +3,7 @@ import type { Season } from '@/lib/liturgical/year'
 import { LancetArch } from '@/app/components/LancetArch'
 import { readingMinutes } from '@/lib/reading-time'
 import { SEASON_FILL } from './YearRibbon'
+import type { TodaySurface } from './DayArticle'
 import type { TodayDay } from './TodayView'
 
 type Pick = NonNullable<TodayDay['pick']>
@@ -32,7 +33,7 @@ const CORNER_R = 14
  * are visual affordances only and a click sends exactly one text-open.
  * The author's page stays one click away from the text page itself.
  */
-export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
+export function PickPanel({ pick, season, from }: { pick: Pick; season: Season; from: TodaySurface }) {
   const ground = SEASON_FILL[season]
   const concave = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
     .map((at) => `radial-gradient(circle at ${at}, transparent ${CORNER_R}px, ${ground} ${CORNER_R}px)`)
@@ -58,7 +59,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
         <Link
           href={`/texts/${pick.slug}`}
           data-umami-event="text-open"
-          data-umami-event-from="today-page"
+          data-umami-event-from={from}
           data-umami-event-text={pick.slug}
           className="block px-4 py-6 sm:px-8 sm:py-7 no-underline border border-[color:var(--gold-border)] transition-[border-color] hover:border-[color:var(--gold-border-strong)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold)] focus-visible:border-[color:var(--gold-border-strong)]"
           style={{ boxShadow: 'var(--shadow-panel)' }}
@@ -69,7 +70,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
           <div className="grid sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-[auto_1fr] sm:gap-x-10">
             <div className="min-w-0 sm:col-start-1 sm:row-start-1">
               <p id="today-pick" style={{ ...LABEL, fontSize: 'var(--text-base)', marginBottom: '1rem' }}>
-                {feast ? '✠ Today the church remembers' : '✠ From the library'}
+                {feast ? (from === 'today-page' ? '✠ Today the church remembers' : '✠ On this day the church remembers') : '✠ From the library'}
               </p>
               <h2
                 style={{
@@ -94,7 +95,7 @@ export function PickPanel({ pick, season }: { pick: Pick; season: Season }) {
                   marginBottom: '1.5rem',
                 }}
               >
-                {feast ? (pick.feastNote ? `Feast day · ${pick.feastNote}` : 'Feast day') : pick.why}
+                {feast ? (pick.feastNote ? `Feast day · ${pick.feastNote}` : 'Feast day') : from === 'today-page' ? pick.why : pick.why.replace(/\btoday's\b/g, "the day's").replace(/\bToday's\b/g, "The day's")}
               </p>
             </div>
 

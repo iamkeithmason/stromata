@@ -7,6 +7,40 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-10 — The Prayer Book calendar by day and by month
+
+Card: Daily reading: a reason to visit every day
+
+Part 1 of direction B2 from the 10 Dec wireframes (Keith chose B2, the month as its own page, and moveable feasts
+inline). /today stays as it was, with two additions, and gains two kinds of page.
+
+- **Day pages**, `/today/2027-01-25`: the same day view as /today for any date from Advent Sunday 2026 to
+  17 January 2028, where the year's picks end. Outside that range the route 404s, because every day page links to
+  its neighbours and an open-ended range would let crawlers walk dates for ever on the Hobby CPU bill. Cached for a
+  week like the other public pages (● in `next build`); unlisted until launch on 18 January, like /today.
+- **Month pages**, `/today/january`: the Kalendar for the month as the 1928 rules keep it that year. Every day,
+  its holy day (with a cross, in `--season-feast`), its Sunday, the black-letter name printed against it, library
+  authors who keep a feast that day, and the day's text. Moveable feasts sit on their date that year; a feast the
+  rules moved says where from. Easter Day, Whitsunday and Trinity Sunday are marked as holy days. The page shows the
+  coming month, this month or the one just gone (`monthYear`), inside the range.
+- **Week strip and day links**, on /today and day pages: Sunday to Saturday around the day, each linking to its
+  page, with a key; previous and next day below the day; "All of January" to the month.
+- **Code:** the date logic is `lib/liturgical/bcp1662/month.ts` (pure, tested). The day's rendering moved from
+  `TodayView` into `app/today/DayArticle.tsx` (no hooks), so a day page renders it on the server; the data loading
+  moved into `app/today/load.ts`, shared by /today and day pages. One route, `app/today/[slug]`, serves dates and
+  month names.
+- **Analytics** (checked on the wire against a local build, beacons aborted): new surfaces `today-day` and
+  `today-month`; a new event `today-month-open` with a `month` property; `today-open` carries a `date`, and from the
+  week strip or day links it keeps the page as `from` and names the control in `state` (`week-strip`, `day-nav`).
+  `today-page-view` and `today-return` stay on /today only, so the 15% return measure is unchanged. On a day page the
+  pick's reason reads "the day's lessons", not "today's".
+- **Review:** a fresh QA pass (`design/qa/2026-12-10-today-days-and-months.md`) found the great Sundays unmarked,
+  week-strip names that hid the current day from screen readers, low contrast on out-of-range days and on the current
+  day's caption, a navy holy-day colour that did not read as a feast, two links per day on the month page, and copy
+  that promised a text on days before the picks begin. All fixed in this PR.
+
+---
+
 ## 2026-12-07 — House style: no em dashes in the site's own copy
 
 Card: none
