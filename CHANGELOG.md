@@ -33,6 +33,68 @@ library texts that cite each verse. Keith chose direction C, "Text and gloss", f
   phone tap targets, "Psalm 23". Left open: a range in the URL highlights only its first verse; the
   gloss and foot list share `from=scripture-page`.
 
+---
+
+## 2026-12-10 — The Prayer Book calendar: who is remembered, and where
+
+Card: Daily reading: a reason to visit every day
+
+Parts 2 and 3 of direction B2. Every day the 1662 Kalendar keeps a name now opens with a card for a
+reader arriving cold: a picture, when they lived, a short account of why they are kept, and a map of
+their places. It sits before the library's text, on /today and on every day page.
+
+- **The cards** are `lib/liturgical/bcp1662/people.json`, one per red-letter day and black-letter name
+  (91), looked up by `rememberedOn(date)` in `people.ts`, so a feast moved by the 1928 rules takes its card
+  with it and a name set aside by a Sunday shows none. Keith approved the wording as drafted on 10 Dec.
+  Types and display helpers live in `people-shared.ts`, which keeps the JSON out of /today's browser bundle.
+- **Portraits** are public-domain works on Wikimedia Commons (75 of 91), cut to 288×360 WebP by
+  `scripts/bcp/people-portraits.mjs` into `public/people/` (1.7 MB), credited under the picture with a
+  link to the Commons page. `upload.wikimedia.org` answers 429 to shared cloud addresses; the script
+  fetches the same thumbnails from `thumb.wikimedia.org`.
+- **The map** (`app/today/MapPlate.tsx`) is our own plate: Natural Earth 1:50m land (public domain),
+  clipped and simplified once into `map-land.ts`, cropped round the person's places, numbered pins that
+  match a list, close pins spread apart with a leader to the true spot. No map service; nothing loads in
+  the browser. New tokens `--map-land` and `--map-sea` (on /design).
+- **Links and analytics:** each place links to the library's country page (`location-country-click`), and
+  a library author's card links to their page (`author-open`), both with `from` today-page or today-day.
+  Wire-checked on a local build. When the card shows, a feast-day pick no longer names the person again:
+  it offers the text, "Chosen for the feast day."
+- QA (design/qa/2026-12-10-today-person-card-and-map.md): fix, then ship on re-check.
+
+## 2026-12-10 — The Prayer Book calendar by day and by month
+
+Card: Daily reading: a reason to visit every day
+
+Part 1 of direction B2 from the 10 Dec wireframes (Keith chose B2, the month as its own page, and moveable feasts
+inline). /today stays as it was, with two additions, and gains two kinds of page.
+
+- **Day pages**, `/today/2027-01-25`: the same day view as /today for any date from Advent Sunday 2026 to
+  17 January 2028, where the year's picks end. Outside that range the route 404s, because every day page links to
+  its neighbours and an open-ended range would let crawlers walk dates for ever on the Hobby CPU bill. Cached for a
+  week like the other public pages (● in `next build`); unlisted until launch on 18 January, like /today.
+- **Month pages**, `/today/january`: the Kalendar for the month as the 1928 rules keep it that year. Every day,
+  its holy day (with a cross, in `--season-feast`), its Sunday, the black-letter name printed against it, library
+  authors who keep a feast that day, and the day's text. Moveable feasts sit on their date that year; a feast the
+  rules moved says where from. Easter Day, Whitsunday and Trinity Sunday are marked as holy days. The page shows the
+  coming month, this month or the one just gone (`monthYear`), inside the range.
+- **Week strip and day links**, on /today and day pages: Sunday to Saturday around the day, each linking to its
+  page, with a key; previous and next day below the day; "All of January" to the month.
+- **Code:** the date logic is `lib/liturgical/bcp1662/month.ts` (pure, tested). The day's rendering moved from
+  `TodayView` into `app/today/DayArticle.tsx` (no hooks), so a day page renders it on the server; the data loading
+  moved into `app/today/load.ts`, shared by /today and day pages. One route, `app/today/[slug]`, serves dates and
+  month names.
+- **Analytics** (checked on the wire against a local build, beacons aborted): new surfaces `today-day` and
+  `today-month`; a new event `today-month-open` with a `month` property; `today-open` carries a `date`, and from the
+  week strip or day links it keeps the page as `from` and names the control in `state` (`week-strip`, `day-nav`).
+  `today-page-view` and `today-return` stay on /today only, so the 15% return measure is unchanged. On a day page the
+  pick's reason reads "the day's lessons", not "today's".
+- **Review:** a fresh QA pass (`design/qa/2026-12-10-today-days-and-months.md`) found the great Sundays unmarked,
+  week-strip names that hid the current day from screen readers, low contrast on out-of-range days and on the current
+  day's caption, a navy holy-day colour that did not read as a feast, two links per day on the month page, and copy
+  that promised a text on days before the picks begin. All fixed in this PR.
+
+---
+
 ## 2026-12-07 — House style: no em dashes in the site's own copy
 
 Card: none
