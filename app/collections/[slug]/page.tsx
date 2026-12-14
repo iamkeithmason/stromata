@@ -165,7 +165,7 @@ export default async function CollectionPage({ params }: Props) {
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       <SiteHeader breadcrumb={soleAuthor?.slug
-        ? <Link data-umami-event="author-open" data-umami-event-from="collection-page" data-umami-event-author={soleAuthor.name} href={`/authors/${soleAuthor.slug}`} className="hover:opacity-70 transition-opacity">{soleAuthor.name}</Link>
+        ? <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="collection-page" data-umami-event-author={soleAuthor.name} href={`/authors/${soleAuthor.slug}`} className="hover:opacity-70 transition-opacity">{soleAuthor.name}</Link>
         : undefined}
       />
 
@@ -185,7 +185,7 @@ export default async function CollectionPage({ params }: Props) {
                   {/* "A", "A and B", "A, B and C" — mirrors formatAuthorNames. */}
                   {i > 0 && (i === authors.length - 1 ? ' and ' : ', ')}
                   {isLinkable(a) ? (
-                    <Link data-umami-event="author-open" data-umami-event-from="collection-page" data-umami-event-author={a.name} href={`/authors/${a.slug}`} className="hover:opacity-70 transition-opacity">
+                    <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="collection-page" data-umami-event-author={a.name} href={`/authors/${a.slug}`} className="hover:opacity-70 transition-opacity">
                       {a.name}
                     </Link>
                   ) : a.name}
@@ -219,7 +219,7 @@ export default async function CollectionPage({ params }: Props) {
               const position = i + 1
               return (
                 <li key={text.id}>
-                  <Link data-umami-event="text-open" data-umami-event-from="collection-page" data-umami-event-text={text.slug}
+                  <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="collection-page" data-umami-event-text={text.slug}
                     href={`/texts/${text.slug}`}
                     className="flex items-start gap-4 py-3 group"
                     style={{ borderBottom: '1px solid var(--rule-soft)' }}

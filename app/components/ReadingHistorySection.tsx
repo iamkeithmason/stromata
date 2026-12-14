@@ -51,7 +51,7 @@ export function ReadingHistorySection() {
 
           return (
             <div key={entry.slug} className="w-full">
-              <Link
+              <Link prefetch={false}
                 href={href}
                 aria-label={resumable ? `Resume ${entry.title}` : undefined}
                 className="group block"

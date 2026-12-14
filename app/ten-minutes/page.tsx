@@ -83,7 +83,7 @@ export default async function TenMinutesPage() {
         <TenMinutesList texts={list} choices={choices} />
 
         <p className="mt-12">
-          <Link
+          <Link prefetch={false}
             href="/texts"
             className="kicker transition-opacity hover:opacity-70"
             style={{ textDecoration: 'none' }}

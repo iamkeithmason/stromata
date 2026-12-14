@@ -95,7 +95,7 @@ export function DayArticle({ day, tomorrow, cites, feasts, from }: {
       </div>
 
       <p className="mt-6">
-        <Link
+        <Link prefetch={false}
           href={`/today/${day.date}/lessons`}
           className="font-serif inline-flex items-center min-h-[44px] underline underline-offset-2"
           style={{ color: 'var(--accent)' }}
@@ -130,7 +130,7 @@ function WeekStrip({ day, from }: { day: TodayDay; from: TodaySurface }) {
     <nav aria-label="This week in the calendar" className="font-serif">
       <div className="flex items-baseline justify-between gap-4 mb-2">
         <p className="kicker">The week</p>
-        <Link
+        <Link prefetch={false}
           href={`/today/${day.month.slug}`}
           className="inline-flex items-center text-sm"
           style={{ color: 'var(--gold-ink)', minHeight: 44 }}
@@ -170,7 +170,7 @@ function WeekStrip({ day, from }: { day: TodayDay; from: TodaySurface }) {
                   {cell}
                 </span>
               ) : (
-                <Link
+                <Link prefetch={false}
                   href={`/today/${w.date}`}
                   className="block py-2 no-underline"
                   style={{ minHeight: 44 }}
@@ -197,7 +197,7 @@ function WeekStrip({ day, from }: { day: TodayDay; from: TodaySurface }) {
 /** Yesterday and tomorrow by date, and the way back to today. */
 function DayNav({ day, from }: { day: TodayDay; from: TodaySurface }) {
   const link = (date: string, text: string, align: string) => (
-    <Link
+    <Link prefetch={false}
       href={`/today/${date}`}
       className={`inline-flex items-center ${align}`}
       style={{ color: 'var(--gold-ink)', minHeight: 44 }}
@@ -214,7 +214,7 @@ function DayNav({ day, from }: { day: TodayDay; from: TodaySurface }) {
       <span>{day.prevDay && link(day.prevDay, `← ${shortLabel(day.prevDay)}`, 'justify-start')}</span>
       <span className="text-center">
         {from === 'today-day' && (
-          <Link
+          <Link prefetch={false}
             href="/today"
             className="inline-flex items-center justify-center"
             style={{ color: 'var(--ink-soft)', minHeight: 44 }}
@@ -251,7 +251,7 @@ function Office({ title, psalms, proper, lessons, cites, from }: { title: string
                 const name = `${displayBookName(book)} ${chapter}`
                 const n = cites[c]
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={c}
                     href={`/scripture/${encodeURIComponent(name)}`}
                     className="flex items-center text-sm"
@@ -315,7 +315,7 @@ function ComingUp({ day, tomorrow, feasts, from }: { day: TodayDay; tomorrow: To
                 {u.remembers && <p className="italic">{u.remembers}</p>}
                 {authors.map((a) => (
                   <p key={a.slug}>
-                    <Link
+                    <Link prefetch={false}
                       href={`/authors/${a.slug}`}
                       className="inline-flex items-center"
                       style={{ minHeight: 44, color: 'var(--ink)', fontSize: 'var(--text-prose)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--gold-rule)' }}

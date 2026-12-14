@@ -177,7 +177,7 @@ export async function SeasonalPanel({ season = resolveSeason().season }: Props =
         }}
       >
         {/* ── Inset gold keyline border — the whole panel's click target ── */}
-        <Link
+        <Link prefetch={false}
           href={panelHref}
           {...panelUmamiProps}
           className="block px-4 py-6 sm:px-8 sm:py-7 no-underline border border-[color:var(--gold-border)] transition-[border-color] hover:border-[color:var(--gold-border-strong)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold)] focus-visible:border-[color:var(--gold-border-strong)]"

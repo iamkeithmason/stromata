@@ -21,7 +21,7 @@ export function TodayStrip({ days, serverDate, launch }: { days: StripDay[]; ser
   if (!day) return null
   return (
     <section className="content-shell pt-6">
-      <Link
+      <Link prefetch={false}
         href="/today"
         className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center transition-opacity hover:opacity-70"
         style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-base)', color: 'var(--ink-soft)', textDecoration: 'none', minHeight: 44 }}

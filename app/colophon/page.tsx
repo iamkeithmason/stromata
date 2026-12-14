@@ -216,7 +216,7 @@ export default function ColophonPage() {
           <p>
             The Stromata is edited by Keith Mason. There is more on the purpose of the library, and
             on how it came to exist, on the{' '}
-            <Link href="/about" style={{ color: 'var(--gold-ink)' }} className="transition-opacity hover:opacity-70">
+            <Link prefetch={false} href="/about" style={{ color: 'var(--gold-ink)' }} className="transition-opacity hover:opacity-70">
               about page
             </Link>
             .

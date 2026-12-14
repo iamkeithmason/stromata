@@ -43,7 +43,7 @@ export default async function LessonsPage({ params }: Props) {
   const e = todayEntry(d)
   return (
     <div className="page-vellum min-h-screen" style={{ paddingTop: '4rem' }}>
-      <SiteHeader breadcrumb={<Link href="/today">Today</Link>} />
+      <SiteHeader breadcrumb={<Link prefetch={false} href="/today">Today</Link>} />
       <main id="main-content" className="content-shell py-10 md:py-14">
         <LessonsReader date={slug} dateLabel={e.dateLabel} heading={e.heading} steps={lessonSteps(d)} />
       </main>

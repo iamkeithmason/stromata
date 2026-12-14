@@ -24,7 +24,7 @@ export function MonthView({ year, m0, days, authors }: {
   const hasNext = firstOf(nextYear, next) <= LAST_DAY
 
   const monthLink = (m: number, text: string, align: string) => (
-    <Link
+    <Link prefetch={false}
       href={`/today/${monthSlug(m)}`}
       className={`inline-flex items-center ${align}`}
       style={{ color: 'var(--gold-ink)', minHeight: 44 }}
@@ -94,7 +94,7 @@ export function MonthView({ year, m0, days, authors }: {
           return (
             <li key={d.date} className="py-2" style={{ borderBottom: '1px solid var(--rule)' }}>
               {d.linked ? (
-                <Link
+                <Link prefetch={false}
                   href={`/today/${d.date}`}
                   className={`${grid} py-1 no-underline`}
                   style={{ minHeight: 44 }}
@@ -112,7 +112,7 @@ export function MonthView({ year, m0, days, authors }: {
                   {lib.map((a) => (
                     <p key={a.slug}>
                       <span aria-hidden style={{ color: 'var(--gold-ink)' }}>● </span>
-                      <Link
+                      <Link prefetch={false}
                         href={`/authors/${a.slug}`}
                         className="inline-flex items-center"
                         style={{ minHeight: 44, color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--gold-rule)' }}
@@ -140,7 +140,7 @@ export function MonthView({ year, m0, days, authors }: {
       <nav aria-label="Other months" className="mt-8 grid grid-cols-3 items-center gap-2 text-sm">
         <span>{hasPrev && monthLink(prev, `← ${monthName(prev)}`, 'justify-start')}</span>
         <span className="text-center">
-          <Link href="/today" className="inline-flex items-center justify-center" style={{ color: 'var(--ink-soft)', minHeight: 44 }} data-umami-event="today-open" data-umami-event-from="today-month">
+          <Link prefetch={false} href="/today" className="inline-flex items-center justify-center" style={{ color: 'var(--ink-soft)', minHeight: 44 }} data-umami-event="today-open" data-umami-event-from="today-month">
             Today
           </Link>
         </span>

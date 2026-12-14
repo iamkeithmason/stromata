@@ -68,7 +68,7 @@ export default async function TodaySlugPage({ params }: Props) {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="page-vellum min-h-screen" style={{ paddingTop: '4rem' }}>
-      <SiteHeader breadcrumb={<Link href="/today">Today</Link>} />
+      <SiteHeader breadcrumb={<Link prefetch={false} href="/today">Today</Link>} />
       <main id="main-content" className="content-shell py-10 md:py-14">{children}</main>
     </div>
   )

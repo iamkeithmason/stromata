@@ -6,7 +6,7 @@ import BackToText from './BackToText'
 
 function TextLink({ entry }: { entry: GlossEntry }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={`/texts/${entry.text.slug}`}
       className="chapter-gloss-link"
       data-umami-event="text-open"
@@ -108,8 +108,8 @@ export default function ChapterReader({
       </ol>
 
       <nav className="chapter-nav" aria-label="Chapters">
-        {prev ? <Link href={prev.href} rel="prev">← {prev.label}</Link> : <span />}
-        {next ? <Link href={next.href} rel="next">{next.label} →</Link> : <span />}
+        {prev ? <Link prefetch={false} href={prev.href} rel="prev">← {prev.label}</Link> : <span />}
+        {next ? <Link prefetch={false} href={next.href} rel="next">{next.label} →</Link> : <span />}
       </nav>
       <p className="chapter-source">
         The Revised Version (New Testament 1881, Old Testament 1885, Apocrypha 1895), public domain,

@@ -57,7 +57,7 @@ export function PickPanel({ pick, season, from, afterPerson = false }: { pick: P
           filter: 'var(--shadow-panel-drop)',
         }}
       >
-        <Link
+        <Link prefetch={false}
           href={`/texts/${pick.slug}`}
           data-umami-event="text-open"
           data-umami-event-from={from}

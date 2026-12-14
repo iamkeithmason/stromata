@@ -17,7 +17,7 @@ export function ThemeChip({
 }) {
   const dark = tone === 'dark'
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       // The link is the 44px tap target (mobile-first checklist); the chip is
       // drawn on the inner span, because .chip-tag's clip-path would also clip

@@ -342,7 +342,7 @@ export default async function AuthorPage({ params }: Props) {
   if (tradition) {
     metaBits.push(
       traditionObj?.slug ? (
-        <Link key="tradition" href={`/traditions/${traditionObj.slug}`} className="hover:opacity-70 transition-opacity">
+        <Link prefetch={false} key="tradition" href={`/traditions/${traditionObj.slug}`} className="hover:opacity-70 transition-opacity">
           {tradition}
         </Link>
       ) : <span key="tradition">{tradition}</span>
@@ -351,7 +351,7 @@ export default async function AuthorPage({ params }: Props) {
   if (eraLabel) {
     metaBits.push(
       eraSlug ? (
-        <Link key="era" href={`/eras/${eraSlug}`} className="hover:opacity-70 transition-opacity">
+        <Link prefetch={false} key="era" href={`/eras/${eraSlug}`} className="hover:opacity-70 transition-opacity">
           {eraLabel}
         </Link>
       ) : <span key="era">{eraLabel}</span>
@@ -362,7 +362,7 @@ export default async function AuthorPage({ params }: Props) {
       <span key="place">
         {locationCity && <>{locationCity}{locationObj ? ', ' : ''}</>}
         {locationObj && (
-          <Link
+          <Link prefetch={false}
             href={`/locations/${locationObj.slug}`}
             className="hover:opacity-70 transition-opacity"
             data-umami-event="location-country-click"
@@ -405,7 +405,7 @@ export default async function AuthorPage({ params }: Props) {
     if (w.kind === 'text') {
       return (
         <li key={w.id} className="min-w-0">
-          <Link href={`/texts/${w.slug}`} className="group block" {...textOpen(w.slug, 'work')}>
+          <Link prefetch={false} href={`/texts/${w.slug}`} className="group block" {...textOpen(w.slug, 'work')}>
             <CoverSlot>{coverOf(w, i)}</CoverSlot>
             <span className="sr-only">{w.title}</span>
           </Link>
@@ -415,7 +415,7 @@ export default async function AuthorPage({ params }: Props) {
     }
     return (
       <li key={w.id} className="min-w-0">
-        <Link
+        <Link prefetch={false}
           href={`/collections/${w.slug}`}
           className="group block"
           data-umami-event="collection-open"
@@ -464,7 +464,7 @@ export default async function AuthorPage({ params }: Props) {
         >
           {w.parts.map(p => (
             <li key={p.id} className="break-inside-avoid">
-              <Link
+              <Link prefetch={false}
                 href={`/texts/${p.slug}`}
                 className="flex items-baseline justify-between gap-3 py-3 hover:opacity-70 transition-opacity"
                 style={{ color: 'var(--ink)' }}
@@ -486,7 +486,7 @@ export default async function AuthorPage({ params }: Props) {
 
   return (
     <div style={{ background: 'var(--paper)', paddingTop: '4rem' }} className="min-h-screen">
-      <SiteHeader breadcrumb={<Link href="/authors" className="hover:opacity-70 transition-opacity">Authors</Link>} />
+      <SiteHeader breadcrumb={<Link prefetch={false} href="/authors" className="hover:opacity-70 transition-opacity">Authors</Link>} />
 
       {/* JSON-LD structured data */}
       <JsonLd data={jsonLd} />
@@ -581,7 +581,7 @@ export default async function AuthorPage({ params }: Props) {
               <SectionTitle id="begin-with">Begin with</SectionTitle>
               <div className="begin-with mt-4">
                 {w.kind === 'collection' ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/collections/${w.slug}`}
                     className="group block"
                     data-umami-event="collection-open"
@@ -593,7 +593,7 @@ export default async function AuthorPage({ params }: Props) {
                     <span className="sr-only">{w.title}</span>
                   </Link>
                 ) : (
-                  <Link href={`/texts/${w.slug}`} className="group block" {...textOpen(w.slug, 'begin-with')}>
+                  <Link prefetch={false} href={`/texts/${w.slug}`} className="group block" {...textOpen(w.slug, 'begin-with')}>
                     <CoverSlot>{coverOf(w, 0)}</CoverSlot>
                     <span className="sr-only">{w.title}</span>
                   </Link>
@@ -611,7 +611,7 @@ export default async function AuthorPage({ params }: Props) {
                       .join(' · ')}
                   </p>
                   {first && (
-                    <Link
+                    <Link prefetch={false}
                       href={`/texts/${first.slug}`}
                       className="inline-flex items-center min-h-[44px] mt-2 hover:opacity-70 transition-opacity"
                       style={{ color: 'var(--gold-ink)' }}
@@ -636,7 +636,7 @@ export default async function AuthorPage({ params }: Props) {
             <ul className="shelf-bleed grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6 sm:gap-6 mt-4">
               {shorts.map((sr, i) => (
                 <li key={sr.id} className="min-w-0">
-                  <Link href={`/texts/${sr.slug}`} className="group block" {...textOpen(sr.slug, 'short-reads')}>
+                  <Link prefetch={false} href={`/texts/${sr.slug}`} className="group block" {...textOpen(sr.slug, 'short-reads')}>
                     <CoverSlot>
                       <BookCover
                         title={sr.title}
