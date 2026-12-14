@@ -9,9 +9,9 @@ import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 export const revalidate = 604800
 
 export const metadata = {
-  title: 'Locations — The Stromata',
+  title: 'Locations – The Stromata',
   description:
-    'Browse the authors of The Stromata by the places they lived and worked — a geography of Christian writing across the centuries.',
+    'Browse the authors of The Stromata by the places they lived and worked: a geography of Christian writing across the centuries.',
   alternates: { canonical: '/locations' },
 }
 
@@ -49,7 +49,7 @@ export default async function LocationsPage() {
           <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
             {entries.map(loc => (
               <li key={loc.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/locations/${loc.slug}`}
                   className="flex items-baseline justify-between py-4 group"
                   data-umami-event="location-country-click"

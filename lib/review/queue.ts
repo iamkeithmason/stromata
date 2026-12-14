@@ -62,11 +62,11 @@ export function taxonomyWarnings(input: TaxonomyInput): string[] {
     if (range && typeof death === 'number') {
       if (range.max !== undefined && death > range.max) {
         warnings.push(
-          `${who} is filed under ${range.label} but died in ${death} — that tradition implies a death year of about ${range.max} or earlier.`
+          `${who} is filed under ${range.label} but died in ${death} – that tradition implies a death year of about ${range.max} or earlier.`
         )
       } else if (range.min !== undefined && death < range.min) {
         warnings.push(
-          `${who} is filed under ${range.label} but died in ${death} — that tradition implies about ${range.min} or later.`
+          `${who} is filed under ${range.label} but died in ${death} – that tradition implies about ${range.min} or later.`
         )
       }
     }
@@ -78,7 +78,7 @@ export function taxonomyWarnings(input: TaxonomyInput): string[] {
 
   if (input.authorIsDraft) {
     warnings.push(
-      `${who} is still a draft author — their page will have no bio and they stay off the Authors index until promoted.`
+      `${who} is still a draft author – their page will have no bio and they stay off the Authors index until promoted.`
     )
   }
 

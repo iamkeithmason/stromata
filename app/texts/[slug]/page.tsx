@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props) {
     .eq('published', true)
     .single()
 
-  if (!data) return { title: 'Text — The Stromata' }
+  if (!data) return { title: 'Text – The Stromata' }
 
   const author = (data.author as unknown as { name: string } | null)?.name
   // "Author — Title | The Stromata", or "Title | The Stromata" when the author is
@@ -363,13 +363,13 @@ export default async function TextPage({ params }: Props) {
         return (
           <>
             {author.slug
-              ? <Link data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={author.name} href={`/authors/${author.slug}`} className="hover:opacity-70 transition-opacity">{author.name}</Link>
+              ? <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={author.name} href={`/authors/${author.slug}`} className="hover:opacity-70 transition-opacity">{author.name}</Link>
               : <span>{author.name}</span>
             }
             {author.tradition?.name && (
               <span className="hidden sm:inline" style={{ color: 'var(--ink-faint)' }}>
                 <span aria-hidden className="px-2" style={{ color: 'var(--ink-faint)' }}>·</span>
-                <Link href={`/traditions/${author.tradition.slug}`} className="hover:opacity-70 transition-opacity">
+                <Link prefetch={false} href={`/traditions/${author.tradition.slug}`} className="hover:opacity-70 transition-opacity">
                   {author.tradition.name}
                 </Link>
               </span>
@@ -377,7 +377,7 @@ export default async function TextPage({ params }: Props) {
             {eraName && author.era?.slug && (
               <span className="hidden sm:inline" style={{ color: 'var(--ink-faint)' }}>
                 <span aria-hidden className="px-2" style={{ color: 'var(--ink-faint)' }}>·</span>
-                <Link href={`/eras/${author.era.slug}`} className="hover:opacity-70 transition-opacity">
+                <Link prefetch={false} href={`/eras/${author.era.slug}`} className="hover:opacity-70 transition-opacity">
                   {eraName}
                 </Link>
               </span>
@@ -443,7 +443,7 @@ export default async function TextPage({ params }: Props) {
                   style={{ margin: 0, paddingLeft: '1rem', borderLeft: '2px solid var(--on-dark-gold-soft)', maxWidth: '30rem' }}
                 >
                   <EditorNote note={featuredNote} linkColor="var(--on-dark-gold)" style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--on-dark-body)' }} />
-                  <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>— the editor</footer>
+                  <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>– the editor</footer>
                 </blockquote>
               )}
               {summary && (
@@ -468,7 +468,7 @@ export default async function TextPage({ params }: Props) {
             {author && (
               <p className="font-serif" style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-soft)' }}>
                 {author.slug ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/authors/${author.slug}`}
                     className="hover:opacity-70 transition-opacity"
                     style={{ color: 'var(--on-dark-body)' }}
@@ -514,7 +514,7 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {collection && collectionPart && collectionTotal && (
-              <Link
+              <Link prefetch={false}
                 href={`/collections/${collection.slug}`}
                 className="font-serif hover:opacity-70 transition-opacity"
                 style={{ fontSize: 'var(--text-base)', color: 'rgba(250,246,236,0.7)', textDecoration: 'none' }}
@@ -527,7 +527,7 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {readingPlaces.map(p => (
-              <Link
+              <Link prefetch={false}
                 key={p.reading.slug}
                 href={`/readings/${p.reading.slug}`}
                 className="font-serif hover:opacity-70 transition-opacity"
@@ -653,7 +653,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ color: 'var(--notice-text)', background: 'var(--notice-bg)', borderColor: 'var(--notice-border)' }}
               >
                 This text was digitised from a scan and reviewed for accuracy, though as a rougher
-                scan some errors may remain — if you spot one, do let us know.
+                scan some errors may remain. If you spot one, do let us know.
               </p>
             )}
             {text.ocr_quality === 'medium' && (
@@ -662,7 +662,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ color: 'var(--ink-mute)', background: 'var(--paper-deep)', borderColor: 'var(--rule)' }}
               >
                 This text was digitised from a scan and reviewed for accuracy. As with any scanned
-                source, an occasional error may have slipped through — if you spot one, do let us know.
+                source, an occasional error may have slipped through. If you spot one, do let us know.
               </p>
             )}
 
@@ -708,7 +708,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ borderColor: 'var(--rule)' }}
               >
                 {prevText ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/texts/${prevText.slug}`}
                     className="group flex flex-col max-w-[45%]"
                     data-umami-event="collection-nav" data-umami-event-from="text-reader"
@@ -729,7 +729,7 @@ export default async function TextPage({ params }: Props) {
                   </Link>
                 ) : <span />}
                 {nextText ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/texts/${nextText.slug}`}
                     className="group flex flex-col text-right max-w-[45%]"
                     data-umami-event="collection-nav" data-umami-event-from="text-reader"
@@ -749,7 +749,7 @@ export default async function TextPage({ params }: Props) {
                     )}
                   </Link>
                 ) : collection ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/collections/${collection.slug}`}
                     className="group flex flex-col text-right max-w-[45%]"
                     data-umami-event="collection-nav" data-umami-event-from="text-reader"

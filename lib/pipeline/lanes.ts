@@ -32,8 +32,8 @@ export const LANES: Lane[] = [
   { id: 'review', label: 'Ready for Keith to review', owner: 'Keith', next: 'Review the staged output, then Mark staged' },
   { id: 'import', label: 'Staged, waiting for import', owner: 'Claude', next: 'Next import run puts it in Drafts' },
   { id: 'drafts', label: 'In Drafts', owner: 'Keith', next: 'Approve and publish in /admin/review' },
-  { id: 'published', label: 'Published', owner: '—', next: 'Nothing; it is live' },
-  { id: 'rejected', label: 'Rejected', owner: '—', next: 'Nothing, unless the reason is resolved' },
+  { id: 'published', label: 'Published', owner: '–', next: 'Nothing; it is live' },
+  { id: 'rejected', label: 'Rejected', owner: '–', next: 'Nothing, unless the reason is resolved' },
 ]
 
 export const LANE_BY_ID: Record<LaneId, Lane> = Object.fromEntries(LANES.map(l => [l.id, l])) as Record<LaneId, Lane>

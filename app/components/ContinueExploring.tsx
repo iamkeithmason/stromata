@@ -23,7 +23,7 @@ export function ContinueExploring({ picks }: { picks: ReadNextPick[] }) {
   return (
     <nav aria-label="Read next" className="mb-12 pt-6 border-t print:hidden" style={{ borderColor: 'var(--rule)' }}>
       <p className="kicker-gold" style={{ marginBottom: '1rem' }}>Read next</p>
-      <Link
+      <Link prefetch={false}
         href={`/texts/${lead.slug}`}
         className="group flex gap-5 items-start"
         data-umami-event="text-open"
@@ -64,7 +64,7 @@ export function ContinueExploring({ picks }: { picks: ReadNextPick[] }) {
           <ul className="flex flex-col gap-3">
             {rest.map(p => (
               <li key={p.slug}>
-                <Link
+                <Link prefetch={false}
                   href={`/texts/${p.slug}`}
                   className="group font-serif"
                   data-umami-event="text-open"

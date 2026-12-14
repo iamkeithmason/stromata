@@ -208,7 +208,7 @@ function ProvenanceCard({
                 {conflict.values.map((v, i) => (
                   <li key={i} className="text-xs text-stone-700">
                     <span className="italic">{v.value ?? '(empty)'}</span>
-                    <span className="text-stone-500"> — {v.titles.length} text{v.titles.length === 1 ? '' : 's'}: {v.titles.slice(0, 3).join(', ')}{v.titles.length > 3 ? '…' : ''}</span>
+                    <span className="text-stone-500"> – {v.titles.length} text{v.titles.length === 1 ? '' : 's'}: {v.titles.slice(0, 3).join(', ')}{v.titles.length > 3 ? '…' : ''}</span>
                   </li>
                 ))}
               </ul>
@@ -251,7 +251,7 @@ function ProvenanceCard({
             : 'bg-stone-800 text-white active:bg-stone-700'
         } disabled:opacity-50`}
       >
-        {busy ? 'Saving…' : verifiedAt ? '✓ Provenance verified — tap to undo' : 'Verify provenance'}
+        {busy ? 'Saving…' : verifiedAt ? '✓ Provenance verified – tap to undo' : 'Verify provenance'}
       </button>
 
       {!verifiedAt && (
@@ -421,7 +421,7 @@ function TextCard({
           <div className="flex items-baseline justify-between">
             <label className="text-xs text-stone-400 uppercase tracking-wide" htmlFor={`intro-${card.id}`}>
               Introduction
-              {card.hadNoDraft && <span className="normal-case text-amber-600"> — generated, no prior draft</span>}
+              {card.hadNoDraft && <span className="normal-case text-amber-600"> – generated, no prior draft</span>}
             </label>
             <SavedHint saved={introSaved} />
           </div>
@@ -456,7 +456,7 @@ function TextCard({
           />
           {over && (
             <p className="text-xs text-red-600 mt-1">
-              Too long to publish — trim {summary.length - SUMMARY_MAX} character
+              Too long to publish – trim {summary.length - SUMMARY_MAX} character
               {summary.length - SUMMARY_MAX === 1 ? '' : 's'}. This is not being saved.
             </p>
           )}
@@ -606,7 +606,7 @@ function PublishBar({
         )}
         {outcome.collection && !outcome.collection.ok && outcome.collection.reason !== 'already_published' && (
           <p className="text-xs text-amber-700 mt-1">
-            Collection not published — {outcome.collection.detail}
+            Collection not published – {outcome.collection.detail}
           </p>
         )}
         {outcome.refused.length > 0 && (
@@ -617,7 +617,7 @@ function PublishBar({
             <ul className="mt-1 space-y-1">
               {outcome.refused.map(r => (
                 <li key={r.id} className="text-xs text-stone-700">
-                  <span className="font-medium">{r.title}</span> — {r.detail}
+                  <span className="font-medium">{r.title}</span> – {r.detail}
                 </li>
               ))}
             </ul>
@@ -653,8 +653,8 @@ function PublishBar({
               {descriptionApproved
                 ? 'The collection page will be published too.'
                 : hasDescriptionDraft
-                  ? 'The collection page stays unpublished — its description is not approved.'
-                  : 'The collection page stays unpublished — it has no description.'}
+                  ? 'The collection page stays unpublished – its description is not approved.'
+                  : 'The collection page stays unpublished – it has no description.'}
             </p>
           )}
           <div className="flex gap-3 mt-3">

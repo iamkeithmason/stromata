@@ -7,6 +7,167 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
+
+Card: none
+
+On 13 Dec Vercel warned that Stromata had used 75% of its Hobby ISR read allowance. The spike came from
+Meta's network (AS32934): about 13K requests a day with browser user agents, which Bot Protection let
+through. Keith added a firewall rule to deny it (link previews, `facebookexternalhit`, still pass). Text
+pages had no ISR writes, so the cache itself was working; the 4 Nov caching work had moved crawler cost
+from Fluid CPU onto ISR reads, which are billed per 8 KB (text pages average ~73 KB).
+
+The baseline had a second multiplier. No `<Link>` set `prefetch`, and in production Next 15 prefetches a
+static route's whole payload, body included, as soon as a link scrolls into view. A text page links to
+several other texts, so one reader opening one text fetched three to six more whole texts. Every public
+`<Link>` (110, all outside `/admin`) now carries `prefetch={false}`; the pages are cached, so a click still
+loads quickly. `lib/cache/public-links-no-prefetch.test.ts` fails CI on a public `<Link>` without it.
+
+---
+
+## 2026-12-10 — Scripture chapter reader with citation gloss
+
+Card: Scripture chapter reader with citation gloss
+
+Following a scripture reference out of a text (the tooltip's "Read in context") now opens the whole
+chapter at `/scripture/<ref>`, in the 1885 Revised Version, verse by verse, with a gloss naming the
+library texts that cite each verse. Keith chose direction C, "Text and gloss", from three wireframes
+(Figma, page "5 · Scripture reader") and the RV over the KJV (Crown letters patent in the UK) on 10 Dec.
+
+- **One RV copy, shared.** `scripts/build-rv-data.ts` builds `lib/scripture/data/rv.json` (~5.5 MB,
+  36,836 verses, 80 books including the Apocrypha) from eBible.org's public-domain USFM. The parser is
+  `lib/scripture/usfm.ts` (pure, tested); `lib/scripture/chapters.ts` gives `getChapter` and
+  `getPassage`, which the church calendar's lessons reader will use too. The RV prints the Letter of
+  Jeremiah as Baruch 6; it is keyed as `EpJer`, as our parser emits it. Tooltips still quote the KJV.
+- **Still cached.** One page per chapter URL, ISR daily as before (● in `next build`). The verse a reader
+  came for is marked server-side for a verse URL and by `:target` for `#vN`; a verse URL's canonical is
+  its chapter. "Back to <text>" comes from sessionStorage, set by the tooltip and matched to the page it
+  sent the reader to, never from searchParams.
+- **Gloss** (`lib/scripture/gloss.ts`): a range is listed at its first verse and under every verse it
+  covers when opened; whole-chapter citations head the page. Phone: under the verse. 768px up: a margin.
+- The old list of citing texts stays at the foot, now listing every text citing the chapter.
+- Fresh review: `design/qa/2026-12-10-scripture-chapter-reader.md`. Fixed from it: contrast on the
+  highlight, summary vs list mismatch, a stale back link, poetry layout, screen-reader verse numbers,
+  phone tap targets, "Psalm 23". Left open: a range in the URL highlights only its first verse; the
+  gloss and foot list share `from=scripture-page`.
+
+---
+
+## 2026-12-10 — The Prayer Book calendar: the lessons reader
+
+Card: Daily reading: a reason to visit every day
+
+Part 4 of direction B2, the last. Each day of the calendar now has its psalms and lessons as text, in
+the order Morning and Evening Prayer read them, at `/today/<date>/lessons`, linked from /today and every
+day page ("Read the psalms and lessons in order →").
+
+- **The words** are the Revised Version (NT 1881, OT 1885, Apocrypha 1895, public domain) from the bundle
+  PR #303 added (`lib/scripture/chapters.ts`). `lib/liturgical/bcp1662/passages.ts` turns the 1871 table's
+  references and the psalter's day into passages; its test checks that every reading of every day in range
+  (29 Nov 2026 to 17 Jan 2028) has text. The psalms are given in the RV too, with a note that the Prayer
+  Book sings Coverdale's.
+- **Worked through in order:** a list of the six readings at the top, ticked as a reader marks each one
+  ("Mark as read, on to the first lesson"), which moves them to the next. Ticks live in this browser only
+  (`localStorage['stromata-lessons']`). Without script the page reads straight through. A verse to a line,
+  because the RV bundle marks paragraphs only at chapter starts.
+- **Cached:** rendered on the server into a page cached for the week (● in `next build`), noindex, so the
+  day page is the one search finds. About 20 KB gzipped a page.
+- **Analytics:** `lessons-open` (from today-page or today-day, with date), `lessons-complete` (threshold,
+  date, once per day per browser), and `today-open` back to the day from the new surface `today-lessons`.
+  Wire-checked on a local build.
+- QA (design/qa/2026-12-10-today-lessons-reader.md): fix, then ship on re-check.
+
+## 2026-12-10 — The Prayer Book calendar: who is remembered, and where
+
+Card: Daily reading: a reason to visit every day
+
+Parts 2 and 3 of direction B2. Every day the 1662 Kalendar keeps a name now opens with a card for a
+reader arriving cold: a picture, when they lived, a short account of why they are kept, and a map of
+their places. It sits before the library's text, on /today and on every day page.
+
+- **The cards** are `lib/liturgical/bcp1662/people.json`, one per red-letter day and black-letter name
+  (91), looked up by `rememberedOn(date)` in `people.ts`, so a feast moved by the 1928 rules takes its card
+  with it and a name set aside by a Sunday shows none. Keith approved the wording as drafted on 10 Dec.
+  Types and display helpers live in `people-shared.ts`, which keeps the JSON out of /today's browser bundle.
+- **Portraits** are public-domain works on Wikimedia Commons (75 of 91), cut to 288×360 WebP by
+  `scripts/bcp/people-portraits.mjs` into `public/people/` (1.7 MB), credited under the picture with a
+  link to the Commons page. `upload.wikimedia.org` answers 429 to shared cloud addresses; the script
+  fetches the same thumbnails from `thumb.wikimedia.org`.
+- **The map** (`app/today/MapPlate.tsx`) is our own plate: Natural Earth 1:50m land (public domain),
+  clipped and simplified once into `map-land.ts`, cropped round the person's places, numbered pins that
+  match a list, close pins spread apart with a leader to the true spot. No map service; nothing loads in
+  the browser. New tokens `--map-land` and `--map-sea` (on /design).
+- **Links and analytics:** each place links to the library's country page (`location-country-click`), and
+  a library author's card links to their page (`author-open`), both with `from` today-page or today-day.
+  Wire-checked on a local build. When the card shows, a feast-day pick no longer names the person again:
+  it offers the text, "Chosen for the feast day."
+- QA (design/qa/2026-12-10-today-person-card-and-map.md): fix, then ship on re-check.
+
+## 2026-12-10 — The Prayer Book calendar by day and by month
+
+Card: Daily reading: a reason to visit every day
+
+Part 1 of direction B2 from the 10 Dec wireframes (Keith chose B2, the month as its own page, and moveable feasts
+inline). /today stays as it was, with two additions, and gains two kinds of page.
+
+- **Day pages**, `/today/2027-01-25`: the same day view as /today for any date from Advent Sunday 2026 to
+  17 January 2028, where the year's picks end. Outside that range the route 404s, because every day page links to
+  its neighbours and an open-ended range would let crawlers walk dates for ever on the Hobby CPU bill. Cached for a
+  week like the other public pages (● in `next build`); unlisted until launch on 18 January, like /today.
+- **Month pages**, `/today/january`: the Kalendar for the month as the 1928 rules keep it that year. Every day,
+  its holy day (with a cross, in `--season-feast`), its Sunday, the black-letter name printed against it, library
+  authors who keep a feast that day, and the day's text. Moveable feasts sit on their date that year; a feast the
+  rules moved says where from. Easter Day, Whitsunday and Trinity Sunday are marked as holy days. The page shows the
+  coming month, this month or the one just gone (`monthYear`), inside the range.
+- **Week strip and day links**, on /today and day pages: Sunday to Saturday around the day, each linking to its
+  page, with a key; previous and next day below the day; "All of January" to the month.
+- **Code:** the date logic is `lib/liturgical/bcp1662/month.ts` (pure, tested). The day's rendering moved from
+  `TodayView` into `app/today/DayArticle.tsx` (no hooks), so a day page renders it on the server; the data loading
+  moved into `app/today/load.ts`, shared by /today and day pages. One route, `app/today/[slug]`, serves dates and
+  month names.
+- **Analytics** (checked on the wire against a local build, beacons aborted): new surfaces `today-day` and
+  `today-month`; a new event `today-month-open` with a `month` property; `today-open` carries a `date`, and from the
+  week strip or day links it keeps the page as `from` and names the control in `state` (`week-strip`, `day-nav`).
+  `today-page-view` and `today-return` stay on /today only, so the 15% return measure is unchanged. On a day page the
+  pick's reason reads "the day's lessons", not "today's".
+- **Review:** a fresh QA pass (`design/qa/2026-12-10-today-days-and-months.md`) found the great Sundays unmarked,
+  week-strip names that hid the current day from screen readers, low contrast on out-of-range days and on the current
+  day's caption, a navy holy-day colour that did not read as a feast, two links per day on the month page, and copy
+  that promised a text on days before the picks begin. All fixed in this PR.
+
+---
+
+## 2026-12-07 — House style: no em dashes in the site's own copy
+
+Card: none
+
+The jury review flagged em dashes as a tell of machine-written copy, and Keith adopted a rule (7 Dec): in
+anything the site says in its own voice, use a comma, colon, brackets, full stop or ellipsis, and an en dash (–)
+only where a dash is unavoidable. The historical texts and their translators' punctuation are out of scope.
+
+- **The rule** is in CLAUDE.md ("House style: no em dashes in Stromata's own words").
+- **The check:** `npm run check:em-dashes` runs in CI. It parses every `.ts`/`.tsx` in `app/` and `lib/` and flags
+  an em dash in a string literal, template text or JSX text; comments and regex literals are never read. It also
+  checks the three prompts that write editorial copy. A deliberate one carries an `em-dash-ok` comment: three do
+  (the double-hyphen renderer for source texts, the title-separator list in `short-titles.ts`, and the gold rule
+  ornament in `ChurchYearRow`/`TodayStrip`). Tests: `scripts/lib/em-dash-check.test.mjs`.
+- **Public copy rewritten by hand:** About, Colophon, the error page, the scan notice on text pages, the seasonal
+  panel, page descriptions, RSS and llms.txt. Page titles now use an en dash ("About – The Stromata", "Augustine
+  of Hippo – Confessions | The Stromata"). The author meta description now reads "Read the works of … , Anglican. 12 texts
+  freely available …" rather than joining the clauses with a dash.
+- **Admin and `/design` strings** (Keith-only surfaces) had their em dashes swapped for en dashes mechanically,
+  in string nodes only.
+- **Prompts:** the note, summary and introduction prompts say "no em dashes", and `findBannedPhrases` treats one
+  as a banned pattern, so a generated note with one is regenerated.
+- **Database (done directly, backups in the project files `em-dashes/`):** the reader-facing part of 82
+  `translation_notes` (" — " → "; ", leaving the hidden pipeline clause untouched), two summaries, four
+  `provenance_notes`, four `source_attribution`s, four era descriptions, the Poem genre description and two theme
+  subtitles. Editors' notes, author bios, collection introductions and the Psychomachia featured note are Keith's
+  own voice and wait on his decision.
+
+Pages pick the data changes up within the week's cache window, or at the 14 Dec release, which empties the cache.
+Stored PDFs keep the old wording until they are rebuilt.
+
 ## 2026-12-10 – Scripture tooltips stay open, and italic-book references are found
 
 Card: none
@@ -37,6 +198,37 @@ the first run turned up are now tests: a reference at the very end of a paragrap
 italic "*a third*", and a reference set hard against an italic phrase ("*of God*Romans 8:19").
 
 ---
+
+## 2026-12-07 — Homepage email signup spans the column, centred
+
+Card: none
+
+Keith noticed the homepage signup's top rule stopped short of the rules around it. The homepage wrapped the whole
+section in the reading measure (copied from the end-of-text placement, where the column is already that narrow),
+so the rule ended at about 66 characters. The measure now sits inside `EmailSignup`, on the words and the form, so
+the section and its rule span whatever column holds it: the full content width on the homepage, the text column at
+the end of a text (unchanged there).
+
+Keith then asked (same day) for the homepage field to be the length of a typical address and centred. A `centered`
+prop, used only on the homepage, centres the heading, line, form and note, and sets the field to 20rem (about 30
+characters). On a phone the field and button stay full width, stacked. The end-of-text signup is unchanged.
+
+---
+
+## 2026-12-07 — Reader-situation walkthroughs: where a newcomer gets stuck
+
+Card: Reader-situation walkthrough audit
+
+Research only; no code, schema or data changed. Ten reader situations (curious newcomer, question-led,
+ten minutes, student, devotional, grieving, seasonal, expects a modern author, doctrine in plain words, search
+arrival on a text) walked at 390px against a local build reading the live database. Name-led readers land in
+one step and `/ten-minutes` works well; readers who arrive with a question or a feeling in plain words do not.
+Five recurring barriers: search matches theme names but never their plain-language subtitles ("holy spirit"
+never reaches Pneumatology); search always says "20 results" and matches titles inside words ("lent" finds
+"Excellent"); themes have no index page, sit seven phone screens down the homepage and have no descriptions
+(0 of 35); era and tradition labels are unglossed on every card; the zero-results state shows the four newest
+texts with no word on what the library holds. Five candidate cards are proposed for Keith to approve.
+Write-up: `docs/research/2026-12-07-reader-situation-walkthroughs.md`.
 
 ## 2026-12-07 — Site-wide accessibility fixes from the jury review
 
@@ -405,6 +597,22 @@ Epiphany showings (chosen by Keith on 1 Dec, with Keble's *Epiphany* and Gregory
 alternatives). It shows from 6 January. `SEASON_PICKS.lent` points at Cyril of Jerusalem's *Procatechesis*, his opening address to candidates keeping Lent
 before Easter baptism, and `SEASON_PICKS.eastertide` at Ælfric's *A Sermon of the Paschal Lamb*, an Easter Day homily
 (both chosen by Keith on 1 Dec). Every season now has a pick. Christmastide needed nothing: Leo the Great's Sermon 21 was already the pick, is published, and is on `release`.
+
+---
+
+## 2026-11-30 — Read-next proposals, round two: picks for six landers that have none
+
+Card: Hand-curated next reads for top landing texts
+
+A docs-only review file, `docs/editorial/read-next-proposals-2026-11-30.md`, in the same shape as the 19 Nov round
+(PR #239). It lists the `/texts/*` entry pages for 16–30 Nov from Umami, marks which already carry an editorial
+pick (`texts.read_next_text_id`), and proposes a pick, a one-sentence reason and an alternate for the six that do
+not: Luther's *Secular Authority*, *1 Clement*, Cassian's Conference 2, *The Examination of William Thorpe*, Jane
+Grey's *Conference with Feckenham* and Gregory of Nyssa's *On the Soul and the Resurrection*. Every pick is
+published and outside its lander's collection, and every reason was checked against both bodies. Nothing was
+written to `texts`: the picks are editorial calls, so Keith approves them before they are entered. The same pull
+confirms the Vainglory redirect works: its 12 entries all fall before the 26 Nov release, and Homily 21 has taken
+the arrivals since.
 
 ---
 

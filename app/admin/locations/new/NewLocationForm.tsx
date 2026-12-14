@@ -66,7 +66,7 @@ export default function NewLocationForm() {
       <div>
         <label className={label}>
           Slug <span className="text-red-500">*</span>{' '}
-          <span className="text-stone-400 font-normal">(used in the URL — auto-generated)</span>
+          <span className="text-stone-400 font-normal">(used in the URL – auto-generated)</span>
         </label>
         <input
           type="text"

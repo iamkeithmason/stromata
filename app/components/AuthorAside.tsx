@@ -53,7 +53,7 @@ export function AuthorAside({ name, slug, birthYear, deathYear, locationName, er
           duplicates "Read More" below, so it stays out of the tab order and
           the accessibility tree; a pointer or a tap takes it. The same `from` as "Read More": one surface, the rail. */}
       {slug ? (
-        <Link
+        <Link prefetch={false}
           href={`/authors/${slug}`}
           tabIndex={-1}
           aria-hidden
@@ -114,7 +114,7 @@ export function AuthorAside({ name, slug, birthYear, deathYear, locationName, er
       )}
 
       {slug && (
-        <Link data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={name}
+        <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={name}
           href={`/authors/${slug}`}
           className="kicker inline-block hover:opacity-70 transition-opacity"
           style={{ marginTop: '0.85rem', textDecoration: 'none' }}

@@ -25,7 +25,7 @@ export function ReadingBand({ places }: { places: ReadingPlace[] }) {
           <p className="kicker-gold" style={{ marginBottom: '0.5rem' }}>
             A Stromata Reading · {place.part} of {place.total}
           </p>
-          <Link
+          <Link prefetch={false}
             href={`/readings/${place.reading.slug}`}
             className="font-serif italic hover:opacity-70 transition-opacity"
             style={{ fontSize: 'var(--text-xl)', lineHeight: 1.2, color: 'var(--ink)' }}
@@ -37,7 +37,7 @@ export function ReadingBand({ places }: { places: ReadingPlace[] }) {
           </Link>
 
           {place.next ? (
-            <Link
+            <Link prefetch={false}
               href={`/texts/${place.next.slug}`}
               className="group flex flex-col mt-4"
               style={{ minHeight: '44px' }}
@@ -59,7 +59,7 @@ export function ReadingBand({ places }: { places: ReadingPlace[] }) {
           ) : (
             <p className="font-serif mt-4" style={{ color: 'var(--ink-soft)' }}>
               This is the last text in the Reading.{' '}
-              <Link
+              <Link prefetch={false}
                 href={`/readings/${place.reading.slug}`}
                 className="underline hover:opacity-70 transition-opacity"
                 style={{ color: 'var(--ink)' }}

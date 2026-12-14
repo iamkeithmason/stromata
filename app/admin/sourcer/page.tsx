@@ -28,7 +28,7 @@ export default async function SourcerPage() {
         <h2 className="text-lg font-semibold text-stone-800">Sourcer bundles</h2>
       </div>
       <p className="text-xs text-stone-400 mb-6">
-        Draft bundles the Sourcer staged under <code>content/staging/</code> for editorial review — nothing here is
+        Draft bundles the Sourcer staged under <code>content/staging/</code> for editorial review – nothing here is
         published or in the database until you bridge &amp; import a bundle below, which lands it in{' '}
         <Link href="/admin/drafts" className="underline hover:text-stone-700">Drafts</Link> as{' '}
         <span className="font-medium">unpublished</span>.

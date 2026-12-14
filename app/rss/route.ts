@@ -53,7 +53,7 @@ export async function GET() {
     <title>The Stromata</title>
     <link>${siteUrl}</link>
     <atom:link href="${siteUrl}/rss" rel="self" type="application/rss+xml"/>
-    <description>Freely accessible texts from the Christian tradition — homilies, letters, meditations, treatises from writers who have been dead for more than a century.</description>
+    <description>Freely accessible texts from the Christian tradition: homilies, letters, meditations, treatises from writers who have been dead for more than a century.</description>
     <language>en-gb</language>
     <copyright>Public domain</copyright>
     <managingEditor>keith.stewart.mason@gmail.com (Keith Mason)</managingEditor>

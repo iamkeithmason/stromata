@@ -95,6 +95,12 @@ jobs:
       - name: Motion and hover guardrail
         run: npm run check:motion
 
+      # House style (7 Dec 2026): no em dashes in the site's own copy. String
+      # literals and JSX text in app/ and lib/, plus the AI prompts that write
+      # editorial copy. Comments and the historical texts are out of scope.
+      - name: No em dashes in site copy
+        run: npm run check:em-dashes
+
       # Pure unit suites — no credentials, no network. A test that never runs in
       # CI is documentation, not a contract, so this runs EVERY suite rather than
       # a chosen few: the comment used to say this while one of seven suites ran.
