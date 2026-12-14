@@ -20,6 +20,12 @@
 /** The lead plus a grid of eight. */
 export const FEED_SIZE = 9
 
+/**
+ * Entries planned beyond FEED_SIZE, so a text unpublished between the planning
+ * read and the detail read is replaced rather than leaving a hole in the grid.
+ */
+export const FEED_SPARE = 3
+
 /** One published text, as much of it as the planner needs. */
 export type FeedRow = {
   id: string
@@ -94,5 +100,22 @@ export async function planFeedPaged(
     const plan = planFeed(rows, size)
     if (plan.length >= size || batch.length < pageSize) return plan
   }
+  console.warn(`homepage feed: stopped after ${maxPages} pages without ${size} entries`)
   return planFeed(rows, size)
+}
+
+/**
+ * Read every row through `fetchPage` (inclusive bounds, as `.range()`), so a
+ * result larger than PostgREST's max-rows cap is not cut short in silence.
+ */
+export async function readAllPages<T>(
+  fetchPage: (from: number, to: number) => Promise<T[]>,
+  pageSize = 1000,
+): Promise<T[]> {
+  const rows: T[] = []
+  for (let from = 0; ; from += pageSize) {
+    const batch = await fetchPage(from, from + pageSize - 1)
+    rows.push(...batch)
+    if (batch.length < pageSize) return rows
+  }
 }

@@ -21,7 +21,7 @@ import { MIN_WORDS, TEN_MINUTES, rankTenMinuteTexts, variedRow, type TenMinuteTe
 import { feastKey, pickEditorial } from '@/lib/featured'
 import { EditorNote } from './components/EditorNote'
 import { EmailSignup } from './components/EmailSignup'
-import { collectionStats, planFeedPaged, type FeedRow } from '@/lib/homepage-feed'
+import { FEED_SIZE, FEED_SPARE, collectionStats, planFeedPaged, readAllPages, type FeedRow } from '@/lib/homepage-feed'
 
 // Incremental Static Regeneration: cache the rendered home page and revalidate
 // hourly. Safe given the manual publish cadence — newly published texts appear
@@ -150,6 +150,7 @@ export default async function Home() {
         .range(from, to),
       'the homepage feed',
     ) as unknown as FeedRow[],
+    { size: FEED_SIZE + FEED_SPARE },
   )
   const feedCollectionIds = feedPlan.flatMap(e => (e.kind === 'collection' ? [e.collectionId] : []))
   const [recentRaw, statsRaw] = await Promise.all([
@@ -166,19 +167,24 @@ export default async function Home() {
       .eq('published', true)
       .in('id', feedPlan.map(e => e.id)),
     feedCollectionIds.length === 0
-      ? Promise.resolve({ data: [], error: null })
-      : supabase
-          .from('texts')
-          .select('collection_id, accession_number')
-          .eq('published', true)
-          .in('collection_id', feedCollectionIds),
+      ? Promise.resolve([])
+      : readAllPages(async (from, to) =>
+          orThrow(
+            await supabase
+              .from('texts')
+              .select('collection_id, accession_number')
+              .eq('published', true)
+              .in('collection_id', feedCollectionIds)
+              .order('id')
+              .range(from, to),
+            'the homepage feed collections',
+          ) as { collection_id: string | null; accession_number: number | null }[],
+        ),
   ])
   const feedTexts = new Map(
     ((orThrow(recentRaw, 'the homepage feed') ?? []) as unknown as TextRow[]).map(t => [t.id, t]),
   )
-  const collectionStatsById = collectionStats(
-    (orThrow(statsRaw, 'the homepage feed collections') ?? []) as { collection_id: string | null; accession_number: number | null }[],
-  )
+  const collectionStatsById = collectionStats(statsRaw ?? [])
 
   // ── Editorial pick — feast day, else the latest featured text ─────────
   // Optional furniture: unlike the feed above, a failure here must not take
@@ -228,9 +234,11 @@ export default async function Home() {
       )
 
   // One entry per published collection (its newest text stands for it), one
-  // per other text, in the order planFeed chose.
+  // per other text, in the order planFeed chose. The spare entries fill in for
+  // any text that vanished between the two reads.
   const feed: FeedEntry[] = []
   for (const entry of feedPlan) {
+    if (feed.length >= FEED_SIZE) break
     const text = feedTexts.get(entry.id)
     if (!text) continue
     if (entry.kind === 'collection' && text.collection) {

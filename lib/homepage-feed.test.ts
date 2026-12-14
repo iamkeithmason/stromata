@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FEED_SIZE, collectionStats, planFeed, planFeedPaged, type FeedRow } from './homepage-feed'
+import { FEED_SIZE, collectionStats, planFeed, planFeedPaged, readAllPages, type FeedRow } from './homepage-feed'
 
 let n = 0
 const text = (collection_id: string | null = null, published = true): FeedRow => ({
@@ -62,4 +62,12 @@ test('collectionStats counts books and the accession range', () => {
     { collection_id: null, accession_number: 1 },
   ])
   assert.deepEqual(s, { a: { count: 3, minAcc: 704, maxAcc: 708 } })
+})
+
+test('readAllPages reads past a full page and stops on a short one', async () => {
+  const rows = Array.from({ length: 25 }, (_, i) => i)
+  const calls: number[] = []
+  const all = await readAllPages(async (from, to) => { calls.push(from); return rows.slice(from, to + 1) }, 10)
+  assert.equal(all.length, 25)
+  assert.deepEqual(calls, [0, 10, 20])
 })

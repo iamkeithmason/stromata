@@ -20,11 +20,12 @@ book count and accession range, since it only saw the books inside it.
 The feed is now planned in `lib/homepage-feed.ts`. A light list of published texts (id, date, collection;
 no body, no summary) is read newest first, 200 rows a page, until the lead and eight cards are found; only
 those nine representatives are then read in full, and each collection's book count and accession range are
-counted over all its published texts. Collapsing, the lead and newest-first order are unchanged, the page is
+counted over all its published texts (paged, so PostgREST's row cap cannot cut that short either). Three
+spare entries are planned so a text unpublished between the two reads is replaced, not left as a gap. Collapsing, the lead and newest-first order are unchanged, the page is
 still ISR-cached (`/` prerenders with a 3600s window in `next build`), and a query failure still throws
 rather than rendering an empty library. The 11 Dec shape is a unit test, so a big import cannot bring it
-back. Against today's data the feed is the lead plus eight cards. On today's data one page is enough; the
-query cost is a few KB, against the ~50 fuller rows it read before.
+back. Against today's data the feed is the lead plus eight cards from one page of the light list, a few KB
+against the ~50 fuller rows it read before.
 
 ## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
 
