@@ -23,6 +23,7 @@ function isWordChar(ch: string | undefined): boolean {
  */
 export function smartenText(text: string, prev = ''): string {
   // A run of exactly two hyphens is an em dash; three or more are left alone.
+  // em-dash-ok: this renders a historical text's own double hyphen, not site copy
   const dashed = text.replace(/(?<!-)--(?!-)/g, '—')
   let out = ''
   let before = prev

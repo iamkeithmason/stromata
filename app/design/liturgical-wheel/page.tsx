@@ -31,7 +31,7 @@ import Link from 'next/link'
 import { createPublicClient } from '@/lib/supabase/public'
 
 export const metadata: Metadata = {
-  title: 'Liturgical Wheel (exploration) — The Stromata',
+  title: 'Liturgical Wheel (exploration) – The Stromata',
   robots: { index: false, follow: false },
 }
 
@@ -123,7 +123,7 @@ export default async function LiturgicalWheelPreview() {
   }
 
   const note =
-    'The weeks after Pentecost, when the Church tends its life in the world — a season for wisdom literature, letters of counsel, and the daily practice of virtue.'
+    'The weeks after Pentecost, when the Church tends its life in the world – a season for wisdom literature, letters of counsel, and the daily practice of virtue.'
   const dropInitial = note.charAt(0)
   const noteRest = note.slice(1)
 
@@ -195,7 +195,7 @@ export default async function LiturgicalWheelPreview() {
                     {noteRest}
                   </p>
 
-                  <Link href={`/texts/${lead.slug}`} className="block no-underline" style={{ borderTop: '1px solid var(--on-dark-rule)', paddingTop: '1.1rem', marginTop: '1.6rem' }}>
+                  <Link prefetch={false} href={`/texts/${lead.slug}`} className="block no-underline" style={{ borderTop: '1px solid var(--on-dark-rule)', paddingTop: '1.1rem', marginTop: '1.6rem' }}>
                     <span style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', color: 'var(--on-dark)' }}>
                       {lead.title}
                     </span>
@@ -218,7 +218,7 @@ export default async function LiturgicalWheelPreview() {
                           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                             {shelf.map((t, i) => (
                               <li key={t.slug} style={{ borderBottom: '1px solid var(--on-dark-rule)' }}>
-                                <Link href={`/texts/${t.slug}`} className="no-underline flex items-baseline" style={{ gap: '0.5rem', padding: '0.5rem 0' }}>
+                                <Link prefetch={false} href={`/texts/${t.slug}`} className="no-underline flex items-baseline" style={{ gap: '0.5rem', padding: '0.5rem 0' }}>
                                   <span className="min-w-0" style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', flexShrink: 1 }}>
                                     <span style={{ ...SMALLCAPS, letterSpacing: '0.05em', fontSize: 'var(--text-base)', color: 'var(--on-dark)', whiteSpace: 'nowrap' }}>{t.title}</span>
                                     <span style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 'var(--text-sm)', color: 'var(--on-dark-mute)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.author}</span>

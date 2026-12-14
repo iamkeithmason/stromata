@@ -62,7 +62,7 @@ export function AuthorCard({
   const era = author.eraLabel ? formatEra(author.eraLabel) : ''
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/authors/${author.slug}`}
       className="group block text-center"
       style={{ textDecoration: 'none' }}

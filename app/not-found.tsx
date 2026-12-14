@@ -8,7 +8,7 @@ import SearchBar from '@/app/SearchBar'
 // not be found.") with no header and no way back; the first screens-reference
 // render caught it. Next sends the 404 status and a noindex robots tag itself.
 export const metadata = {
-  title: 'Page not found — The Stromata',
+  title: 'Page not found – The Stromata',
 }
 
 const LINKS = [
@@ -40,7 +40,7 @@ export default function NotFound() {
           <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 font-serif">
             {LINKS.map(l => (
               <li key={l.href}>
-                <Link
+                <Link prefetch={false}
                   href={l.href}
                   className="inline-block py-1 underline underline-offset-4 hover:opacity-70 transition-opacity"
                   style={{ color: 'var(--ink)', textDecorationColor: 'var(--gold-rule)' }}

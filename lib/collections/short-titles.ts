@@ -13,6 +13,7 @@
 
 // A separator the shared head may end on. " (" is handled separately because it
 // leaves a closing bracket on the end of each remainder.
+// em-dash-ok: matches the dashes in source titles, which are not ours to change
 const SEPARATORS = [', ', ': ', '. ', ' — ', ' – ', ' - ', ' (']
 
 const MIN_HEAD = 4

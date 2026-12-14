@@ -284,7 +284,7 @@ Two traps worth knowing:
 
 | Property | Meaning | Value form |
 |---|---|---|
-| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`, `homepage-signup` (the email signup form below Recently added; from 7 Dec 2026). Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. The 1662 Prayer Book day (the /today page, from 18 Jan 2027): `today-page` (its text from the library, on text-open, and its lesson links, on scripture-lookup), `today-strip` (the homepage line, on the today-open event). **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
+| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`, `homepage-signup` (the email signup form below Recently added; from 7 Dec 2026). Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. The 1662 Prayer Book day (the /today page, from 18 Jan 2027): `today-page` (its text from the library, on text-open, and its lesson links, on scripture-lookup), `today-strip` (the homepage line, on the today-open event). Its day and month pages (from 10 Dec 2026): `today-day` (a day page, /today/2027-01-25, on the same events as the /today page), `today-month` (the month page, /today/january: its days on today-open, its authors on author-open, other months on today-month-open). Its lessons reader (/today/2027-01-25/lessons, opened by lessons-open from today-page or today-day): `today-lessons`, on the today-open link back to the day. On /today and day pages, a today-open from the week strip or the previous/next links keeps the page as its surface and names the control in the state property (week-strip or day-nav). **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
 | `text` | which text was opened | **slug**, never the title |
 | `collection` | which collection was opened | **slug** |
 | `reading` | which Reading (an editor's selection, `reading-open`, `reading-view`, and `text-open` from `reading-page`/`reading-band`) | **slug** |
@@ -294,9 +294,12 @@ Two traps worth knowing:
 | `pick` | which rule chose a `read-next` pick, or the editor | `editorial` \| `author` \| `theme` \| `genre` (on `text-open` from `read-next` and `text-sheet-read-next` only) |
 | `feature` | which not-yet-built feature a reader asked for (`feature-interest`, the interest test, 21 Dec 2026 – 17 Jan 2027) | `save` \| `reading-plan` |
 | `answer` | which return lever a reader picked in the end-of-text poll (`return-poll`, 21 Dec 2026 – 17 Jan 2027) | `next-text` \| `saving` \| `new-texts` \| `reading-plan` \| `scripture-index` |
+| `date` | which calendar day a `today-open` opens (from the week strip, the day links or `today-month`); absent when the link goes to /today itself | `YYYY-MM-DD` |
+| `date` on lessons | `lessons-open` (from the /today page or a day page) and `lessons-complete` (a threshold event with no `from`: fires once per day per browser when a reader marks the last of a day's six readings) carry the day they are for | `YYYY-MM-DD` |
+| `month` | which month page a `today-month-open` opens | month slug, `january` … `december` |
 | `gap` | days since this browser last saw `/today` (`today-return`, a threshold event with no `from`: fires once a day when there was an earlier visit; `today-page-view` counts every visit, so the week-return rate is visitors with `gap` ≤ 7 over `today-page-view` visitors) | integer |
 | `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
-| `state`, `direction` | qualifiers | short enum-ish string |
+| `state`, `direction` | qualifiers. On `today-open` from /today or a day page, `state` names the control: `week-strip` or `day-nav` | short enum-ish string |
 
 Rules:
 
@@ -465,6 +468,28 @@ Two lessons the loop taught, worth keeping:
 
 Relevant files: `scripts/design/critic-loop.mjs`; `app/design/liturgical-wheel/page.tsx` as a worked
 example (a NOINDEX exploration, not linked in nav).
+
+---
+
+## House style: no em dashes in Stromata's own words
+
+Adopted by Keith on 7 Dec 2026, after the jury review flagged em dashes as a tell of machine-written copy.
+**In anything the site says in its own voice, don't use an em dash (—).** Use a comma, a colon, brackets, a full
+stop or an ellipsis. Where a dash is truly unavoidable (a range, a title separator, an attribution), use an en
+dash (–).
+
+- **In scope:** interface copy and page metadata in `app/` and `lib/`, editors' notes and `note_draft`s,
+  summaries, collection and Reading introductions, author bios, era/theme/tradition descriptions, the reader-facing
+  part of `translation_notes` and `provenance_notes`, emails, X posts and anything else written for readers.
+- **Out of scope:** the historical texts and their translators' punctuation (bodies, translators' footnotes,
+  titles as printed). Those dashes belong to the texts. Code comments are out of scope too.
+- **Enforced in CI:** `npm run check:em-dashes` (`scripts/check-em-dashes.mjs`, judgement in
+  `scripts/lib/em-dash-check.mjs`) fails on an em dash in a string literal or JSX text in `app/` or `lib/`, or in
+  the prompts that write editorial copy. A string that must hold one on purpose (code that handles a source text's
+  own dashes, a decorative rule) carries an `em-dash-ok` comment with its reason, on its line or the line above.
+- **The prompts carry the rule** (`note-prompt.mjs`, `summary-prompt.mjs`, `introductions.mjs`), and
+  `findBannedPhrases` treats an em dash as a banned pattern, so a generated draft with one is regenerated. Copy
+  written by hand in the admin forms is not checked; follow the rule there too.
 
 ---
 

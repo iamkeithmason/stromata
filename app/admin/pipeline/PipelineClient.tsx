@@ -124,7 +124,7 @@ export default function PipelineClient({
   }
 
   async function rejectProspect(p: Prospect) {
-    const reason = window.prompt(`Reject "${p.title || p.id}" — reason?`, p.rejection_reason || '')
+    const reason = window.prompt(`Reject "${p.title || p.id}" – reason?`, p.rejection_reason || '')
     if (reason === null) return
     patchStatus(p, { action: 'reject', reason })
   }
@@ -182,7 +182,7 @@ export default function PipelineClient({
         <b>Run import</b> → text appears in <a href="/admin/drafts" className="underline hover:text-stone-700">Drafts</a> as{' '}
         <i>unpublished</i>, where you publish it. Fetch alone does <i>not</i> put anything on the site.
         <br />
-        <span className="text-stone-400">OCR sources (archive_ocr) have no one-click button — they need manual landmark config, run via CLI or a Claude Code session.</span>
+        <span className="text-stone-400">OCR sources (archive_ocr) have no one-click button – they need manual landmark config, run via CLI or a Claude Code session.</span>
       </div>
 
       <div className="flex items-center gap-1.5" role="tablist" aria-label="View">
@@ -208,7 +208,7 @@ export default function PipelineClient({
               onClick={() => run('import')}
               disabled={!!running || stagedCount === 0}
               className="text-sm px-3 py-1.5 rounded bg-stone-800 text-white hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed"
-              title={stagedCount === 0 ? 'No staged prospects — Mark one staged first' : `Import ${stagedCount} staged prospect(s) → Drafts`}
+              title={stagedCount === 0 ? 'No staged prospects – Mark one staged first' : `Import ${stagedCount} staged prospect(s) → Drafts`}
             >
               {running === 'import:all' ? 'Importing…' : `Run import (${stagedCount} staged)`}
             </button>
@@ -218,7 +218,7 @@ export default function PipelineClient({
               onClick={() => run('dedup')}
               disabled={!!running}
               className="text-sm px-3 py-1.5 rounded border border-stone-300 text-stone-700 hover:border-stone-500 disabled:opacity-40 disabled:cursor-not-allowed"
-              title="Report drafts that duplicate a published text (read-only — remove them with `node scripts/dedup-draft-texts.mjs --write`)"
+              title="Report drafts that duplicate a published text (read-only – remove them with `node scripts/dedup-draft-texts.mjs --write`)"
             >
               {running === 'dedup:all' ? 'Scanning…' : 'Find duplicate drafts'}
             </button>
@@ -362,7 +362,7 @@ function RowActions({
     }
     if (isDev && canFetch) return <ActionBtn label="Fetch" busy={running === `fetch:${p.id}`} disabled={busy} onClick={onFetch} />
     if (isDev && canExtract) return <ActionBtn label="Extract" busy={running === `extract:${p.id}`} disabled={busy} onClick={onExtract} />
-    if (isOcr) return <span className="text-stone-400 italic" title="Archive.org OCR scan — needs manual start/end landmarks. Process via the CLI or a Claude Code run, not one-click.">OCR · manual</span>
+    if (isOcr) return <span className="text-stone-400 italic" title="Archive.org OCR scan – needs manual start/end landmarks. Process via the CLI or a Claude Code run, not one-click.">OCR · manual</span>
     return <span className="text-stone-400 italic" title="No one-click runner for this source type.">manual</span>
   }
 
@@ -468,8 +468,8 @@ function ProspectForm({
         <h3 className="text-base font-semibold text-stone-800 mb-4">{form.id ? 'Edit prospect' : 'New prospect'}</h3>
         {form._verdict && (
           <div className={`text-xs rounded border px-3 py-2 mb-4 ${form._verdict === 'SAFE' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-amber-50 border-amber-200 text-amber-800'}`}>
-            <span className="font-semibold">{form._verdict === 'SAFE' ? '✓ SAFE' : '⚠ HOLD'}</span> — {form._reasoning}
-            <div className="text-stone-400 mt-1">Auto-researched — verify before staging. You still own the copyright call.</div>
+            <span className="font-semibold">{form._verdict === 'SAFE' ? '✓ SAFE' : '⚠ HOLD'}</span> – {form._reasoning}
+            <div className="text-stone-400 mt-1">Auto-researched – verify before staging. You still own the copyright call.</div>
           </div>
         )}
         <div className="grid grid-cols-2 gap-3">
@@ -485,17 +485,17 @@ function ProspectForm({
           </Field>
           <Field label="tradition">
             <select className={inputCls} value={form.tradition ?? ''} onChange={e => set({ tradition: e.target.value })}>
-              <option value="">—</option>{TRADITIONS.map(t => <option key={t.slug} value={t.slug}>{t.name}</option>)}
+              <option value="">–</option>{TRADITIONS.map(t => <option key={t.slug} value={t.slug}>{t.name}</option>)}
             </select>
           </Field>
           <Field label="era">
             <select className={inputCls} value={form.era ?? ''} onChange={e => set({ era: e.target.value })}>
-              <option value="">—</option>{ERAS.map(e => <option key={e.slug} value={e.slug}>{e.label}</option>)}
+              <option value="">–</option>{ERAS.map(e => <option key={e.slug} value={e.slug}>{e.label}</option>)}
             </select>
           </Field>
           <Field label="genre">
             <select className={inputCls} value={form.genre ?? ''} onChange={e => set({ genre: e.target.value })}>
-              <option value="">—</option>{GENRES.map(g => <option key={g} value={g}>{g}</option>)}
+              <option value="">–</option>{GENRES.map(g => <option key={g} value={g}>{g}</option>)}
             </select>
           </Field>
           <Field label="source_type">
@@ -595,7 +595,7 @@ function OutputPanel({
         )}
 
         {isReviewFile ? (
-          <p className="text-xs text-stone-400 mb-3">This is the auto-generated review checklist — select a content file above to edit its frontmatter.</p>
+          <p className="text-xs text-stone-400 mb-3">This is the auto-generated review checklist – select a content file above to edit its frontmatter.</p>
         ) : (
           <>
             <div className="grid grid-cols-3 gap-3 mb-3">
@@ -604,7 +604,7 @@ function OutputPanel({
               </div>
               <Field label="genre">
                 <select className={inputCls} value={genre} onChange={e => setGenre(e.target.value)}>
-                  <option value="">—</option>{GENRES.map(g => <option key={g} value={g}>{g}</option>)}
+                  <option value="">–</option>{GENRES.map(g => <option key={g} value={g}>{g}</option>)}
                 </select>
               </Field>
             </div>

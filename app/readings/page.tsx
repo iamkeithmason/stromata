@@ -42,7 +42,7 @@ export default async function ReadingsIndex() {
           <ul>
             {readings.map(r => (
               <li key={r.slug} style={{ borderBottom: '1px solid var(--rule-soft)' }}>
-                <Link
+                <Link prefetch={false}
                   href={`/readings/${r.slug}`}
                   className="block py-5 group"
                   data-umami-event="reading-open"

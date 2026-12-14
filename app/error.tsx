@@ -18,7 +18,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
           This page couldn&rsquo;t load
         </h1>
         <p className="font-serif leading-relaxed mb-6" style={{ color: 'var(--ink-mute)' }}>
-          Something between here and the library stalled. It&rsquo;s usually temporary —
+          Something between here and the library stalled. It&rsquo;s usually temporary, so
           try again in a moment.
         </p>
         <button

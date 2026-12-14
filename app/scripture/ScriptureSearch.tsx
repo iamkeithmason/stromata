@@ -58,7 +58,7 @@ export default function ScriptureSearch({ initialValue = '' }: { initialValue?: 
           onChange={e => setQuery(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder="Look up a verse — e.g. John 3:16"
+          placeholder="Look up a verse, e.g. John 3:16"
           aria-label="Look up a Bible verse, e.g. John 3:16"
           className="field-input flex-1 outline-none"
           style={{

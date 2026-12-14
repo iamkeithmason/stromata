@@ -39,7 +39,7 @@ export function SectionHeader({
         </Heading>
         {aside &&
           (asideHref ? (
-            <Link
+            <Link prefetch={false}
               href={asideHref}
               className={`${asideClass} section-aside-link`}
               style={asideStyle}

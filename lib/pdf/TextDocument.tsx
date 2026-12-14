@@ -35,7 +35,7 @@ async function ensureReactPdf(): Promise<void> {
   return loaded
 }
 
-const FOOTER = 'The Stromata · thestromata.com — freely reproducible for personal, educational, and ministry use.'
+const FOOTER = 'The Stromata · thestromata.com · freely reproducible for personal, educational, and ministry use.'
 
 function buildStyles(StyleSheet: typeof StyleSheetT) {
   return StyleSheet.create({

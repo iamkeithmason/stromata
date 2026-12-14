@@ -21,7 +21,7 @@ export function TodayStrip({ days, serverDate, launch }: { days: StripDay[]; ser
   if (!day) return null
   return (
     <section className="content-shell pt-6">
-      <Link
+      <Link prefetch={false}
         href="/today"
         className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center transition-opacity hover:opacity-70"
         style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-base)', color: 'var(--ink-soft)', textDecoration: 'none', minHeight: 44 }}
@@ -29,7 +29,7 @@ export function TodayStrip({ days, serverDate, launch }: { days: StripDay[]; ser
         data-umami-event-from="today-strip"
       >
         <span className="kicker shrink-0">Today in the Prayer Book</span>
-        <span aria-hidden style={{ color: 'var(--gold)', fontSize: 'var(--text-sm)' }}>—</span>
+        <span aria-hidden style={{ color: 'var(--gold)', fontSize: 'var(--text-sm)' }}>{/* em-dash-ok: a gold rule ornament, not punctuation */}—</span>
         <span style={{ fontStyle: 'italic' }}>{day.heading}</span>
         <span aria-hidden style={{ color: 'var(--gold-ink)' }}>→</span>
       </Link>

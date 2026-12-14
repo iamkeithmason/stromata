@@ -8,6 +8,7 @@
  */
 
 import picks2027 from './picks-2027.json'
+import { rememberedOn, type Person } from './people'
 import { addDays, londonDate, nextHolyDay, resolveBcpDay, type Fast } from './calendar'
 import { chaptersOfRef, readingsFor, type Slot } from './lessons'
 import { ribbonFor, type Ribbon } from './ribbon'
@@ -41,6 +42,8 @@ export type TodayEntry = {
   ribbon: Ribbon
   /** The next seven days, each with what the calendar keeps or remembers on it (may be neither). */
   upcoming: UpcomingDay[]
+  /** Who or what the calendar keeps that day, for the person card (people.json). */
+  remembered: Person | null
 }
 
 export type UpcomingDay = {
@@ -127,6 +130,7 @@ export function todayEntry(date: Date): TodayEntry {
     pick: PICKS.get(iso(date)) ?? null,
     ribbon: ribbonFor(date),
     upcoming: upcomingDays(date),
+    remembered: rememberedOn(date),
   }
 }
 

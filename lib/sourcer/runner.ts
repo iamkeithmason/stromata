@@ -44,7 +44,7 @@ export function buildBridgeCommand(input: BridgeInput): Command {
   if (!input.tradition || !TRADITION_SLUGS.has(input.tradition)) throw new Error('A valid tradition is required.')
   if (input.era && !ERA_SLUGS.has(input.era)) throw new Error(`Unknown era "${input.era}".`)
   if (input.deathYear == null || !Number.isFinite(input.deathYear)) {
-    throw new Error('Author death year is required — HARD CONSTRAINT 3 (pipeline-import.mjs will refuse to import without it).')
+    throw new Error('Author death year is required – HARD CONSTRAINT 3 (pipeline-import.mjs will refuse to import without it).')
   }
 
   const args = [

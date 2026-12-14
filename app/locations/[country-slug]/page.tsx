@@ -42,9 +42,9 @@ export async function generateMetadata({ params }: Props) {
   const slug = (await params)['country-slug']
   const supabase = createPublicClient()
   const { data } = await supabase.from('locations').select('name').eq('slug', slug).single()
-  if (!data) return { title: 'Locations — The Stromata' }
+  if (!data) return { title: 'Locations – The Stromata' }
   return {
-    title: `${data.name} — The Stromata`,
+    title: `${data.name} – The Stromata`,
     description: `Christian authors from ${data.name} and their freely readable works in The Stromata.`,
     alternates: { canonical: `/locations/${slug}` },
   }
@@ -106,7 +106,7 @@ export default async function CountryPage({ params }: Props) {
   return (
     <div style={{ background: 'var(--paper)', paddingTop: '4rem' }} className="min-h-screen">
       <SiteHeader breadcrumb={
-        <Link href="/locations" className="hover:opacity-70 transition-opacity">Locations</Link>
+        <Link prefetch={false} href="/locations" className="hover:opacity-70 transition-opacity">Locations</Link>
       } />
 
       <main id="main-content" className="content-shell py-12">
@@ -140,7 +140,7 @@ export default async function CountryPage({ params }: Props) {
               return (
                 <div key={a.id}>
                   <div className="mb-3">
-                    <Link
+                    <Link prefetch={false}
                       href={`/authors/${a.slug}`}
                       className="font-serif text-lg hover:opacity-70 transition-opacity"
                       style={{ color: '#1b1b1b' }}
@@ -160,7 +160,7 @@ export default async function CountryPage({ params }: Props) {
                     <ul className="divide-y border-l-2 pl-4" style={{ borderColor: '#e5e0d8' }}>
                       {authorTexts.map(t => (
                         <li key={t.id} className="py-2">
-                          <Link data-umami-event="text-open" data-umami-event-from="location-page" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-baseline justify-between group">
+                          <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="location-page" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-baseline justify-between group">
                             <span className="font-serif text-sm group-hover:opacity-70 transition-opacity" style={{ color: '#1b1b1b' }}>
                               {t.title}
                             </span>
