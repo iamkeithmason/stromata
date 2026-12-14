@@ -7,6 +7,25 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-14 — Bug: homepage Recently added shows 5 items instead of 8
+
+Card: Bug: homepage Recently added shows 5 items instead of 8
+
+On 11 Dec Keith saw the homepage's Recently added grid stop after five cards, where it should hold eight
+behind the lead. The feed read the 50 newest published texts and then collapsed each published collection
+into one card, and the three newest collections held 49 texts between them (Keble 11, Irenaeus 5, Comenius
+31), so the window ran out after the lead and five cards. The same window undercounted a large collection's
+book count and accession range, since it only saw the books inside it.
+
+The feed is now planned in `lib/homepage-feed.ts`. A light list of published texts (id, date, collection;
+no body, no summary) is read newest first, 200 rows a page, until the lead and eight cards are found; only
+those nine representatives are then read in full, and each collection's book count and accession range are
+counted over all its published texts. Collapsing, the lead and newest-first order are unchanged, the page is
+still ISR-cached (`/` prerenders with a 3600s window in `next build`), and a query failure still throws
+rather than rendering an empty library. The 11 Dec shape is a unit test, so a big import cannot bring it
+back. Against today's data the feed is the lead plus eight cards. On today's data one page is enough; the
+query cost is a few KB, against the ~50 fuller rows it read before.
+
 ## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
 
 Card: none

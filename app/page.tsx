@@ -21,6 +21,7 @@ import { MIN_WORDS, TEN_MINUTES, rankTenMinuteTexts, variedRow, type TenMinuteTe
 import { feastKey, pickEditorial } from '@/lib/featured'
 import { EditorNote } from './components/EditorNote'
 import { EmailSignup } from './components/EmailSignup'
+import { collectionStats, planFeedPaged, type FeedRow } from '@/lib/homepage-feed'
 
 // Incremental Static Regeneration: cache the rendered home page and revalidate
 // hourly. Safe given the manual publish cadence — newly published texts appear
@@ -132,13 +133,27 @@ export default async function Home() {
     .slice(0, 5)
 
   // ── Recently added — collection-collapsed ─────────────────────────────
-  // Fetch a broad batch so collection grouping is accurate even for large
-  // batch-ingested collections. Collections are represented by their most
-  // recently added text (first occurrence in the desc-sorted list).
-  // Guarded: the homepage's whole feed comes from this one query, so a failure
+  // Planned from a light list of published texts, read newest first page by
+  // page until the lead and grid are full, so a large recent collection cannot
+  // starve the grid (it did on 11 Dec 2026: 49 texts in three collections ate
+  // a fixed 50-row window). Only the chosen representatives are read in full.
+  // Guarded: the homepage's whole feed comes from these queries, so a failure
   // renders a library with nothing in it. See lib/supabase/query.ts.
-  const recentRaw = orThrow(
-    await supabase
+  const feedPlan = await planFeedPaged(async (from, to) =>
+    orThrow(
+      await supabase
+        .from('texts')
+        .select('id, created_at, collection_id, collection:collections(published)')
+        .eq('published', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, to),
+      'the homepage feed',
+    ) as unknown as FeedRow[],
+  )
+  const feedCollectionIds = feedPlan.flatMap(e => (e.kind === 'collection' ? [e.collectionId] : []))
+  const [recentRaw, statsRaw] = await Promise.all([
+    supabase
       .from('texts')
       .select(`
       id, title, slug, word_count, summary, editorial_introduction,
@@ -148,13 +163,22 @@ export default async function Home() {
       genre:genres(name),
       text_themes(theme:themes(name, slug))
     `)
-    .eq('published', true)
-    .order('created_at', { ascending: false })
-    .limit(50),
-    'the homepage feed',
+      .eq('published', true)
+      .in('id', feedPlan.map(e => e.id)),
+    feedCollectionIds.length === 0
+      ? Promise.resolve({ data: [], error: null })
+      : supabase
+          .from('texts')
+          .select('collection_id, accession_number')
+          .eq('published', true)
+          .in('collection_id', feedCollectionIds),
+  ])
+  const feedTexts = new Map(
+    ((orThrow(recentRaw, 'the homepage feed') ?? []) as unknown as TextRow[]).map(t => [t.id, t]),
   )
-
-  const allTexts = (recentRaw ?? []) as unknown as TextRow[]
+  const collectionStatsById = collectionStats(
+    (orThrow(statsRaw, 'the homepage feed collections') ?? []) as { collection_id: string | null; accession_number: number | null }[],
+  )
 
   // ── Editorial pick — feast day, else the latest featured text ─────────
   // Optional furniture: unlike the feed above, a failure here must not take
@@ -203,54 +227,29 @@ export default async function Home() {
         t => t.author?.slug ?? t.author?.name,
       )
 
-  // Tally per-collection: text count + accession number range (from batch)
-  const collectionStats: Record<string, { count: number; minAcc: number | null; maxAcc: number | null }> = {}
-  for (const t of allTexts) {
-    if (t.collection_id) {
-      const cur = collectionStats[t.collection_id]
-      if (!cur) {
-        collectionStats[t.collection_id] = { count: 1, minAcc: t.accession_number, maxAcc: t.accession_number }
-      } else {
-        cur.count++
-        if (t.accession_number != null) {
-          cur.minAcc = cur.minAcc == null ? t.accession_number : Math.min(cur.minAcc, t.accession_number)
-          cur.maxAcc = cur.maxAcc == null ? t.accession_number : Math.max(cur.maxAcc, t.accession_number)
-        }
-      }
-    }
-  }
-
-  // Build collapsed feed: one entry per collection (using the newest text as
-  // representative), individual entry for standalone texts.
+  // One entry per published collection (its newest text stands for it), one
+  // per other text, in the order planFeed chose.
   const feed: FeedEntry[] = []
-  const seenCollections = new Set<string>()
-
-  for (const text of allTexts) {
-    // Only collapse into a collection card when the collection itself is
-    // published — the collection page 404s unpublished slugs, so linking to
-    // one produces a dead card. An unpublished collection's published texts
-    // fall through and render as standalone text entries instead.
-    if (text.collection_id && text.collection && text.collection.published) {
-      if (!seenCollections.has(text.collection_id)) {
-        seenCollections.add(text.collection_id)
-        const stats = collectionStats[text.collection_id]
-        const accessionRange: AccessionRange | null =
-          stats?.minAcc != null && stats?.maxAcc != null && stats.minAcc !== stats.maxAcc
-            ? { min: stats.minAcc, max: stats.maxAcc }
-            : null
-        feed.push({
-          kind: 'collection',
-          collection: text.collection,
-          representative: text,
-          bookCount: stats?.count ?? 1,
-          accessionRange,
-          created_at: text.created_at,
-        })
-      }
+  for (const entry of feedPlan) {
+    const text = feedTexts.get(entry.id)
+    if (!text) continue
+    if (entry.kind === 'collection' && text.collection) {
+      const stats = collectionStatsById[entry.collectionId]
+      const accessionRange: AccessionRange | null =
+        stats?.minAcc != null && stats?.maxAcc != null && stats.minAcc !== stats.maxAcc
+          ? { min: stats.minAcc, max: stats.maxAcc }
+          : null
+      feed.push({
+        kind: 'collection',
+        collection: text.collection,
+        representative: text,
+        bookCount: stats?.count ?? 1,
+        accessionRange,
+        created_at: text.created_at,
+      })
     } else {
       feed.push({ kind: 'text', text, created_at: text.created_at })
     }
-    if (feed.length >= 9) break
   }
 
   const leadEntry = feed[0] ?? null
