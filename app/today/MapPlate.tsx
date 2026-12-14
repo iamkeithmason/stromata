@@ -96,7 +96,7 @@ export function MapPlate({ places, name, from }: { places: Place[]; name: string
                 <span>· {ROLE_WORDS[p.role] ?? p.role}</span>
                 {!p.shown && <span>· off the map</span>}
                 {country && (
-                  <Link
+                  <Link prefetch={false}
                     href={`/locations/${p.country}`}
                     className="underline underline-offset-2 inline-flex items-center min-h-[44px]"
                     style={{ color: 'var(--accent)' }}

@@ -334,7 +334,7 @@ export default async function VisualExploration() {
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
           {shelf.map(t => (
-            <Link key={t.slug} href={`/texts/${t.slug}`} style={{ textDecoration: 'none' }}>
+            <Link prefetch={false} key={t.slug} href={`/texts/${t.slug}`} style={{ textDecoration: 'none' }}>
               <div style={{ background: traditionColor(t.author?.tradition?.slug ?? null), aspectRatio: '2/3', padding: 8, display: 'flex' }}>
                 <div className="flex flex-col items-center justify-center text-center" style={{ background: 'var(--cover-mid)', flex: 1, padding: '10px 8px', gap: 8 }}>
                   <p className="font-serif italic" style={{ color: 'var(--ink)', fontSize: t.title.length > 60 ? '0.72rem' : 'var(--text-sm)', lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>

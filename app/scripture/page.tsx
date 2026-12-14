@@ -78,7 +78,7 @@ export default async function ScriptureIndexPage() {
                 const label = referenceLabel(row)
                 return (
                   <li key={row.osis}>
-                    <Link
+                    <Link prefetch={false}
                       href={`/scripture/${encodeURIComponent(label)}`}
                       className="flex items-baseline justify-between py-3 group"
                     >

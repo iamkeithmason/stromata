@@ -161,7 +161,7 @@ export default async function ReadingPage({ params }: Props) {
               const lifespan = t.author ? dates(t.author.birth_year, t.author.death_year) : ''
               return (
                 <li key={t.id} style={{ borderBottom: '1px solid var(--rule-soft)' }}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/texts/${t.slug}`}
                     className="flex items-start gap-4 py-5 group"
                     data-umami-event="text-open"

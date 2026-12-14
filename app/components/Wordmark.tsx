@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export function Wordmark({ size = 18 }: { size?: number }) {
   return (
-    <Link
+    <Link prefetch={false}
       href="/"
       style={{
         fontFamily: 'var(--serif-display)',

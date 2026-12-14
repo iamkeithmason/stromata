@@ -43,7 +43,7 @@ export function LessonsReader({ date, dateLabel, heading, steps }: {
       ))}
 
       <nav className="mt-12 font-serif flex flex-wrap gap-x-6" aria-label="This day">
-        <Link
+        <Link prefetch={false}
           href={`/today/${date}`}
           className="inline-flex items-center min-h-[44px] underline underline-offset-2"
           style={{ color: 'var(--accent)' }}

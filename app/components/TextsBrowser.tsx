@@ -178,7 +178,7 @@ export function TextsBrowser({
         <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
           {filtered.map(t => (
             <li key={t.id}>
-              <Link data-umami-event="text-open" data-umami-event-from="texts-index" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-start justify-between py-4 group">
+              <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="texts-index" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-start justify-between py-4 group">
                 <div>
                   <div>
                     <span

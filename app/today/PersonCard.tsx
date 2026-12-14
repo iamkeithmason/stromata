@@ -27,7 +27,7 @@ export function PersonCard({ person, from }: { person: Person; from: TodaySurfac
           <p className="font-serif mt-3 leading-relaxed" style={{ color: 'var(--ink)' }}>{person.summary}</p>
           {person.library_author && (
             <p className="mt-2">
-              <Link
+              <Link prefetch={false}
                 href={`/authors/${person.library_author}`}
                 className="font-serif underline underline-offset-2 inline-flex items-center min-h-[44px]"
                 style={{ color: 'var(--accent)' }}

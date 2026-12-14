@@ -49,7 +49,7 @@ export default async function LocationsPage() {
           <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
             {entries.map(loc => (
               <li key={loc.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/locations/${loc.slug}`}
                   className="flex items-baseline justify-between py-4 group"
                   data-umami-event="location-country-click"

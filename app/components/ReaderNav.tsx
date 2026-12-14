@@ -474,7 +474,7 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
             <div className="mt-6">
               <p className="kicker">{collection.title} · Part {collection.part} of {collection.total}</p>
               {collection.prev && (
-                <Link
+                <Link prefetch={false}
                   href={`/texts/${collection.prev.slug}`}
                   className="flex items-center font-serif"
                   style={{ color: 'var(--ink-soft)', minHeight: 44 }}
@@ -485,7 +485,7 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
                   ← {collection.prev.title}
                 </Link>
               )}
-              <Link
+              <Link prefetch={false}
                 href={`/collections/${collection.slug}`}
                 className="flex items-center font-serif"
                 style={{ color: 'var(--accent)', minHeight: 44 }}
@@ -508,8 +508,8 @@ export function ReaderNav({ slug, title, minutes, runningHead, outline, collecti
               Back to the beginning ↑
             </button>
             <span className="font-serif text-sm flex gap-5">
-              <Link href="/" className="flex items-center" style={{ color: 'var(--accent)', minHeight: 44 }}>Home</Link>
-              <Link href="/texts" className="flex items-center" style={{ color: 'var(--accent)', minHeight: 44 }}>Library</Link>
+              <Link prefetch={false} href="/" className="flex items-center" style={{ color: 'var(--accent)', minHeight: 44 }}>Home</Link>
+              <Link prefetch={false} href="/texts" className="flex items-center" style={{ color: 'var(--accent)', minHeight: 44 }}>Library</Link>
             </span>
           </div>
         </div>
@@ -525,7 +525,7 @@ function Leads({ leads }: { leads: { from: string; kicker: string; text: NavText
       {leads.map((l, i) => (
         <div key={`${l.from}-${l.text.slug}`} className={i === 0 ? '' : 'mt-1'}>
           {(i === 0 || l.kicker !== 'Or') && <p className={i === 0 ? 'kicker-gold' : 'kicker mt-3'}>{l.kicker}</p>}
-          <Link
+          <Link prefetch={false}
             href={`/texts/${l.text.slug}`}
             className={`flex flex-col justify-center font-serif ${i === 0 ? 'italic' : ''}`}
             style={{ color: i === 0 ? 'var(--ink)' : 'var(--ink-soft)', fontSize: i === 0 ? '1.1rem' : undefined, minHeight: 44 }}

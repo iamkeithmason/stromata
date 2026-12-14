@@ -151,7 +151,7 @@ export default function AboutPage() {
           The Stromata: freely accessible texts from the Christian tradition
         </p>
         <p className="text-xs mt-2">
-          <Link
+          <Link prefetch={false}
             href="/colophon"
             className="inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity"
             style={{ color: 'var(--ink-faint)' }}

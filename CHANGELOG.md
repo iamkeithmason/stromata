@@ -7,6 +7,24 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
+
+Card: none
+
+On 13 Dec Vercel warned that Stromata had used 75% of its Hobby ISR read allowance. The spike came from
+Meta's network (AS32934): about 13K requests a day with browser user agents, which Bot Protection let
+through. Keith added a firewall rule to deny it (link previews, `facebookexternalhit`, still pass). Text
+pages had no ISR writes, so the cache itself was working; the 4 Nov caching work had moved crawler cost
+from Fluid CPU onto ISR reads, which are billed per 8 KB (text pages average ~73 KB).
+
+The baseline had a second multiplier. No `<Link>` set `prefetch`, and in production Next 15 prefetches a
+static route's whole payload, body included, as soon as a link scrolls into view. A text page links to
+several other texts, so one reader opening one text fetched three to six more whole texts. Every public
+`<Link>` (110, all outside `/admin`) now carries `prefetch={false}`; the pages are cached, so a click still
+loads quickly. `lib/cache/public-links-no-prefetch.test.ts` fails CI on a public `<Link>` without it.
+
+---
+
 ## 2026-12-10 — Scripture chapter reader with citation gloss
 
 Card: Scripture chapter reader with citation gloss
