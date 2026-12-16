@@ -26,7 +26,7 @@ if (!entry) {
 }
 
 const html = flag('html') ? fs.readFileSync(flag('html'), 'utf8') : await (await fetch(entry.url)).text()
-const books = tufteToBooks(html, { base: entry.url })
+const books = tufteToBooks(html, { base: entry.url, ...(entry.parse || {}) })
 if (books.length !== entry.books.length) {
   console.error(`Found ${books.length} divisions on the page, config lists ${entry.books.length}: ${books.map(b => b.heading).join(' | ')}`)
   process.exit(1)

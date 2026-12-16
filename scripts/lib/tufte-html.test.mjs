@@ -29,7 +29,7 @@ test('a margin note carrying a meeting marker gives a ## meeting and a ### topic
 })
 
 test('a page becomes one body per book, with sidenotes as numbered notes', () => {
-  const books = tufteToBooks(page, { base: 'https://andrewjacobs.org/translations/doctrina.html' })
+  const books = tufteToBooks(page, { base: 'https://andrewjacobs.org/translations/doctrina.html', prefaceAt: /^Translation$/i, startAt: /^BOOK I\b/, splitAt: /^BOOK\b/ })
   assert.equal(books.length, 2)
   const [one, two] = books.map(b => b.body)
   assert.match(one, /^\[71\] Teaching of Jacob, newly baptized\.\[\^1\]/, 'the title paragraph opens Book I')

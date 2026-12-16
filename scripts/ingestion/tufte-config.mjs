@@ -6,12 +6,17 @@
  * 4). Non-commercial means web only: none of these goes into a Stromata print edition without
  * Jacobs's written permission.
  */
+const JACOBS_TERMS =
+  'Andrew S. Jacobs, modern translation, offered under the Creative Commons Attribution-NonCommercial 4.0 licence. ' +
+  'Used with attribution on the website only; not for any print or commercial edition.'
+
 const JACOBS_ATTRIBUTION = (work) =>
   `${work}, translated by Andrew S. Jacobs (andrewjacobs.org), licensed under CC BY-NC 4.0.`
 
 export default {
   'teaching-of-jacob-newly-baptized': {
     url: 'https://andrewjacobs.org/translations/doctrina.html',
+    parse: { prefaceAt: /^Translation$/i, startAt: /^BOOK I\b/, splitAt: /^BOOK\b/ },
     author: 'Anonymous (Carthage, 7th century)',
     genre: 'Dialogue',
     themes: ['christology', 'scripture', 'eschatology', 'sacraments'],
@@ -49,4 +54,91 @@ export default {
       },
     ],
   },
+  'on-changing-names-chrysostom': {
+    url: 'https://andrewjacobs.org/translations/names.html',
+    parse: { startAt: /^HOMILY ONE/, splitAt: /^HOMILY/ },
+    title: 'On Changing Names',
+    author: 'John Chrysostom',
+    genre: 'Homily',
+    themes: ['scripture', 'preaching', 'repentance', 'vocation', 'humility'],
+    license: 'cc-by-nc-4.0',
+    sourceAttribution: JACOBS_ATTRIBUTION('John Chrysostom, On Changing Names (De mutatione nominum), four homilies') +
+      ' From the Greek text in Patrologia Graeca 51:113–57.',
+    provenanceNotes:
+      'Text from Andrew S. Jacobs\'s translation at andrewjacobs.org, accessed December 2026. Numbers in brackets are ' +
+      'columns of the Patrologia Graeca. The subject headings are Jacobs\'s own, printed in his margins and set here as ' +
+      'headings in sentence case. His notes are kept as the translator\'s notes, renumbered within each homily. His ' +
+      'introduction is not reproduced; it is on his page.',
+    translationNotes: JACOBS_TERMS,
+    books: [
+      { slug: 'on-changing-names-homily-1', title: 'On Changing Names, Homily 1',
+        note_draft: 'Chrysostom opens with a complaint any preacher will recognise: the city is full and the church is empty. From there he turns to the question that runs through all four homilies: why Saul became Paul, and why the Bible bothers to change anyone\'s name. Here he only clears the ground, insisting that Paul\'s past as a persecutor matters more than his later triumphs. Read it for the preacher scolding and coaxing his congregation in real time, and for the question he leaves hanging.' },
+      { slug: 'on-changing-names-homily-2', title: 'On Changing Names, Homily 2',
+        note_draft: 'The shortest of the four, and the most theoretical. Chrysostom apologises for long sermons, then sets out why God names people at all: Abraham, Sarah, Israel, Peter. A name, he argues, is a reminder written on the person, a lesson to carry about. Read it as the key to the series, where the puzzle of Paul\'s name widens into a theology of naming.' },
+      { slug: 'on-changing-names-homily-3', title: 'On Changing Names, Homily 3',
+        note_draft: 'Chrysostom returns to Paul\'s worst days, the persecutor on the road to Damascus, and asks how a voice from heaven could leave a man free to choose. Moses, biblical names and Paul\'s last evil deeds all pass under review. It is the longest homily and the most searching. Read it for its argument that grace calls without compelling.' },
+      { slug: 'on-changing-names-homily-4', title: 'On Changing Names, Homily 4',
+        note_draft: 'The last homily turns on one word from the opening of Romans: Paul "called" to be an apostle. Chrysostom asks what the calling means, then takes a detour through Corinth and a man named Cletus to teach humility. Read it as the series\' quiet close, where a long inquiry into names ends in a plain lesson about how to hold a vocation.' },
+    ],
+  },
+  'life-of-thecla': {
+    url: 'https://andrewjacobs.org/translations/thecla.html',
+    parse: { startAt: /^The Deeds$/, splitAt: null },
+    author: 'Pseudo-Basil of Seleucia',
+    genre: 'Hagiography',
+    themes: ['suffering', 'vocation', 'prayer', 'virtue', 'marriage'],
+    license: 'cc-by-nc-4.0',
+    sourceAttribution: JACOBS_ATTRIBUTION('Life of Thecla (Ps.-Basil of Seleucia)') +
+      ' From the Greek text edited by Gilbert Dagron, Vie et miracles de Sainte Thècle, Subsidia Hagiographica 62 (Brussels: Société des Bollandistes, 1978), 168–282.',
+    provenanceNotes:
+      'Text from Andrew S. Jacobs\'s translation at andrewjacobs.org, accessed December 2026. Chapter numbers follow ' +
+      'Dagron; bracketed references point to parallel scenes in the Acts of Thecla (J. K. Elliott\'s numbering). The ' +
+      'headings naming each invented speech are Jacobs\'s own, printed in his margins and set here as headings in ' +
+      'sentence case. His notes are kept as the translator\'s notes. His introduction is not reproduced; it is on his page.',
+    translationNotes: JACOBS_TERMS,
+    books: [
+      { slug: 'life-of-thecla', title: 'Life of Thecla',
+        note_draft: 'Around 445 a devotee of Thecla\'s shrine at Seleucia took the old Acts of Thecla, the story of a young woman who leaves her betrothed to follow Paul and survives fire and wild beasts, and retold it at length. His great addition is the speeches: Paul preaching purity, Thecla\'s mother pleading, Thecla praying in the arena. Each is invented, and the translator marks every one. Read it for a saint\'s legend rebuilt for the fifth century, and for the voices given to people the first telling left almost silent.' },
+    ],
+  },
+  'letter-8-maximus-the-confessor': {
+    url: 'https://andrewjacobs.org/translations/maximos.html',
+    parse: { startAt: /^Translation by/, splitAt: null },
+    author: 'Maximus the Confessor',
+    genre: 'Letter',
+    themes: ['sacraments', 'conscience', 'justice'],
+    license: 'cc-by-nc-4.0',
+    sourceAttribution: JACOBS_ATTRIBUTION('Maximus the Confessor, Letter 8 (end), on the forced conversion of Jews and Samaritans') +
+      ' From Robert Devreesse, "La fin inédite d\'une lettre de saint Maxime," Revue des sciences religieuses 17.1 (1937): 34–35.',
+    provenanceNotes:
+      'Text from Andrew S. Jacobs\'s translation at andrewjacobs.org, accessed December 2026. The letter survives only in ' +
+      'this closing fragment. Jacobs\'s notes are kept as the translator\'s notes; his introduction is not reproduced.',
+    translationNotes: JACOBS_TERMS,
+    books: [
+      { slug: 'letter-8-on-forced-baptism-maximus', title: 'Letter 8: On the Forced Baptism of Jews and Samaritans',
+        note_draft: 'Carthage, Pentecost 632. On the emperor\'s orders, every Jew and Samaritan in Africa has been baptized, and Maximus, a monk living in the city, writes to his fathers that he shudders at it. His fears are threefold: that the sacrament has been insulted, that the souls compelled into it are in danger, and that the Church itself will be unsettled. Only the end of the letter survives. Read it beside the Teaching of Jacob, the other witness to the same event, for a contemporary who would not call coercion a victory.' },
+    ],
+  },
+  'against-false-asceticism-amphilochius': {
+    url: 'https://andrewjacobs.org/translations/asceticism.html',
+    parse: { startAt: /little foxes/, splitAt: null, headingsInText: true, marginnotes: 'note' },
+    author: 'Amphilochius of Iconium',
+    genre: 'Treatise',
+    themes: ['fasting', 'creation', 'sacraments', 'scripture', 'tradition'],
+    license: 'cc-by-nc-4.0',
+    sourceAttribution: JACOBS_ATTRIBUTION('Amphilochius of Iconium, Against the Heretics (Against False Asceticism)') +
+      ' From the Greek text edited by Cornelius Datema, Amphilochii Iconiensis Opera, Corpus Christianorum Series Graeca 3 (1978), 181–214.',
+    provenanceNotes:
+      'Text from Andrew S. Jacobs\'s translation at andrewjacobs.org, accessed December 2026. The opening of the treatise is ' +
+      'lost. Numbers in square brackets are Datema\'s pages; numbers in angle brackets are the pages of Ficker\'s earlier ' +
+      'edition; paragraph numbers are Datema\'s. The subheadings are Jacobs\'s own. His marginal notes giving variant readings ' +
+      'from Bonis\'s 1979 edition are kept among the translator\'s notes, numbered with the rest. His introduction is not ' +
+      'reproduced; it is on his page.',
+    translationNotes: JACOBS_TERMS,
+    books: [
+      { slug: 'against-false-asceticism', title: 'Against False Asceticism',
+        note_draft: 'Some Christians of the late fourth century refused wine, even at the Eucharist, would not eat meat, and called the ordinary churches unclean. Amphilochius, bishop of Iconium and friend of Basil and Gregory of Nazianzus, answers them as "little foxes" in the vineyard. His weapons are Scripture, often quoted from memory, and the world itself: seed, harvest and the goodness of what God made. The opening is lost. Read it for an early argument that holiness does not require despising creation.' },
+    ],
+  },
+
 }

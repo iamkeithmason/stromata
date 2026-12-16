@@ -7,7 +7,7 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
-## 2026-12-16 — Teaching of Jacob Newly Baptized, Stromata's first openly licensed text
+## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
 Card: none
 
@@ -24,6 +24,16 @@ no commercial use"). Three changes let it in without loosening anything else:
 
 Imported as five drafts in the collection `teaching-of-jacob-newly-baptized` (Books I–V, 34,700 words), with a draft
 author stub "Anonymous (Carthage, 7th century)". CLAUDE.md now says non-commercial texts never go into a print edition.
+
+The same day Keith approved four more of Jacobs's translations, all CC BY-NC and web only, imported as drafts with the
+same converter (one config entry each in `tufte-config.mjs`; `tufteToBooks` now takes per-page `parse` options):
+Chrysostom's *On Changing Names* (collection, four homilies, 74 notes), the *Life of Thecla* (93 notes; new draft author
+"Pseudo-Basil of Seleucia"), Maximus the Confessor's Letter 8 on the forced baptisms of 632 (4 notes; new draft author),
+and Amphilochius's *Against False Asceticism* (104 notes, including Bonis's variant readings, which Jacobs set as
+unnumbered margin notes; Ficker's page numbers shown as ⟨⟩; new draft author). Speaker and topic headings that Jacobs
+printed in his margins become headings in sentence case. Three public-domain translations of other texts on his list
+were queued as pending prospects: Hippolytus, *On Christ and Antichrist* (ANF 5), the Bordeaux Pilgrim (Aubrey Stewart,
+PPTS) and Epiphanius's letter to Jerome (Jerome, Letter 91, NPNF).
 
 ---
 
