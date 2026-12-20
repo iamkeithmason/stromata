@@ -18,15 +18,15 @@ export function SiteHeader({ breadcrumb }: { breadcrumb?: React.ReactNode }) {
         {breadcrumb && (
           <span className="flex items-baseline gap-4 min-w-0">
             <span className="shrink-0">/</span>
-            <span className="truncate">{breadcrumb}</span>
+            <span className="site-breadcrumb truncate">{breadcrumb}</span>
           </span>
         )}
       </div>
       <nav className="hidden sm:flex gap-6 text-sm shrink-0" style={{ fontFamily: 'var(--ui-face)', color: 'var(--ink-soft)' }}>
-        <Link href="/authors" className="hover:opacity-70 transition-opacity">Authors</Link>
-        <Link href="/locations" className="hover:opacity-70 transition-opacity">Locations</Link>
-        <Link href="/texts" className="hover:opacity-70 transition-opacity">Library</Link>
-        <Link href="/about" className="hover:opacity-70 transition-opacity">About</Link>
+        <Link prefetch={false} href="/authors" className="hover:opacity-70 transition-opacity">Authors</Link>
+        <Link prefetch={false} href="/locations" className="hover:opacity-70 transition-opacity">Locations</Link>
+        <Link prefetch={false} href="/texts" className="hover:opacity-70 transition-opacity">Library</Link>
+        <Link prefetch={false} href="/about" className="hover:opacity-70 transition-opacity">About</Link>
       </nav>
       <MobileNav />
     </header>

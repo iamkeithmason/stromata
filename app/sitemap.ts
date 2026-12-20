@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 import { SITE_URL } from '@/lib/metadata'
+import { LAUNCH } from '@/lib/liturgical/bcp1662/today'
+import { londonDate } from '@/lib/liturgical/bcp1662/calendar'
 
 // Serves /sitemap.xml — a full map of the public site for search engines,
 // generated from the live library. Covers the static hub pages plus every
@@ -108,6 +110,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...textPages,
     ...authorPages,
     ...collectionPages,
+    // /today joins on its launch day (18 January 2027), the same day its noindex
+    // lifts. The sitemap renders per request, so no deploy is needed then.
+    ...(londonDate().toISOString().slice(0, 10) >= LAUNCH
+      ? [{ url: loc('/today'), changeFrequency: 'daily' as const, priority: 0.8 }]
+      : []),
     ...(readingPages.length > 0 ? [{ url: loc('/readings'), changeFrequency: 'monthly' as const, priority: 0.5 }] : []),
     ...readingPages,
     ...taxonomyPages,

@@ -40,9 +40,9 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const supabase = createPublicClient()
   const { data } = await supabase.from('eras').select('label').eq('slug', slug).single()
-  if (!data) return { title: 'Era — The Stromata' }
+  if (!data) return { title: 'Era – The Stromata' }
   return {
-    title: `${data.label} — The Stromata`,
+    title: `${data.label} – The Stromata`,
     description: `Christian texts from the ${data.label} era, freely readable in The Stromata.`,
     alternates: { canonical: `/eras/${slug}` },
   }
@@ -167,7 +167,7 @@ export default async function EraPage({ params }: Props) {
             <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
               {texts.map(t => (
                 <li key={t.id}>
-                  <Link data-umami-event="text-open" data-umami-event-from="era-page" data-umami-event-text={t.slug}
+                  <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="era-page" data-umami-event-text={t.slug}
                     href={`/texts/${t.slug}`}
                     className="flex items-start justify-between py-4 group"
                   >

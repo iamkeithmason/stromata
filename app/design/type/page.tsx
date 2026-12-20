@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Type Comparison — The Stromata',
+  title: 'Type Comparison – The Stromata',
   robots: { index: false, follow: false },
 }
 
@@ -43,7 +43,7 @@ const CANDIDATES: Candidate[] = [
     id: 'ebgaramond',
     name: 'EB Garamond',
     stack: 'var(--serif)',
-    status: 'Retired 22 Sep 2026 — was the body face',
+    status: 'Retired 22 Sep 2026 – was the body face',
     note:
       'Claude Garamond by way of Octavio Pardo’s revival. Warm, unobtrusive, a small x-height that wants generous leading. No smcp or onum table in the subset we ship, which is why the labels below had to fake their small caps until now.',
   },
@@ -51,15 +51,15 @@ const CANDIDATES: Candidate[] = [
     id: 'junicode',
     name: 'Junicode 2',
     stack: JUNICODE,
-    status: 'Shipping — the body face',
+    status: 'Shipping – the body face',
     note:
-      'Peter Baker’s face for medievalists — the one patristic and medieval scholarship is actually set in. Larger x-height and a firmer, squarer foot than EB Garamond, so it holds a smaller size better. Carries real smcp, c2sc and onum, which no other face here does.',
+      'Peter Baker’s face for medievalists – the one patristic and medieval scholarship is actually set in. Larger x-height and a firmer, squarer foot than EB Garamond, so it holds a smaller size better. Carries real smcp, c2sc and onum, which no other face here does.',
   },
   {
     id: 'imfell',
     name: 'IM Fell English',
     stack: 'var(--serif-display)',
-    status: 'Shipping — display only',
+    status: 'Shipping – display only',
     note:
       'Igino Marini’s revival of the types John Fell left to Oxford in 1686, punches cut by Van Dijck and de Walpergen. Shown at body size deliberately: the revival reproduces inked letterpress impression, which is the point at display size and a liability at 1.25rem down a long column. Judge whether that is charm or noise.',
   },
@@ -116,14 +116,14 @@ export default function TypeComparisonPage() {
           className="font-serif"
           style={{ color: 'var(--ink-mute)', fontSize: 'var(--text-base)', maxWidth: '62ch', lineHeight: 1.6, marginBottom: '5rem' }}
         >
-          Read a full paragraph in each rather than scanning the specimen lines — the difference
+          Read a full paragraph in each rather than scanning the specimen lines – the difference
           between two Renaissance serifs shows up in the texture of a column, not in a word.
         </p>
 
         {/* ── The body test ─────────────────────────────────────────── */}
         <Section
           title="The body test"
-          blurb="Set at var(--text-prose) on var(--reading-measure) — the same values as a text page, so this is what a reader would get."
+          blurb="Set at var(--text-prose) on var(--reading-measure) – the same values as a text page, so this is what a reader would get."
         >
           {CANDIDATES.map((c) => (
             <div key={c.id} className="mb-20">
@@ -177,14 +177,14 @@ export default function TypeComparisonPage() {
           ))}
           <p className="font-serif" style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)', maxWidth: '62ch', lineHeight: 1.6 }}>
             Note: no italic woff2 is loaded for IM Fell English, so its second line is a synthetic
-            oblique — a slanted roman, not a drawn italic. That is a real cost of keeping it as the
+            oblique – a slanted roman, not a drawn italic. That is a real cost of keeping it as the
             display face, and one reason the italic line above looks weaker than the others.
           </p>
         </Section>
 
         {/* ── Small caps ────────────────────────────────────────────── */}
         <Section
-          title="Small caps — the label problem"
+          title="Small caps – the label problem"
           blurb="Letterspaced full capitals are what you reach for when your face has no small caps. Three ways to set the same label, worst to best."
         >
           <div style={{ display: 'grid', gap: '2.5rem' }}>
@@ -204,7 +204,7 @@ export default function TypeComparisonPage() {
             </div>
 
             <div>
-              <Label>Synthetic small caps — what font-variant-caps gives a face with no smcp</Label>
+              <Label>Synthetic small caps – what font-variant-caps gives a face with no smcp</Label>
               <p
                 style={{
                   fontFamily: 'var(--serif)',
@@ -218,19 +218,19 @@ export default function TypeComparisonPage() {
               </p>
               <p className="font-serif" style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)', maxWidth: '62ch', marginTop: '0.5rem', lineHeight: 1.6 }}>
                 The browser scales the capitals down. Stems come out too light against the
-                lowercase around them — the giveaway is the thin, spindly look at small size.
+                lowercase around them – the giveaway is the thin, spindly look at small size.
               </p>
             </div>
 
             <div>
-              <Label>Retired: IM Fell English SC — a separate 56 KB companion family, no longer needed</Label>
+              <Label>Retired: IM Fell English SC – a separate 56 KB companion family, no longer needed</Label>
               <p style={{ fontFamily: 'var(--serif-smallcaps)', letterSpacing: '0.08em', fontSize: 'var(--text-sm)', color: 'var(--ink-faint)' }}>
                 Texts through the year
               </p>
             </div>
 
             <div>
-              <Label>Now: Junicode’s own smcp — same family as the body text, no extra font file</Label>
+              <Label>Now: Junicode’s own smcp – same family as the body text, no extra font file</Label>
               <p
                 style={{
                   fontFamily: JUNICODE,
@@ -254,7 +254,7 @@ export default function TypeComparisonPage() {
         {/* ── Small-caps size ───────────────────────────────────────── */}
         <Section
           title="How big should a small-cap label be?"
-          blurb="Small caps are drawn at roughly x-height, not cap height — measured on this subset, they top out at 0.686 of a capital. A label converted from capitals to small caps therefore loses 31% of its apparent height unless the font-size goes up. This ladder is the knob. Rows are scale steps, not arbitrary values — a scale with a bespoke step in it is not a scale, and an earlier cut of this used 0.95rem and quietly broke that."
+          blurb="Small caps are drawn at roughly x-height, not cap height – measured on this subset, they top out at 0.686 of a capital. A label converted from capitals to small caps therefore loses 31% of its apparent height unless the font-size goes up. This ladder is the knob. Rows are scale steps, not arbitrary values – a scale with a bespoke step in it is not a scale, and an earlier cut of this used 0.95rem and quietly broke that."
         >
           <div style={{ maxWidth: 'var(--reading-measure)' }}>
             <div className="flex items-baseline gap-4 py-3" style={{ borderBottom: '1px solid var(--rule)' }}>
@@ -277,7 +277,7 @@ export default function TypeComparisonPage() {
             {[
               ['0.8rem', '--text-sm'],
               ['0.875rem', '--text-label'],
-              ['1rem', '--text-base — current'],
+              ['1rem', '--text-base – current'],
               ['1.25rem', '--text-prose'],
               ['1.167rem', 'off-scale; matches old cap height exactly'],
             ].map(([size, note]) => (
@@ -305,7 +305,7 @@ export default function TypeComparisonPage() {
           </div>
 
           <p className="font-serif" style={{ color: 'var(--ink-mute)', fontSize: 'var(--text-base)', maxWidth: '62ch', lineHeight: 1.6, marginTop: '2rem' }}>
-            A caution the ladder cannot show. Small caps are a form for SHORT labels — two to five
+            A caution the ladder cannot show. Small caps are a form for SHORT labels – two to five
             words. The homepage subtitle, “A library of public-domain Christian texts, edited for
             legibility”, is a nine-word sentence set as a label, and no size setting fixes that: a
             sentence in small caps is slower to read than the same sentence in italic, because the
@@ -316,20 +316,20 @@ export default function TypeComparisonPage() {
 
         {/* ── Figures ───────────────────────────────────────────────── */}
         <Section
-          title="Figures — lining against oldstyle"
+          title="Figures – lining against oldstyle"
           blurb="Dates and reading times run through this site constantly. Lining figures are all cap-height and punch holes in a line of prose; oldstyle figures have ascenders and descenders and sit in it."
         >
           <div style={{ display: 'grid', gap: '2rem', maxWidth: 'var(--reading-measure)' }}>
             <div>
-              <Label>EB Garamond — lining (no onum available)</Label>
+              <Label>EB Garamond – lining (no onum available)</Label>
               <p style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-prose)', color: 'var(--ink)' }}>
-                Written c. 1670, first printed in 1908 — 23 min read.
+                Written c. 1670, first printed in 1908 – 23 min read.
               </p>
             </div>
             <div>
-              <Label>Junicode — oldstyle via onum</Label>
+              <Label>Junicode – oldstyle via onum</Label>
               <p style={{ fontFamily: JUNICODE, fontFeatureSettings: '"onum" 1', fontSize: 'var(--text-prose)', color: 'var(--ink)' }}>
-                Written c. 1670, first printed in 1908 — 23 min read.
+                Written c. 1670, first printed in 1908 – 23 min read.
               </p>
             </div>
           </div>
@@ -344,7 +344,7 @@ export default function TypeComparisonPage() {
             {[
               ['EB Garamond Regular', '21 KB', 'Shipping'],
               ['EB Garamond Italic', '22 KB', 'Shipping'],
-              ['IM Fell English Regular', '58 KB', 'Shipping — display only'],
+              ['IM Fell English Regular', '58 KB', 'Shipping – display only'],
               ['IM Fell English SC', '56 KB', 'Added in this branch'],
               ['Junicode Regular (subset)', '33 KB', 'Candidate'],
               ['Junicode Italic (subset)', '36 KB', 'Candidate'],
@@ -370,7 +370,7 @@ export default function TypeComparisonPage() {
           <p className="font-serif" style={{ color: 'var(--ink-mute)', fontSize: 'var(--text-base)', maxWidth: '62ch', lineHeight: 1.6, marginTop: '2rem' }}>
             Swapping EB Garamond for Junicode costs about 26 KB across roman and italic, and returns
             the 56 KB small-caps file. On that arithmetic the decision is a matter of taste, not
-            budget — which is the point of this page.
+            budget – which is the point of this page.
           </p>
         </Section>
 

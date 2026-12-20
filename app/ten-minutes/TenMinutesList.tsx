@@ -50,7 +50,7 @@ export function TenMinutesList({ texts, choices }: { texts: ListText[]; choices:
         <ul className="divide-y" style={{ borderColor: 'var(--rule)' }}>
           {shown.map(t => (
             <li key={t.id}>
-              <Link
+              <Link prefetch={false}
                 href={`/texts/${t.slug}`}
                 className="block py-5 group"
                 data-umami-event="text-open"

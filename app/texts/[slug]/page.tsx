@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicTranslationNote } from '@/lib/provenance/public-note'
 import { EditorNote } from '@/app/components/EditorNote'
 import { notFound } from 'next/navigation'
 import { textPageFallbackDescription, textPageTitle } from '@/lib/text-title'
@@ -31,6 +32,7 @@ import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { EmailSignup } from '@/app/components/EmailSignup'
 import { InterestTest } from '@/app/components/InterestTest'
+import { ReturnPoll } from '@/app/components/ReturnPoll'
 import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
 import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
@@ -67,7 +69,7 @@ export async function generateMetadata({ params }: Props) {
     .eq('published', true)
     .single()
 
-  if (!data) return { title: 'Text — The Stromata' }
+  if (!data) return { title: 'Text – The Stromata' }
 
   const author = (data.author as unknown as { name: string } | null)?.name
   // "Author — Title | The Stromata", or "Title | The Stromata" when the author is
@@ -351,7 +353,8 @@ export default async function TextPage({ params }: Props) {
       {/* Paper only: what a printout or a saved PDF opens with. The hero above
           is a dark screen ground and is not printed (globals.css, "Print"). */}
       <header className="print-only print-title">
-        <h1>{text.title}</h1>
+        {/* Not an h1: the hero's title is the page's one h1, and this copy exists only on paper. */}
+        <p className="print-title-name">{text.title}</p>
         {author && <p className="print-author">{author.name}{lifespan(author.birth_year, author.death_year)}</p>}
         {text.source_attribution && <p className="print-source">Source: {text.source_attribution}</p>}
       </header>
@@ -360,13 +363,13 @@ export default async function TextPage({ params }: Props) {
         return (
           <>
             {author.slug
-              ? <Link data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={author.name} href={`/authors/${author.slug}`} className="hover:opacity-70 transition-opacity">{author.name}</Link>
+              ? <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={author.name} href={`/authors/${author.slug}`} className="hover:opacity-70 transition-opacity">{author.name}</Link>
               : <span>{author.name}</span>
             }
             {author.tradition?.name && (
               <span className="hidden sm:inline" style={{ color: 'var(--ink-faint)' }}>
                 <span aria-hidden className="px-2" style={{ color: 'var(--ink-faint)' }}>·</span>
-                <Link href={`/traditions/${author.tradition.slug}`} className="hover:opacity-70 transition-opacity">
+                <Link prefetch={false} href={`/traditions/${author.tradition.slug}`} className="hover:opacity-70 transition-opacity">
                   {author.tradition.name}
                 </Link>
               </span>
@@ -374,7 +377,7 @@ export default async function TextPage({ params }: Props) {
             {eraName && author.era?.slug && (
               <span className="hidden sm:inline" style={{ color: 'var(--ink-faint)' }}>
                 <span aria-hidden className="px-2" style={{ color: 'var(--ink-faint)' }}>·</span>
-                <Link href={`/eras/${author.era.slug}`} className="hover:opacity-70 transition-opacity">
+                <Link prefetch={false} href={`/eras/${author.era.slug}`} className="hover:opacity-70 transition-opacity">
                   {eraName}
                 </Link>
               </span>
@@ -440,7 +443,7 @@ export default async function TextPage({ params }: Props) {
                   style={{ margin: 0, paddingLeft: '1rem', borderLeft: '2px solid var(--on-dark-gold-soft)', maxWidth: '30rem' }}
                 >
                   <EditorNote note={featuredNote} linkColor="var(--on-dark-gold)" style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--on-dark-body)' }} />
-                  <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>— the editor</footer>
+                  <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>– the editor</footer>
                 </blockquote>
               )}
               {summary && (
@@ -465,7 +468,7 @@ export default async function TextPage({ params }: Props) {
             {author && (
               <p className="font-serif" style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-soft)' }}>
                 {author.slug ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/authors/${author.slug}`}
                     className="hover:opacity-70 transition-opacity"
                     style={{ color: 'var(--on-dark-body)' }}
@@ -511,7 +514,7 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {collection && collectionPart && collectionTotal && (
-              <Link
+              <Link prefetch={false}
                 href={`/collections/${collection.slug}`}
                 className="font-serif hover:opacity-70 transition-opacity"
                 style={{ fontSize: 'var(--text-base)', color: 'rgba(250,246,236,0.7)', textDecoration: 'none' }}
@@ -524,7 +527,7 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {readingPlaces.map(p => (
-              <Link
+              <Link prefetch={false}
                 key={p.reading.slug}
                 href={`/readings/${p.reading.slug}`}
                 className="font-serif hover:opacity-70 transition-opacity"
@@ -592,7 +595,7 @@ export default async function TextPage({ params }: Props) {
                       <p>{text.source_attribution}</p>
                     )
                   )}
-                  {text.translation_notes && <p>Translation: {text.translation_notes}</p>}
+                  {publicTranslationNote(text.translation_notes) && <p>Translation: {publicTranslationNote(text.translation_notes)}</p>}
                   {/* Long provenance notes are an editor's working account — worth
                       keeping, but not worth a rail of small type before the
                       reader has started. Short ones stay in view. */}
@@ -650,7 +653,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ color: 'var(--notice-text)', background: 'var(--notice-bg)', borderColor: 'var(--notice-border)' }}
               >
                 This text was digitised from a scan and reviewed for accuracy, though as a rougher
-                scan some errors may remain — if you spot one, do let us know.
+                scan some errors may remain. If you spot one, do let us know.
               </p>
             )}
             {text.ocr_quality === 'medium' && (
@@ -659,7 +662,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ color: 'var(--ink-mute)', background: 'var(--paper-deep)', borderColor: 'var(--rule)' }}
               >
                 This text was digitised from a scan and reviewed for accuracy. As with any scanned
-                source, an occasional error may have slipped through — if you spot one, do let us know.
+                source, an occasional error may have slipped through. If you spot one, do let us know.
               </p>
             )}
 
@@ -695,7 +698,7 @@ export default async function TextPage({ params }: Props) {
             {/* Paper only: where the printout came from, and the terms. */}
             <p className="print-only print-colophon">
               {COLOPHON} {SITE_URL}/texts/{slug}
-              {text.translation_notes ? <><br />Translation: {text.translation_notes}</> : null}
+              {publicTranslationNote(text.translation_notes) ? <><br />Translation: {publicTranslationNote(text.translation_notes)}</> : null}
             </p>
 
             {/* Prev / next within collection */}
@@ -705,7 +708,7 @@ export default async function TextPage({ params }: Props) {
                 style={{ borderColor: 'var(--rule)' }}
               >
                 {prevText ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/texts/${prevText.slug}`}
                     className="group flex flex-col max-w-[45%]"
                     data-umami-event="collection-nav" data-umami-event-from="text-reader"
@@ -726,7 +729,7 @@ export default async function TextPage({ params }: Props) {
                   </Link>
                 ) : <span />}
                 {nextText ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/texts/${nextText.slug}`}
                     className="group flex flex-col text-right max-w-[45%]"
                     data-umami-event="collection-nav" data-umami-event-from="text-reader"
@@ -746,7 +749,7 @@ export default async function TextPage({ params }: Props) {
                     )}
                   </Link>
                 ) : collection ? (
-                  <Link
+                  <Link prefetch={false}
                     href={`/collections/${collection.slug}`}
                     className="group flex flex-col text-right max-w-[45%]"
                     data-umami-event="collection-nav" data-umami-event-from="text-reader"
@@ -765,6 +768,8 @@ export default async function TextPage({ params }: Props) {
             )}
             <ReadingBand places={readingPlaces} />
             <ContinueExploring picks={readNext} />
+            {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
+            <ReturnPoll slug={slug} />
             <EmailSignup from="text-page" />
           </main>
       </div>

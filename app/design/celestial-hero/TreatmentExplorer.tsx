@@ -90,7 +90,7 @@ export function TreatmentExplorer() {
               {DEMO_AUTHORS.map(([name, slug], index) => (
                 <span key={slug}>
                   {index > 0 && <span className="celestial-author-dot" aria-hidden="true">·</span>}
-                  <Link href={`/authors/${slug}`}>{name}</Link>
+                  <Link prefetch={false} href={`/authors/${slug}`}>{name}</Link>
                 </span>
               ))}
             </span>

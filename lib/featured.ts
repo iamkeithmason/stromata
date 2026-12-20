@@ -29,11 +29,18 @@ export type EditorialPick<T extends FeaturedCandidate> =
   | { kind: 'feast'; text: T }
   | { kind: 'editorial'; text: T }
 
-/** 'MM-DD' for a date, in UTC — the format `authors.feast_day` is stored in. */
+/**
+ * 'DD/MM' for a date, in UTC — the format `authors.feast_day` is stored in.
+ *
+ * The author form asks for DD/MM ("27/01") and every stored value uses it.
+ * Migration 012's comment said MM-DD, and until 4 Dec 2026 this key followed
+ * the comment, so the lookup never matched and the feast-day pick never fired.
+ * The form is the source of truth; keep this in step with its `pattern`.
+ */
 export function feastKey(date: Date): string {
-  const m = String(date.getUTCMonth() + 1).padStart(2, '0')
   const d = String(date.getUTCDate()).padStart(2, '0')
-  return `${m}-${d}`
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0')
+  return `${d}/${m}`
 }
 
 /** 'YYYY-MM-DD' for a date, in UTC — comparable with a Postgres DATE. */

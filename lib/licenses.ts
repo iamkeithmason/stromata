@@ -16,6 +16,12 @@ export const LICENSES: Record<string, { name: string; url: string }> = {
     name: 'CC BY-SA 4.0',
     url: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
+  // Non-commercial: the website only, never a print edition or anything sold (Keith, 16 Dec 2026,
+  // for Andrew S. Jacobs's translations). Keep in step with OPEN_LICENSES in scripts/lib/copyright.mjs.
+  'cc-by-nc-4.0': {
+    name: 'CC BY-NC 4.0',
+    url: 'https://creativecommons.org/licenses/by-nc/4.0/',
+  },
 }
 
 /** Resolve a license slug to its display name + URL, or null for public domain / unknown. */

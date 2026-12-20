@@ -150,6 +150,7 @@ export function LancetArch({ initial, label, imageUrl, focusX, focusY, zoom, laz
     const position = `${fx}% ${fy}%`
     return (
       <div
+        className="lancet"
         style={{ position: 'relative', width: '100%', height: '100%', aspectRatio: ratio }}
         role="img"
         aria-label={label}
@@ -180,6 +181,7 @@ export function LancetArch({ initial, label, imageUrl, focusX, focusY, zoom, laz
           <div style={{ position: 'absolute', inset: 0, background: 'var(--vellum)' }} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            className="lancet-photo"
             src={src}
             alt=""
             loading={lazy ? 'lazy' : undefined}
@@ -283,6 +285,7 @@ export function LancetArch({ initial, label, imageUrl, focusX, focusY, zoom, laz
       width="100%"
       height="100%"
       preserveAspectRatio="xMidYMid meet"
+      className="lancet"
       role="img"
       aria-label={label}
       xmlns="http://www.w3.org/2000/svg"

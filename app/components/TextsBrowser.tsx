@@ -178,7 +178,7 @@ export function TextsBrowser({
         <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
           {filtered.map(t => (
             <li key={t.id}>
-              <Link data-umami-event="text-open" data-umami-event-from="texts-index" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-start justify-between py-4 group">
+              <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="texts-index" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-start justify-between py-4 group">
                 <div>
                   <div>
                     <span
@@ -267,17 +267,18 @@ function SortButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className="text-xs hover:opacity-70 transition-opacity"
+      className="text-xs inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity"
       style={{
         fontFamily: 'var(--ui-face)',
         color: active ? 'var(--ink)' : 'var(--ink-mute)',
-        borderBottom: `1px solid ${active ? 'var(--gold)' : 'transparent'}`,
-        paddingBottom: '1px',
         background: 'transparent',
         cursor: 'pointer',
       }}
     >
-      {label}
+      {/* The button is a full 44px tap target; the underline stays on the word. */}
+      <span style={{ borderBottom: `1px solid ${active ? 'var(--gold)' : 'transparent'}`, paddingBottom: '1px' }}>
+        {label}
+      </span>
     </button>
   )
 }

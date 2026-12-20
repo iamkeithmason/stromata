@@ -162,7 +162,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
               <div className="mb-3 last:mb-0">
                 <p className="text-xs text-amber-800 mb-1.5">
                   Published {liveTextDraftAuthor.length === 1 ? 'text has' : 'texts have'} an author still marked
-                  draft — the author page shows no bio and is hidden from the Authors index until you promote them:
+                  draft – the author page shows no bio and is hidden from the Authors index until you promote them:
                 </p>
                 <ul className="space-y-1">
                   {liveTextDraftAuthor.map(t => {
@@ -171,7 +171,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
                     return (
                       <li key={t.id} className="text-xs text-stone-700 flex flex-wrap items-center gap-x-2">
                         <Link href={`/admin/texts/${t.id}/edit`} className="font-medium hover:text-stone-900">{t.title}</Link>
-                        <span className="text-stone-400">— author</span>
+                        <span className="text-stone-400">– author</span>
                         <span className="italic">{a.name}</span>
                         <Link href={`/admin/authors/${a.id}/edit`} className="text-amber-700 hover:text-amber-900 underline">
                           promote author →
@@ -187,7 +187,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
               <div className="mb-3 last:mb-0">
                 <p className="text-xs text-amber-800 mb-1.5">
                   Published {liveTextDraftCollection.length === 1 ? 'text is' : 'texts are'} in a collection still
-                  marked draft — the collection is hidden from the site; publish it, or the text stands on its own:
+                  marked draft – the collection is hidden from the site; publish it, or the text stands on its own:
                 </p>
                 <ul className="space-y-1">
                   {liveTextDraftCollection.map(t => {
@@ -196,7 +196,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
                     return (
                       <li key={t.id} className="text-xs text-stone-700 flex flex-wrap items-center gap-x-2">
                         <Link href={`/admin/texts/${t.id}/edit`} className="font-medium hover:text-stone-900">{t.title}</Link>
-                        <span className="text-stone-400">— collection</span>
+                        <span className="text-stone-400">– collection</span>
                         <span className="italic">{collection.title}</span>
                         <Link href={`/admin/collections/${collection.id}/edit`} className="text-amber-700 hover:text-amber-900 underline">
                           edit collection →

@@ -9,8 +9,9 @@
  *   - Never sets `published: true`.
  *   - Never writes `editorial_introduction` — that stays null until Keith
  *     reviews and promotes the note_draft himself in the text edit form.
- *   - Re-verifies copyright (death_year < 1900, or translation_copyright_clear
- *     with translator_death_year < 1928) before inserting.
+ *   - Re-verifies copyright before inserting, on one of the grounds in
+ *     scripts/lib/copyright.mjs (author or translator death year, a pre-1929
+ *     publication ruling, or an open licence with Keith's ruling).
  *
  * Idempotent: skips any text whose slug already exists in the database.
  *

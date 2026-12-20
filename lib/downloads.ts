@@ -1,3 +1,4 @@
+import { publicTranslationNote } from '@/lib/provenance/public-note'
 import { SITE_URL } from '@/lib/metadata'
 
 // Shared builders for the downloadable representations of a text and of a
@@ -126,7 +127,7 @@ function textSection(
   const provenance = [
     text.source_attribution ? `Source: ${text.source_attribution}` : null,
     text.provenance_notes,
-    text.translation_notes ? `Translation: ${text.translation_notes}` : null,
+    publicTranslationNote(text.translation_notes) ? `Translation: ${publicTranslationNote(text.translation_notes)}` : null,
   ].filter(Boolean)
   if (provenance.length > 0) {
     parts.push('')

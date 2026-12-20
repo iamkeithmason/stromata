@@ -18,7 +18,7 @@ import {
 export const revalidate = 604800
 
 export const metadata = {
-  title: 'I have ten minutes — The Stromata',
+  title: 'I have ten minutes – The Stromata',
   description:
     'A short text for a short sitting: a handful of public-domain Christian writings that can be read in ten minutes or less.',
   alternates: { canonical: '/ten-minutes' },
@@ -83,7 +83,7 @@ export default async function TenMinutesPage() {
         <TenMinutesList texts={list} choices={choices} />
 
         <p className="mt-12">
-          <Link
+          <Link prefetch={false}
             href="/texts"
             className="kicker transition-opacity hover:opacity-70"
             style={{ textDecoration: 'none' }}

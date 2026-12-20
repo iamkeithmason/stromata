@@ -62,7 +62,7 @@ export function AuthorCard({
   const era = author.eraLabel ? formatEra(author.eraLabel) : ''
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/authors/${author.slug}`}
       className="group block text-center"
       style={{ textDecoration: 'none' }}
@@ -73,7 +73,7 @@ export function AuthorCard({
     >
       {/* Arch frame — cell pinned to 200:380 portrait ratio */}
       <div
-        className="mx-auto transition-opacity group-hover:opacity-80"
+        className="mx-auto"
         style={{ maxWidth: 140, aspectRatio: '200 / 380' }}
       >
         <LancetArch

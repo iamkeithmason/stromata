@@ -10,6 +10,8 @@ import { NocturneField } from './components/NocturneField'
 import { ReadingHistorySection } from './components/ReadingHistorySection'
 import { FeaturedAuthors } from './components/FeaturedAuthors'
 import { SeasonalPanel } from './components/SeasonalPanel'
+import { TodayStrip } from './components/TodayStrip'
+import { LAUNCH, todayWindow } from '@/lib/liturgical/bcp1662/today'
 import { ChurchYearRow } from './components/ChurchYearRow'
 import { resolveSeason } from '@/lib/liturgical/year'
 import { readingMinutes } from '@/lib/reading-time'
@@ -18,6 +20,7 @@ import { SectionHeader } from './components/SectionHeader'
 import { MIN_WORDS, TEN_MINUTES, rankTenMinuteTexts, variedRow, type TenMinuteText } from '@/lib/ten-minutes'
 import { feastKey, pickEditorial } from '@/lib/featured'
 import { EditorNote } from './components/EditorNote'
+import { EmailSignup } from './components/EmailSignup'
 
 // Incremental Static Regeneration: cache the rendered home page and revalidate
 // hourly. Safe given the manual publish cadence — newly published texts appear
@@ -94,7 +97,7 @@ type FeedEntry =
 
 
 export const metadata = {
-  title: 'The Stromata — A reading room for the works of the ages',
+  title: 'The Stromata: A reading room for the works of the ages',
   alternates: { canonical: '/' },
 }
 
@@ -253,6 +256,8 @@ export default async function Home() {
   const leadEntry = feed[0] ?? null
   const gridEntries = feed.slice(1, 9)
 
+  const prayerBookDays = todayWindow().map((d) => ({ date: d.date, heading: d.heading }))
+
   return (
     <div className="page-vellum min-h-screen" style={{ paddingTop: '4rem' }}>
 
@@ -280,7 +285,7 @@ export default async function Home() {
               <span className="celestial-authors-links">
                 {authorChips.map((author, index) => (
                   <span key={author.slug}>
-                    <Link
+                    <Link prefetch={false}
                       href={`/authors/${author.slug}`}
                       data-umami-event="author-open"
                       data-umami-event-from="search-chip"
@@ -303,6 +308,9 @@ export default async function Home() {
       <div className="pt-8">
         <SeasonalPanel season={season} />
       </div>
+
+      {/* ── Today in the Prayer Book (from launch, 18 Jan 2027) ──────────── */}
+      <TodayStrip days={prayerBookDays} serverDate={prayerBookDays[1].date} launch={LAUNCH} />
 
       {/* ── Church-year row ──────────────────────────────────────────────── */}
       <div className="pt-8">
@@ -373,13 +381,20 @@ export default async function Home() {
         </section>
       )}
 
+      {/* ── New texts by email ────────────────────────────────────────────── */}
+      {/* Straight after the newest texts, where the promise ("an email when new
+          texts join") is easiest to believe. Keith chose the place, 7 Dec 2026. */}
+      <div className="content-shell">
+        <EmailSignup from="homepage-signup" centered />
+      </div>
+
       {/* ── Featured authors ─────────────────────────────────────────────── */}
       {/* After the texts, not before (4 Nov critique): the homepage's job is the
           next text, and authors are a way to browse, not the first thing to find. */}
       <FeaturedAuthors />
 
       {/* ── Browse by theme ──────────────────────────────────────────────── */}
-      <section className="content-shell pb-20">
+      <section className="content-shell pb-10 sm:pb-20">
         <SectionHeader title="Browse by theme" aside="Five rooms of the library" />
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
           {THEME_CLUSTERS.map(cluster => (
@@ -402,7 +417,7 @@ export default async function Home() {
       </main>
 
       {/* ── Dark footer ──────────────────────────────────────────────────── */}
-      <footer style={{ background: 'var(--dark)' }}>
+      <footer className="site-footer-dark" style={{ background: 'var(--dark)' }}>
         <div className="content-shell py-16">
           <div
             style={{
@@ -437,7 +452,7 @@ export default async function Home() {
               </div>
               {[{ label: 'About', href: '/about' }, { label: 'Colophon', href: '/colophon' }, { label: 'Authors', href: '/authors' }, { label: 'RSS feed', href: '/rss' }].map(({ label, href }) => (
                 <div key={label}>
-                  <Link href={href} className="inline-flex items-center min-h-[44px] transition-opacity hover:opacity-70" style={{ color: 'var(--on-dark-soft)', textDecoration: 'none' }}>{label}</Link>
+                  <Link prefetch={false} href={href} className="inline-flex items-center min-h-[44px] transition-opacity hover:opacity-70" style={{ color: 'var(--on-dark-soft)', textDecoration: 'none' }}>{label}</Link>
                 </div>
               ))}
             </div>
@@ -447,13 +462,13 @@ export default async function Home() {
               </div>
               {[{ label: 'Library', href: '/texts' }, { label: 'Search', href: '/search' }].map(({ label, href }) => (
                 <div key={label}>
-                  <Link href={href} className="inline-flex items-center min-h-[44px] transition-opacity hover:opacity-70" style={{ color: 'var(--on-dark-soft)', textDecoration: 'none' }}>{label}</Link>
+                  <Link prefetch={false} href={href} className="inline-flex items-center min-h-[44px] transition-opacity hover:opacity-70" style={{ color: 'var(--on-dark-soft)', textDecoration: 'none' }}>{label}</Link>
                 </div>
               ))}
             </div>
             <div style={{ fontStyle: 'italic', color: 'var(--on-dark-mute)', maxWidth: '44ch', lineHeight: 1.65, fontSize: 'var(--text-label)' }}>
               Public-domain texts, edited for legibility. Stromata has no investors and no advertising. If the texts here have been useful to you,{' '}
-              <a href="https://ko-fi.com/stromata" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70" style={{ color: 'var(--gold)', textDecoration: 'none' }} data-umami-event="ko-fi-click" data-umami-event-source="homepage">
+              <a href="https://ko-fi.com/stromata" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70" style={{ color: 'var(--gold)', textDecoration: 'underline', textDecorationColor: 'var(--on-dark-gold-soft)', textUnderlineOffset: '0.22em' }} data-umami-event="ko-fi-click" data-umami-event-source="homepage">
                 a small contribution helps keep the lights on →
               </a>
             </div>
@@ -493,7 +508,7 @@ function TextLead({
     <div className="flex flex-col sm:flex-row gap-8 mb-14 pb-12" style={{ borderBottom: '1px solid var(--gold-rule)' }}>
       {/* Book cover — w-2/3 centered on mobile (matches grid cards), ~one grid column on desktop */}
       <div className="w-2/3 mx-auto sm:mx-0 sm:w-56 shrink-0">
-        <Link href={`/texts/${text.slug}`} className="block" data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
+        <Link prefetch={false} href={`/texts/${text.slug}`} className="block" data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
           <BookCover
             title={text.title}
             authorName={author?.name ?? null}
@@ -508,7 +523,7 @@ function TextLead({
 
       <div className="flex-1 flex flex-col justify-center">
         <LeadKicker>{kicker}</LeadKicker>
-        <Link href={`/texts/${text.slug}`} className="hover:opacity-70 transition-opacity" style={{ textDecoration: 'none' }} data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
+        <Link prefetch={false} href={`/texts/${text.slug}`} className="hover:opacity-70 transition-opacity" style={{ textDecoration: 'none' }} data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
           <LeadTitle>{text.title}</LeadTitle>
         </Link>
         <LeadByline author={author} hasContent from={from} />
@@ -517,8 +532,9 @@ function TextLead({
           {truncateAtWord(editorialPara, 280)}
         </LeadPara>
         <div className="flex flex-wrap items-center gap-3">
-          <Link href={`/texts/${text.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none', borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }} className="hover:opacity-70 transition-opacity" data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
-            Begin reading →
+          {/* The link box is 44px tall for a thumb; the underline stays on the words. */}
+          <Link prefetch={false} href={`/texts/${text.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none' }} className="inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity" data-umami-event="text-open" data-umami-event-from={from} data-umami-event-text={text.slug}>
+            <span style={{ borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }}>Begin reading →</span>
           </Link>
           <span style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)', fontFamily: 'var(--serif)' }}>
             ~ {readingMinutes(text.word_count)} min
@@ -546,7 +562,7 @@ function CollectionLead({ entry }: { entry: Extract<FeedEntry, { kind: 'collecti
     <div className="flex flex-col sm:flex-row gap-8 mb-14 pb-12" style={{ borderBottom: '1px solid var(--gold-rule)' }}>
       {/* Book cover — w-2/3 centered on mobile (matches grid cards), ~one grid column on desktop */}
       <div className="w-2/3 mx-auto sm:mx-0 sm:w-56 shrink-0">
-        <Link href={`/collections/${collection.slug}`} className="block" data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
+        <Link prefetch={false} href={`/collections/${collection.slug}`} className="block" data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
           <StackedCover>
             <BookCover
               title={collection.title}
@@ -564,7 +580,7 @@ function CollectionLead({ entry }: { entry: Extract<FeedEntry, { kind: 'collecti
 
       <div className="flex-1 flex flex-col justify-center">
         <LeadKicker>New collection</LeadKicker>
-        <Link href={`/collections/${collection.slug}`} className="hover:opacity-70 transition-opacity" style={{ textDecoration: 'none' }} data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
+        <Link prefetch={false} href={`/collections/${collection.slug}`} className="hover:opacity-70 transition-opacity" style={{ textDecoration: 'none' }} data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
           <LeadTitle>{collection.title}</LeadTitle>
         </Link>
         <LeadByline author={author} hasContent />
@@ -572,7 +588,7 @@ function CollectionLead({ entry }: { entry: Extract<FeedEntry, { kind: 'collecti
           {truncateAtWord(editorialPara, 280)}
         </LeadPara>
         <div className="flex flex-wrap items-center gap-3">
-          <Link href={`/collections/${collection.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none', borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }} className="hover:opacity-70 transition-opacity" data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
+          <Link prefetch={false} href={`/collections/${collection.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none', borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }} className="hover:opacity-70 transition-opacity" data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
             Browse collection →
           </Link>
           <span style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)', fontFamily: 'var(--serif)' }}>
@@ -603,7 +619,7 @@ function LeadByline({ author, hasContent, from = 'recency-lead' }: { author: Aut
   return (
     <p className="font-serif" style={{ fontSize: 'var(--text-base)', color: 'var(--ink)', marginBottom: hasContent ? '1rem' : '1.25rem' }}>
       {author.slug ? (
-        <Link data-umami-event="author-open" data-umami-event-from={from} data-umami-event-author={author.name} href={`/authors/${author.slug}`} className="hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)', textDecoration: 'none' }}>
+        <Link prefetch={false} data-umami-event="author-open" data-umami-event-from={from} data-umami-event-author={author.name} href={`/authors/${author.slug}`} className="hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)', textDecoration: 'none' }}>
           {author.name}
         </Link>
       ) : author.name}
@@ -624,7 +640,7 @@ function EditorsLine({ note }: { note: string }) {
       style={{ margin: '0 0 1rem', paddingLeft: '1rem', borderLeft: '2px solid var(--gold-rule)' }}
     >
       <EditorNote note={note} style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--ink)' }} />
-      <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--ink-mute)', marginTop: '0.5rem' }}>— the editor</footer>
+      <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--ink-mute)', marginTop: '0.5rem' }}>– the editor</footer>
     </blockquote>
   )
 }
@@ -642,7 +658,7 @@ function ShortReadCard({ text, index }: { text: TextRow; index: number }) {
   const author = text.author
   return (
     <div className="w-full">
-      <Link
+      <Link prefetch={false}
         href={`/texts/${text.slug}`}
         className="group block"
         data-umami-event="text-open"
@@ -675,7 +691,7 @@ function FeedGridCard({ entry, index }: { entry: FeedEntry; index: number }) {
       : null
     return (
       <div className="w-full">
-        <Link
+        <Link prefetch={false}
           href={`/collections/${collection.slug}`}
           className="group block"
           data-umami-event="collection-open"
@@ -708,7 +724,7 @@ function FeedGridCard({ entry, index }: { entry: FeedEntry; index: number }) {
 
   return (
     <div className="w-full">
-      <Link
+      <Link prefetch={false}
         href={`/texts/${text.slug}`}
         className="group block"
         data-umami-event="text-open"

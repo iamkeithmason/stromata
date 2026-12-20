@@ -1,0 +1,84 @@
+# Intake questions
+
+## Scripture chapter reader (10 Dec 2026)
+
+Brief: following a scripture reference from a text should open the passage in an immersive layout, with the library texts that cite it beside it (inspired by Tidings, lab.mektxt.com/tidings). Card "Scripture chapter reader with citation gloss".
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Layout | Three wireframes: A open book, B three columns, C text and gloss (recommended) | C, text and gloss |
+| Translation | A public-domain translation, not the KJV (Crown patent in the UK) | The 1885 Revised Version |
+| Collisions | Fake doors and return poll run 21 Dec–17 Jan on text pages; this changes only the tooltip's link there, not the tested surfaces | (default) |
+| Where traffic lands | Readers reach it from the tooltip in texts, the /scripture index, /today lessons and search; one cached page per chapter serves all of them | (default) |
+| Must stay reachable | The list of texts citing a reference, and the reference search | (default) |
+| Accessibility | WCAG 2.2 AA | (default) |
+
+## Homepage email signup (7 Dec 2026, PR #292)
+
+Brief: put the existing "New texts by email" form (Kit, free plan) on the homepage, from the jury review. Goal: a way back for first-time visitors, who see no Reading history yet.
+
+| Question | Proposed default | Keith's answer (7 Dec) |
+|---|---|---|
+| Placement | Below Recently added, where the promise of new texts is easiest to believe; first screen unchanged | Below Recently added |
+| Collisions | Next-reads test closes 20 Dec, fake doors and poll run 21 Dec–17 Jan, all on text pages; the homepage signup has its own `from` (`homepage-signup`), so it stays separable | (default) |
+| Accessibility | WCAG 2.2 AA; the form's title becomes an h2 so heading navigation finds it | (default) |
+
+## /today redesign (4 Dec 2026, PR #287)
+
+Brief: make /today (the day in the 1662 Prayer Book) more visual, with a view of progress through the church year, and link each lesson to /scripture. Goal: a reason to come back daily. Launch 18 Jan 2027.
+
+| Question | Proposed default | Keith's answer (4 Dec) |
+|---|---|---|
+| Mode | Reviewer: one session builds, fresh qa agent reviews | Agreed |
+| Collisions | Fake doors and return poll run 21 Dec–17 Jan on text pages; /today launches 18 Jan, so go ahead | Timing is good |
+| Visual | A ribbon of the church year, marker for today, ticks for holy days, next feast highlighted; borrows from /design/liturgical-wheel; colours are the site's season tokens (1662 names none) and the page says so | Agreed; a wheel is familiar from a family-worship calendar book, a ribbon is good too |
+| Scripture links | Link each lesson to its /scripture chapter page, only where at least one library text cites that chapter | Agreed |
+| Where traffic lands | Most readers land on texts from search; leave text pages alone so the 15% return test measures /today cleanly | Leave text pages alone. Raised: seasonal landing pages for search (later) |
+| Accessibility | WCAG 2.2 AA; tokens in app/globals.css, /design reference | Agreed |
+| Must stay reachable | Everything on /today today (pick link, lessons, next holy day, homepage strip) | Default |
+
+Later, not this build: more season-fitting texts (e.g. Athanasius's Life of Antony in Lent; Advent by week), slotting new texts in as they arrive; seasonal landing pages.
+
+## /today days, months and people, part 1: day and month pages (10 Dec 2026)
+
+Brief: direction B2 from the wireframes (Figma "Stromata · Church calendar wireframes", page 3). Part 1 adds a page for every day, a week strip, and a page per month with the Kalendar, moveable feasts inline. Parts 2 to 4 (person cards, map plate, lessons reader) follow.
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Month: own page or a sheet | Own page, /today/january | Own page |
+| Moveable feasts in the month | Inline on the date they fall that year | Inline |
+| Which year a month page shows | The coming month, this month, or the month just gone, kept inside the calendar's range | Default (not raised) |
+| Range of day pages | Advent Sunday 2026 to 17 Jan 2028 (the end of the picks); anything else 404s so crawlers can't walk dates for ever | Default |
+| Indexing | Day and month pages unlisted until launch on 18 Jan, like /today | Default |
+| Collisions | Fake doors and return poll run 21 Dec–17 Jan on text pages; nothing here touches text pages; today-page-view and today-return stay on /today only, so the 15% return measure is unchanged | Default |
+| Analytics | Day pages get their own surface (today-day), the month page today-month; the week strip and day links keep the page as surface and name the control in state | Default |
+| Accessibility | WCAG 2.2 AA | Default |
+
+## /today days, months and people, parts 2 and 3: who is remembered, and the map (10 Dec 2026)
+
+Brief: direction B2. A card for each Kalendar name (picture, dates, why, where) before the library's text, and a map of the person's places on phone and desktop.
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Order on the day | Person card first, then the library's text | Person first (Keith) |
+| Card wording | 91 drafts for Keith's review (people-review.md); nothing merges until he approves | Approved as drafted |
+| Portraits | Public-domain works from Wikimedia Commons, served from our own copies at display size, credited and linked to Commons | Default |
+| Map | Our own plate from Natural Earth land (public domain); no map service, no tiles, nothing fetched by the browser | No third-party map (Keith) |
+| A place off the map (Mylapore) | Listed as "off the map" | Default |
+| Links out | Places link to the library's country page; a library author links to their page | Default |
+| Analytics | Existing events reused: location-country-click and author-open, with from today-page or today-day | Default |
+| Accessibility | WCAG 2.2 AA | Default |
+
+## /today days, months and people, part 4: the lessons reader (10 Dec 2026)
+
+Brief: direction B2. The day's psalms and lessons as text, in a reader worked through in order.
+
+| Question | Proposed default | Keith's answer (10 Dec) |
+|---|---|---|
+| Translation | Revised Version (1881/1885/1895), public domain; the psalms in the RV too, with a note that the Prayer Book sings Coverdale | RV (Keith) |
+| Where the reader lives | Its own page per day, /today/2027-01-25/lessons, linked from /today and each day page, so /today stays light | Default |
+| Order | Morning psalms, first and second lessons, then the same for Evening Prayer | In order (Keith) |
+| Progress | Ticks kept in this browser only (localStorage), the last fortnight of days | Default |
+| Search | The lessons pages are noindex; the day page is the one to be found | Default |
+| Analytics | lessons-open (from today-page or today-day, date), lessons-complete (threshold, date), today-open back to the day from today-lessons | Default |
+| Accessibility | WCAG 2.2 AA; without script the page reads straight through | Default |

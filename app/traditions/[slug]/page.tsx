@@ -37,10 +37,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const tradition = TRADITIONS.find(t => t.slug === slug)
-  if (!tradition) return { title: 'Tradition — The Stromata' }
+  if (!tradition) return { title: 'Tradition – The Stromata' }
   return {
     title: `${tradition.seoTitle} | The Stromata`,
-    description: `Browse texts from the ${tradition.name} tradition in the Stromata library — freely accessible writings from Christian history.`,
+    description: `Browse texts from the ${tradition.name} tradition in the Stromata library: freely accessible writings from Christian history.`,
     alternates: { canonical: `/traditions/${slug}` },
   }
 }
@@ -155,7 +155,7 @@ export default async function TraditionPage({ params }: Props) {
             <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
               {texts.map(t => (
                 <li key={t.id}>
-                  <Link data-umami-event="text-open" data-umami-event-from="tradition-page" data-umami-event-text={t.slug}
+                  <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="tradition-page" data-umami-event-text={t.slug}
                     href={`/texts/${t.slug}`}
                     className="flex items-start justify-between py-4 group"
                   >

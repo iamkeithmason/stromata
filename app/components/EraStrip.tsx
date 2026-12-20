@@ -27,9 +27,9 @@ export function EraStrip({ eras, active, from }: { eras: EraRow[]; active: strin
           const span = eraSpan(e)
           return (
             <li key={e.slug} className="min-w-0">
-              <Link
+              <Link prefetch={false}
                 href={`/eras/${e.slug}`}
-                aria-label={`${e.label} era${span ? `, ${span}` : ''}${isActive ? ' (this author)' : ''}`}
+                aria-label={`${e.label}${isActive && span ? ` ${span}` : ''}, era${!isActive && span ? `, ${span}` : ''}${isActive ? ' (this author)' : ''}`}
                 aria-current={isActive ? 'true' : undefined}
                 className="era-strip-seg group flex flex-col justify-start"
                 style={{ minHeight: 44, paddingTop: 8 }}
@@ -53,6 +53,7 @@ export function EraStrip({ eras, active, from }: { eras: EraRow[]; active: strin
                 >
                   {e.label}
                 </span>
+                {isActive && span && ' '}
                 {isActive && span && (
                   <span aria-hidden="true" className="hidden md:block text-xs leading-tight" style={{ color: 'var(--ink-faint)' }}>
                     {span}

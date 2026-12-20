@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
 
   if (!data) return { title: 'Reading | The Stromata' }
 
-  const title = `${data.title} — A Stromata Reading`
+  const title = `${data.title} – A Stromata Reading`
   const description = data.subtitle
     ? `${data.subtitle}. An editor's selection of freely readable texts at The Stromata.`
     : `${data.title}: an editor's selection of freely readable texts at The Stromata.`
@@ -161,7 +161,7 @@ export default async function ReadingPage({ params }: Props) {
               const lifespan = t.author ? dates(t.author.birth_year, t.author.death_year) : ''
               return (
                 <li key={t.id} style={{ borderBottom: '1px solid var(--rule-soft)' }}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/texts/${t.slug}`}
                     className="flex items-start gap-4 py-5 group"
                     data-umami-event="text-open"

@@ -284,7 +284,7 @@ Two traps worth knowing:
 
 | Property | Meaning | Value form |
 |---|---|---|
-| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`. Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
+| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`, `homepage-signup` (the email signup form below Recently added; from 7 Dec 2026). Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. The 1662 Prayer Book day (the /today page, from 18 Jan 2027): `today-page` (its text from the library, on text-open, and its lesson links, on scripture-lookup), `today-strip` (the homepage line, on the today-open event). Its day and month pages (from 10 Dec 2026): `today-day` (a day page, /today/2027-01-25, on the same events as the /today page), `today-month` (the month page, /today/january: its days on today-open, its authors on author-open, other months on today-month-open). Its lessons reader (/today/2027-01-25/lessons, opened by lessons-open from today-page or today-day): `today-lessons`, on the today-open link back to the day. On /today and day pages, a today-open from the week strip or the previous/next links keeps the page as its surface and names the control in the state property (week-strip or day-nav). **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
 | `text` | which text was opened | **slug**, never the title |
 | `collection` | which collection was opened | **slug** |
 | `reading` | which Reading (an editor's selection, `reading-open`, `reading-view`, and `text-open` from `reading-page`/`reading-band`) | **slug** |
@@ -293,8 +293,13 @@ Two traps worth knowing:
 | `depth` | how many distinct texts this session has reached | integer, `1` or `2` only (`text-session-depth`) |
 | `pick` | which rule chose a `read-next` pick, or the editor | `editorial` \| `author` \| `theme` \| `genre` (on `text-open` from `read-next` and `text-sheet-read-next` only) |
 | `feature` | which not-yet-built feature a reader asked for (`feature-interest`, the interest test, 21 Dec 2026 – 17 Jan 2027) | `save` \| `reading-plan` |
+| `answer` | which return lever a reader picked in the end-of-text poll (`return-poll`, 21 Dec 2026 – 17 Jan 2027) | `next-text` \| `saving` \| `new-texts` \| `reading-plan` \| `scripture-index` |
+| `date` | which calendar day a `today-open` opens (from the week strip, the day links or `today-month`); absent when the link goes to /today itself | `YYYY-MM-DD` |
+| `date` on lessons | `lessons-open` (from the /today page or a day page) and `lessons-complete` (a threshold event with no `from`: fires once per day per browser when a reader marks the last of a day's six readings) carry the day they are for | `YYYY-MM-DD` |
+| `month` | which month page a `today-month-open` opens | month slug, `january` … `december` |
+| `gap` | days since this browser last saw `/today` (`today-return`, a threshold event with no `from`: fires once a day when there was an earlier visit; `today-page-view` counts every visit, so the week-return rate is visitors with `gap` ≤ 7 over `today-page-view` visitors) | integer |
 | `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
-| `state`, `direction` | qualifiers | short enum-ish string |
+| `state`, `direction` | qualifiers. On `today-open` from /today or a day page, `state` names the control: `week-strip` or `day-nav` | short enum-ish string |
 
 Rules:
 
@@ -463,6 +468,37 @@ Two lessons the loop taught, worth keeping:
 
 Relevant files: `scripts/design/critic-loop.mjs`; `app/design/liturgical-wheel/page.tsx` as a worked
 example (a NOINDEX exploration, not linked in nav).
+
+---
+
+## House style: no em dashes in Stromata's own words
+
+Adopted by Keith on 7 Dec 2026, after the jury review flagged em dashes as a tell of machine-written copy.
+**In anything the site says in its own voice, don't use an em dash (—).** Use a comma, a colon, brackets, a full
+stop or an ellipsis. Where a dash is truly unavoidable (a range, a title separator, an attribution), use an en
+dash (–).
+
+- **In scope:** interface copy and page metadata in `app/` and `lib/`, editors' notes and `note_draft`s,
+  summaries, collection and Reading introductions, author bios, era/theme/tradition descriptions, the reader-facing
+  part of `translation_notes` and `provenance_notes`, emails, X posts and anything else written for readers.
+- **Out of scope:** the historical texts and their translators' punctuation (bodies, translators' footnotes,
+  titles as printed). Those dashes belong to the texts. Code comments are out of scope too.
+- **Enforced in CI:** `npm run check:em-dashes` (`scripts/check-em-dashes.mjs`, judgement in
+  `scripts/lib/em-dash-check.mjs`) fails on an em dash in a string literal or JSX text in `app/` or `lib/`, or in
+  the prompts that write editorial copy. A string that must hold one on purpose (code that handles a source text's
+  own dashes, a decorative rule) carries an `em-dash-ok` comment with its reason, on its line or the line above.
+- **The prompts carry the rule** (`note-prompt.mjs`, `summary-prompt.mjs`, `introductions.mjs`), and
+  `findBannedPhrases` treats an em dash as a banned pattern, so a generated draft with one is regenerated. Copy
+  written by hand in the admin forms is not checked; follow the rule there too.
+
+---
+
+## Design work: ask first, review fresh
+Installed 4 Dec 2026 by the design-team skill (reviewer). The QA agent is in `.claude/agents/qa.md`.
+- Before planning any substantial design or UI build, put every question whose answer would change the build to Keith in one message, each with a default. Always cover running tests, flags or date windows it could collide with; evidence outside `design/evidence/`; where the traffic actually lands; what must stay reachable; and scope edges. Log them in `design/questions.md`.
+- After building, ask the qa subagent to review. Fix what it finds, then ask qa to re-check only the fixes. Reviews go in `design/qa/`.
+- Never remove a way in (links, a nav item, a route) without asking. In a public repo, nothing quoting `design/evidence/` goes into a tracked file.
+- Accessibility target: WCAG 2.2 AA.
 
 ---
 
@@ -850,7 +886,7 @@ Stages 1–4 are automated and produce staged markdown output. **Stage 5a (impor
 
 1. **Never set `published: true` programmatically.**
 2. **Never write or promote `note_draft` into `editorial_introduction` programmatically.** (Note: the database column is `editorial_introduction`, not `editorial_note` — this is the field shown above the text body, populated only by Keith via the "Use this draft" button in the text edit form.)
-3. **Always verify `author.death_year < 1900` before Stage 1 exit.** If `translation_copyright_clear: true` is set explicitly in the prospect, a modern translation may be usable — but still verify before proceeding. If uncertain, reject. (`pipeline-import.mjs` re-verifies this at import time as well.) **A third ground, by Keith's ruling only** (20 Nov 2026, first used for J. H. Jowett, d. 1923): an edition published before 1929 clears when the prospect records both `publication_year` (< 1929, read from the title page) and `copyright_ruling` (who ruled, when, on what evidence). The year alone never clears; the ruling is Keith's to give, never inferred. The three grounds live in `scripts/lib/copyright.mjs`, which the import uses. Don't trust a source's catalogue dates for the author: CCEL's header for Jowett gives Benjamin Jowett's (1817–1893), which would have passed the death-year test for the wrong man.
+3. **Always verify `author.death_year < 1900` before Stage 1 exit.** If `translation_copyright_clear: true` is set explicitly in the prospect, a modern translation may be usable — but still verify before proceeding. If uncertain, reject. (`pipeline-import.mjs` re-verifies this at import time as well.) **A third ground, by Keith's ruling only** (20 Nov 2026, first used for J. H. Jowett, d. 1923): an edition published before 1929 clears when the prospect records both `publication_year` (< 1929, read from the title page) and `copyright_ruling` (who ruled, when, on what evidence). The year alone never clears; the ruling is Keith's to give, never inferred. **A fourth ground, also by Keith's ruling only** (16 Dec 2026, first used for Andrew S. Jacobs's *Teaching of Jacob Newly Baptized*): a modern translation its translator offers under a Creative Commons licence the reader can display clears when the prospect records both `license` (a slug in `OPEN_LICENSES`, kept in step with `lib/licenses.ts` by a test) and `copyright_ruling`. The licence alone never clears. The four grounds live in `scripts/lib/copyright.mjs`, which the import uses. Don't trust a source's catalogue dates for the author: CCEL's header for Jowett gives Benjamin Jowett's (1817–1893), which would have passed the death-year test for the wrong man.
 4. **All `tradition` / `era` / `genre` / `theme` values must come from the controlled vocabularies at the bottom of this file.** Do not invent values.
 5. **Assign at most 6 themes per text.**
 6. **Never set `authors.draft: false` programmatically.** The import script may create draft author stubs (`draft: true`) when an author isn't yet in the database, but only Keith promotes an author out of draft, from the author edit form.
@@ -923,6 +959,12 @@ are both also present, since an unattributed licensed text is worse than an
 unattributed public-domain one. Do not set this field to queue or import a
 CC-licensed text without Keith's explicit go-ahead on that specific source — the
 schema/pipeline/reader support existing is not itself authorization to use it.
+
+**`cc-by-nc-4.0` (non-commercial) is web only.** Approved by Keith on 16 Dec 2026 for Andrew S. Jacobs's
+translations (andrewjacobs.org/translations/), staged with `scripts/ingestion/tufte-to-markdown.mjs`. A text
+carrying it **never goes into a Stromata print edition, a KDP book or anything sold**, unless Jacobs has given
+written permission and that is recorded on the prospect. The free reader page and free PDF download are fine;
+the licence line renders on the page.
 
 **source_type options:** `newadvent` | `gutenberg` | `wikisource` | `wittenberg` | `archive_online` | `archive_ocr`
 
@@ -1442,6 +1484,7 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 | `scripts/lib/leading-h1.mjs` | Decides whether a body's opening `# H1` duplicates the title or is content: keep-list → structural veto → name test → reviewed drop-list. The judgement half; `source-chrome.mjs` stays mechanical | Auto via strip-source-chrome |
 | `scripts/strip-source-chrome.mjs` | Heal source-site chrome in already-imported Supabase texts (dry-run default, `--write`; `--slug=`/`--id=`/`--drafts` to scope, `--drop-leading-h1` for a duplicated title heading, **`--files` to apply the same verdict to the staged output markdown so the two stores cannot drift**) | Maintenance only |
 | `scripts/pipeline-import.mjs` | Import staged output into Supabase as `published: false` | Stage 5a |
+| `scripts/ingestion/tufte-to-markdown.mjs` | Stage a Tufte-CSS translation page (Andrew S. Jacobs's, andrewjacobs.org) as one markdown file per book: sidenotes become translator's notes (`[^n]`), his margin titles become `##` meeting / `###` topic headings. Metadata per work in `tufte-config.mjs`; `--html=` to read a saved page, `--dry`. The judgement half is `scripts/lib/tufte-html.mjs`, unit-tested. **CC BY-NC: web only** | Stage 2, licensed translations |
 | `scripts/ingestion/ccel-to-markdown.mjs` | Stage a CCEL plain-text export (`…/cache/<work>.txt`) as output markdown with a frontmatter stub; `--start`/`--end` slice one work from a combined file, `--flat`, `--dry`. The judgement half is `scripts/lib/ccel-text.mjs`, unit-tested | Stage 2, `ccel` |
 | `scripts/lib/prospect-store.mjs` | The prospect queue's one access path: `loadProspects`/`saveProspects` against the `prospects` table, falling back to `prospect-queue.json` before migration 041; pure `toRow`/`fromRow`/`changedProspects`, unit-tested | Every queue read or write |
 | `scripts/prospect-queue-sync.mjs` | Copy the queue file → table (`--to-db`, the one-off backfill) or table → file (`--to-file`, a git snapshot). Dry-run default, `--write` | After migration 041; snapshots |

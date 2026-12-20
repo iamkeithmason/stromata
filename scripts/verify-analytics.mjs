@@ -723,18 +723,34 @@ async function checkEmailSignup(context, site) {
   const input = page.locator('#email-signup-address');
   if (!(await input.count())) {
     await failMissing(page, 'email-signup', 'end of text', 'email signup form');
-    await page.close();
+  } else {
+    // A placeholder address; the Kit request it triggers is aborted above.
+    await input.fill('verify-analytics@example.invalid');
+    await expectEvent({
+      event: 'email-signup',
+      case: 'end-of-text form',
+      expect: { from: 'text-page' },
+      action: () => page.locator('button[data-umami-event="email-signup"]').click(),
+    });
+  }
+  await page.close();
+
+  // The same form on the homepage, below Recently added (7 Dec 2026).
+  const home = await open(context, '/');
+  const homeInput = home.locator('#email-signup-address');
+  if (!(await homeInput.count())) {
+    await failMissing(home, 'email-signup', 'homepage', 'email signup form');
+    await home.close();
     return;
   }
-  // A placeholder address; the Kit request it triggers is aborted above.
-  await input.fill('verify-analytics@example.invalid');
+  await homeInput.fill('verify-analytics@example.invalid');
   await expectEvent({
     event: 'email-signup',
-    case: 'end-of-text form',
-    expect: { from: 'text-page' },
-    action: () => page.locator('button[data-umami-event="email-signup"]').click(),
+    case: 'homepage form',
+    expect: { from: 'homepage-signup' },
+    action: () => home.locator('button[data-umami-event="email-signup"]').click(),
   });
-  await page.close();
+  await home.close();
 }
 
 async function checkCitationCopy(context, site) {

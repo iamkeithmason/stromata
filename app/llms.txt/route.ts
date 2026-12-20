@@ -97,9 +97,9 @@ export async function GET() {
 
   const body = `# The Stromata
 
-> A free digital reading room of public-domain Christian theological texts — homilies, letters, treatises, prayers, and meditations from writers across nineteen centuries, from the Apostolic Fathers to the nineteenth century.
+> A free digital reading room of public-domain Christian theological texts: homilies, letters, treatises, prayers, and meditations from writers across nineteen centuries, from the Apostolic Fathers to the nineteenth century.
 
-The Stromata publishes clean, readable editions of Christian writings that have entered the public domain, each placed in its tradition, era, genre, and themes. All texts are free to read, quote, and reproduce for personal, educational, and ministry use. This is a curated map of the site's main entry points — a selection, not a full index — currently spanning ${publishedTexts} texts by ${authorCount} authors.
+The Stromata publishes clean, readable editions of Christian writings that have entered the public domain, each placed in its tradition, era, genre, and themes. All texts are free to read, quote, and reproduce for personal, educational, and ministry use. This is a curated map of the site's main entry points (a selection, not a full index), currently spanning ${publishedTexts} texts by ${authorCount} authors.
 
 ${section('Start here', [
   link('/', 'The Stromata', 'the reading room home page'),

@@ -70,7 +70,7 @@ export default function SourcerClient({ bundles, isDev }: { bundles: Bundle[]; i
             {bundles.length === 0
               ? <>No staged bundles right now. The Sourcer opens a draft PR with new ones once a month (or on demand); once
                 merged to <code>main</code>, they show up here.</>
-              : 'Nothing active — every staged bundle is live. Switch to "all" to see them.'}
+              : 'Nothing active – every staged bundle is live. Switch to "all" to see them.'}
           </p>
         )}
         {visible.map(b => (
@@ -173,12 +173,12 @@ function BundlePanel({
             <a href={bundle.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-stone-500 underline hover:text-stone-800">
               Open the source edition ↗
             </a>
-            <span className="text-stone-400"> — compare against body.md below</span>
+            <span className="text-stone-400"> – compare against body.md below</span>
           </p>
         )}
 
         <p className="text-xs text-stone-400 mb-3">
-          Read-only — nothing here is published or in the database until you run Bridge &amp; import. To confirm or
+          Read-only – nothing here is published or in the database until you run Bridge &amp; import. To confirm or
           edit the proposed genre / themes / collection structure before bridging, hand-edit{' '}
           <code>content/staging/{bundle.slug}/metadata.yml</code> first.
         </p>
@@ -290,7 +290,7 @@ function BridgeModal({
     const controller = new AbortController()
     abortRef.current = controller
     try {
-      setLog('— Step 1/2: bridging bundle into the import queue —\n\n')
+      setLog('– Step 1/2: bridging bundle into the import queue –\n\n')
       const bridgeCode = await streamStep('/api/admin/sourcer/bridge', {
         slug: bundle.slug,
         by: form.by,
@@ -307,12 +307,12 @@ function BridgeModal({
       }, controller.signal)
 
       if (bridgeCode !== 0) {
-        setLog(prev => prev + '\n[stopped — bridge step did not exit cleanly, skipping import]\n')
+        setLog(prev => prev + '\n[stopped – bridge step did not exit cleanly, skipping import]\n')
         setFailed(true)
         return
       }
 
-      setLog(prev => prev + '\n\n— Step 2/2: running pipeline-import.mjs (imports every staged prospect) —\n\n')
+      setLog(prev => prev + '\n\n– Step 2/2: running pipeline-import.mjs (imports every staged prospect) –\n\n')
       const importCode = await streamStep('/api/admin/pipeline/run', { action: 'import' }, controller.signal)
 
       if (importCode !== 0) {
@@ -321,7 +321,7 @@ function BridgeModal({
         return
       }
 
-      setLog(prev => prev + '\n[done — check the log above for this bundle\'s outcome; "rejected" means the copyright re-check failed]\n')
+      setLog(prev => prev + '\n[done – check the log above for this bundle\'s outcome; "rejected" means the copyright re-check failed]\n')
       setDone(true)
     } catch (err) {
       if ((err as Error).name !== 'AbortError') setLog(prev => prev + `\n[client error] ${(err as Error).message}\n`)
@@ -340,7 +340,7 @@ function BridgeModal({
         </div>
         <p className="text-xs text-stone-400 mb-4">
           Runs <code>stage-to-output.mjs</code> (writes <code>scripts/ingestion/output/{bundle.slug}/</code> + a{' '}
-          <code>staged</code> queue entry), then <code>pipeline-import.mjs</code> — which imports{' '}
+          <code>staged</code> queue entry), then <code>pipeline-import.mjs</code> – which imports{' '}
           <span className="font-medium">every</span> staged prospect in the queue, not just this one, and re-verifies
           copyright before inserting anything. Texts land in Drafts as <span className="font-medium">unpublished</span>.
         </p>
@@ -354,28 +354,28 @@ function BridgeModal({
                   <option value="book">book (split at literal &quot;# … Book N&quot; headings)</option>
                 </select>
                 <span className="text-[11px] text-stone-400 mt-0.5 block">
-                  &quot;book&quot; only works if body.md has real <code>#</code>-level &quot;Book N&quot; headings — check the
+                  &quot;book&quot; only works if body.md has real <code>#</code>-level &quot;Book N&quot; headings – check the
                   Review panel first (some bundles use different heading text, or none at all).
                 </span>
               </Field>
               <Field label="genre">
                 <select className={inputCls} value={form.genre} onChange={e => set({ genre: e.target.value })}>
-                  <option value="">—</option>{GENRES.map(g => <option key={g} value={g}>{g}</option>)}
+                  <option value="">–</option>{GENRES.map(g => <option key={g} value={g}>{g}</option>)}
                 </select>
               </Field>
               <Field label="author"><input className={inputCls} value={form.author} onChange={e => set({ author: e.target.value })} /></Field>
               <Field label="title"><input className={inputCls} value={form.title} onChange={e => set({ title: e.target.value })} /></Field>
               <Field label="tradition (required)">
                 <select className={inputCls} value={form.tradition} onChange={e => set({ tradition: e.target.value })}>
-                  <option value="">—</option>{TRADITIONS.map(t => <option key={t.slug} value={t.slug}>{t.name}</option>)}
+                  <option value="">–</option>{TRADITIONS.map(t => <option key={t.slug} value={t.slug}>{t.name}</option>)}
                 </select>
               </Field>
               <Field label="era">
                 <select className={inputCls} value={form.era} onChange={e => set({ era: e.target.value })}>
-                  <option value="">—</option>{ERAS.map(e => <option key={e.slug} value={e.slug}>{e.label}</option>)}
+                  <option value="">–</option>{ERAS.map(e => <option key={e.slug} value={e.slug}>{e.label}</option>)}
                 </select>
               </Field>
-              <Field label="author death year (required — HARD CONSTRAINT 3)">
+              <Field label="author death year (required – HARD CONSTRAINT 3)">
                 <input className={inputCls} type="number" value={form.deathYear} onChange={e => set({ deathYear: e.target.value })} placeholder="e.g. 604" />
               </Field>
             </div>
@@ -386,7 +386,7 @@ function BridgeModal({
             </div>
 
             <div className="mt-3">
-              <Field label="source attribution (optional — see the bundle's provenance.yml)">
+              <Field label="source attribution (optional – see the bundle's provenance.yml)">
                 <input className={inputCls} value={form.sourceAttribution} onChange={e => set({ sourceAttribution: e.target.value })} />
               </Field>
             </div>

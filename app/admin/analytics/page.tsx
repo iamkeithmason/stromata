@@ -164,7 +164,7 @@ export default async function AnalyticsDashboard({ searchParams }: Props) {
         <h2 className="text-lg font-semibold text-stone-800">Reader analytics</h2>
       </div>
       <p className="text-xs text-stone-400 mb-5">
-        Growth first — returning visits (the North Star) and their drivers — then where visits come
+        Growth first – returning visits (the North Star) and their drivers – then where visits come
         from and land, then reader demand joined to the corpus (the view Umami can’t produce).
       </p>
 
@@ -180,9 +180,9 @@ export default async function AnalyticsDashboard({ searchParams }: Props) {
         <section className="border border-amber-300 bg-amber-50 rounded px-4 py-4">
           <h3 className="text-sm font-semibold text-amber-800 mb-1">Analytics unavailable</h3>
           <p className="text-xs text-amber-800 mb-3">
-            Couldn’t load the demand digest for this window. Umami may be unreachable — it’s blocked
+            Couldn’t load the demand digest for this window. Umami may be unreachable – it’s blocked
             by common ad/tracking blockers (including Keith’s own Chrome) and can’t be reached from
-            CI/build environments — or the Supabase read credentials aren’t configured. The page
+            CI/build environments – or the Supabase read credentials aren’t configured. The page
             itself is fine; nothing was written.
           </p>
           <pre className="text-[11px] text-amber-900/80 bg-amber-100/60 border border-amber-200 rounded px-2.5 py-2 whitespace-pre-wrap break-words">
@@ -210,7 +210,7 @@ function Digest({ data }: { data: Extract<Awaited<ReturnType<typeof getDashboard
       <section>
         <h2 className="text-sm font-semibold text-stone-800 mb-1">Growth</h2>
         <p className="text-xs text-stone-400 mb-4">
-          Returning visits lead — the North Star. Repeat visits = visits − visitors (repeat visits,
+          Returning visits lead – the North Star. Repeat visits = visits − visitors (repeat visits,
           not unique returning visitors, which Umami’s stats endpoint doesn’t split out). Each tile
           shows the change vs the previous equivalent period.
         </p>
@@ -229,11 +229,11 @@ function Digest({ data }: { data: Extract<Awaited<ReturnType<typeof getDashboard
       <section>
         <h2 className="text-sm font-semibold text-stone-800 mb-1">Where visits come from &amp; land</h2>
         <p className="text-xs text-stone-400 mb-4">
-          External referrers and the pages people arrive on — the top of the funnel that feeds
+          External referrers and the pages people arrive on – the top of the funnel that feeds
           returning visits.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-          <RankList title="Landing pages — by type" ranked={landingByType} />
+          <RankList title="Landing pages – by type" ranked={landingByType} />
           <RankList title="External referrers" ranked={referrers} />
           <RankList title="Top landing pages" ranked={landingPages} max={12} />
           <RankList title="In-site entry surface (from)" ranked={digest.fromAttribution} max={12} />
@@ -251,7 +251,7 @@ function Digest({ data }: { data: Extract<Awaited<ReturnType<typeof getDashboard
       <section>
         <h2 className="text-sm font-semibold text-stone-800 mb-1">Reader demand by content dimension</h2>
         <p className="text-xs text-stone-400 mb-4">
-          What readers actually open, rolled up the way Umami can’t —{' '}
+          What readers actually open, rolled up the way Umami can’t –{' '}
           <span className="font-medium text-stone-600">{n(t.totalTextOpens)}</span> text-opens across{' '}
           <span className="font-medium text-stone-600">{n(t.distinctTextsOpened)}</span> texts. Feeds
           pipeline + backlog priority.

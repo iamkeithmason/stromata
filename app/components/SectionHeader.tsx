@@ -39,10 +39,10 @@ export function SectionHeader({
         </Heading>
         {aside &&
           (asideHref ? (
-            <Link
+            <Link prefetch={false}
               href={asideHref}
-              className={`${asideClass} transition-opacity hover:opacity-70`}
-              style={{ ...asideStyle, textDecoration: 'none' }}
+              className={`${asideClass} section-aside-link`}
+              style={asideStyle}
               {...asideEvent}
             >
               {aside}

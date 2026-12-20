@@ -51,7 +51,7 @@ export function MobileNav() {
           }}
         >
           {LINKS.map(link => (
-            <Link
+            <Link prefetch={false}
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}

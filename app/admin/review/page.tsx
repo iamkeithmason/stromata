@@ -131,7 +131,7 @@ export default async function ReviewQueuePage() {
       </Link>
 
       {overall.total === 0 ? (
-        <p className="text-sm text-stone-400 mt-8">Nothing to review — everything is published.</p>
+        <p className="text-sm text-stone-400 mt-8">Nothing to review – everything is published.</p>
       ) : (
         <ul className="mt-6 space-y-2">
           {ordered.map(group => {

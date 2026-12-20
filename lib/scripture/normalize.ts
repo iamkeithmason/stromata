@@ -33,7 +33,9 @@ const ROMAN_BOOK =
   'Esdr|Tob(?:it)?|J[dt]?th|Judith|Job|Ps(?:alms?)?|Prov|Eccl(?:es)?|Ecclus|Cant|Song|' +
   'Wisd?|Sir|Isa(?:i)?|Jer|Lam|Bar|Ezek|Dan|Hos|Joel|Amos|Obad|Jon(?:ah)?|Mic|Nah|Hab|' +
   'Zeph|Hag|Zech|Zach|Mal|Matt?h?|Mar[k]?|Luke?|Joh[n]?|Acts|Rom|Cor|Gal|Eph|Phil(?:ip)?p?|' +
-  'Col|Thess?|Tim|Tit(?:us)?|Philem|Phlm|Heb|Jas|Jam(?:es)?|Pet|Jude|Rev|Apoc)'
+  'Col|Thess?|Tim|Tit(?:us)?|Philem|Phlm|Heb|Jas|Jam(?:es)?|Pet|Jude|Rev|Apoc)' +
+  // Full names ("Romans", "Lament.", "Corinthians") extend the abbreviations above.
+  '[a-z]*'
 
 // A book reference introduced by a roman-numeral chapter, with an optional
 // arabic verse or verse-range. Captures: [1] leading book number, [2] the book
@@ -71,6 +73,8 @@ export function romanToArabic(input: string): number | null {
 // "Apoc." → "Rev." when it introduces an arabic-numbered reference. (Roman-
 // numbered "Apoc." is handled by the roman pass, which also rewrites the book.)
 const APOC_REF = /\bApoc\.(?=\s*\d)/gi
+// "Lament." (Keble's abbreviation of Lamentations) is unknown to the parser.
+const LAMENT_REF = /\bLament\.?(?=\s*\d)/g
 
 interface Edit {
   start: number
@@ -117,8 +121,11 @@ function applyEdits(original: string, edits: Edit[]): NormalizedText {
   const mapIndex = (index: number): number => {
     for (const seg of segments) {
       if (index < seg.normStart) continue
-      if (index < seg.normEnd || (index === seg.normEnd && seg === segments[segments.length - 1])) {
-        if (seg.edited) return seg.origStart
+      const isLast = seg === segments[segments.length - 1]
+      if (index < seg.normEnd || (index === seg.normEnd && isLast)) {
+        // The end of an edit at the very end of the text is the end of the
+        // original span, not its start (otherwise the reference covers nothing).
+        if (seg.edited) return index === seg.normEnd && index > seg.normStart ? seg.origEnd : seg.origStart
         return seg.origStart + (index - seg.normStart)
       }
     }
@@ -144,7 +151,12 @@ export function normalizeScriptureText(original: string): NormalizedText {
     const verse = m[5]
     if (m[3].length === 1 && !verse) continue
 
-    const book = m[2].replace(/\bApoc\b/i, 'Rev')
+    // "St." goes: the parser does not know "1 St. John" (1 John), and the
+    // original text, "St." included, is what the reader still sees.
+    const book = m[2]
+      .replace(/^S(?:t\.?|\.)\s*/, '')
+      .replace(/\bApoc\b/i, 'Rev')
+      .replace(/\bLament\b/i, 'Lam')
     const lead = m[1] ?? ''
     const replacement = verse ? `${lead}${book} ${chapter}:${verse.replace(/\s*[-–]\s*/, '-')}` : `${lead}${book} ${chapter}`
     edits.push({ start: m.index, end: m.index + m[0].length, replacement })
@@ -153,6 +165,10 @@ export function normalizeScriptureText(original: string): NormalizedText {
   // "Apoc." → "Rev." for arabic-numbered references.
   for (const m of original.matchAll(APOC_REF)) {
     edits.push({ start: m.index, end: m.index + m[0].length, replacement: 'Rev.' })
+  }
+
+  for (const m of original.matchAll(LAMENT_REF)) {
+    edits.push({ start: m.index, end: m.index + m[0].length, replacement: 'Lam.' })
   }
 
   return applyEdits(original, edits)

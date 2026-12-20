@@ -52,7 +52,7 @@ export default async function PipelinePage() {
       </div>
       <p className="text-xs text-stone-400 mb-6">
         Manage the prospect queue and run ingestion stages. Import writes texts as{' '}
-        <span className="font-medium">unpublished drafts</span> — review and publish from{' '}
+        <span className="font-medium">unpublished drafts</span> – review and publish from{' '}
         <Link href="/admin/drafts" className="underline hover:text-stone-700">Drafts</Link>.
       </p>
 

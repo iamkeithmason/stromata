@@ -143,3 +143,17 @@ test('normalizeScriptureText leaves untouched text identical', () => {
   const src = 'Plain prose with no references at all.'
   assert.equal(normalizeScriptureText(src).text, src)
 })
+
+test('converts a full book name with a roman chapter and no stop ("Romans xiii 11")', () => {
+  const [ref] = parseReferences('nearer than when we believed.—Romans xiii 11.')
+  assert.equal(ref.osis, 'Rom.13.11')
+})
+
+test('converts "1 Corinthians xiii. 4" and Keble\'s "Lament. iii. 22, 23"', () => {
+  assert.equal(parseReferences('1 Corinthians xiii. 4')[0].osis, '1Cor.13.4')
+  assert.equal(parseReferences('Lament. iii. 22, 23.')[0].book, 'Lam')
+})
+
+test('"1 Sam. xiii. 19" keeps its book ("Sam" is not "St.")', () => {
+  assert.equal(parseReferences('1 Sam. xiii. 19, 20')[0].book, '1Sam')
+})

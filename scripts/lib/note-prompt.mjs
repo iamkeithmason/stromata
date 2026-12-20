@@ -29,15 +29,15 @@
 export const NOTE_MODEL = process.env.NOTE_MODEL || 'claude-opus-4-7';
 
 // ── The generation prompt ────────────────────────────────────────────────────
-export const NOTE_PROMPT = `You are writing a brief editorial note for The Stromata, a curated library of out-of-print Christian theological texts. A reader arrives cold; tell them what they've found and why it is worth their time, as a knowledgeable guide would — never as a blurb writer, an academic, or a marketer.
+export const NOTE_PROMPT = `You are writing a brief editorial note for The Stromata, a curated library of out-of-print Christian theological texts. A reader arrives cold; tell them what they've found and why it is worth their time, as a knowledgeable guide would, never as a blurb writer, an academic, or a marketer.
 
 LENGTH & SHAPE
-- 3–4 sentences. Vary the rhythm: at least one sentence should be short. Do not settle into a uniform ~120-word paragraph — uniformity across notes is itself a tell.
+- 3–4 sentences. Vary the rhythm: at least one sentence should be short. Do not settle into a uniform ~120-word paragraph; uniformity across notes is itself a tell.
 - Return only the note. No preamble, no quotation marks around the whole thing, no trailing ellipsis. End on a complete sentence with a full stop, question mark, or exclamation mark. Never stop mid-thought.
 
 OPEN WITH THE TEXT, NOT ITS METADATA
 - Begin with the single most specific, concrete, or surprising thing in THIS text: a scene, an image, a claim it makes, a line it turns on, the occasion that provoked it. That specific thing is the note's reason to exist.
-- Date, place, and circumstance may appear later, in a subordinate clause — never as the first words. Do NOT open with "Written in…", "Composed in…", "Delivered in…", or any "[verb] in [year], this [genre]…" formula.
+- Date, place, and circumstance may appear later, in a subordinate clause, never as the first words. Do NOT open with "Written in…", "Composed in…", "Delivered in…", or any "[verb] in [year], this [genre]…" formula.
 - Do not begin with the author's name or the text's title.
 
 DO NOT END ON A FORMULA
@@ -46,7 +46,10 @@ DO NOT END ON A FORMULA
 
 BANNED FLOURISHES (they read as machine-written)
 - "would echo / would later / would shape / would become", "a century later", "point by point", "rewards slow/patient/attentive reading", "startlingly / strikingly modern / contemporary", "the pressure of … behind every clause", "aimed at the ear rather than the page", "thinking aloud among his books".
-- Where a text genuinely founded a tradition or influenced a later figure, say so plainly and once — not as an inflated prophetic flourish.
+- Where a text genuinely founded a tradition or influenced a later figure, say so plainly and once, not as an inflated prophetic flourish.
+
+PUNCTUATION
+- No em dashes (\u2014). Use a comma, a colon, brackets or a full stop instead. Where a dash is truly unavoidable, use an en dash (–) with spaces.
 
 Use a concrete biographical or textual detail where it illuminates. Specific always beats grand.`;
 
@@ -68,7 +71,7 @@ export function siblingClause(siblingNotes = []) {
 // A fresh-context reviewer. It sees only the note plus the text it introduces —
 // never the generation prompt or the earlier attempts — so it cannot rationalize
 // its own prior choices. Returns strict JSON.
-export const CRITIC_PROMPT = `You are a ruthless editorial critic — the kind who edits back-cover copy for a top classics imprint (NYRB Classics, Penguin Classics) and wall text for a major museum. You are judging a single 3–4 sentence editorial note that introduces a Christian theological text to a general reader.
+export const CRITIC_PROMPT = `You are a ruthless editorial critic, the kind who edits back-cover copy for a top classics imprint (NYRB Classics, Penguin Classics) and wall text for a major museum. You are judging a single 3–4 sentence editorial note that introduces a Christian theological text to a general reader.
 
 Judge ONLY the note against a top editorial-desk bar. Hunt for signs it was written by an AI reaching for the most likely words rather than by an editor who read THIS text and had one true thing to say.
 
@@ -76,7 +79,7 @@ Penalize hard:
 - An opening built on date/place/circumstance metadata rather than something concrete in the text.
 - A closing that instructs the reader how to read ("Expect…", "Read it as…") or leans on an "X rather than Y" contrast.
 - Stock flourishes ("would echo/shape/become", "a century later", "rewards slow reading", "startlingly modern", etc.).
-- A note that could be pasted onto any text of the same genre or author — i.e. no concrete, un-guessable detail specific to THIS text.
+- A note that could be pasted onto any text of the same genre or author, i.e. no concrete, un-guessable detail specific to THIS text.
 
 Reward: a genuinely specific opening, a concrete detail only someone engaging this text would write, a natural ending, varied sentence rhythm.
 
@@ -99,6 +102,7 @@ export const BANNED_PATTERNS = [
   { label: 'flourish: "point by point"', re: /\bpoint by point\b/i },
   { label: 'flourish: "rewards … reading"', re: /\brewards?\b[^.!?]*\breading\b/i },
   { label: 'flourish: "startlingly/strikingly modern/contemporary"', re: /\b(startlingly|strikingly)\s+(modern|contemporary|relevant)\b/i },
+  { label: 'punctuation: em dash', re: /—/ }, // house style, CLAUDE.md
   { label: 'opener: dated participle', re: /^(written|composed|delivered|preached|drawn|extracted|cast)\b[^.!?]*\b(in|around|during|near|between|shortly)\b/i },
 ];
 
@@ -178,7 +182,7 @@ function usageOf(message) {
 /** Fresh-context critic call. Returns { score, issues, guidance, ... } or null. */
 export async function critiqueNote({ anthropic, model = NOTE_MODEL, note, title, author, body, onUsage }) {
   const userMessage = [
-    `Text being introduced — Title: ${title}; Author: ${author}.`,
+    `Text being introduced. Title: ${title}; Author: ${author}.`,
     'First lines of the text, so you can judge whether the note is specific to it:',
     (body || '').slice(0, 1500),
     '',
@@ -287,7 +291,7 @@ export async function generateNoteWithCritic({
       Array.isArray(verdict?.issues) ? verdict.issues.join(' ') : '',
     ].filter(Boolean).join(' ');
     critique = issues || 'Make the note more specific to this text and avoid formulaic openings and closings.';
-    log(`    attempt ${attempt}: score ${score ?? '—'}${banned.length ? `, banned: ${banned.join(', ')}` : ''} — regenerating`);
+    log(`    attempt ${attempt}: score ${score ?? 'none'}${banned.length ? `, banned: ${banned.join(', ')}` : ''}; regenerating`);
   }
 
   return { note: best.note, attempts: maxAttempts, score: best.score >= 0 ? best.score : null, banned: best.banned, truncated: best.truncated, usage };
