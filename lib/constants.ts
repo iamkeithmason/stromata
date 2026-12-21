@@ -74,6 +74,8 @@ export const THEME_CLUSTERS = [
       { slug: 'obedience', name: 'Obedience' },
       { slug: 'marriage', name: 'Marriage' },
       { slug: 'work', name: 'Work' },
+      { slug: 'education', name: 'Education' },
+      { slug: 'charity', name: 'Charity' },
     ],
   },
   {
@@ -87,6 +89,12 @@ export const THEME_CLUSTERS = [
       { slug: 'creation', name: 'Creation' },
       { slug: 'scripture', name: 'Scripture' },
       { slug: 'providence', name: 'Providence' },
+      { slug: 'heresy', name: 'Heresy' },
+      { slug: 'idolatry', name: 'Idolatry' },
+      { slug: 'allegory-and-typology', name: 'Allegory and Typology' },
+      { slug: 'resurrection', name: 'Resurrection' },
+      { slug: 'free-will', name: 'Free Will' },
+      { slug: 'christian-liberty', name: 'Christian Liberty' },
     ],
   },
   {
@@ -98,6 +106,10 @@ export const THEME_CLUSTERS = [
       { slug: 'monasticism', name: 'Monasticism' },
       { slug: 'preaching', name: 'Preaching' },
       { slug: 'tradition', name: 'Tradition' },
+      { slug: 'church-order', name: 'Church Order' },
+      { slug: 'papal-authority', name: 'Papal Authority' },
+      { slug: 'church-and-state', name: 'Church and State' },
+      { slug: 'martyrdom', name: 'Martyrdom' },
     ],
   },
   {
