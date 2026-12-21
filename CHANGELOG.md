@@ -7,6 +7,33 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-21 — Admin analytics: chart of repeat visits over time
+
+Card: Admin analytics: chart of repeat visits over time
+
+`/admin/analytics` now shows the North Star as a trend: the last 16 complete Monday–Sunday weeks (UTC), below the
+Growth tiles and independent of the selected range. Two bars per week, because the two numbers answer different
+questions:
+
+- **Returning readers** (dark): `reader-return` events, one per device that visits in a different ISO week from its
+  last visit. This is the closer match for "returning readers per week". One `events/series` call (unit day) is
+  bucketed into weeks; the share token refuses `unit=week`. Weeks before 21 Sep 2026 show as unknown (dashed),
+  because the event never reached Umami until that day's fix.
+- **Repeat visits** (light): visits − visitors from `/stats`, one call per week, the same definition as the tile.
+  Within a week it only counts people who came back *that same week*, so it is not a cross-week return measure;
+  the chart says so.
+
+Markers for dated changes (the reader-return fix, release #263's email signup and resume marker, the next-reads
+test closing, the return-lever tests and the /today launch) live in `WEEK_MARKERS` in `lib/analytics/weekly.ts`;
+add a line when a release or test lands. The pure half (weeks, bucketing, markers) is unit-tested. Cost: 17 Umami
+GETs per page load, four at a time; a refusal degrades only the chart, with a note.
+
+Checked against the data: November's reader-return sum from the daily series is 48, the same as
+`monthly-metrics.mjs --month 2026-11`. The week of 14 Dec reads 12 returning readers and 43 repeat visits from
+316 visitors.
+
+---
+
 ## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
 Card: none
