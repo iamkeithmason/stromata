@@ -886,7 +886,7 @@ Stages 1–4 are automated and produce staged markdown output. **Stage 5a (impor
 
 1. **Never set `published: true` programmatically.**
 2. **Never write or promote `note_draft` into `editorial_introduction` programmatically.** (Note: the database column is `editorial_introduction`, not `editorial_note` — this is the field shown above the text body, populated only by Keith via the "Use this draft" button in the text edit form.)
-3. **Always verify `author.death_year < 1900` before Stage 1 exit.** If `translation_copyright_clear: true` is set explicitly in the prospect, a modern translation may be usable — but still verify before proceeding. If uncertain, reject. (`pipeline-import.mjs` re-verifies this at import time as well.) **A third ground, by Keith's ruling only** (20 Nov 2026, first used for J. H. Jowett, d. 1923): an edition published before 1929 clears when the prospect records both `publication_year` (< 1929, read from the title page) and `copyright_ruling` (who ruled, when, on what evidence). The year alone never clears; the ruling is Keith's to give, never inferred. The three grounds live in `scripts/lib/copyright.mjs`, which the import uses. Don't trust a source's catalogue dates for the author: CCEL's header for Jowett gives Benjamin Jowett's (1817–1893), which would have passed the death-year test for the wrong man.
+3. **Always verify `author.death_year < 1900` before Stage 1 exit.** If `translation_copyright_clear: true` is set explicitly in the prospect, a modern translation may be usable — but still verify before proceeding. If uncertain, reject. (`pipeline-import.mjs` re-verifies this at import time as well.) **A third ground, by Keith's ruling only** (20 Nov 2026, first used for J. H. Jowett, d. 1923): an edition published before 1929 clears when the prospect records both `publication_year` (< 1929, read from the title page) and `copyright_ruling` (who ruled, when, on what evidence). The year alone never clears; the ruling is Keith's to give, never inferred. **A fourth ground, also by Keith's ruling only** (16 Dec 2026, first used for Andrew S. Jacobs's *Teaching of Jacob Newly Baptized*): a modern translation its translator offers under a Creative Commons licence the reader can display clears when the prospect records both `license` (a slug in `OPEN_LICENSES`, kept in step with `lib/licenses.ts` by a test) and `copyright_ruling`. The licence alone never clears. The four grounds live in `scripts/lib/copyright.mjs`, which the import uses. Don't trust a source's catalogue dates for the author: CCEL's header for Jowett gives Benjamin Jowett's (1817–1893), which would have passed the death-year test for the wrong man.
 4. **All `tradition` / `era` / `genre` / `theme` values must come from the controlled vocabularies at the bottom of this file.** Do not invent values.
 5. **Assign at most 6 themes per text.**
 6. **Never set `authors.draft: false` programmatically.** The import script may create draft author stubs (`draft: true`) when an author isn't yet in the database, but only Keith promotes an author out of draft, from the author edit form.
@@ -959,6 +959,12 @@ are both also present, since an unattributed licensed text is worse than an
 unattributed public-domain one. Do not set this field to queue or import a
 CC-licensed text without Keith's explicit go-ahead on that specific source — the
 schema/pipeline/reader support existing is not itself authorization to use it.
+
+**`cc-by-nc-4.0` (non-commercial) is web only.** Approved by Keith on 16 Dec 2026 for Andrew S. Jacobs's
+translations (andrewjacobs.org/translations/), staged with `scripts/ingestion/tufte-to-markdown.mjs`. A text
+carrying it **never goes into a Stromata print edition, a KDP book or anything sold**, unless Jacobs has given
+written permission and that is recorded on the prospect. The free reader page and free PDF download are fine;
+the licence line renders on the page.
 
 **source_type options:** `newadvent` | `gutenberg` | `wikisource` | `wittenberg` | `archive_online` | `archive_ocr`
 
@@ -1295,13 +1301,18 @@ hand, as for Poem.
 
 ### Theme Clusters (use `slug`, max 6 per text)
 
+Twelve themes came from passage reads (Keith, 1 Dec 2026; migration `049_passage_read_themes.sql`, applied after the
+next-reads test): `heresy`, `idolatry`, `allegory-and-typology`, `resurrection`, `free-will`, `christian-liberty`,
+`church-order`, `papal-authority`, `church-and-state`, `martyrdom`, `education` and `charity`. Pride stays under `vice`,
+and church history under the Chronicle genre. Further subjects go to `theme_proposals` first, never straight here.
+
 **The Interior Life:** `prayer` · `repentance` · `contemplation` · `humility` · `suffering` · `spiritual-warfare` · `desire` · `rest`
 
-**The Christian Life:** `vocation` · `community` · `hospitality` · `fasting` · `poverty` · `obedience` · `marriage` · `work`
+**The Christian Life:** `vocation` · `community` · `hospitality` · `fasting` · `poverty` · `obedience` · `marriage` · `work` · `education` · `charity`
 
-**Doctrine:** `trinity` · `christology` · `pneumatology` · `salvation` · `eschatology` · `creation` · `scripture` · `providence`
+**Doctrine:** `trinity` · `christology` · `pneumatology` · `salvation` · `eschatology` · `creation` · `scripture` · `providence` · `heresy` · `idolatry` · `allegory-and-typology` · `resurrection` · `free-will` · `christian-liberty`
 
-**The Church:** `liturgy` · `sacraments` · `ministry` · `monasticism` · `preaching` · `tradition`
+**The Church:** `liturgy` · `sacraments` · `ministry` · `monasticism` · `preaching` · `tradition` · `church-order` · `papal-authority` · `church-and-state` · `martyrdom`
 
 **Moral & Ethical:** `justice` · `virtue` · `vice` · `death` · `conscience`
 
@@ -1473,6 +1484,7 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 | `scripts/lib/leading-h1.mjs` | Decides whether a body's opening `# H1` duplicates the title or is content: keep-list → structural veto → name test → reviewed drop-list. The judgement half; `source-chrome.mjs` stays mechanical | Auto via strip-source-chrome |
 | `scripts/strip-source-chrome.mjs` | Heal source-site chrome in already-imported Supabase texts (dry-run default, `--write`; `--slug=`/`--id=`/`--drafts` to scope, `--drop-leading-h1` for a duplicated title heading, **`--files` to apply the same verdict to the staged output markdown so the two stores cannot drift**) | Maintenance only |
 | `scripts/pipeline-import.mjs` | Import staged output into Supabase as `published: false` | Stage 5a |
+| `scripts/ingestion/tufte-to-markdown.mjs` | Stage a Tufte-CSS translation page (Andrew S. Jacobs's, andrewjacobs.org) as one markdown file per book: sidenotes become translator's notes (`[^n]`), his margin titles become `##` meeting / `###` topic headings. Metadata per work in `tufte-config.mjs`; `--html=` to read a saved page, `--dry`. The judgement half is `scripts/lib/tufte-html.mjs`, unit-tested. **CC BY-NC: web only** | Stage 2, licensed translations |
 | `scripts/ingestion/ccel-to-markdown.mjs` | Stage a CCEL plain-text export (`…/cache/<work>.txt`) as output markdown with a frontmatter stub; `--start`/`--end` slice one work from a combined file, `--flat`, `--dry`. The judgement half is `scripts/lib/ccel-text.mjs`, unit-tested | Stage 2, `ccel` |
 | `scripts/lib/prospect-store.mjs` | The prospect queue's one access path: `loadProspects`/`saveProspects` against the `prospects` table, falling back to `prospect-queue.json` before migration 041; pure `toRow`/`fromRow`/`changedProspects`, unit-tested | Every queue read or write |
 | `scripts/prospect-queue-sync.mjs` | Copy the queue file → table (`--to-db`, the one-off backfill) or table → file (`--to-file`, a git snapshot). Dry-run default, `--write` | After migration 041; snapshots |
