@@ -2,10 +2,25 @@
 
 Working-state log, newest entry on top. Written at the end of a session, in plain prose — not a
 formal spec or the git log. Purpose: let a fresh session (or future you) get oriented fast without
-re-deriving what's already settled. Forward-looking feature ideas belong in the Notion Feature
+re-deriving what's already settled. Forward-looking feature ideas belong in the Hord Feature
 Backlog, not here; this is what actually happened and why.
 
 ---
+
+## 2026-12-21 — CLAUDE.md points at Hord instead of Notion
+
+Card: none
+
+Keith moved the working tables to Hord on 14 Dec 2026, but CLAUDE.md still sent sessions to Notion,
+which has stopped changing since then. On 21 Dec the weekly review read the backlog from Notion and reported a
+card as Planned that Hord already had as Built. CLAUDE.md now names the Hord collections:
+`stromata-backlog`, `stromata-epics`, `content-prospects`, `growth-digest` and the research bank's
+`findings` and `conventions`. The Notion free-tier section and the SQL prospect query are replaced by
+Hord `query` calls. Prospect `Score` is now a stored number set by hand, so the sync recomputes it
+before ranking. Hord also offers Tradition and Era options with no site slug (Greek East, Latin West,
+Church of the East, Witness, Second Temple), so a prospect carrying one is held. The Events Register,
+Growth Tracker and Print Prospects stay in Notion. Not changed: `scripts/check-prospect-urls.mjs`,
+`/next-agent-card`, and the `backlog-triage` and `stromata-analytics` skills still read Notion.
 
 ## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
