@@ -21,6 +21,36 @@ redirect to the Markdown file, uncached. Shipped straight to `release` as a brok
 `build-collection-pdfs.ts --write`. Before any full rebuild, check the store's usage first: one full run is about
 725 uploads.
 
+## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
+
+Card: none
+
+Keith asked to add Andrew S. Jacobs's translation of the *Doctrina Jacobi* (andrewjacobs.org/translations/doctrina.html),
+web only. It is not public domain: Jacobs offers it under CC BY-NC 4.0 ("reproduce this translation with attribution …
+no commercial use"). Three changes let it in without loosening anything else:
+
+- `lib/licenses.ts` gains `cc-by-nc-4.0`, so the reader page links the licence beside the attribution.
+- `scripts/lib/copyright.mjs` gains a fourth ground, `open-license`: a licence the reader can display **and** Keith's
+  recorded `copyright_ruling`. The licence alone never clears. A test keeps `OPEN_LICENSES` in step with `lib/licenses.ts`.
+- `scripts/ingestion/tufte-to-markdown.mjs` (judgement in `scripts/lib/tufte-html.mjs`, tested) stages Jacobs's
+  Tufte-CSS pages: his 80 sidenotes become translator's notes, shown in the margin from 1280px and as popovers below;
+  his margin titles become meeting (`##`) and topic (`###`) headings; Déroche's page numbers stay in brackets.
+
+Imported as five drafts in the collection `teaching-of-jacob-newly-baptized` (Books I–V, 34,700 words), with a draft
+author stub "Anonymous (Carthage, 7th century)". CLAUDE.md now says non-commercial texts never go into a print edition.
+
+The same day Keith approved four more of Jacobs's translations, all CC BY-NC and web only, imported as drafts with the
+same converter (one config entry each in `tufte-config.mjs`; `tufteToBooks` now takes per-page `parse` options):
+Chrysostom's *On Changing Names* (collection, four homilies, 74 notes), the *Life of Thecla* (93 notes; new draft author
+"Pseudo-Basil of Seleucia"), Maximus the Confessor's Letter 8 on the forced baptisms of 632 (4 notes; new draft author),
+and Amphilochius's *Against False Asceticism* (104 notes, including Bonis's variant readings, which Jacobs set as
+unnumbered margin notes; Ficker's page numbers shown as ⟨⟩; new draft author). Speaker and topic headings that Jacobs
+printed in his margins become headings in sentence case. Three public-domain translations of other texts on his list
+were queued as pending prospects: Hippolytus, *On Christ and Antichrist* (ANF 5), the Bordeaux Pilgrim (Aubrey Stewart,
+PPTS) and Epiphanius's letter to Jerome (Jerome, Letter 91, NPNF).
+
+---
+
 ## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
 
 Card: none
@@ -467,6 +497,31 @@ Both checked locally on `next dev` with the tracker stubbed: the buttons are abs
 present on 22 Dec at 390px and 1440px, and a double click on one button sends one event; a copy inside the body
 sends one event with the right section, a copy of the title sends none. The production wire check is owed once
 the 21 Dec release is live.
+
+---
+
+## 2026-12-01 — Twelve new themes from passage reads (ships after the next-reads test)
+
+Card: none
+
+The passage reads listed subjects texts treat that no theme covered. Keith accepted the 17 proposals and
+the recommendations on them (1 Dec): Heresy absorbs "Heresy and its refutation", Education absorbs
+"Catechetical instruction", Pride folds into `vice`, church history stays with the Chronicle genre, and
+Fortune and Happiness are dropped (Fortune tagged no text; Happiness overlapped `desire` and `rest`). That
+leaves twelve: `heresy`, `idolatry`, `allegory-and-typology`, `resurrection`, `free-will`,
+`christian-liberty` (Doctrine); `church-order`, `papal-authority`, `church-and-state`, `martyrdom` (The
+Church); `education`, `charity` (The Christian Life).
+
+- `supabase/migrations/049_passage_read_themes.sql` inserts the twelve themes and 325 reviewed tags. Tags
+  were matched from each text's passage-read topics, with false positives removed by hand (e.g. "divine
+  pedagogy" is not Education, Browne's *Hydriotaphia* is not Heresy). Each text's tags go in priority
+  order and stop at its free slots, so no text passes six themes; existing tags are never touched.
+- The vocabulary copies (`lib/constants.ts`, `lib/pipeline/vocab.ts`, `scripts/sourcer/vocab.ts`,
+  CLAUDE.md) list the new slugs.
+- **Timing.** Read-next picks by shared theme, so new tags would change the picks mid-test. Apply the
+  migration when the next-reads test window closes on Sun 20 Dec (Keith moved it from 24 Dec on 2 Dec), then merge this PR; the code must not ship before
+  the themes exist, or the admin forms would offer slugs the database lacks.
+- Review files: `/mnt/project-files/passage-reads/new-themes-draft.md` and `new-theme-tags.csv`.
 
 ---
 
