@@ -15,6 +15,14 @@ import { createClient } from '@supabase/supabase-js'
 // so their exports arrive as `any` — the shapes are pinned by the types below.
 import { createUmamiClient, rangeToWindow } from '@/scripts/lib/umami.mjs'
 import { buildDigest } from '@/scripts/analytics/aggregate.mjs'
+import {
+  buildWeekPoints,
+  completeWeeks,
+  markersInWeeks,
+  sumEventByWeek,
+  type WeekMarker,
+  type WeekPoint,
+} from './weekly'
 
 // ── Public types ────────────────────────────────────────────────────────────
 
@@ -91,6 +99,7 @@ export type DashboardData =
       eventCounts: EventCount[]
       umamiMode: string
       growthNotes: string[] // soft warnings (e.g. a metric the share token refused)
+      weekly: WeeklyTrend | null // the last complete weeks, whatever range is selected
     }
   | {
       ok: false
@@ -237,6 +246,29 @@ function buildKpis(stats: Record<string, unknown>): { kpis: Kpi[]; repeatRate: n
   return { kpis, repeatRate }
 }
 
+// ── Weekly trend ─────────────────────────────────────────────────────────
+// Independent of the selected range: always the last complete weeks. One /stats
+// call per week (the only Umami endpoint that splits visits from visitors; the
+// share token refuses unit=week on the series endpoints) plus one events/series
+// call for reader-return, bucketed by day. 17 GETs for 16 weeks, four at a time.
+
+export type WeeklyTrend = { points: WeekPoint[]; markers: (WeekMarker & { week: number })[] }
+
+async function getWeeklyTrend(umami: UmamiClient, now = new Date()): Promise<WeeklyTrend> {
+  const weeks = completeWeeks(now)
+  const span = { startAt: weeks[0].startAt, endAt: weeks[weeks.length - 1].endAt }
+  const series = await umami.get('websites/{id}/events/series', { ...span, unit: 'day', timezone: 'UTC' })
+  const stats: unknown[] = []
+  for (let i = 0; i < weeks.length; i += 4) {
+    const batch = weeks.slice(i, i + 4)
+    stats.push(...(await Promise.all(batch.map((w) => umami.get('websites/{id}/stats', w)))))
+  }
+  return {
+    points: buildWeekPoints(weeks, stats, sumEventByWeek(series, 'reader-return', weeks)),
+    markers: markersInWeeks(weeks),
+  }
+}
+
 // ── Landing pages (entry-page paths -> page type + enriched label) ──────────
 
 const PAGE_TYPE: [RegExp, string][] = [
@@ -366,11 +398,14 @@ export async function getDashboardData(selection: Selection): Promise<DashboardD
 
     // Growth extras — fetched tolerantly: a share token that refuses `entry` or
     // `referrer` degrades just that panel, never the whole page.
-    const [entryRes, referrerRes] = await Promise.allSettled([
+    const [entryRes, referrerRes, weeklyRes] = await Promise.allSettled([
       umami.get('websites/{id}/metrics', { ...rangeParams, type: 'entry', limit: 25 }),
       umami.get('websites/{id}/metrics', { ...rangeParams, type: 'referrer', limit: 20 }),
+      getWeeklyTrend(umami),
     ])
     const growthNotes: string[] = []
+    const weekly = weeklyRes.status === 'fulfilled' ? weeklyRes.value : null
+    if (!weekly) growthNotes.push('Weekly trend unavailable: Umami refused a per-week call.')
 
     let landingPages: Ranked[] = []
     let landingByType: Ranked[] = []
@@ -413,6 +448,7 @@ export async function getDashboardData(selection: Selection): Promise<DashboardD
       eventCounts,
       umamiMode: umami.mode,
       growthNotes,
+      weekly,
     }
   } catch (err) {
     return { ok: false, ...base, error: err instanceof Error ? err.message : String(err) }
