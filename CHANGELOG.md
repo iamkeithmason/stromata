@@ -2,7 +2,7 @@
 
 Working-state log, newest entry on top. Written at the end of a session, in plain prose — not a
 formal spec or the git log. Purpose: let a fresh session (or future you) get oriented fast without
-re-deriving what's already settled. Forward-looking feature ideas belong in the Notion Feature
+re-deriving what's already settled. Forward-looking feature ideas belong in the Hord Feature
 Backlog, not here; this is what actually happened and why.
 
 ---
@@ -23,6 +23,24 @@ likelier, because the tool didn't recognise it as a page break.
 - `footnote-deinterleave.test.mjs` holds the failing cases. On the De Ecclesia scan, body words lost fell from 9,798 to 0.
 
 The tool now leans the other way: three or four real notes on that scan stay in the text, where a reader can see them.
+
+---
+
+## 2026-12-22 — Quotes on /today: a line from the day's text replaces its summary
+
+Card: none
+
+Keith asked (10 Dec) for quotable lines that tempt readers into a whole text, and approved the pilot set and a second run
+over every /today text (22 Dec). `lib/liturgical/bcp1662/quotes.json` holds up to five ranked quotes for 129 of the 130
+texts in `picks-2027.json`, each checked word for word against the text body (`the-stromata-book-iii` has none: its body
+is Latin). Quotes over 240 characters were left out so the panel fits a phone screen, and verse keeps its line
+breaks. `quotes.ts` chooses one per day: the top-ranked quote the first time a text is shown, the next rank each later
+time it returns in the year. The /today panel shows it in place of the summary, with an ellipsis where the quote starts or
+ends inside a sentence; a text with no quote keeps its summary. The homepage strip is unchanged.
+
+`text-open` from the panel now carries `quote` (the rank shown), so later we can see which ranks draw readers in. Checked
+on the wire against a local build: `{"from":"today-day","text":"family-duty","quote":"1"}`. The data is a file in the
+repo, so the pages stay cached and nothing public reads `passage_reads`.
 
 ---
 
@@ -114,6 +132,23 @@ GETs per page load, four at a time; a refusal degrades only the chart, with a no
 Checked against the data: November's reader-return sum from the daily series is 48, the same as
 `monthly-metrics.mjs --month 2026-11`. The week of 14 Dec reads 12 returning readers and 43 repeat visits from
 316 visitors.
+
+---
+
+## 2026-12-21 — CLAUDE.md points at Hord instead of Notion
+
+Card: none
+
+Keith moved the working tables to Hord on 14 Dec 2026, but CLAUDE.md still sent sessions to Notion,
+which has stopped changing since then. On 21 Dec the weekly review read the backlog from Notion and reported a
+card as Planned that Hord already had as Built. CLAUDE.md now names the Hord collections:
+`stromata-backlog`, `stromata-epics`, `content-prospects`, `growth-digest` and the research bank's
+`findings` and `conventions`. The Notion free-tier section and the SQL prospect query are replaced by
+Hord `query` calls. Prospect `Score` is now a stored number set by hand, so the sync recomputes it
+before ranking. Hord also offers Tradition and Era options with no site slug (Greek East, Latin West,
+Church of the East, Witness, Second Temple), so a prospect carrying one is held. The Events Register,
+Growth Tracker and Print Prospects stay in Notion. Not changed: `scripts/check-prospect-urls.mjs`,
+`/next-agent-card`, and the `backlog-triage` and `stromata-analytics` skills still read Notion.
 
 ---
 

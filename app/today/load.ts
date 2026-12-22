@@ -3,6 +3,16 @@ import { orThrow } from '@/lib/supabase/query'
 import type { TodayEntry } from '@/lib/liturgical/bcp1662/today'
 import { monthName, monthSlug, neighbours, weekOf } from '@/lib/liturgical/bcp1662/month'
 import type { TodayDay, FeastAuthor } from './DayArticle'
+import { quoteFor } from '@/lib/liturgical/bcp1662/quotes'
+import picks2027 from '@/lib/liturgical/bcp1662/picks-2027.json'
+
+// Every date each text is picked, so a returning text shows its next passage.
+const SHOWINGS = new Map<string, string[]>()
+for (const p of (picks2027 as { picks: { date: string; slug: string }[] }).picks) {
+  const list = SHOWINGS.get(p.slug) ?? []
+  list.push(p.date)
+  SHOWINGS.set(p.slug, list)
+}
 
 /**
  * The library's rows for a run of calendar days: the picked texts (title,
@@ -102,6 +112,7 @@ export async function loadDays(window: TodayEntry[]): Promise<{ days: TodayDay[]
         ? {
             ...d.pick,
             summary: row.summary,
+            quote: quoteFor(d.pick.slug, d.date, SHOWINGS.get(d.pick.slug) ?? [d.date]),
             wordCount: row.word_count,
             authorSlug: row.author?.slug ?? null,
             feastNote: d.pick.rule === 'feast' ? row.author?.feast_day_note ?? null : null,

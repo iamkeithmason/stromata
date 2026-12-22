@@ -95,3 +95,17 @@ Brief: direction B2. The day's psalms and lessons as text, in a reader worked th
 | Search | The lessons pages are noindex; the day page is the one to be found | Default |
 | Analytics | lessons-open (from today-page or today-day, date), lessons-complete (threshold, date), today-open back to the day from today-lessons | Default |
 | Accessibility | WCAG 2.2 AA; without script the page reads straight through | Default |
+
+## Quotes on /today (22 Dec 2026)
+
+Brief: show an approved, verbatim line from the day's text on /today, to tempt readers into the whole text.
+
+| Question | Proposed default | Keith's answer (22 Dec) |
+|---|---|---|
+| Placement | In the day's panel, under the title, in place of the summary; a text with no quote keeps its summary | Default (not answered; draft for review) |
+| Repeats | A text shown again takes the next quote in rank order | Default |
+| Storage | A JSON file beside picks-2027, so pages stay cached and nothing public reads passage_reads | Default |
+| Homepage strip | Unchanged | Default |
+| Analytics | `quote` (rank) on text-open from today-page and today-day | Default |
+| Length | At most 240 characters, so the panel fits a phone screen | Added after QA |
+| Accessibility | WCAG 2.2 AA; screen readers hear "From the text:" before the quote | Added after QA |

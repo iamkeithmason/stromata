@@ -6,6 +6,9 @@ import { SEASON_FILL } from './YearRibbon'
 import type { TodaySurface } from './DayArticle'
 import type { TodayDay } from './TodayView'
 
+/** A quote that opens with the source's own quotation mark gets no decorative pair, or it would read ““. */
+const OPENS_WITH_QUOTE_MARK = /^…?[“"‘']/
+
 type Pick = NonNullable<TodayDay['pick']>
 
 // The homepage seasonal panel's reversed-out palette and label.
@@ -62,6 +65,7 @@ export function PickPanel({ pick, season, from, afterPerson = false }: { pick: P
           data-umami-event="text-open"
           data-umami-event-from={from}
           data-umami-event-text={pick.slug}
+          data-umami-event-quote={pick.quote ? String(pick.quote.rank) : undefined}
           className="block px-4 py-6 sm:px-8 sm:py-7 no-underline border border-[color:var(--gold-border)] transition-[border-color] hover:border-[color:var(--gold-border-strong)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold)] focus-visible:border-[color:var(--gold-border-strong)]"
           style={{ boxShadow: 'var(--shadow-panel)' }}
         >
@@ -142,7 +146,27 @@ export function PickPanel({ pick, season, from, afterPerson = false }: { pick: P
             </div>
 
             <div className="min-w-0 sm:col-start-1 sm:row-start-2">
-              {pick.summary && (
+              {pick.quote ? (
+                <>
+                  <hr style={{ borderColor: 'var(--on-dark-rule)', borderTopWidth: '1px', marginBottom: '1.25rem' }} />
+                  {/* A line from the text itself, in place of the summary: the
+                      reader hears the author before deciding to read. Word for
+                      word from the body; an ellipsis marks a cut. */}
+                  <blockquote
+                    className="text-[length:var(--text-prose)] leading-[1.55] sm:text-[length:var(--text-xl)] sm:leading-[1.65]"
+                    style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', color: 'var(--on-dark)', maxWidth: '46ch', whiteSpace: 'pre-line' }}
+                  >
+                    <span className="sr-only">From the text: </span>
+                    {!OPENS_WITH_QUOTE_MARK.test(pick.quote.display) && (
+                      <span aria-hidden="true">“</span>
+                    )}
+                    {pick.quote.display}
+                    {!OPENS_WITH_QUOTE_MARK.test(pick.quote.display) && (
+                      <span aria-hidden="true">”</span>
+                    )}
+                  </blockquote>
+                </>
+              ) : pick.summary && (
                 <>
                   <hr style={{ borderColor: 'var(--on-dark-rule)', borderTopWidth: '1px', marginBottom: '1.25rem' }} />
                   <p
