@@ -7,6 +7,27 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-21 — "Also in print": texts and collections link their Stromata paperback
+
+Card: Link print editions from the texts and collections they contain
+
+On the Priesthood (Annotated) is live on Amazon (ASIN B0HRQR7VX9), but no page said so. Now a print edition is a row,
+not code:
+
+- Migration `050_print_editions.sql`: `print_editions` (slug, title, subtitle, ISBN, ASIN, format, price label, cover
+  path, published) and `print_edition_items` (each row links one text or one collection). Public read of published
+  editions only. Seeds On the Priesthood, linked to its collection, so all six books show it.
+- `AlsoInPrint` renders into the cached page (no client fetch): at the end of a text, after the collection nav and
+  Reading band, and below a collection's contents. Plain Amazon UK and US links, no Associates tag, no location
+  detection. A text shows editions linked to it or to its collection. Nothing goes above the text.
+- `/admin/print-editions` (under Steward in the admin navigation) creates and edits an edition and its links. Saving refreshes only the linked texts,
+  collections and chapters (`printEditionPaths` + `revalidatePaths`, no PDF rebuild, no route-wide purge).
+- Analytics: `print-edition-click` with `from` (`text-end`, new, or `collection-page`), `store` (`uk`/`us`) and
+  `edition` (slug). `text-end` added to `from-surfaces.mjs` and the CLAUDE.md vocabulary. `verify-analytics.mjs`
+  gains a print-editions suite; all four cases passed on a local build with fixture data, since 050 is not applied yet.
+
+No cover image yet: put the file in `public/print-editions/` and set its path in the admin form.
+
 ## 2026-12-22 — Prayer Book picks: no Latin Stromata Book III
 
 Card: none

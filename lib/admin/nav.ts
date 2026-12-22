@@ -52,6 +52,7 @@ export const ADMIN_NAV: NavSection[] = [
       { label: 'Collections', href: '/admin/collections' },
       { label: 'Authors', href: '/admin/authors' },
       { label: 'Readings', href: '/admin/readings' },
+      { label: 'Print editions', href: '/admin/print-editions' },
       { label: 'Themes', href: '/admin/themes' },
       { label: 'Eras', href: '/admin/eras' },
       { label: 'Traditions', href: '/admin/traditions' },
