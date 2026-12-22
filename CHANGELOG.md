@@ -21,6 +21,33 @@ an excluded text never wins any rung, and the year file offers none.
 
 ---
 
+## 2026-12-21 — Admin analytics: chart of repeat visits over time
+
+Card: Admin analytics: chart of repeat visits over time
+
+`/admin/analytics` now shows the North Star as a trend: the last 16 complete Monday–Sunday weeks (UTC), below the
+Growth tiles and independent of the selected range. Two bars per week, because the two numbers answer different
+questions:
+
+- **Returning readers** (dark): `reader-return` events, one per device that visits in a different ISO week from its
+  last visit. This is the closer match for "returning readers per week". One `events/series` call (unit day) is
+  bucketed into weeks; the share token refuses `unit=week`. Weeks before 21 Sep 2026 show as unknown (dashed),
+  because the event never reached Umami until that day's fix.
+- **Repeat visits** (light): visits − visitors from `/stats`, one call per week, the same definition as the tile.
+  Within a week it only counts people who came back *that same week*, so it is not a cross-week return measure;
+  the chart says so.
+
+Markers for dated changes (the reader-return fix, release #263's email signup and resume marker, the next-reads
+test closing, the return-lever tests and the /today launch) live in `WEEK_MARKERS` in `lib/analytics/weekly.ts`;
+add a line when a release or test lands. The pure half (weeks, bucketing, markers) is unit-tested. Cost: 17 Umami
+GETs per page load, four at a time; a refusal degrades only the chart, with a note.
+
+Checked against the data: November's reader-return sum from the daily series is 48, the same as
+`monthly-metrics.mjs --month 2026-11`. The week of 14 Dec reads 12 returning readers and 43 repeat visits from
+316 visitors.
+
+---
+
 ## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
 Card: none
@@ -50,6 +77,26 @@ were queued as pending prospects: Hippolytus, *On Christ and Antichrist* (ANF 5)
 PPTS) and Epiphanius's letter to Jerome (Jerome, Letter 91, NPNF).
 
 ---
+
+## 2026-12-14 — Bug: homepage Recently added shows 5 items instead of 8
+
+Card: Bug: homepage Recently added shows 5 items instead of 8
+
+On 11 Dec Keith saw the homepage's Recently added grid stop after five cards, where it should hold eight
+behind the lead. The feed read the 50 newest published texts and then collapsed each published collection
+into one card, and the three newest collections held 49 texts between them (Keble 11, Irenaeus 5, Comenius
+31), so the window ran out after the lead and five cards. The same window undercounted a large collection's
+book count and accession range, since it only saw the books inside it.
+
+The feed is now planned in `lib/homepage-feed.ts`. A light list of published texts (id, date, collection;
+no body, no summary) is read newest first, 200 rows a page, until the lead and eight cards are found; only
+those nine representatives are then read in full, and each collection's book count and accession range are
+counted over all its published texts (paged, so PostgREST's row cap cannot cut that short either). Three
+spare entries are planned so a text unpublished between the two reads is replaced, not left as a gap. Collapsing, the lead and newest-first order are unchanged, the page is
+still ISR-cached (`/` prerenders with a 3600s window in `next build`), and a query failure still throws
+rather than rendering an empty library. The 11 Dec shape is a unit test, so a big import cannot bring it
+back. Against today's data the feed is the lead plus eight cards from one page of the light list, a few KB
+against the ~50 fuller rows it read before.
 
 ## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
 
