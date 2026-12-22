@@ -300,6 +300,7 @@ Two traps worth knowing:
 | `month` | which month page a `today-month-open` opens | month slug, `january` … `december` |
 | `gap` | days since this browser last saw `/today` (`today-return`, a threshold event with no `from`: fires once a day when there was an earlier visit; `today-page-view` counts every visit, so the week-return rate is visitors with `gap` ≤ 7 over `today-page-view` visitors) | integer |
 | `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
+| `quote` | which ranked quote the /today panel showed when a reader opened its text (`text-open` from `today-page` or `today-day`, from the release carrying it); absent when the day had no quote | integer rank, `1` first |
 | `state`, `direction` | qualifiers. On `today-open` from /today or a day page, `state` names the control: `week-strip` or `day-nav` | short enum-ish string |
 
 Rules:

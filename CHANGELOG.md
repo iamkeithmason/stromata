@@ -7,6 +7,24 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-22 — Quotes on /today: a line from the day's text replaces its summary
+
+Card: none
+
+Keith asked (10 Dec) for quotable lines that tempt readers into a whole text, and approved the pilot set and a second run
+over every /today text (22 Dec). `lib/liturgical/bcp1662/quotes.json` holds up to five ranked quotes for 129 of the 130
+texts in `picks-2027.json`, each checked word for word against the text body (`the-stromata-book-iii` has none: its body
+is Latin). Quotes over 240 characters were left out so the panel fits a phone screen, and verse keeps its line
+breaks. `quotes.ts` chooses one per day: the top-ranked quote the first time a text is shown, the next rank each later
+time it returns in the year. The /today panel shows it in place of the summary, with an ellipsis where the quote starts or
+ends inside a sentence; a text with no quote keeps its summary. The homepage strip is unchanged.
+
+`text-open` from the panel now carries `quote` (the rank shown), so later we can see which ranks draw readers in. Checked
+on the wire against a local build: `{"from":"today-day","text":"family-duty","quote":"1"}`. The data is a file in the
+repo, so the pages stay cached and nothing public reads `passage_reads`.
+
+---
+
 ## 2026-12-21 — "Also in print": texts and collections link their Stromata paperback
 
 Card: Link print editions from the texts and collections they contain
