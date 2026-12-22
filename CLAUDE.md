@@ -31,56 +31,49 @@ npm run pipeline:status
 
 ---
 
-## Notion access — this workspace is on the free tier
+## Hord — where the backlog, prospects and digest live (moved from Notion, 14 Dec 2026)
 
-Any time you use the Notion MCP tools against this workspace (not just for the content pipeline —
-this applies to the Feature Backlog, Growth Tracker, and any other Notion database too), some
-query paths are plan-gated and fail with a 400 "requires a Business plan" error. **The gating is
-narrower than this file claimed until 2026-09-21 — query first, don't assume.**
+Keith's own store, **Hord**, replaced Notion for this project's working tables on 14 Dec 2026. Read
+and write them through the **Hord connector** (`query`, `fetch`, `search`, `create`, `update`), by
+collection slug. The Notion copies are kept for reference only: **don't read them for current state
+and don't write to them.** They stopped moving on 14 Dec, so a Notion read now returns a plausible,
+stale answer. (On 21 Dec a review read "Hand-curated next reads" as Planned in Notion. In Hord it was
+already Built.)
 
-**Works on this plan — verified 2026-09-21 against the Content Prospect List** (291 rows), so
-reach for these before falling back:
+| What | Hord collection (area `stromata`) |
+|---|---|
+| Feature Backlog (cards `STR-n`) | `stromata-backlog` |
+| Epics | `stromata-epics` |
+| Content Prospect List | `content-prospects` |
+| Growth Digest (weekly analytics rows) | `growth-digest` |
+| Amazon rank log | `amazon-rank-log` |
+| Pages: Growth Model, Source Guide, Content Pipeline — How To | pages in the `stromata` area |
 
-- **`notion-query-data-sources` in SQL mode against a single data source.** Full read-only SQLite:
-  `SELECT`, `WHERE`, `GROUP BY … HAVING`, CTEs, `group_concat`. Use the `collection://…` URL as the
-  table name. This is the cheapest way to read the list, because you project just the columns you
-  need — pulling whole rows drags every prospect's long `Editorial notes` into context.
-- **`notion-query-data-sources` in `rows` mode.** Faithful rich text (mentions, links, formatting
-  survive, which SQL text flattens). Max 100 rows, no pagination cursor — partition with a filter
-  (e.g. ranges of `userDefined:ID`) when there are more.
+**Still in Notion, not moved:** the Growth Tracker (with its **Events Register**) and **Print
+Prospects**. Read and write those in Notion as before.
 
-**Both are metered, off one shared budget — `rows` is NOT a fallback for an exhausted SQL quota.**
-On a non-Business plan `notion-query-data-sources` draws on a shared workspace usage limit and
-starts answering `reached the usage limit for Query Data Source`. Verified 2026-09-21: the budget
-ran out three times in an afternoon, and once it does, **`rows` mode refuses with the same error as
-SQL** — they are one quota, not two. (An earlier version of this section implied `rows` could be
-used to keep going; it cannot.) It does replenish — roughly 45 minutes between exhaustion and the
-next successful query that day — so a refusal is a wait, not a dead end.
+How to read Hord:
 
-Budget it: prefer one precise query to ten exploratory ones, project only the columns you need,
-and get page ids in the same query you read fields with, so you don't pay twice for the same rows.
-When the budget is gone, **`notion-search` and `notion-fetch` still work and are not metered** —
-slower and page-at-a-time, but enough to finish a job you have already planned.
-
-**View mode works and is not metered — verified 2026-10-27.** `notion-query-data-sources` with
-`mode: "view"` and a `view://…` URL ran the Feature Backlog's *Agent queue, approved* view
-(`view://3d2d9194-805d-8188-9ddb-000c4cbc0eba`) with its saved filter and sort, and the tool states
-view mode has no plan quota. This file called it gated until that date. Prefer a saved view over SQL
-whenever one already answers the question; `/next-agent-card` step 1 now does. Formula columns come
-back as `formulaResult://…` references rather than values, and rows arrive whole, so keep
-`page_size` small. `notion-search` + `notion-fetch` remain the right tools for *finding* a page by
-keyword and for reading one page's full properties and body.
-
-Two footguns when reading this database with SQL:
-
-- **SQL text is lossy.** Rich-text mentions and link destinations flatten. Never conclude a
-  property is corrupt from SQL output — re-read it with `rows` mode or `notion-fetch` before
-  rewriting anything.
-- **Titles are written two ways.** Scout-created rows are titled `Author — Work`; hand-created
-  rows carry a bare work title, with the author in the `Author` property. Grouping on `Title`
-  alone therefore misses cross-format duplicates — key on `Author` plus the title's post-em-dash
-  remainder as well, and take the union. On 2026-09-21 the `Title`-only pass found 12 duplicate
-  groups and the author-keyed pass found 3 more that it had missed.
+- **Saved views before filters.** `query` with `view` applies a view's filter and sort. The backlog
+  has *Agent queue (approved)*, *Pending approval*, *Routine sweep: Planned or agent lane*, *All
+  cards (routines)*, *Built* and *Open*; `fetch stromata-backlog` lists them with their filters.
+- **Project with `fields`** so long text (Notes, Editorial notes) stays out of context. `query`
+  returns no bodies; `fetch` a record for its body (dated analytics signals and `Building:` lines
+  live there).
+- **No query quota.** The Notion budget rules no longer apply, but pages are 100 rows: follow
+  `next_offset`.
+- **ICE Score is computed** (Impact × Confidence × Ease) and readable. **Prospect `Score` is not:**
+  it was frozen at the move, so when Value, Complexity or Effort changes, set Score by hand to
+  `Value / (Complexity + Effort)`, rounded to two decimals.
+- **Select values must already exist.** A write with an unknown option is refused and the error
+  lists the valid ones. Add an option only on purpose (`add_options`, or `edit_column`).
+- **Nothing is deleted through Hord.** Close a card by setting its Status.
+- **Subagents don't inherit connector auth.** Hord reads and writes stay in the orchestrating thread.
+- **Titles are written two ways** in `content-prospects`. Scout-created rows are titled
+  `Author — Work`; hand-created rows carry a bare work title, with the author in `Author`. So a
+  duplicate check keys on `Author` plus the title's post-em-dash remainder as well as on `Title`, and
+  takes the union. On 2026-09-21 the `Title`-only pass found 12 duplicate groups and the author-keyed
+  pass found 3 more.
 
 ---
 
@@ -212,7 +205,7 @@ checks against `prospect-queue.json` / Supabase; leave the visual eyeballing to 
 
 The site uses Umami (`cloud.umami.is`, script in `app/layout.tsx`). Most events are declarative
 `data-umami-event*` attributes on links; a few are programmatic `window.umami?.track(...)`.
-The canonical list lives in Notion: **The Stromata: Growth Tracker → Events Register**. Add a row
+The canonical list lives in Notion (it was not moved to Hord): **The Stromata: Growth Tracker → Events Register**. Add a row
 there whenever you add an event or a new property *value* — the register is the only place the
 full property vocabulary is written down, and a value that isn't recorded there is effectively
 undiscoverable later.
@@ -802,8 +795,8 @@ in a run-log is invisible.
 |---|---|---|
 | **Code / product change** (a `/next-agent-card` build, a bug fix, an infra change) | `CHANGELOG.md`, newest entry on top | **Inside the same PR** — the entry is committed on the branch and merges atomically with the code. A code PR should always touch CHANGELOG.md; this is enforced by convention (the mechanic + this doc), not a CI gate. |
 | **Content import** (pipeline stages, Sourcer bundles) | `scripts/ingestion/run-log/YYYY-MM-DD.md` | At the end of the run. **Not** CHANGELOG.md. |
-| **Analytics digest** | Notion Growth Digest DB (+ committed report under `scripts/analytics/reports/`) | Weekly, by the digest routine/workflow. |
-| **Backlog card lifecycle** | Notion Feature Backlog `Status` | `Agent-ready` → `Planned` (at PR open, by the builder) → `Built` (once the change is on `release` — after the weekly promotion, not at the merge into `main` — by the next `/next-agent-card` run's reconciliation sweep, step 0, or by whoever merges the release). |
+| **Analytics digest** | Hord `growth-digest` (+ committed report under `scripts/analytics/reports/`) | Weekly, by the digest routine/workflow. |
+| **Backlog card lifecycle** | Hord `stromata-backlog` `Status` | `Agent-ready` → `Planned` (at PR open, by the builder) → `Built` (once the change is on `release` — after the weekly promotion, not at the merge into `main` — by the next `/next-agent-card` run's reconciliation sweep, step 0, or by whoever merges the release). |
 
 **The two loop-closers that make this self-healing:**
 
@@ -812,7 +805,7 @@ in a run-log is invisible.
    to forget.
 2. **The weekly reconciliation sweep** (`/next-agent-card` step 0) flips `Planned` → `Built`
    for any card whose PR has since reached `release`, and backfills a CHANGELOG entry if one is somehow
-   missing. This closes the merge-time gap without wiring a webhook from GitHub into Notion:
+   missing. This closes the merge-time gap without wiring a webhook from GitHub into Hord:
    `Built` is Keith's merge made visible, reconciled on the next run, not guessed at PR time.
 
 If you ship a code change by hand (not via a routine), you own the same two acts: a CHANGELOG
@@ -837,7 +830,7 @@ misses in three weeks prompted it, two on 17 Nov alone: an import of two Ephesia
 run had imported the day before, and a Homily 50 fix that ran minutes after #236 had made it.
 
 **A PR that builds a backlog card names the card by its exact title.** Put `Card: <exact Feature title>`
-on the first line of the PR description, and the same title in the CHANGELOG entry. Copy it from Notion
+on the first line of the PR description, and the same title in the CHANGELOG entry. Copy it from Hord
 rather than paraphrasing it: the weekly reconciliation flips `Planned` → `Built` only where a PR or
 CHANGELOG entry names the card, and it matches on the title. PR #183 removed the page-load `text-open`
 and went live on 9 Nov, but it never named "Remove the duplicate page-mount text-open emitter", so the
@@ -861,7 +854,7 @@ first: its Vainglory redirect points at a text that was still a draft.
 
 **0. A write-up is owed, before the session closes,** when any of these is true: the **method** changed, not just the artefact (a new loop, a new fan-out, a new gate); a working assumption was **reversed by evidence** (a ruling didn't survive the corpus, a borrowed pattern didn't fit); something was **built that will run again** (a linter, a check, a prompt that worked); a lesson was **paid for** (rounds spent, tokens burned, a round reverted) and the bill was large enough that you'd want to avoid paying it twice; or the same lesson surfaced for the **second** time. It is *not* owed for domain lessons (how Pilgrimage's rules work, which texts are safe) or one-off fixes. The write-up lives in this project, and uses this shape so extraction is cheap: *in one line / where it came from / what we did / what worked / what didn't, and why / the principle, stated generally / where else it fits / rules of thumb* — **the last two sections are what the bank reads.** Ask Keith before writing it: *"This session looks like it owes a write-up because \<trigger\>. Write it?"* Then run steps 2a–2c on it.
 
-**1. The bank is cross-project and lives in Notion** — [parent page](https://app.notion.com/p/3dad9194805d81018e99fcd77f78bfdd) — with two data sources: **Findings** (collection `48b7c51c-8629-4874-b7c4-69f68e14ad98`) and **Conventions** (collection `aaffb2df-3777-4240-9edd-a277922f43fc`).
+**1. The bank is cross-project and lives in Hord** (area `research-bank`, [overview page](https://hord-keith.vercel.app/r/42c8b53a-76a1-4f9c-b85a-5cfd2cb50fac)), read and written through the Hord connector: **Findings** (collection `findings`) and **Conventions** (collection `conventions`). It moved from Notion on 14 Dec 2026; the Notion copy is kept for reference only, so don't read it for current state or write to it.
 
 **2. When a session produces a working-practice note, a write-up, or a hard-won lesson about *how to work with AI*** (not a lesson about this project's domain), do this before closing the session:
    a. Extract each lesson as one **Findings** row: title as a single sentence, Kind, Project, Date, Source URL, a one-line Note, and *Generalises* set honestly at capture time. If most of a write-up's findings are "No", they belong in this repo, not the bank.
@@ -870,7 +863,7 @@ first: its Vainglory redirect points at a text that was still a draft.
 
 **3. At the start of substantial work**, read the **Adopted** conventions whose *Applies to* includes this project or "All projects", and treat them as standing instructions. If one is marked *Enforced as: Prose* and this session could turn it into a check, say so.
 
-**4. Subagents do not inherit Notion MCP auth.** Bank reads and writes stay in the orchestrating thread.
+**4. Subagents do not inherit connector auth.** Bank reads and writes stay in the orchestrating thread.
 
 The conventions themselves are deliberately not restated here — the bank is the single copy.
 
@@ -916,7 +909,7 @@ This is the Content Prospect List. Each item moves through a linear status chain
 pending → stage-1-done → stage-2-done → stage-3-done → staged → imported → [manual publish] → rejected
 ```
 
-**Before starting a run, sync new prospects from Notion** (see Pre-run section below). Then process only items with `status: "pending"`. After each stage completes, update the item's `status` (and relevant fields) and write the file back before continuing to the next stage — this makes runs resumable.
+**Before starting a run, sync new prospects from Hord** (see Pre-run section below). Then process only items with `status: "pending"`. After each stage completes, update the item's `status` (and relevant fields) and write the file back before continuing to the next stage — this makes runs resumable.
 
 ### Queue schema
 
@@ -976,53 +969,41 @@ the licence line renders on the page.
 
 ---
 
-## Pre-run — Sync from Notion
+## Pre-run — Sync from Hord
 
-Before each pipeline run, pull new candidates from the Notion Content Prospect List so that manual JSON editing is not required.
+Before each pipeline run, pull new candidates from the Content Prospect List so that manual JSON editing is not required.
 
-**Notion database:** [Content Prospect List](https://app.notion.com/p/4c842767c9384c50847f55e08914eecf) (ID: `4c842767-c938-4c50-847f-55e08914eecf`)
+**Hord collection:** `content-prospects` (area `stromata`). It moved from Notion on 14 Dec 2026, and rows keep a `Notion link` back to their old page. The Notion database is reference only: don't sync from it.
 
 ### Steps
 
-1. **Query for ready prospects.** SQL mode works on this plan (see the "Notion access" note at
-   the top of this file — it is *not* gated, whatever an older copy of this section said). Ask for
-   the ranked shortlist in one call rather than searching page-by-page:
+1. **Query for ready prospects.** One `query` call gives the ranked shortlist:
 
-   ```sql
-   SELECT "userDefined:ID", "Title", "Author", "Era", "Tradition", "Genre",
-          "Cleared edition URL", "Reference URL", "Translation notes",
-          "Value", "Complexity", "Effort",
-          ("Value" * 1.0) / ("Complexity" + "Effort") AS score
-   FROM "collection://e3236509-a018-494c-93cf-9a035f3d10a8"
-   WHERE "Status" = 'Text available'
-   ORDER BY score DESC
+   ```json
+   {"collection": "content-prospects",
+    "filter": [{"key": "Status", "op": "is", "value": "Text available"}],
+    "sort": [{"key": "Score", "dir": "desc"}],
+    "fields": ["ID", "Author", "Era", "Tradition", "Genre", "Cleared edition URL",
+               "Additional edition URLs", "Reference URL", "Translation notes",
+               "Rights cleared", "Value", "Complexity", "Effort", "Score"]}
    ```
 
-   **Compute Score yourself — the stored formula is unreadable from SQL.** The data source lists
-   `Score` under `notAvailableInQuerySql`, so selecting it returns nothing; `Value`, `Complexity`
-   and `Effort` are plain numbers, and Score is defined as `Value ÷ (Complexity + Effort)`, so the
-   expression above reproduces it. (`rows` mode *can* sort on the formula directly if you need the
-   stored value.)
+   **`Score` is a stored number, not a formula.** It was frozen at the move, so it can be stale on
+   a row whose Value, Complexity or Effort changed since. Before trusting the order, recompute
+   `Value / (Complexity + Effort)` for each candidate as a float. A row where the two disagree is a
+   finding: set Score right, to two decimals, as the collection's description asks.
 
-   **The `* 1.0` is load-bearing — do not drop it.** The three inputs are stored as integers, so
-   `"Value" / ("Complexity" + "Effort")` is **integer division**: a 3/(1+2) row scores `1`, not
-   `1.5`, every row collapses onto a handful of integers, and `ORDER BY score DESC` silently
-   returns an arbitrary order that still *looks* ranked. Verified 2026-09-21 — the uncast form
-   really does return `1` for `Value 3 · Complexity 1 · Effort 2`. The schema declaring these
-   columns `FLOAT` does not save you.
-
-2. **Read anything the query flattened.** The projection above is enough to choose candidates.
-   Fall back to `notion-fetch` on a page ID when you need `Editorial notes` with its links and
-   mentions intact, or the page body — SQL flattens rich text (see the footguns note).
+2. **Read anything the projection leaves out.** Leaving the long text fields out keeps the shortlist
+   cheap. `fetch` a row by id when you need `Editorial notes` or the page body.
 
 3. **Skip already-handled items.** Do not add a prospect if:
-   - Its `Status` in Notion is `Live`, `In progress`, or `Needs investigation`
+   - Its `Status` in Hord is `Live`, `In progress`, or `Needs investigation`
    - An entry with the same `collection_slug` already exists in the local queue (any status)
    - A text or collection with the same slug already exists in Supabase
 
-4. **Map fields to queue schema.** Notion fields → queue fields:
+4. **Map fields to queue schema.** Hord fields → queue fields:
 
-   | Notion field | Queue field | Notes |
+   | Hord field | Queue field | Notes |
    |---|---|---|
    | Title | `title` | Use as-is |
    | Author | `author` | Use as-is |
@@ -1037,7 +1018,14 @@ Before each pipeline run, pull new candidates from the Notion Content Prospect L
    `Apostolic` → `apostolic` · `Ante-Nicene` → `ante-nicene` · `Nicene & Post-Nicene` → `nicene-post-nicene` · `Early Medieval` → `early-medieval` · `High Medieval` → `high-medieval` · `Late Medieval` → `late-medieval` · `Reformation` → `reformation` · `Post-Reformation` → `post-reformation` · `Modern` → `modern`
 
    **Tradition name → slug:**
-   `Early Church` → `early-church` · `Patristic` → `patristic` · `Imperial` → `imperial` (the Notion option was renamed from `Byzantine` on 2026-09-21; an old row reading `Byzantine` still maps to `imperial`) · `Oriental Orthodox` → `oriental-orthodox` · `Eastern Orthodox` → `eastern-orthodox` · `Roman Catholic` → `roman-catholic` · `Anglican` → `anglican` · `Reformed` → `reformed` · `Lutheran` → `lutheran` · `Ecumenical` → `ecumenical`
+   `Early Church` → `early-church` · `Patristic` → `patristic` · `Imperial` → `imperial` (the option was renamed from `Byzantine` on 2026-09-21; an old row reading `Byzantine` still maps to `imperial`) · `Oriental Orthodox` → `oriental-orthodox` · `Eastern Orthodox` → `eastern-orthodox` · `Roman Catholic` → `roman-catholic` · `Anglican` → `anglican` · `Reformed` → `reformed` · `Lutheran` → `lutheran` · `Ecumenical` → `ecumenical`
+
+   **Hord carries options the site's vocabulary has no slug for.** Read on 21 Dec 2026: Tradition
+   also offers `Greek East`, `Latin West`, `Church of the East` and `Witness` (and no longer
+   `Imperial`), and Era offers `Second Temple`. These come from the taxonomy-conventions card, which
+   is still Planned. A row carrying one has no mapping here: hold it with a `HELD:` note and ask
+   Keith. Don't pick the nearest slug (HARD CONSTRAINT 4). Fetch `content-prospects` to see the
+   current options before relying on this list.
 
    > **Why the preference, and it is not cosmetic.** `Cleared edition URL` is the
    > exact edition an editor pinned and checked; `Reference URL` is whatever
@@ -1068,7 +1056,7 @@ Before each pipeline run, pull new candidates from the Notion Content Prospect L
    - `ccel.org` → `ccel` (stage the plain-text export with `scripts/ingestion/ccel-to-markdown.mjs`)
    - Other clean HTML (e.g. anglicanhistory.org) → `archive_online`
 
-   **death_year:** Not stored in Notion. Leave `null` — Stage 1 will research and fill it in. If the author's era strongly implies pre-1900 (e.g. Ante-Nicene, Early Medieval) it's safe to proceed.
+   **death_year:** Not stored in Hord. Leave `null` — Stage 1 will research and fill it in. If the author's era strongly implies pre-1900 (e.g. Ante-Nicene, Early Medieval) it's safe to proceed.
 
 5. **Add to queue.** Add new prospects (to the `prospects` table through `saveProspects`, or the file before
    migration 041) with `status: "pending"` and `added: "<today's date>"`. Generate `collection_slug` as `{short-title-kebab}-{author-surname-kebab}` (e.g. `small-catechism-luther`). Set `id` to the same value as `collection_slug`.
@@ -1292,14 +1280,12 @@ Homily · Sermon · Letter · Treatise · Essay · Meditation · Rule · Prayer 
 
 `Hymn` is the liturgical and the sung; `Poem` is everything else in verse (narrative, allegorical,
 didactic, devotional). A text that could be either is a hymn. Added 2026-09-21 — migration
-`029_poem_genre.sql`; the Notion `Genre` select needs the option added by hand in the UI, because
-the API specifies select options by name only and an ALTER that rewrites the set blanks the column
-on every row.
+`029_poem_genre.sql`; the Hord `content-prospects` `Genre` select already carries the option (it did not in
+Notion, whose API could not add one safely).
 
 `Chronicle` is annals or a narrative history of a people or a church (Eusebius's *Church History*, Bede's
 *Ecclesiastical History*); the Life of one saint stays `Hagiography` (Keith, 20 Nov 2026; migration
-`042_chronicle_genre.sql`). It has no cover ornament yet. The Notion `Genre` select needs the option added by
-hand, as for Poem.
+`042_chronicle_genre.sql`). It has no cover ornament yet. The Hord `Genre` select already carries it.
 
 ### Theme Clusters (use `slug`, max 6 per text)
 
@@ -1367,7 +1353,7 @@ how that catalogue was built). No further explanation needed; run this procedure
      (*Temporal Authority* was held; *Secular Authority*, a different file for the same 1523 Luther
      treatise, turned out to be the confirmed-PD Philadelphia Edition). Check for both before
      concluding a work is unreachable.
-   - When holding: set Notion `Status` to `Rights unclear`, `Complexity` to 3, and record *why*
+   - When holding: set the Hord prospect's `Status` to `Rights unclear`, `Complexity` to 3, and record *why*
      (which edition it's suspected to be, what would resolve the ambiguity) in Editorial notes. If
      the specific in-copyright edition is identified with confidence (a named translator, a dated
      published volume — not just "no PD source found"), say so explicitly; Keith uses this to move
@@ -1383,7 +1369,7 @@ how that catalogue was built). No further explanation needed; run this procedure
    (`published: false`, theme count, author draft status) — don't trust the script's console
    output alone as confirmation; it's fixed to fail loudly now (see the pipeline-import.mjs bugfix
    backlog entry) but a DB check is still the actual proof.
-7. **Update Notion**: `Status` → `In progress` with a one-line Editorial note on what was verified,
+7. **Update Hord** (`content-prospects`): `Status` → `In progress` with a one-line Editorial note on what was verified,
    for everything actually imported; `Rights unclear` with reasoning for everything held back.
 8. **Log to CHANGELOG.md** — what was processed, what was held and why, any new findings.
 
@@ -1391,7 +1377,7 @@ how that catalogue was built). No further explanation needed; run this procedure
 
 Confirmed working 2026-07-13. Steps 2-3 (extract + verify provenance/identify author) are
 independent per item — no cross-item dependency — so they parallelize well via subagents. Steps
-5-8 (write the queue entry, run the import script, update Notion, log the changelog) all touch
+5-8 (write the queue entry, run the import script, update Hord, log the changelog) all touch
 shared files (`prospect-queue.json`, Supabase via the import script, `CHANGELOG.md`) and must stay
 serial in the main thread — concurrent writers would race and clobber each other.
 
@@ -1400,7 +1386,7 @@ a single message) with the Drive file path and full context (the provenance-veri
 above, the controlled vocabularies, the exact structured report format to return — title, author,
 death year, tradition/era, translator + edition, source attribution string, SAFE/HOLD verdict with
 reasoning, suggested genre/themes, and a note_draft if SAFE). Each agent extracts its own file,
-does its own research, and returns a structured report — it does not touch the queue file, Notion,
+does its own research, and returns a structured report — it does not touch the queue file, Hord,
 Supabase, or git. Once all reports are back, do steps 5-8 yourself, serially, exactly as in a
 normal batch.
 
@@ -1493,7 +1479,7 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 | `scripts/lib/paragraphs.mjs` | Walls of text: the 800-word detector and tiers, sentence ends, break anchors, `applyBreaks` (refuses any change but whitespace), the drafting prompt. Mirrors `paragraph_wall_stats` (migration 038) | Auto via pipeline-import (flag), generate-review-drafts `--paragraphs`, /admin/review/paragraphs |
 | `scripts/rejoin-text-paragraphs.mjs` | Heal mid-sentence page-break splits in already-imported Supabase texts (dry-run default, `--write` to apply; `--slug=`/`--id=` to scope) | Maintenance only |
 | `scripts/dedup-draft-texts.mjs` | Find draft texts that duplicate a published text (matches on title + author *name*, so it catches the draft-author-stub case) and optionally delete the redundant draft (dry-run default, `--write` deletes HIGH-confidence body matches, `--force` includes lower-confidence, `--slug=` to scope, `--fuzzy` lists near-title matches). Never touches published rows, authors, or collections. | Maintenance only |
-| `scripts/check-prospect-urls.mjs` | Fetch every `Cleared edition URL` / `Additional edition URLs` / `Reference URL` in the Notion prospect list and report the ones that no longer answer. Read-only, and uses the **REST API with `NOTION_TOKEN`**, so it does not spend the MCP query budget. Distinguishes **dead (404/410) from blocked (403, e.g. sacred-texts behind Cloudflare)** — only dead exits non-zero, because failing on a 403 every run is how a check stops being read. **Reachability only: a 200 does not mean the URL holds the right work** — the read-the-title check before Stage 2 still stands. `--cleared-only`, `--status=`, `--json`, `--fail-on=any`. Assertion half in `scripts/lib/url-check.mjs`, unit-tested | Maintenance; before a sync |
+| `scripts/check-prospect-urls.mjs` | Fetch every `Cleared edition URL` / `Additional edition URLs` / `Reference URL` in the Notion prospect list and report the ones that no longer answer. Read-only, via the Notion REST API with `NOTION_TOKEN`. **It still reads Notion, which stopped moving on 14 Dec 2026, so it checks the frozen copy until it is repointed at Hord `content-prospects`.** Distinguishes **dead (404/410) from blocked (403, e.g. sacred-texts behind Cloudflare)** — only dead exits non-zero, because failing on a 403 every run is how a check stops being read. **Reachability only: a 200 does not mean the URL holds the right work** — the read-the-title check before Stage 2 still stands. `--cleared-only`, `--status=`, `--json`, `--fail-on=any`. Assertion half in `scripts/lib/url-check.mjs`, unit-tested | Maintenance; before a sync |
 | `scripts/shrink-author-portraits.mjs` | Replace oversized author portraits in the `authors` bucket with display-sized copies (`scripts/lib/portrait-resize.mjs`, the same rule the admin upload route applies), repointing `authors.image_url` and keeping the originals. Dry-run default reads sizes from the bucket listing and costs no egress; `--write`, `--slug=`, `--min-kb=` | Maintenance only |
 | `scripts/propose-edition-metadata.mjs` | Read-only audit: propose structured edition fields (translator, series, volume, year, publisher, place, `is_translation`) from each text's three provenance columns, with a method and reason codes per row. Refuses write keys; `--slug=`/`--collection=`/`--include-drafts`/`--llm` (verbatim-evidence only; or `--llm-export=` + `--llm-answers=` to have any model, e.g. a subagent, answer without an API key)/`--input=`. Applies the curated `outputs/edition-audit/sourced-fields.json` (verbatim-cited or editor-confirmed values; `--sourced=none` to skip). Writes `outputs/edition-audit/YYYY-MM-DD/{proposals.json,proposals.csv,summary.md}`; the parser is `scripts/lib/edition-parse.mjs` | Edition metadata Step 1; before the Step 2 apply |
 | `scripts/build-collection-pdfs.ts` | Render every published collection's PDF and store it in Vercel Blob, where `/collections/[slug]/download/pdf` redirects (dry-run default, `--write`, `--slug=`). Admin saves rebuild a collection's PDF on their own; run this once after connecting the store, and after a CLI script edits a chapter body | Maintenance only |
