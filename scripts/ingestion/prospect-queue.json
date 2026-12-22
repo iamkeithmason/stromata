@@ -4416,7 +4416,7 @@
     },
     {
       "id": "treatise-on-relics-calvin",
-      "status": "pending",
+      "status": "imported",
       "added": "2026-09-11",
       "author": "John Calvin",
       "death_year": 1564,
@@ -4428,15 +4428,15 @@
       "source_url": "https://www.gutenberg.org/ebooks/32136",
       "collection_slug": "treatise-on-relics-calvin",
       "translation_copyright_clear": true,
-      "translator": "Valerian Krasinski",
-      "translator_death_year": null,
-      "stage_1_notes": "Author d. 1564; Count Valerian (Walerian) Krasinski's English translation (Edinburgh, 1854) is public domain. — copyright pre-verified (author pre-1900; PD English translation identified).",
-      "stage_2_output": "",
+      "translator": "Count Valerian Krasinski",
+      "translator_death_year": 1855,
+      "stage_1_notes": "Author d. 1564; Count Valerian (Walerian) Krasinski's English translation (Edinburgh, 1854) is public domain. — copyright pre-verified (author pre-1900; PD English translation identified). [2026-12-21 weekly run] Stage 1: Calvin d. 1564; translator Krasinski d. 1855, translation published Edinburgh 1854: public domain. Source URL (queue source_url, Gutenberg #32136) answered 200; header read: \"A Treatise on Relics\", Author: Jean Calvin, Translator: Count Valerian Krasinski. Stage 2: staged by hand from the Gutenberg plain text, Calvin's treatise only (14,581 words, 14 headings); Krasinski's dissertation, postscript, notes and markers dropped. Stage 3: Treatise; idolatry, tradition, martyrdom, scripture. Stage 4: note_draft written by the session. Imported 1 text(s) on 2026-12-21.",
+      "stage_2_output": "scripts/ingestion/output/treatise-on-relics-calvin/",
       "stage_3_themes": [
+        "idolatry",
         "tradition",
-        "vice",
-        "conscience",
-        "repentance"
+        "martyrdom",
+        "scripture"
       ],
       "rejection_reason": "",
       "notes": "From On the Ruin of Britain blog trawl (posts 083). NEW AUTHOR — import will create a draft author stub. Verified SAFE by ORB-trawl verification pass 2026-09-11."
@@ -4691,7 +4691,7 @@
     },
     {
       "id": "first-invective-against-julian-nazianzus",
-      "status": "pending",
+      "status": "imported",
       "added": "2026-09-11",
       "author": "Gregory of Nazianzus",
       "death_year": 390,
@@ -4704,13 +4704,15 @@
       "collection_slug": "first-invective-against-julian-nazianzus",
       "translation_copyright_clear": true,
       "translator": "Charles William King",
-      "translator_death_year": null,
-      "stage_1_notes": "Translation published pre-1929 (C. W. King, Bohn's Library, 1888); translator C. W. King d. 1888. — copyright pre-verified (author pre-1900; PD English translation identified).",
-      "stage_2_output": "",
+      "translator_death_year": 1888,
+      "stage_1_notes": "Translation published pre-1929 (C. W. King, Bohn's Library, 1888); translator C. W. King d. 1888. — copyright pre-verified (author pre-1900; PD English translation identified). [2026-12-21 weekly run] Stage 1: Gregory d. 390; translator C. W. King (1818-1888), Bohn 1888: public domain. Source URL (queue source_url, Wikisource) answered 200; header names Gregory of Nazianzus, translator C. W. King, Oration 4. Stage 2: fetch-texts.mjs, 27,008 words; King's footnotes and the 124 section-number headings dropped. Stage 3: Apology; church-and-state, idolatry, providence, education, martyrdom. Stage 4: note_draft written by the session. Imported 1 text(s) on 2026-12-21. Auto-corrected: first-invective-against-julian-oration-4: rejoined 2 mid-sentence page-break split(s).",
+      "stage_2_output": "scripts/ingestion/output/first-invective-against-julian-nazianzus/",
       "stage_3_themes": [
+        "church-and-state",
+        "idolatry",
         "providence",
-        "justice",
-        "suffering"
+        "education",
+        "martyrdom"
       ],
       "rejection_reason": "",
       "notes": "From On the Ruin of Britain blog trawl (posts 067,068). NEW AUTHOR — import will create a draft author stub. Verified SAFE by ORB-trawl verification pass 2026-09-11."
