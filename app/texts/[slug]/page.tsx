@@ -26,7 +26,7 @@ import { COLOPHON } from '@/lib/downloads'
 import { ReaderSettings } from '@/app/components/ReaderSettings'
 import { CitationButton } from '@/app/components/CitationButton'
 import { resolveLicense } from '@/lib/licenses'
-import { PROVENANCE_INLINE_MAX, hostLabel, isBareUrl } from '@/lib/edition'
+import { attributionParts, PROVENANCE_INLINE_MAX, hostLabel, isBareUrl } from '@/lib/edition'
 import { ContinueExploring } from '@/app/components/ContinueExploring'
 import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
@@ -599,7 +599,23 @@ export default async function TextPage({ params }: Props) {
                         </a>
                       </p>
                     ) : (
-                      <p>{text.source_attribution}</p>
+                      <p>
+                        {attributionParts(text.source_attribution).map((part, i) =>
+                          part.url ? (
+                            <a
+                              key={i}
+                              href={part.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+                            >
+                              {part.text} ↗
+                            </a>
+                          ) : (
+                            part.text
+                          )
+                        )}
+                      </p>
                     )
                   )}
                   {publicTranslationNote(text.translation_notes) && <p>Translation: {publicTranslationNote(text.translation_notes)}</p>}

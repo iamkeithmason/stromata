@@ -7,6 +7,18 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-22 — A credit can link to its source; the colophon allows for modern translations
+
+Card: none
+
+The Journal of Markets & Morality gave permission for André A. Gazal's translation of Jewel's *Paper on Usury*, on terms that
+include a link to the original article. "About this edition" showed a written credit as plain text, so a web address inside
+one is now a link (`attributionParts` in `lib/edition.ts`, tested). No other text's credit holds an address, so no other page
+changes. The colophon said every translation is out of copyright, which stopped being true with the Creative Commons texts;
+it now says the few modern ones are here under an open licence or with the publisher's permission.
+
+---
+
 ## 2026-12-22 — Seven /today quotes follow their restored texts
 
 Card: none
