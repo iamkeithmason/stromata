@@ -95,16 +95,3 @@ export function rejectProspect(queue: Queue, id: string, reason: string): Queue 
     ),
   }
 }
-
-// How many prospects sit at one status, for the admin console's nav card. A
-// head-only count against the table, so the dashboard never pulls the whole
-// queue (stage notes included) just to show one number.
-export async function countProspects(status: string): Promise<number> {
-  const sb = client()
-  if (sb) {
-    const { count, error } = await sb.from('prospects').select('id', { count: 'exact', head: true }).eq('status', status)
-    if (!error) return count ?? 0
-  }
-  const { prospects } = await readQueue()
-  return prospects.filter(p => p.status === status).length
-}
