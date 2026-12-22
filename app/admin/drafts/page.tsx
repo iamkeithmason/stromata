@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import { createServerClient } from '@/lib/supabase/server'
 
+// Read live on every visit; without this Next prerenders the list at build and
+// production shows the drafts as they were at the last release.
+export const dynamic = 'force-dynamic'
+
 type DraftRow = {
   id: string
   title: string
