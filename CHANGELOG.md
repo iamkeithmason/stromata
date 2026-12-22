@@ -7,6 +7,115 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-22 — Quotes on /today: a line from the day's text replaces its summary
+
+Card: none
+
+Keith asked (10 Dec) for quotable lines that tempt readers into a whole text, and approved the pilot set and a second run
+over every /today text (22 Dec). `lib/liturgical/bcp1662/quotes.json` holds up to five ranked quotes for 129 of the 130
+texts in `picks-2027.json`, each checked word for word against the text body (`the-stromata-book-iii` has none: its body
+is Latin). Quotes over 240 characters were left out so the panel fits a phone screen, and verse keeps its line
+breaks. `quotes.ts` chooses one per day: the top-ranked quote the first time a text is shown, the next rank each later
+time it returns in the year. The /today panel shows it in place of the summary, with an ellipsis where the quote starts or
+ends inside a sentence; a text with no quote keeps its summary. The homepage strip is unchanged.
+
+`text-open` from the panel now carries `quote` (the rank shown), so later we can see which ranks draw readers in. Checked
+on the wire against a local build: `{"from":"today-day","text":"family-duty","quote":"1"}`. The data is a file in the
+repo, so the pages stay cached and nothing public reads `passage_reads`.
+
+---
+
+## 2026-12-21 — "Also in print": texts and collections link their Stromata paperback
+
+Card: Link print editions from the texts and collections they contain
+
+On the Priesthood (Annotated) is live on Amazon (ASIN B0HRQR7VX9), but no page said so. Now a print edition is a row,
+not code:
+
+- Migration `050_print_editions.sql`: `print_editions` (slug, title, subtitle, ISBN, ASIN, format, price label, cover
+  path, published) and `print_edition_items` (each row links one text or one collection). Public read of published
+  editions only. Seeds On the Priesthood, linked to its collection, so all six books show it.
+- `AlsoInPrint` renders into the cached page (no client fetch): at the end of a text, after the collection nav and
+  Reading band, and below a collection's contents. Plain Amazon UK and US links, no Associates tag, no location
+  detection. A text shows editions linked to it or to its collection. Nothing goes above the text.
+- `/admin/print-editions` (under Steward in the admin navigation) creates and edits an edition and its links. Saving refreshes only the linked texts,
+  collections and chapters (`printEditionPaths` + `revalidatePaths`, no PDF rebuild, no route-wide purge).
+- Analytics: `print-edition-click` with `from` (`text-end`, new, or `collection-page`), `store` (`uk`/`us`) and
+  `edition` (slug). `text-end` added to `from-surfaces.mjs` and the CLAUDE.md vocabulary. `verify-analytics.mjs`
+  gains a print-editions suite; all four cases passed on a local build with fixture data, since 050 is not applied yet.
+
+No cover image yet: put the file in `public/print-editions/` and set its path in the admin form.
+
+## 2026-12-22 — Prayer Book picks: no Latin Stromata Book III
+
+Card: none
+
+The library's *Stromata* Book III is Migne's Latin (the ANF left the book untranslated), and the 2027 pick
+file offered it on six days. `EXCLUDED_SLUGS` in `lib/liturgical/bcp1662/picks.ts` now keeps it off every rung, with
+its reason, so a rebuild cannot bring it back. Only those six days of `picks-2027.json` changed, each re-picked by
+the same ladder while every other day stayed fixed (a replacement could not use a text offered within 30 days
+either side, nor a lessons author within a week): 31 Jan, 1 Apr, 27 Jun and 6 Aug fall to the season's reading;
+19 Sep takes Stromata Book IV on its lessons; 5 Dec, Clement's day, takes The Paedagogus, Book III. Two tests:
+an excluded text never wins any rung, and the year file offers none.
+
+---
+
+## 2026-12-22 — The admin home becomes a console, with one navigation on every admin page
+
+Card: Admin: overview shell & primary navigation
+
+`/admin` was an index: twelve count cards above a list of every collection. It is now an Overview with three parts,
+none of which grows with the library:
+
+- **Needs attention**: published texts whose author or collection is still a draft, five rows at most, then "and N more".
+- **Next for you**: one action, then whatever else is waiting. The work closest to being live comes first (approved
+  drafts, then undecided drafts, fetched texts, Sourcer bundles, introductions, sections, paragraph breaks, "Begin with"
+  picks). The order is `lib/admin/next-action.ts`, tested. A count that fails to load is named as unread, never shown as zero.
+- **From prospect to published**: the pipeline's lanes as counts, each linking to its lane on `/admin/pipeline`.
+
+Every admin page except login now carries the navigation: Overview, Acquire (Pipeline, Sourcer), Review (Queue, Drafts,
+Sections, Paragraphs, Begin with), Steward (Library, Collections, Authors, Readings, Themes, Eras, Traditions, Locations)
+and Analytics. The card named these three surfaces in its outcome and a different six-item list in its suggestion; the
+three won because the six would have left Audience, Growth and System with one page between them. On a phone the second
+row hides on editing screens. `lib/admin/nav.ts` is the list, and `nav.test.ts` fails if an admin page is missing from it.
+
+The collections list moved to `/admin/collections`, with a filter for introductions waiting to be edited; saving a
+collection returns there. The review queue and the Overview share one count of waiting proposals
+(`lib/admin/editorial-waiting.ts`). No table, API route or public page changed.
+
+Fixed on the way: `/admin/drafts` was prerendered at build, so on production it could list the drafts as of the last
+release (it is now read live); and a failed live-status check showed published works as drafts without a word (the pages
+now say so).
+
+---
+
+## 2026-12-21 — Admin analytics: chart of repeat visits over time
+
+Card: Admin analytics: chart of repeat visits over time
+
+`/admin/analytics` now shows the North Star as a trend: the last 16 complete Monday–Sunday weeks (UTC), below the
+Growth tiles and independent of the selected range. Two bars per week, because the two numbers answer different
+questions:
+
+- **Returning readers** (dark): `reader-return` events, one per device that visits in a different ISO week from its
+  last visit. This is the closer match for "returning readers per week". One `events/series` call (unit day) is
+  bucketed into weeks; the share token refuses `unit=week`. Weeks before 21 Sep 2026 show as unknown (dashed),
+  because the event never reached Umami until that day's fix.
+- **Repeat visits** (light): visits − visitors from `/stats`, one call per week, the same definition as the tile.
+  Within a week it only counts people who came back *that same week*, so it is not a cross-week return measure;
+  the chart says so.
+
+Markers for dated changes (the reader-return fix, release #263's email signup and resume marker, the next-reads
+test closing, the return-lever tests and the /today launch) live in `WEEK_MARKERS` in `lib/analytics/weekly.ts`;
+add a line when a release or test lands. The pure half (weeks, bucketing, markers) is unit-tested. Cost: 17 Umami
+GETs per page load, four at a time; a refusal degrades only the chart, with a note.
+
+Checked against the data: November's reader-return sum from the daily series is 48, the same as
+`monthly-metrics.mjs --month 2026-11`. The week of 14 Dec reads 12 returning readers and 43 repeat visits from
+316 visitors.
+
+---
+
 ## 2026-12-21 — CLAUDE.md points at Hord instead of Notion
 
 Card: none
@@ -21,6 +130,8 @@ before ranking. Hord also offers Tradition and Era options with no site slug (Gr
 Church of the East, Witness, Second Temple), so a prospect carrying one is held. The Events Register,
 Growth Tracker and Print Prospects stay in Notion. Not changed: `scripts/check-prospect-urls.mjs`,
 `/next-agent-card`, and the `backlog-triage` and `stromata-analytics` skills still read Notion.
+
+---
 
 ## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
@@ -51,6 +162,26 @@ were queued as pending prospects: Hippolytus, *On Christ and Antichrist* (ANF 5)
 PPTS) and Epiphanius's letter to Jerome (Jerome, Letter 91, NPNF).
 
 ---
+
+## 2026-12-14 — Bug: homepage Recently added shows 5 items instead of 8
+
+Card: Bug: homepage Recently added shows 5 items instead of 8
+
+On 11 Dec Keith saw the homepage's Recently added grid stop after five cards, where it should hold eight
+behind the lead. The feed read the 50 newest published texts and then collapsed each published collection
+into one card, and the three newest collections held 49 texts between them (Keble 11, Irenaeus 5, Comenius
+31), so the window ran out after the lead and five cards. The same window undercounted a large collection's
+book count and accession range, since it only saw the books inside it.
+
+The feed is now planned in `lib/homepage-feed.ts`. A light list of published texts (id, date, collection;
+no body, no summary) is read newest first, 200 rows a page, until the lead and eight cards are found; only
+those nine representatives are then read in full, and each collection's book count and accession range are
+counted over all its published texts (paged, so PostgREST's row cap cannot cut that short either). Three
+spare entries are planned so a text unpublished between the two reads is replaced, not left as a gap. Collapsing, the lead and newest-first order are unchanged, the page is
+still ISR-cached (`/` prerenders with a 3600s window in `next build`), and a query failure still throws
+rather than rendering an empty library. The 11 Dec shape is a unit test, so a big import cannot bring it
+back. Against today's data the feed is the lead plus eight cards from one page of the light list, a few KB
+against the ~50 fuller rows it read before.
 
 ## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
 

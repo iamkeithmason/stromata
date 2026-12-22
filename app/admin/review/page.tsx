@@ -1,9 +1,7 @@
 import Link from 'next/link'
 import { createServerClient } from '@/lib/supabase/server'
 import { STANDALONE_SLUG, progressOf, type ReviewState } from '@/lib/review/queue'
-import { sameSections } from '@/scripts/lib/sections.mjs'
-import { samePick } from '@/scripts/lib/begin-with.mjs'
-import { draftState } from '@/scripts/lib/paragraphs.mjs'
+import { countEditorialWaiting } from '@/lib/admin/editorial-waiting'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,7 +17,7 @@ type DraftRow = {
 export default async function ReviewQueuePage() {
   const supabase = createServerClient()
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('texts')
     .select(
       'id, review_state, author:authors(name), collection:collections(id, slug, title, provenance_verified_at)'
@@ -56,33 +54,12 @@ export default async function ReviewQueuePage() {
     return b.states.length - a.states.length
   })
 
-  // Editor's sections are reviewed on their own page: their texts are mostly
-  // published, so they never appear in the draft groups below. Counted from
-  // metadata only (no bodies).
-  const { data: sectionRows } = await supabase
-    .from('texts')
-    .select('sections_draft, sections')
-    .not('sections_draft', 'is', null)
-  const sectionsWaiting = ((sectionRows ?? []) as { sections_draft: unknown; sections: unknown }[])
-    .filter(r => !sameSections(r.sections_draft, r.sections)).length
-
-  // Proposed paragraph breaks, likewise mostly on published texts. The draft
-  // documents are small (anchors only); no bodies are read here.
-  const { data: paragraphRows } = await supabase
-    .from('texts')
-    .select('paragraphs_draft')
-    .not('paragraphs_draft', 'is', null)
-  const paragraphsWaiting = ((paragraphRows ?? []) as { paragraphs_draft: unknown }[])
-    .filter(r => draftState(r.paragraphs_draft) === 'pending').length
-
-  // Begin with picks, one per author; reviewed on their own page. A query that
-  // fails (before migration 044 is applied) just counts none waiting.
-  const { data: beginWithRows } = await supabase
-    .from('authors')
-    .select('begin_with_draft, begin_with')
-    .not('begin_with_draft', 'is', null)
-  const beginWithWaiting = ((beginWithRows ?? []) as { begin_with_draft: { skipped?: boolean } | null; begin_with: unknown }[])
-    .filter(r => !r.begin_with_draft?.skipped && !samePick(r.begin_with_draft, r.begin_with)).length
+  // Editor's sections, paragraph breaks and Begin with picks are reviewed on
+  // their own pages: their texts are mostly published, so they never appear in
+  // the draft groups below.
+  const waiting = await countEditorialWaiting(supabase)
+  const waitingLabel = (n: number | null) =>
+    n === null ? 'could not be counted' : n > 0 ? `${n} to review` : 'none waiting'
 
   const overall = progressOf(rows.map(r => r.review_state))
   const collectionCount = ordered.filter(g => g.slug !== STANDALONE_SLUG).length
@@ -94,11 +71,11 @@ export default async function ReviewQueuePage() {
       </div>
 
       <h1 className="text-lg font-semibold text-stone-800">Review queue</h1>
-      <p className="text-sm text-stone-500 mt-1">
+      {!error && <p className="text-sm text-stone-500 mt-1">
         {overall.total} draft{overall.total === 1 ? '' : 's'} · {overall.approved} approved
         {overall.held > 0 && <> · {overall.held} held</>} · {collectionCount} collection
         {collectionCount === 1 ? '' : 's'}
-      </p>
+      </p>}
 
       <Link
         href="/admin/review/sections"
@@ -106,7 +83,7 @@ export default async function ReviewQueuePage() {
       >
         <span className="text-stone-800 font-medium">Sections</span>
         <span className="text-xs text-stone-400">
-          {sectionsWaiting > 0 ? `${sectionsWaiting} to review` : 'none waiting'}
+          {waitingLabel(waiting.sections)}
         </span>
       </Link>
 
@@ -116,7 +93,7 @@ export default async function ReviewQueuePage() {
       >
         <span className="text-stone-800 font-medium">Begin with</span>
         <span className="text-xs text-stone-400">
-          {beginWithWaiting > 0 ? `${beginWithWaiting} to review` : 'none waiting'}
+          {waitingLabel(waiting.beginWith)}
         </span>
       </Link>
 
@@ -126,11 +103,13 @@ export default async function ReviewQueuePage() {
       >
         <span className="text-stone-800 font-medium">Paragraph breaks</span>
         <span className="text-xs text-stone-400">
-          {paragraphsWaiting > 0 ? `${paragraphsWaiting} to review` : 'none waiting'}
+          {waitingLabel(waiting.paragraphs)}
         </span>
       </Link>
 
-      {overall.total === 0 ? (
+      {error ? (
+        <p className="text-sm text-amber-800 mt-8">The drafts could not be loaded just now. Reload to try again.</p>
+      ) : overall.total === 0 ? (
         <p className="text-sm text-stone-400 mt-8">Nothing to review – everything is published.</p>
       ) : (
         <ul className="mt-6 space-y-2">

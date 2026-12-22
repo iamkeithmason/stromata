@@ -11,6 +11,8 @@ import { readingMinutes } from '@/lib/reading-time'
 import { shortCollectionTitles } from '@/lib/collections/short-titles'
 import { fetchCollectionAuthors, formatAuthorNames, isLinkable } from '@/lib/collections/author'
 import { OG_IMAGE, SITE_URL } from '@/lib/metadata'
+import { AlsoInPrint } from '@/app/components/AlsoInPrint'
+import { fetchPrintEditionsForCollection } from '@/lib/print-editions/print-editions'
 
 // Incremental Static Regeneration: cache the rendered page and revalidate
 // weekly (hourly until 2026-09-29, daily until 2026-10-04 — Vercel Hobby CPU). Safe given the manual
@@ -112,7 +114,11 @@ export default async function CollectionPage({ params }: Props) {
   // RLS policy scopes it to published texts — right for a public byline. The
   // admin dashboard and publishCollection() hold service_role and so see every
   // text, published or not, which is what they need.
-  const authors = await fetchCollectionAuthors(supabase, collection.id, collection.author)
+  const [authors, printEditions] = await Promise.all([
+    fetchCollectionAuthors(supabase, collection.id, collection.author),
+    // A Stromata paperback of this collection (migration 050), shown below the contents.
+    fetchPrintEditionsForCollection(supabase, collection.id),
+  ])
   // A breadcrumb points somewhere, so it needs exactly one author *and* a page
   // to point at — a draft author's page 404s until it has a published text.
   const soleAuthor = authors.length === 1 && isLinkable(authors[0]) ? authors[0] : null
@@ -258,6 +264,12 @@ export default async function CollectionPage({ params }: Props) {
           <p className="text-sm italic" style={{ color: 'var(--ink-faint)' }}>
             No published texts in this collection yet.
           </p>
+        )}
+
+        {printEditions.length > 0 && (
+          <div className="mt-12">
+            <AlsoInPrint editions={printEditions} from="collection-page" />
+          </div>
         )}
       </main>
 
