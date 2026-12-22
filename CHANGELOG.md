@@ -7,6 +7,17 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-22 — Seven /today quotes follow their restored texts
+
+Card: none
+
+Baxter's *Call to the Unconverted* and Andrewes's Gunpowder sermon were replaced with the authors' own wording (see the
+run log for the day). Four Baxter quotes and three from Andrewes in `lib/liturgical/bcp1662/quotes.json` still used the
+old copies' words, so each is now the same line as the restored text has it. `quote-marks.json` on PR #323 needs the
+same swap.
+
+---
+
 ## 2026-12-22 — The import tool no longer drops pages with their footnotes
 
 Card: none
