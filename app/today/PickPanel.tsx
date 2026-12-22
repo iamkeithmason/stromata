@@ -158,11 +158,11 @@ export function PickPanel({ pick, season, from, afterPerson = false }: { pick: P
                   >
                     <span className="sr-only">From the text: </span>
                     {!OPENS_WITH_QUOTE_MARK.test(pick.quote.display) && (
-                      <span aria-hidden="true" style={{ color: 'var(--on-dark-gold)' }}>“</span>
+                      <span aria-hidden="true">“</span>
                     )}
                     {pick.quote.display}
                     {!OPENS_WITH_QUOTE_MARK.test(pick.quote.display) && (
-                      <span aria-hidden="true" style={{ color: 'var(--on-dark-gold)' }}>”</span>
+                      <span aria-hidden="true">”</span>
                     )}
                   </blockquote>
                 </>
