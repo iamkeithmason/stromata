@@ -373,19 +373,20 @@
   ],
   "call-to-unconverted-sermon-1-baxter": [
    {
-    "text": "Faith is a kind of sight; it is the eye of the soul; and if I believe God it is like seeing; and therefore I ask that you will excuse me if I be half as earnest with you about these matters as if I had seen them.",
-    "rank": 1
+    "text": "faith is a kind of sight; it is the eye of the soul, the evidence of things not seen. If I believe God, it is next to seeing; and therefore I beseech you excuse me, if I be half as earnest with you about these matters as if I had seen them.",
+    "rank": 1,
+    "startsMid": true
    },
    {
-    "text": "A person may step out of one path into another, and yet be facing the same way, and be still going towards the same place; but it is another matter to turn completely back again, and take his journey going the opposite way.",
+    "text": "A man may step out of one path into another, and yet have his face the same way, and be still going towards the same place: But it is another matter to turn quite back again, and take his journey the contrary way, to a contrary place.",
     "rank": 2
    },
    {
-    "text": "You see then, though this may seem a rough and unwelcome doctrine, it is what we must preach, and you must hear, for it is easier to hear of hell than to feel it.",
+    "text": "You see then, though this be a rough and unwelcome doctrine, it is such as we must preach, and you must hear. It is easier to hear of hell than feel it.",
     "rank": 3
    },
    {
-    "text": "As the fire mounts upwards, and the compass needle still points to the north, so the converted soul is inclined to God.",
+    "text": "As the fire doth mount upwards, and the needle that is touched with the loadstone still turneth to the north, so the converted soul is inclined to God.",
     "rank": 4
    },
    {
@@ -2415,15 +2416,15 @@
   ],
   "the-gunpowder-plot-sermon": [
    {
-    "text": "The joy of the soul is the soul of joy, not a body without a soul, which is but a carcase.",
+    "text": "The joy of the soul is the soul of joy; not a body without a soul, which is but a carcass.",
     "rank": 1
    },
    {
-    "text": "The Prophet Zachary speaketh of a day of Small things, and, even in those small, must we learn to see God, or we shall never see Him in greater.",
+    "text": "The Prophet Zechariah speaketh of \"a day of small things;\" and even in those \"small\" must we learn to see God, or we shall never see Him in greater.",
     "rank": 2
    },
    {
-    "text": "This day was meant to be the day of all our deaths; and many were appointed as Sheep to the Slaughter, nay, worse than so.",
+    "text": "The day, we all know, was meant to be the day of all our deaths; and we, and many were appointed, as sheep to the slaughter, nay worse than so.",
     "rank": 3
    },
    {
