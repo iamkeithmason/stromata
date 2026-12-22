@@ -42,8 +42,8 @@ test('the approved file is well formed', () => {
     // Ranks run 1..n with no gaps, because the rank is what analytics records.
     assert.deepEqual(list.map((x) => x.rank), list.map((_, i) => i + 1), `${slug}: ranks 1..n`)
   }
-  // Nearly every text the year picks has a line; the gaps are deliberate.
+  // Nearly every text the year picks has a line. Paedagogus III replaced the Latin Stromata III on 22 Dec and has no approved quotes yet.
   const picked = new Set((picks2027 as { picks: { slug: string }[] }).picks.map((p) => p.slug))
   const missing = [...picked].filter((s) => !all[s])
-  assert.deepEqual(missing, ['the-stromata-book-iii'])
+  assert.deepEqual(missing, ['the-paedagogus-book-iii'])
 })
