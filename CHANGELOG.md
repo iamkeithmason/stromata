@@ -21,6 +21,35 @@ an excluded text never wins any rung, and the year file offers none.
 
 ---
 
+## 2026-12-22 — The admin home becomes a console, with one navigation on every admin page
+
+Card: Admin: overview shell & primary navigation
+
+`/admin` was an index: twelve count cards above a list of every collection. It is now an Overview with three parts,
+none of which grows with the library:
+
+- **Needs attention**: published texts whose author or collection is still a draft, five rows at most, then "and N more".
+- **Next for you**: one action, then whatever else is waiting. The work closest to being live comes first (approved
+  drafts, then undecided drafts, fetched texts, Sourcer bundles, introductions, sections, paragraph breaks, "Begin with"
+  picks). The order is `lib/admin/next-action.ts`, tested. A count that fails to load is named as unread, never shown as zero.
+- **From prospect to published**: the pipeline's lanes as counts, each linking to its lane on `/admin/pipeline`.
+
+Every admin page except login now carries the navigation: Overview, Acquire (Pipeline, Sourcer), Review (Queue, Drafts,
+Sections, Paragraphs, Begin with), Steward (Library, Collections, Authors, Readings, Themes, Eras, Traditions, Locations)
+and Analytics. The card named these three surfaces in its outcome and a different six-item list in its suggestion; the
+three won because the six would have left Audience, Growth and System with one page between them. On a phone the second
+row hides on editing screens. `lib/admin/nav.ts` is the list, and `nav.test.ts` fails if an admin page is missing from it.
+
+The collections list moved to `/admin/collections`, with a filter for introductions waiting to be edited; saving a
+collection returns there. The review queue and the Overview share one count of waiting proposals
+(`lib/admin/editorial-waiting.ts`). No table, API route or public page changed.
+
+Fixed on the way: `/admin/drafts` was prerendered at build, so on production it could list the drafts as of the last
+release (it is now read live); and a failed live-status check showed published works as drafts without a word (the pages
+now say so).
+
+---
+
 ## 2026-12-21 — Admin analytics: chart of repeat visits over time
 
 Card: Admin analytics: chart of repeat visits over time

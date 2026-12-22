@@ -58,7 +58,7 @@ export default function AgentSchedule() {
     return () => clearInterval(id)
   }, [])
 
-  if (!now) return <p className="mt-2 text-xs text-stone-400">&nbsp;</p>
+  if (!now) return <p className="mt-2 text-xs text-stone-600">&nbsp;</p>
 
   const items = SCHEDULES.map((s) => {
     const next = nextFire(s.days, s.hourUtc, now)
@@ -70,12 +70,12 @@ export default function AgentSchedule() {
   })
 
   return (
-    <p className="mt-2 text-xs text-stone-400">
+    <p className="mt-2 text-xs text-stone-600">
       Next agent run –{' '}
       {items.map((it, i) => (
         <span key={it.label} title={it.title} className="cursor-help">
           {i > 0 && <span className="text-stone-300"> · </span>}
-          <span className="text-stone-500">{it.label}</span> in {it.delta}
+          <span className="text-stone-800">{it.label}</span> in {it.delta}
         </span>
       ))}
     </p>

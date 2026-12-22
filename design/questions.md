@@ -1,5 +1,18 @@
 # Intake questions
 
+## Admin overview and navigation (22 Dec 2026)
+
+Brief: make /admin a console rather than an index: alerts, funnel, next action, and navigation to three surfaces. Nothing on it grows with the corpus. Card "Admin: overview shell & primary navigation".
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| Navigation | Overview, Acquire, Review, Steward, Analytics, from the card's outcome; its suggested six-item list would leave Audience, Growth and System nearly empty | (default, sent 22 Dec) |
+| Home page | Alerts, next action and funnel replace the twelve count cards | (default, sent 22 Dec) |
+| Must stay reachable | Every page the cards opened, plus the collections list, which moves to /admin/collections | (default, sent 22 Dec) |
+| Scope edge | Other admin pages keep their content and only gain the navigation | (default, sent 22 Dec) |
+| Collisions | PR #314 changes /admin/analytics; this leaves that page alone. No public page changes, so no running test is touched | (default) |
+| Accessibility | WCAG 2.2 AA for the new parts | (default) |
+
 ## Scripture chapter reader (10 Dec 2026)
 
 Brief: following a scripture reference from a text should open the passage in an immersive layout, with the library texts that cite it beside it (inspired by Tidings, lab.mektxt.com/tidings). Card "Scripture chapter reader with citation gloss".
