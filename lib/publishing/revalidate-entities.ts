@@ -179,3 +179,55 @@ export async function readingTextPaths(
     return []
   }
 }
+
+/**
+ * Refresh exactly these pages, and nothing else: no entity's own surfaces, and
+ * no collection PDF rebuild. For saves whose only public effect is a block
+ * inside other pages, such as a print edition (migration 050), whose "Also in
+ * print" block changes a collection page and its chapters but not the
+ * collection's PDF. Best-effort, like `revalidateEntity`.
+ */
+export function revalidatePaths(paths: Iterable<string>): void {
+  for (const path of new Set(paths)) {
+    try {
+      revalidatePath(path)
+    } catch {
+      /* one bad path must not stop the rest */
+    }
+  }
+}
+
+/**
+ * The pages a print edition's "Also in print" block appears on: each linked
+ * text's reader page, and each linked collection's page plus its published
+ * chapters (a text shows the editions of its collection too). Pass the items
+ * from before and after a save, so a removed link loses its block. Slug columns
+ * only; [] on any error.
+ */
+export async function printEditionPaths(
+  supabase: SupabaseClient,
+  items: { text_id?: string | null; collection_id?: string | null }[]
+): Promise<string[]> {
+  const textIds = [...new Set(items.map(i => i.text_id).filter((s): s is string => Boolean(s)))]
+  const collectionIds = [...new Set(items.map(i => i.collection_id).filter((s): s is string => Boolean(s)))]
+  const paths: string[] = []
+  try {
+    if (textIds.length > 0) {
+      const { data } = await supabase.from('texts').select('slug').in('id', textIds).eq('published', true)
+      paths.push(...slugPaths('/texts', data ?? []))
+    }
+    if (collectionIds.length > 0) {
+      const { data: cols } = await supabase.from('collections').select('slug').in('id', collectionIds).eq('published', true)
+      paths.push(...slugPaths('/collections', cols ?? []))
+      const { data: chapters } = await supabase
+        .from('texts')
+        .select('slug')
+        .in('collection_id', collectionIds)
+        .eq('published', true)
+      paths.push(...slugPaths('/texts', chapters ?? []))
+    }
+  } catch {
+    /* best-effort: return what was found */
+  }
+  return [...new Set(paths)]
+}

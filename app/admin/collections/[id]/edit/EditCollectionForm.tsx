@@ -58,7 +58,7 @@ export default function EditCollectionForm({
     })
 
     if (res.ok) {
-      router.push('/admin?success=collection')
+      router.push('/admin/collections?success=collection')
     } else {
       const json = await res.json()
       setError(json.error || 'Something went wrong.')
