@@ -7,6 +7,20 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-22 — Prayer Book picks: no Latin Stromata Book III
+
+Card: none
+
+The library's *Stromata* Book III is Migne's Latin (the ANF left the book untranslated), and the 2027 pick
+file offered it on six days. `EXCLUDED_SLUGS` in `lib/liturgical/bcp1662/picks.ts` now keeps it off every rung, with
+its reason, so a rebuild cannot bring it back. Only those six days of `picks-2027.json` changed, each re-picked by
+the same ladder while every other day stayed fixed (a replacement could not use a text offered within 30 days
+either side, nor a lessons author within a week): 31 Jan, 1 Apr, 27 Jun and 6 Aug fall to the season's reading;
+19 Sep takes Stromata Book IV on its lessons; 5 Dec, Clement's day, takes The Paedagogus, Book III. Two tests:
+an excluded text never wins any rung, and the year file offers none.
+
+---
+
 ## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
 Card: none

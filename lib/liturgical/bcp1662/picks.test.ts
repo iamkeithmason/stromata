@@ -4,7 +4,8 @@
  */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildYear, lessonScore, NO_REPEAT_DAYS, type CorpusText } from './picks'
+import { buildYear, EXCLUDED_SLUGS, lessonScore, NO_REPEAT_DAYS, type CorpusText } from './picks'
+import year2027 from './picks-2027.json'
 import { chaptersOf, readingsFor } from './lessons'
 import type { Season } from '../year'
 
@@ -66,4 +67,17 @@ test('the lessons rung rests an author for a week', () => {
     text('two', { author: 'Cyril', chapters: { 'Gen.1': 3, 'Gen.2': 3, 'Gen.3': 3, 'Gen.4': 3 } })]
   const picks = buildYear({ start: day('2027-01-02'), days: 3, corpus, seasonPicks })
   assert.deepEqual(picks.map((p) => p.rule), ['lessons', 'season', 'season'])
+})
+
+test('an excluded text is never picked, by any rung', () => {
+  const latin = 'the-stromata-book-iii'
+  assert.ok(latin in EXCLUDED_SLUGS)
+  const corpus = [text('floor'), text(latin, { feastDay: '02/01', chapters: { 'Gen.1': 9 } })]
+  const one = buildYear({ start: day('2027-01-02'), days: 1, corpus, handPicks: { '2027-01-02': latin }, seasonPicks })[0]
+  assert.equal(one.slug, 'floor')
+})
+
+test('the 2027 year file offers no excluded text', () => {
+  const offered = year2027.picks.filter((p) => p.slug in EXCLUDED_SLUGS).map((p) => p.date)
+  assert.deepEqual(offered, [])
 })
