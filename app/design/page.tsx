@@ -130,6 +130,7 @@ export default function DesignPage() {
               <ColourSwatch token="--dark-surface" label="Lifted dark" />
               <ColourSwatch token="--hero-ground" label="Frontispiece hero (stable)" />
               <ColourSwatch token="--highlight" label="Yellow highlight" />
+              <ColourSwatch token="--quote-mark" label="Quote underline" />
               <ColourSwatch token="--highlight-2" label="Green highlight" />
               <ColourSwatch token="--highlight-3" label="Pink highlight" />
             </div>

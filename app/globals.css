@@ -85,6 +85,7 @@
   --dark-surface: #241F1A;                    /* slightly lifted dark surface */
 
   --highlight:    #F4E4A9;
+  --quote-mark:   rgba(201, 148, 58, 0.26);   /* the soft gold underline under an approved quotable passage in a text */
   --highlight-2:  #D4E8D0;
   --highlight-3:  #E8D0E0;
 
@@ -331,6 +332,7 @@
    ground to suit the parchment aesthetic rather than a clinical grey.
    ============================================================= */
 [data-reader-theme="dark"] {
+  --quote-mark: rgba(201, 148, 58, 0.24);
   --paper:      #16130F;
   --paper-deep: #1D1914;
   --paper-edge: #2A241C;
@@ -2137,3 +2139,14 @@ article.prose-body > div:first-of-type > p:has(.verse-line)::first-letter {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
+
+/* Approved quotable passages in a text (lib/markdown/rehype-quote-marks.ts): a soft gold
+   underline band, low enough to read through, so the line stands out without shouting. */
+.prose-body mark.quote-mark {
+  background: linear-gradient(transparent 60%, var(--quote-mark) 60%);
+  color: inherit;
+  padding: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media print { .prose-body mark.quote-mark { background: none; } }
