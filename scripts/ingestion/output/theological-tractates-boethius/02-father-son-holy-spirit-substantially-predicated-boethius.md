@@ -8,8 +8,8 @@ collection: "theological-tractates-boethius"
 collection_order: 2
 source_url: "https://archive.org/details/theologicaltract00boet"
 source_attribution: "Translated by H. F. Stewart and E. K. Rand (Loeb Classical Library, 1918)."
-provenance_notes: "Text sourced from the Internet Archive scan of the Loeb Classical Library volume (theologicaltract00boet, 1968 reprint of the 1918 edition), English pages only, read from the djvu.xml layout. Greek in the Contra Eutychen was re-read from the page images. Translators' footnotes and the facing Latin text are not included. Accessed December 2026."
-translation_notes: "H. F. Stewart (1863–1948) and E. K. Rand (1871–1945), first published 1918 by William Heinemann and G. P. Putnam’s Sons. Public domain in the US by publication date (pre-1929); the translators died after 1928, so this rests on the publication-year ground."
+provenance_notes: "Text sourced from the Internet Archive scan of the Loeb Classical Library volume (theologicaltract00boet, 1968 reprint of the 1918 edition), English pages only, read from the djvu.xml layout. Greek in the Contra Eutychen was re-read from the page images. Checked word for word against Project Gutenberg's transcription (eBook 13316). Translators' footnotes and the facing Latin text are not included. Accessed December 2026."
+translation_notes: "H. F. Stewart (1863–1948) and E. K. Rand (1871–1945), first published 1918 by William Heinemann and G. P. Putnam’s Sons. Public domain in the US (published before 1929) and in the UK (both translators died more than 70 years ago)."
 ocr_quality: "high"
 published: false
 copyright_safe: true
