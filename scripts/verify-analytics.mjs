@@ -718,6 +718,36 @@ async function checkCollectionNav(context, site) {
   await found.page.close();
 }
 
+/**
+ * "Also in print" (migration 050): the Amazon UK and US links at the end of a
+ * text and on a collection page. Only texts in a print edition carry it, so the
+ * known edition's pages lead the candidates and an absent block skips.
+ */
+async function checkPrintEditionClick(context, site) {
+  const selector = '[data-umami-event="print-edition-click"]';
+  const surfaces = [
+    ['text-end', ['/texts/on-the-priesthood-book-i', ...site.texts]],
+    ['collection-page', ['/collections/on-the-priesthood', ...site.collections]],
+  ];
+  for (const [from, candidates] of surfaces) {
+    const found = await findPageWith(context, [...new Set(candidates)], selector, { limit: 3 });
+    if (!found) {
+      row('print-edition-click', `from=${from}`, 'skip', 'no page with a print edition found');
+      continue;
+    }
+    for (const store of ['uk', 'us']) {
+      const sel = `${selector}[data-umami-event-store="${store}"]`;
+      await expectEvent({
+        event: 'print-edition-click',
+        case: `from=${from} store=${store}`,
+        expect: { from, store, edition: true },
+        action: () => clickFirst(found.page, sel),
+      });
+    }
+    await found.page.close();
+  }
+}
+
 async function checkEmailSignup(context, site) {
   const page = await open(context, site.texts[0]);
   const input = page.locator('#email-signup-address');
@@ -985,6 +1015,7 @@ async function main() {
     ['author page', ['text-open', 'collection-open', 'collection-expand', 'era-click', 'author-open'], checkAuthorPage],
     ['citation', ['citation-copy'], checkCitationCopy],
     ['email signup', ['email-signup'], checkEmailSignup],
+    ['print editions', ['print-edition-click'], checkPrintEditionClick],
     ['reader settings', ['reader-setting-change'], checkReaderSettings],
     ['downloads', ['text-download', 'collection-download'], checkDownloads],
     ['text page load', ['text-open'], checkNoTextOpenOnLoad],

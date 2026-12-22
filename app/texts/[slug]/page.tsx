@@ -30,6 +30,8 @@ import { PROVENANCE_INLINE_MAX, hostLabel, isBareUrl } from '@/lib/edition'
 import { ContinueExploring } from '@/app/components/ContinueExploring'
 import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
+import { AlsoInPrint } from '@/app/components/AlsoInPrint'
+import { fetchPrintEditionsForText } from '@/lib/print-editions/print-editions'
 import { EmailSignup } from '@/app/components/EmailSignup'
 import { InterestTest } from '@/app/components/InterestTest'
 import { ReturnPoll } from '@/app/components/ReturnPoll'
@@ -294,7 +296,12 @@ export default async function TextPage({ params }: Props) {
   // Readings this text belongs to (an editor's selection across authors,
   // migration 048). Their next text leads the end of the page, so "Read next"
   // drops it rather than offering the same text twice.
-  const readingPlaces = await fetchReadingPlaces(supabase, text.id)
+  // Print editions containing this text, directly or through its collection
+  // (migration 050). Shown at the end of the text, never above it.
+  const [readingPlaces, printEditions] = await Promise.all([
+    fetchReadingPlaces(supabase, text.id),
+    fetchPrintEditionsForText(supabase, text.id, collection ? text.collection_id : null),
+  ])
   const readingNextSlugs = new Set(readingPlaces.map(p => p.next?.slug).filter(Boolean))
   const readNext = readNextPicks.filter(p => !readingNextSlugs.has(p.slug))
 
@@ -772,6 +779,7 @@ export default async function TextPage({ params }: Props) {
               </nav>
             )}
             <ReadingBand places={readingPlaces} />
+            <AlsoInPrint editions={printEditions} from="text-end" />
             <ContinueExploring picks={readNext} />
             {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
             <ReturnPoll slug={slug} />

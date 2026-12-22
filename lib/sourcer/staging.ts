@@ -4,7 +4,7 @@
 
 import { promises as fs } from 'fs'
 import path from 'path'
-import { readQueue } from '@/lib/pipeline/queue'
+import { readQueue, type Queue } from '@/lib/pipeline/queue'
 
 export const STAGING_ROOT = path.join(process.cwd(), 'content', 'staging')
 
@@ -67,8 +67,11 @@ export function parseStagedMetadata(yaml: string): Omit<StagedBundleSummary, 'st
   };
 }
 
-/** List every staged bundle's summary, for the admin overview list. */
-export async function listStagedBundles(): Promise<StagedBundleSummary[]> {
+/**
+ * List every staged bundle's summary, for the admin overview list. A caller that
+ * already holds the queue passes it in, so it is not downloaded twice.
+ */
+export async function listStagedBundles(loadedQueue?: Queue): Promise<StagedBundleSummary[]> {
   let entries: string[];
   try {
     entries = await fs.readdir(STAGING_ROOT);
@@ -80,7 +83,7 @@ export async function listStagedBundles(): Promise<StagedBundleSummary[]> {
   // real progress instead of always looking un-actioned.
   const bridgeStatusBySlug = new Map<string, string>();
   try {
-    const queue = await readQueue();
+    const queue = loadedQueue ?? (await readQueue());
     for (const p of queue.prospects) {
       const key = p.collection_slug || p.id;
       if (key) bridgeStatusBySlug.set(key, p.status);
