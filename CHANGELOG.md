@@ -20,13 +20,42 @@ not code:
 - `AlsoInPrint` renders into the cached page (no client fetch): at the end of a text, after the collection nav and
   Reading band, and below a collection's contents. Plain Amazon UK and US links, no Associates tag, no location
   detection. A text shows editions linked to it or to its collection. Nothing goes above the text.
-- `/admin/print-editions` creates and edits an edition and its links. Saving refreshes only the linked texts,
+- `/admin/print-editions` (under Steward in the admin navigation) creates and edits an edition and its links. Saving refreshes only the linked texts,
   collections and chapters (`printEditionPaths` + `revalidatePaths`, no PDF rebuild, no route-wide purge).
 - Analytics: `print-edition-click` with `from` (`text-end`, new, or `collection-page`), `store` (`uk`/`us`) and
   `edition` (slug). `text-end` added to `from-surfaces.mjs` and the CLAUDE.md vocabulary. `verify-analytics.mjs`
   gains a print-editions suite; all four cases passed on a local build with fixture data, since 050 is not applied yet.
 
 No cover image yet: put the file in `public/print-editions/` and set its path in the admin form.
+
+---
+
+## 2026-12-22 — The admin home becomes a console, with one navigation on every admin page
+
+Card: Admin: overview shell & primary navigation
+
+`/admin` was an index: twelve count cards above a list of every collection. It is now an Overview with three parts,
+none of which grows with the library:
+
+- **Needs attention**: published texts whose author or collection is still a draft, five rows at most, then "and N more".
+- **Next for you**: one action, then whatever else is waiting. The work closest to being live comes first (approved
+  drafts, then undecided drafts, fetched texts, Sourcer bundles, introductions, sections, paragraph breaks, "Begin with"
+  picks). The order is `lib/admin/next-action.ts`, tested. A count that fails to load is named as unread, never shown as zero.
+- **From prospect to published**: the pipeline's lanes as counts, each linking to its lane on `/admin/pipeline`.
+
+Every admin page except login now carries the navigation: Overview, Acquire (Pipeline, Sourcer), Review (Queue, Drafts,
+Sections, Paragraphs, Begin with), Steward (Library, Collections, Authors, Readings, Themes, Eras, Traditions, Locations)
+and Analytics. The card named these three surfaces in its outcome and a different six-item list in its suggestion; the
+three won because the six would have left Audience, Growth and System with one page between them. On a phone the second
+row hides on editing screens. `lib/admin/nav.ts` is the list, and `nav.test.ts` fails if an admin page is missing from it.
+
+The collections list moved to `/admin/collections`, with a filter for introductions waiting to be edited; saving a
+collection returns there. The review queue and the Overview share one count of waiting proposals
+(`lib/admin/editorial-waiting.ts`). No table, API route or public page changed.
+
+Fixed on the way: `/admin/drafts` was prerendered at build, so on production it could list the drafts as of the last
+release (it is now read live); and a failed live-status check showed published works as drafts without a word (the pages
+now say so).
 
 ---
 

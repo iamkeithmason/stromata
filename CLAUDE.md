@@ -144,7 +144,7 @@ only, never a body. The live field changes only when Keith saves the form.
 ## Pipeline GUI — `/admin/pipeline` (local operator UI, for Keith not Claude)
 
 There is a browser GUI for the whole pipeline, living inside the existing admin app at
-**`/admin/pipeline`** (linked from the admin dashboard's "Pipeline" nav card). It's an
+**`/admin/pipeline`** (under Acquire in the admin navigation, `lib/admin/nav.ts`; a new admin index page is added there). It's an
 alternative to hand-editing JSON and typing `node scripts/...`, built for Keith to drive locally.
 It does **not** replace the agent-judgment stages (copyright/provenance verification, theme
 choices, note_draft authoring) — those still need a Claude Code run. It makes the mechanical parts
