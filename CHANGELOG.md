@@ -22,6 +22,18 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2026-12-22 — A credit can link to its source; the colophon allows for modern translations
+
+Card: none
+
+The Journal of Markets & Morality gave permission for André A. Gazal's translation of Jewel's *Paper on Usury*, on terms that
+include a link to the original article. "About this edition" showed a written credit as plain text, so a web address inside
+one is now a link (`attributionParts` in `lib/edition.ts`, tested). No other text's credit holds an address, so no other page
+changes. The colophon said every translation is out of copyright, which stopped being true with the Creative Commons texts;
+it now says the few modern ones are here under an open licence or with the publisher's permission.
+
+---
+
 ## 2026-12-22 — Seven /today quotes follow their restored texts
 
 Card: none
@@ -177,6 +189,20 @@ Growth Tracker and Print Prospects stay in Notion. Not changed: `scripts/check-p
 `/next-agent-card`, and the `backlog-triage` and `stromata-analytics` skills still read Notion.
 
 ---
+
+## 2026-12-07 – PDF downloads hidden while the PDF store is suspended
+
+Card: none
+
+The Vercel Blob store that holds every text and collection PDF was suspended on 7 Dec for exceeding the Hobby
+plan's monthly allowance, after the full set was rebuilt twice that day (the second time by the em-dash cleanup,
+which also refused all 49 collection PDFs mid-run). Every PDF URL then answered 403. `lib/pdf/availability.ts`
+holds one flag, `PDFS_AVAILABLE`, now false: the download links offer Markdown only, and the two PDF routes
+redirect to the Markdown file, uncached. Shipped straight to `release` as a broken-site fix.
+
+**To undo:** once the store is active again, set the flag to true, ship it, and run
+`build-collection-pdfs.ts --write`. Before any full rebuild, check the store's usage first: one full run is about
+725 uploads.
 
 ## 2026-12-16 — Andrew Jacobs's translations: Teaching of Jacob and four more, Stromata's first openly licensed texts
 
