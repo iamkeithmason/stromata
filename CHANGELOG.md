@@ -7,6 +7,25 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-22 — The import tool no longer drops pages with their footnotes
+
+Card: none
+
+`scripts/ingestion/footnote-deinterleave.mjs` lifts page-bottom footnotes out of scanned prose. On Hus's *De Ecclesia* it
+also lifted 18 passages of the text itself, about 7,100 words. To find where a page's notes began, it searched upwards
+for note 1 and could run past the top of the page into the page before; everything from there down was then treated as
+notes, and notes are dropped by default. A misread page number beside a running head ("n6 THE CHURCH") made this
+likelier, because the tool didn't recognise it as a page break.
+
+- The search now stops at the previous page break.
+- Misread page numbers beside a running head count as page breaks.
+- A line that opens with a numbered Bible book ("1 Peter 2 : 18") is no longer taken for a note.
+- `footnote-deinterleave.test.mjs` holds the failing cases. On the De Ecclesia scan, body words lost fell from 9,798 to 0.
+
+The tool now leans the other way: three or four real notes on that scan stay in the text, where a reader can see them.
+
+---
+
 ## 2026-12-21 — "Also in print": texts and collections link their Stromata paperback
 
 Card: Link print editions from the texts and collections they contain
