@@ -2,7 +2,7 @@
 
 Working-state log, newest entry on top. Written at the end of a session, in plain prose — not a
 formal spec or the git log. Purpose: let a fresh session (or future you) get oriented fast without
-re-deriving what's already settled. Forward-looking feature ideas belong in the Notion Feature
+re-deriving what's already settled. Forward-looking feature ideas belong in the Hord Feature
 Backlog, not here; this is what actually happened and why.
 
 ---
@@ -22,6 +22,22 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2026-12-22 — The import tool no longer drops pages with their footnotes
+
+Card: none
+
+`scripts/ingestion/footnote-deinterleave.mjs` lifts page-bottom footnotes out of scanned prose. On Hus's *De Ecclesia* it
+also lifted 18 passages of the text itself, about 7,100 words. To find where a page's notes began, it searched upwards
+for note 1 and could run past the top of the page into the page before; everything from there down was then treated as
+notes, and notes are dropped by default. A misread page number beside a running head ("n6 THE CHURCH") made this
+likelier, because the tool didn't recognise it as a page break.
+
+- The search now stops at the previous page break.
+- Misread page numbers beside a running head count as page breaks.
+- A line that opens with a numbered Bible book ("1 Peter 2 : 18") is no longer taken for a note.
+- `footnote-deinterleave.test.mjs` holds the failing cases. On the De Ecclesia scan, body words lost fell from 9,798 to 0.
+
+The tool now leans the other way: three or four real notes on that scan stay in the text, where a reader can see them.
 
 ---
 
@@ -131,6 +147,23 @@ GETs per page load, four at a time; a refusal degrades only the chart, with a no
 Checked against the data: November's reader-return sum from the daily series is 48, the same as
 `monthly-metrics.mjs --month 2026-11`. The week of 14 Dec reads 12 returning readers and 43 repeat visits from
 316 visitors.
+
+---
+
+## 2026-12-21 — CLAUDE.md points at Hord instead of Notion
+
+Card: none
+
+Keith moved the working tables to Hord on 14 Dec 2026, but CLAUDE.md still sent sessions to Notion,
+which has stopped changing since then. On 21 Dec the weekly review read the backlog from Notion and reported a
+card as Planned that Hord already had as Built. CLAUDE.md now names the Hord collections:
+`stromata-backlog`, `stromata-epics`, `content-prospects`, `growth-digest` and the research bank's
+`findings` and `conventions`. The Notion free-tier section and the SQL prospect query are replaced by
+Hord `query` calls. Prospect `Score` is now a stored number set by hand, so the sync recomputes it
+before ranking. Hord also offers Tradition and Era options with no site slug (Greek East, Latin West,
+Church of the East, Witness, Second Temple), so a prospect carrying one is held. The Events Register,
+Growth Tracker and Print Prospects stay in Notion. Not changed: `scripts/check-prospect-urls.mjs`,
+`/next-agent-card`, and the `backlog-triage` and `stromata-analytics` skills still read Notion.
 
 ---
 
