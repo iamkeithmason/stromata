@@ -46,6 +46,7 @@ already Built.)
 | Epics | `stromata-epics` |
 | Content Prospect List | `content-prospects` |
 | Growth Digest (weekly analytics rows) | `growth-digest` |
+| Weekly traffic (the growth dashboard's history) | `weekly-traffic` |
 | Amazon rank log | `amazon-rank-log` |
 | Pages: Growth Model, Source Guide, Content Pipeline — How To | pages in the `stromata` area |
 
@@ -796,6 +797,7 @@ in a run-log is invisible.
 | **Code / product change** (a `/next-agent-card` build, a bug fix, an infra change) | `CHANGELOG.md`, newest entry on top | **Inside the same PR** — the entry is committed on the branch and merges atomically with the code. A code PR should always touch CHANGELOG.md; this is enforced by convention (the mechanic + this doc), not a CI gate. |
 | **Content import** (pipeline stages, Sourcer bundles) | `scripts/ingestion/run-log/YYYY-MM-DD.md` | At the end of the run. **Not** CHANGELOG.md. |
 | **Analytics digest** | Hord `growth-digest` (+ committed report under `scripts/analytics/reports/`) | Weekly, by the digest routine/workflow. |
+| **Weekly traffic history** | Hord `weekly-traffic`, one row per complete week | Mondays, by a scheduled task that runs `scripts/weekly-traffic.ts` and adds only the missing weeks. Umami's free plan keeps six months, so this table is the long record. Its "Returning readers" counts `reader-return` events; the column of that name in `growth-digest` is visits minus visitors, a different measure. |
 | **Backlog card lifecycle** | Hord `stromata-backlog` `Status` | `Agent-ready` → `Planned` (at PR open, by the builder) → `Built` (once the change is on `release` — after the weekly promotion, not at the merge into `main` — by the next `/next-agent-card` run's reconciliation sweep, step 0, or by whoever merges the release). |
 
 **The two loop-closers that make this self-healing:**
