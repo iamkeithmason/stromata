@@ -22,6 +22,18 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2026-12-23 — A weekly traffic history that outlasts Umami's six months
+
+Card: none
+
+Umami's free plan keeps six months of data, so any longer chart needs its own record. `scripts/weekly-traffic.ts` prints
+each complete week's visits, visitors and returning readers, using the same definitions as /admin/analytics
+(`lib/analytics/weekly.ts`). A Monday scheduled task adds the missing weeks to a new Hord table, `weekly-traffic`, which a
+private growth dashboard reads beside the library's size. The script only reads, and stops at 16 weeks a run, because Umami
+answers longer spans in months even when asked for days, which would put events in the wrong week.
+
+---
+
 ## 2026-12-22 — A credit can link to its source; the colophon allows for modern translations
 
 Card: none
