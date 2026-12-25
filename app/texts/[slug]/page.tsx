@@ -40,6 +40,8 @@ import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
 import { buildOutline, readSections, showsRunningHead, type SectionsDoc } from '@/lib/reader/outline'
 import { locateSections } from '@/lib/markdown/section-anchors'
+import quoteMarks from '@/lib/reader/quote-marks.json'
+import { QUOTE_MARK_KEY_ID } from '@/lib/markdown/rehype-quote-marks'
 
 // Incremental Static Regeneration: cache the rendered page and revalidate
 // weekly (hourly until 2026-09-29, daily until 2026-10-04 — Vercel Hobby CPU). Safe given the manual
@@ -713,8 +715,11 @@ export default async function TextPage({ params }: Props) {
             )}
 
             {/* Body */}
+            {(quoteMarks.quotes as Record<string, string[]>)[slug] && (
+              <p id={QUOTE_MARK_KEY_ID} className="sr-only">Highlighted passages are lines the editor has picked out as worth keeping.</p>
+            )}
             <article id="text-body" className="prose-body mb-16">
-              <MarkdownBody content={body} sections={locatedSections} />
+              <MarkdownBody content={body} sections={locatedSections} quotes={(quoteMarks.quotes as Record<string, string[]>)[slug]} />
             </article>
             <TrackPassageCopy slug={slug} bodySelector="#text-body" />
 

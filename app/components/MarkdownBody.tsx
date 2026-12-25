@@ -4,6 +4,7 @@ import { slugify } from '@/lib/headings'
 import { rehypeScripture } from '@/lib/scripture/rehype-scripture'
 import { rehypeNotes } from '@/lib/markdown/rehype-notes'
 import { rehypeVerseLines } from '@/lib/markdown/rehype-verse-lines'
+import { rehypeQuoteMarks } from '@/lib/markdown/rehype-quote-marks'
 import { isPlateParagraphMdast, plateFromHast } from '@/lib/markdown/plate'
 import { remarkSmartPunctuation } from '@/lib/markdown/smart-punctuation'
 import ScriptureRef from '@/app/components/ScriptureRef'
@@ -62,7 +63,7 @@ function remarkNumberParagraphs() {
   }
 }
 
-export default function MarkdownBody({ content, numbered = true, size = 'default', sections, noteIdPrefix = 'note' }: {
+export default function MarkdownBody({ content, numbered = true, size = 'default', sections, noteIdPrefix = 'note', quotes }: {
   content: string
   /** Prefix for the notes' element ids, so two bodies on one page (an introduction and the text) never share one. */
   noteIdPrefix?: string
@@ -70,6 +71,8 @@ export default function MarkdownBody({ content, numbered = true, size = 'default
   size?: 'default' | 'large' | 'small'
   /** Editorial sections located in `content` (lib/markdown/section-anchors.ts); their paragraphs get ids. */
   sections?: LocatedSection[]
+  /** Approved quotable passages to mark with a soft gold underline (lib/markdown/rehype-quote-marks.ts). */
+  quotes?: string[]
 }) {
   const remarkPlugins: NonNullable<React.ComponentProps<typeof ReactMarkdown>['remarkPlugins']> = numbered
     ? [remarkGfm, remarkSmartPunctuation, remarkNumberParagraphs]
@@ -80,7 +83,7 @@ export default function MarkdownBody({ content, numbered = true, size = 'default
   return (
     <ReactMarkdown
       remarkPlugins={remarkPlugins}
-      rehypePlugins={[rehypeVerseLines, [rehypeNotes, { idPrefix: noteIdPrefix }], rehypeScripture]}
+      rehypePlugins={[rehypeVerseLines, [rehypeNotes, { idPrefix: noteIdPrefix }], rehypeScripture, [rehypeQuoteMarks, { quotes }]]}
       components={{
         // Note markers (lib/markdown/rehype-notes.ts): a button that opens its note. On a phone
         // the note is a popover sheet; from 1280px CSS shows it in the margin instead, and

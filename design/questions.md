@@ -109,3 +109,12 @@ Brief: show an approved, verbatim line from the day's text on /today, to tempt r
 | Analytics | `quote` (rank) on text-open from today-page and today-day | Default |
 | Length | At most 240 characters, so the panel fits a phone screen | Added after QA |
 | Accessibility | WCAG 2.2 AA; screen readers hear "From the text:" before the quote | Added after QA |
+
+## Quotes marked inside texts (22 Dec 2026)
+
+| Question | Proposed default | Keith's answer (22 Dec) |
+|---|---|---|
+| How to mark | Soft gold underline, margin rule, pull quote, or a "Lines from this text" list | Soft gold underline (Keith) |
+| Collides with | Fake-door and return-poll test on text pages, 21 Dec to 17 Jan | Hold until 18 Jan (Keith) |
+| Which passages | Approved picks only, polemical ones left out | Default |
+| Accessibility | WCAG 2.2 AA; a hidden key explains the highlights to screen readers | Added after QA |
