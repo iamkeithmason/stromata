@@ -22,6 +22,18 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2026-12-27 — Drafts are grouped by collection, in collection order
+
+Card: none
+
+Keith found the Chesterton drafts in a confusing order. `/admin/drafts` listed every draft newest first, and an import writes
+chapters first to last, so each collection read backwards. The page now shows one group per collection (most recent import
+first), each in collection order with its chapter number and a link to the same collection in the review queue; texts in no
+collection come last. The arrangement is `lib/admin/draft-groups.ts`, unit-tested, and the review queue uses its sort too. A
+failed load now says so, where it used to read "everything is published".
+
+---
+
 ## 2026-12-25 — The weekly traffic history leaves out visits that look automated
 
 Card: none
