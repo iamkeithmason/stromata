@@ -7,6 +7,31 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-27 — Drafts are grouped by collection, in collection order
+
+Card: none
+
+Keith found the Chesterton drafts in a confusing order. `/admin/drafts` listed every draft newest first, and an import writes
+chapters first to last, so each collection read backwards. The page now shows one group per collection (most recent import
+first), each in collection order with its chapter number and a link to the same collection in the review queue; texts in no
+collection come last. The arrangement is `lib/admin/draft-groups.ts`, unit-tested, and the review queue uses its sort too. A
+failed load now says so, where it used to read "everything is published".
+
+---
+
+## 2026-12-25 — The weekly traffic history leaves out visits that look automated
+
+Card: none
+
+The four-week retention review found that about a third of visits since 30 November look automated: Chrome on Windows 10, no
+referring site, nothing done on the page, and never a returning reader. They made visitor growth look better than it was and
+the return rate look flat. `scripts/weekly-traffic.ts` now also prints `reader_visits` and `reader_visitors`, which leave them
+out (the rule is `lib/analytics/automated.ts`, unit-tested), and the growth dashboard charts those. Umami's own totals stay in
+the table beside them. A week whose event rows don't add up to Umami's total is printed unfiltered, with a warning. The rule is
+a judgement: it drops a few real people who looked once and left. /admin/analytics still shows Umami's unfiltered numbers.
+
+---
+
 ## 2026-12-23 — A weekly traffic history that outlasts Umami's six months
 
 Card: none
