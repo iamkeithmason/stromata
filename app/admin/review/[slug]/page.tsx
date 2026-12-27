@@ -13,6 +13,7 @@ import {
   STANDALONE_SLUG,
   type ReviewState,
 } from '@/lib/review/queue'
+import { byCollectionOrder } from '@/lib/admin/draft-groups'
 import ReviewClient, { type ReviewCard, type CollectionHeader } from './ReviewClient'
 
 export const dynamic = 'force-dynamic'
@@ -160,16 +161,6 @@ export default async function ReviewCollectionPage({ params, searchParams }: Pro
       />
     </main>
   )
-}
-
-/** Collection order, with anything unordered pushed to the end by title. */
-function byCollectionOrder(a: Row, b: Row): number {
-  const ao = a.collection_order
-  const bo = b.collection_order
-  if (ao != null && bo != null) return ao - bo
-  if (ao != null) return -1
-  if (bo != null) return 1
-  return a.title.localeCompare(b.title)
 }
 
 function countWords(body: string | null): number {
