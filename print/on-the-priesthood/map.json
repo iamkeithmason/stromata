@@ -1,0 +1,135 @@
+{
+ "_about": "Places for this book's map. Coordinates are modern (WGS84). Routes are drawn as straight stages between named places and are approximate; the caption says so. Pityus is shown as an open circle: he never reached it, and his route there is unknown, so none is drawn.",
+ "title": "The world of John Chrysostom",
+ "frame": {
+  "lon": [
+   25.0,
+   44.0
+  ],
+  "lat": [
+   34.2,
+   45.6
+  ]
+ },
+ "places": [
+  {
+   "name": "Antioch",
+   "lat": 36.2,
+   "lon": 36.16,
+   "label": "e",
+   "note": "born, baptised, ordained; the events of this book"
+  },
+  {
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.98,
+   "label": "n",
+   "note": "archbishop, 398–404"
+  },
+  {
+   "name": "Nicaea",
+   "lat": 40.43,
+   "lon": 29.72,
+   "label": "s",
+   "minor": true
+  },
+  {
+   "name": "Caesarea",
+   "lat": 38.72,
+   "lon": 35.48,
+   "label": "w",
+   "minor": true
+  },
+  {
+   "name": "Cucusus",
+   "lat": 38.03,
+   "lon": 36.5,
+   "label": "e",
+   "note": "exile, 404–407"
+  },
+  {
+   "name": "Comana",
+   "lat": 40.36,
+   "lon": 36.64,
+   "label": "n",
+   "note": "died 14 September 407"
+  },
+  {
+   "name": "Pityus",
+   "lat": 43.16,
+   "lon": 40.34,
+   "label": "e",
+   "note": "never reached",
+   "minor": true
+  }
+ ],
+ "routes": [
+  {
+   "stops": [
+    "Constantinople",
+    "Nicaea",
+    "Caesarea",
+    "Cucusus"
+   ],
+   "style": "exile",
+   "label": "404"
+  },
+  {
+   "stops": [
+    "Cucusus",
+    "Comana"
+   ],
+   "style": "exile",
+   "label": "407"
+  }
+ ],
+ "regions": [
+  {
+   "name": "Thrace",
+   "lat": 41.9,
+   "lon": 26.6
+  },
+  {
+   "name": "Asia",
+   "lat": 38.6,
+   "lon": 28.6
+  },
+  {
+   "name": "Galatia",
+   "lat": 40.35,
+   "lon": 32.7
+  },
+  {
+   "name": "Cappadocia",
+   "lat": 38.15,
+   "lon": 34.0
+  },
+  {
+   "name": "Pontus",
+   "lat": 41.15,
+   "lon": 35.3
+  },
+  {
+   "name": "Armenia",
+   "lat": 38.95,
+   "lon": 38.7
+  },
+  {
+   "name": "Syria",
+   "lat": 35.0,
+   "lon": 37.6
+  }
+ ],
+ "seas": [
+  {
+   "name": "Black Sea",
+   "lat": 43.3,
+   "lon": 33.6
+  },
+  {
+   "name": "Mediterranean Sea",
+   "lat": 34.8,
+   "lon": 34.4
+  }
+ ]
+}
