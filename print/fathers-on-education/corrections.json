@@ -1,0 +1,27 @@
+{
+ "_about": "Repairs where the source departs from the printed volume, and translators' references to pages or notes not reprinted here, reworded in square brackets. Each was checked against a scan. The build applies them to the text and stops if one does not match exactly once.",
+ "fixes": [],
+ "repairs": [
+  {
+   "part": "notice",
+   "find": "De Cactechizandis Rudibus",
+   "replace": "De Catechizandis Rudibus",
+   "basis": "CCEL typo; the 1887 printing (NPNF1 vol. 3, Introductory Notice) reads 'De Catechizandis Rudibus'. Checked 1 Dec 2026.",
+   "text": "on-the-catechising-of-the-uninstructed"
+  },
+  {
+   "part": "text",
+   "find": "See note on Letter XXII. § 37.",
+   "replace": "See [Fremantle’s note on Letter 22, to Eustochium, § 37, not reprinted here: in Jerome’s time the canonical hours of prayer were not yet finally fixed, though he names six of them].",
+   "basis": "Fremantle's cross-reference points to a letter not in this book; reworded as an editor's note in square brackets, as On the Priesthood's page references were (corrections.json 'xrefs'). The note's content checked on NPNF2 vol. 6, Letter XXII § 37, note 7 (scan OCR line 9122). 1 Dec 2026.",
+   "text": "letter-107-to-laeta"
+  },
+  {
+   "part": "text",
+   "find": "See note on Letter XLVIII. § 2.",
+   "replace": "See [Fremantle’s note on Letter 48, § 2, not reprinted here: in the finger-counting of the day thirty, sixty and a hundred were each shown by a different position of the thumb and forefinger].",
+   "basis": "Cross-reference to Fremantle's apparatus in a letter not in this book; reworded as an editor's note, as for note 48. Content checked on NPNF2 vol. 6, Letter XLVIII § 2, note 2 (scan OCR lines 13478-13485). 1 Dec 2026.",
+   "text": "letter-107-to-laeta"
+  }
+ ]
+}

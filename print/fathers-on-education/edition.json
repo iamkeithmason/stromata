@@ -1,0 +1,131 @@
+{
+ "_about": "Settings for this title: names, title page, the works in reading order, copyright page, cover copy. Each work names its text file, paragraph breaks and extras; text_slug is the site's, and keys its notes, headnote and repairs. isbn drives the copyright page; pages sets the spine width. Strings marked tex may carry TeX.",
+ "edition_slug": "fathers-on-education",
+ "isbn": "9798148095330",
+ "pages": 214,
+ "title": "The Fathers on Education",
+ "subtitle_tex": "Four Early Christian Writings\\\\ on Raising and Teaching the Young",
+ "author": [
+  "St Jerome\\enspace·\\enspace St John Chrysostom",
+  "St Basil the Great\\enspace·\\enspace St Augustine"
+ ],
+ "credits_tex": [
+  "Translated by W.\\,H. Fremantle,\\\\ with G. Lewis and W.\\,G. Martley;\\\\ John Evelyn; F.\\,M. Padelford;\\\\ and S.\\,D.\\,F. Salmond",
+  "With a preface, introduction and notes by",
+  "Keith Mason"
+ ],
+ "title_page": {
+  "top": 0.6,
+  "below_subtitle": 0.45,
+  "below_translators": 0.12
+ },
+ "hyphen_min": 4,
+ "signature": {
+  "name": "Keith Mason",
+  "place_date": "Bedford, 2nd December 2026"
+ },
+ "works": [
+  {
+   "text_slug": "letter-107-to-laeta",
+   "toc": "letter to laeta",
+   "author": "st jerome",
+   "opener": "letter to laeta",
+   "running_head": "letter to laeta",
+   "text": "jerome-1893.json",
+   "edits": "jerome-edits.json",
+   "summary_first": true
+  },
+  {
+   "text_slug": "the-golden-book-on-the-education-of-children",
+   "toc": "the golden book",
+   "author": "st john chrysostom",
+   "opener": "the golden book",
+   "running_head": "the golden book",
+   "text": "evelyn-1659.json",
+   "part": "text",
+   "edits": "evelyn-edits.json",
+   "after": [
+    {
+     "toc": "evelyn's notes",
+     "part": "notes"
+    }
+   ]
+  },
+  {
+   "text_slug": "address-to-young-men-on-the-right-use-of-greek-literature",
+   "toc": "address to young men",
+   "author": "st basil the great",
+   "opener": "address to young men",
+   "running_head": "address to young men",
+   "text": "basil-1902.json",
+   "outline": "basil-outline-1902.json",
+   "after": [
+    {
+     "toc": "names in basil's address",
+     "names": true
+    }
+   ]
+  },
+  {
+   "text_slug": "on-the-catechising-of-the-uninstructed",
+   "toc": "on the catechising of the uninstructed",
+   "author": "st augustine",
+   "opener": "on the catechising of the uninstructed",
+   "running_head": "on catechising",
+   "text": "augustine-1887.json",
+   "edits": "augustine-edits.json",
+   "notice": "augustine-notice-1887.json"
+  }
+ ],
+ "appendix": {
+  "heading": "appendix: evelyn's prefaces of 1659",
+  "text_slug": "the-golden-book-on-the-education-of-children",
+  "parts": [
+   [
+    "dedication",
+    "letter"
+   ],
+   [
+    "epitaph",
+    "verse"
+   ],
+   [
+    "to_the_reader",
+    "letter"
+   ]
+  ]
+ },
+ "questions_whole": "All four together",
+ "copyright_tex": [
+  "Published by The Stromata, Bedford, England.",
+  "Jerome's letter to Laeta (Letter~107) follows the translation by W.\\,H. Fremantle, with G. Lewis and W.\\,G. Martley, in \\textit{A Select Library of Nicene and Post-Nicene Fathers of the Christian Church}, Second Series, Volume~6, edited by Henry Wace and Philip Schaff (1893).",
+  "Chrysostom's \\textit{Golden Book} follows John Evelyn's translation, \\textit{The Golden Book of St. Iohn Chrysostom, concerning the Education of Children}, published as ``translated out of the Greek by I.\\,E. Esq.'' (London: D.\\,M. for G. Bedel and T. Collins, 1659).",
+  "Basil's \\textit{Address to Young Men} follows F.\\,M. Padelford's translation in \\textit{Essays on the Study and Use of Poetry by Plutarch and Basil the Great}, Yale Studies in English~15 (New York, 1902).",
+  "Augustine's \\textit{On the Catechising of the Uninstructed} follows S.\\,D.\\,F. Salmond's translation in \\textit{A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church}, First Series, Volume~3, edited by Philip Schaff (1887).",
+  "All four translations are in the public domain. Jerome and Augustine are set from those 1893 and 1887 printings, checked against scans of those volumes, not from later revised texts. Evelyn keeps his 1659 spelling; only the long s is printed as s. The translators' own notes are kept as footnotes.",
+  "The numbered sections and chapters are the translators’. The paragraph breaks within them are the editor’s, as are the opening quotation marks where Augustine’s long model address is so divided; the words are unchanged.",
+  "Where a translator refers to pages or notes of his own volume that are not reprinted here, the editor has replaced the reference, in square brackets, with a short note.",
+  "In Evelyn’s text, letters and words illegible in the surviving transcription of the 1659 edition (EEBO-TCP A32905), and all of its Greek, are supplied from William Upcott’s reprint (1825), and 27 evident misprints are corrected from the same source; seven places in the Greek are corrected, one from Plato’s text and the rest in accent and spelling. Two Greek margin notes that neither records are marked as missing. A few misprints in the other translations are corrected from the printed volumes.",
+  "Preface, introduction, headnotes, timeline, map, questions for reading, index of scripture and editorial notes \\copyright\\ 2026 Keith Mason. Map data from Natural Earth, in the public domain. The blessing hand facing the title page is traced from Didron's \\textit{Christian Iconography} (1851), after a twelfth-century carving at Ferrara Cathedral."
+ ],
+ "cover": {
+  "title_tex": "The Fathers\\\\on Education",
+  "author": [
+   "Jerome\\enspace·\\enspace John Chrysostom",
+   "Basil the Great\\enspace·\\enspace Augustine"
+  ],
+  "spine_author": "Jerome · Chrysostom · Basil · Augustine",
+  "accession": "80, 615–617",
+  "ornament": "catechesis.pdf",
+  "credit_tex": "\\itshape Four Early Christian Writings\\\\\\itshape on Raising and Teaching the Young",
+  "ground": "5A2A2A",
+  "barcode": false,
+  "online": "Read these texts free online",
+  "url": "https://www.thestromata.com/readings/fathers-on-education?utm_source=print&utm_medium=book&utm_campaign=fathers-on-education",
+  "blurb_tex": [
+   "What follows is a small handbook on Christian education: on example and habit, on what to read, and on patience in teaching.",
+   "Jerome writes from Bethlehem to a Roman mother about her infant daughter. John Chrysostom urges parents to shape a child as a painter or a sculptor shapes his work. Basil the Great tells the young men of his family how to read the pagan poets.\\newline Augustine shows a deacon of Carthage how to teach beginners without wearying them or himself.",
+   "This annotated pocket edition sets four public-domain translations, among them John Evelyn\\textquoteright s \\textit{Golden Book} of 1659, and adds a preface, an introduction, a timeline and map, questions for reading, and an index of scripture."
+  ]
+ }
+}

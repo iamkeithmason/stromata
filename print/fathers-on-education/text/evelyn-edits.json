@@ -1,0 +1,20 @@
+{
+ "_about": "Editorial layout for Evelyn's Golden Book (1659), as On the Priesthood's bookN-edits.json. The words are untouched; each break is the opening words of the sentence that begins a new paragraph. Breaks are made only in the nine paragraphs over 250 words, at clear turns of sense, aiming at about 120 to 200 words. A deliberate difference from the 1659 layout.",
+ "breaks": [
+  "And thou dost nourish him a lock",
+  "But many there be who hang gold",
+  "I have already told you, that it is therefore",
+  "Make a Champion for ",
+  "If whilst he is yet young thou imprint",
+  "If thou have a good child",
+  "Imagine thy self a ",
+  "For as in a City, if one should",
+  "Nor is it yet sufficient that the doors",
+  "Treat him not alwayes with blows",
+  "And when once you perceive that you have gained",
+  "Discourse therefore with him, and tell him",
+  "After this, when he is a little older",
+  "Then onely it is unprofitable",
+  "Teach him also those things which concern Nature"
+ ]
+}

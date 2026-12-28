@@ -1,0 +1,75 @@
+{
+ "_about": "Settings for this title: names, title page, copyright page, cover copy. isbn drives the barcode, the copyright page and the end of the proof line; pages sets the spine width. Strings marked tex may carry TeX.",
+ "edition_slug": "on-the-priesthood-annotated",
+ "isbn": "9798141584015",
+ "pages": 170,
+ "title": "On the Priesthood",
+ "subtitle": "A Dialogue in Six Books",
+ "author": "St John Chrysostom",
+ "credits_tex": [
+  "Translated, with an introduction, by W.\\,R.\\,W. Stephens",
+  "With a preface and notes by",
+  "Keith Mason"
+ ],
+ "signature": {
+  "name": "Keith Mason",
+  "place_date": "Bedford, 9th November 2026"
+ },
+ "books": [
+  {
+   "heading": "book one",
+   "text_slug": "on-the-priesthood-book-i"
+  },
+  {
+   "heading": "book two",
+   "text_slug": "on-the-priesthood-book-ii"
+  },
+  {
+   "heading": "book three",
+   "text_slug": "on-the-priesthood-book-iii"
+  },
+  {
+   "heading": "book four",
+   "text_slug": "on-the-priesthood-book-iv"
+  },
+  {
+   "heading": "book five",
+   "text_slug": "on-the-priesthood-book-v"
+  },
+  {
+   "heading": "book six",
+   "text_slug": "on-the-priesthood-book-vi"
+  }
+ ],
+ "speakers": [
+  "Chrysostom",
+  "Basil"
+ ],
+ "timeline_italics": [
+  "On the Priesthood",
+  "Homilies on the Statues"
+ ],
+ "map_caption": "The dashed lines are his journeys into exile, in 404 and 407; the routes are approximate. He never reached Pityus. Inset: the Mediterranean world, with the area of the map marked.",
+ "copyright_tex": [
+  "Published by The Stromata, Bedford, England.",
+  "The text and introduction follow W.\\,R.\\,W. Stephens's translation as printed in \\textit{A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church}, First Series, Volume~9, edited by Philip Schaff (1889), which is in the public domain. Stephens's own notes are kept as footnotes.",
+  "The numbered sections are Stephens's. The paragraph breaks within them, and the setting of speeches, are the editor's; the words are unchanged.",
+  "Where Stephens refers to pages, the editor has replaced them, in square brackets, with references to this edition or, where the passage is not in it, to the 1889 volume.",
+  "Preface, timeline, map, questions for reading, index of scripture and editorial notes \\copyright\\ 2026 Keith Mason. Map data from Natural Earth, in the public domain. The blessing hand facing the title page is traced from Didron's \\textit{Christian Iconography} (1851), after a twelfth-century carving at Ferrara Cathedral."
+ ],
+ "cover": {
+  "title_tex": "On the\\\\Priesthood",
+  "author": "John Chrysostom",
+  "dates": "c. 347–407",
+  "accession": "99–105",
+  "ornament": "dialogue.pdf",
+  "credit_tex": "\\itshape A Dialogue in Six Books\\\\[2pt]\\upshape Translated by W.\\,R.\\,W. Stephens",
+  "ground": "5A2A2A",
+  "url": "https://www.thestromata.com/collections/on-the-priesthood?utm_source=print&utm_medium=book&utm_campaign=on-the-priesthood",
+  "blurb_tex": [
+   "Two young friends in fourth-century Antioch hear that they are to be made bishops. One is ordained; the other hides. When Basil learns he has been tricked, he comes to his friend for an explanation, and John answers him in six books.",
+   "\\textit{On the Priesthood} is that answer, and it became one of the great books on the cure of souls: what it costs to preach, to judge, to care for widows and the sick, to bear praise and slander, and to give account for others.",
+   "This annotated pocket edition sets W.\\,R.\\,W. Stephens\\textquoteright s 1889 translation for reading, with his introduction and notes, and adds a new preface, a timeline and map of Chrysostom\\textquoteright s life, questions for reading, and an index of scripture."
+  ]
+ }
+}

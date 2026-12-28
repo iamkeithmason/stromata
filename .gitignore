@@ -40,3 +40,9 @@ data/concept-pilot/
 # macOS folder metadata
 .DS_Store
 data/ccel/
+
+# Print editions — build output, and the editor's own prose (preface, questions, timeline). This
+# repository is public; that prose lives in Supabase and in each title's Drive kit. See print/README.md.
+print/*/build/
+print/*/private/
+__pycache__/
