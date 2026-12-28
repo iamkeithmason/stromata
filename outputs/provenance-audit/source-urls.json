@@ -1,0 +1,119 @@
+{
+  "_about": "Proposed source_urls for published texts that have none. Each quotes the words in the text's own record that name the site. Checked and stored by scripts/provenance-coverage.mjs --backfill.",
+  "entries": [
+    {
+      "slug": "the-epistle-of-ignatius-to-the-ephesians",
+      "source_url": "https://www.newadvent.org/fathers/0104.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-epistle-of-ignatius-to-the-magnesians",
+      "source_url": "https://www.newadvent.org/fathers/0105.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-epistle-of-ignatius-to-the-trallians",
+      "source_url": "https://www.newadvent.org/fathers/0106.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-epistle-of-ignatius-to-the-romans",
+      "source_url": "https://www.newadvent.org/fathers/0107.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-epistle-of-ignatius-to-the-philadelphians",
+      "source_url": "https://www.newadvent.org/fathers/0108.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-epistle-of-ignatius-to-the-smyrnaeans",
+      "source_url": "https://www.newadvent.org/fathers/0109.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-epistle-of-ignatius-to-polycarp",
+      "source_url": "https://www.newadvent.org/fathers/0110.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-didache",
+      "source_url": "https://www.newadvent.org/fathers/0714.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "Revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "on-prayer-1",
+      "source_url": "https://www.newadvent.org/fathers/0322.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "Revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "on-the-lords-prayer",
+      "source_url": "https://www.newadvent.org/fathers/050704.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "Revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "the-passion-of-the-scillitan-martyrs",
+      "source_url": "https://www.newadvent.org/fathers/1013.htm",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "Revised for New Advent by Kevin Knight"
+      }
+    },
+    {
+      "slug": "chapter-i-man-is-the-highest-the-most-absolute-and-the-most-excellent-of-things-created",
+      "source_url": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_1",
+      "evidence": {
+        "field": "provenance_notes",
+        "quote": "Body re-taken from the Wikisource transcription of the 1896 edition"
+      }
+    },
+    {
+      "slug": "chapter-ii-the-ultimate-end-of-man-is-beyond-this-life",
+      "source_url": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_2",
+      "evidence": {
+        "field": "provenance_notes",
+        "quote": "Body re-taken from the Wikisource transcription of the 1896 edition"
+      }
+    },
+    {
+      "slug": "on-frequent-communicating",
+      "source_url": "https://archive.org/details/theologicaldisse00ersk",
+      "evidence": {
+        "field": "source_attribution",
+        "quote": "Source scan: archive.org/stream/theologicaldisse00ersk"
+      },
+      "check_url": "https://archive.org/download/theologicaldisse00ersk/theologicaldisse00ersk_djvu.txt",
+      "ocr": true
+    }
+  ]
+}
