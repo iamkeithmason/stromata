@@ -7,6 +7,18 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-28 — Weekly pipeline run: Gildas, Tract 90, Luther's Life, The Heavenly Banquet
+
+Card: none
+
+Six texts from four prospects imported as unpublished drafts. Two more, Part Five of Luther's *Large Catechism* and his
+*German Mass*, are staged but held: their translations clear only on publication date, which needs Keith's ruling. Two
+queued sources were wrong and were replaced: Gutenberg's Gildas stops at section 26 of 110, and the web page for *The
+Heavenly Banquet* carries a modern version, not O'Curry's. No site code changed. Detail:
+`scripts/ingestion/run-log/2026-12-28.md`.
+
+---
+
 ## 2026-12-28 — Provenance coverage is a command, with a guarded backfill
 
 Card: Published provenance coverage backfill
