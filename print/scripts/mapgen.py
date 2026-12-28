@@ -151,7 +151,8 @@ def tex_snippet(spec, P, inset_w_in):
         font = r"\scriptsize" if minor else r"\footnotesize"
         L.append(rf"\node[mapink, anchor={anchors[d]}, font={font}, fill=white, fill opacity=0.8, text opacity=1, inner sep=0.8pt] at ({x + dx:.3f},{y + dy:.3f}) {{{p['name']}}};")
     # inset, bottom left, over the sea
-    L.append(rf"\node[anchor=south west, inner sep=0] at (0.07,0.07) {{\includegraphics[width={inset_w_in:.3f}in]{{@@BUILD@@/map-inset.pdf}}}};")
+    if spec.get("inset", True):   # a map that already shows the whole Mediterranean needs no locator
+        L.append(rf"\node[anchor=south west, inner sep=0] at (0.07,0.07) {{\includegraphics[width={inset_w_in:.3f}in]{{@@BUILD@@/map-inset.pdf}}}};")
     L.append(r"\end{tikzpicture}")
     return "\n".join(L)
 

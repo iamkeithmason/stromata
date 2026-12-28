@@ -26,6 +26,8 @@ ORNAMENT = PRINT / "assets" / COVER["ornament"]   # the site's genre ornament, -
 MARK = PRINT / "assets" / "mark-small-cream.pdf"   # publisher's mark, small cut (lib/brand/mark.ts), --on-dark-soft
 MARK_INK = PRINT / "assets" / "mark-print-ink.pdf"   # print cut in --ink, for the back-cover imprint
 
+AUTHORS = COVER["author"] if isinstance(COVER["author"], list) else [COVER["author"]]   # one line or two
+
 PAGES = SET["pages"]
 TRIM_W, TRIM_H, BLEED = 5.0, 8.0, 0.125
 SPINE = round(PAGES * 0.0025, 4)                  # cream paper
@@ -60,7 +62,8 @@ def make_barcode(isbn):
     return str(OUT / "barcode.pdf")
 
 
-BARCODE = make_barcode(ISBN) if ISBN else None
+# "barcode": false leaves the box clear, for KDP to print its own (a free KDP ISBN)
+BARCODE = make_barcode(ISBN) if ISBN and COVER.get("barcode", True) else None
 
 
 def tex(guides: bool) -> str:
@@ -76,6 +79,13 @@ def tex(guides: bool) -> str:
   \node[yellow!60!black, font=\tiny, align=center] at ({BAR_X1 - BAR_W/2},{BAR_Y0 + BAR_H/2}) {{our barcode\\(KDP: tick ``cover includes a barcode'')}};
 """
     blurb = "\n\n".join(COVER["blurb_tex"])
+    if len(AUTHORS) > 1:   # a second line of authors, where a single author has the dates
+        second_line = (r"\node[inksoft, font=\fontsize{14}{16}\selectfont\addfontfeatures{Letters=SmallCaps, LetterSpace=8}]" "\n"
+                       rf"    at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 2.90}) {{{AUTHORS[1]}}};")
+    else:
+        second_line = (r"\node[inkmute, font=\itshape\fontsize{12}{14}\selectfont]" "\n"
+                       rf"    at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 2.88}) {{{COVER['dates']}}};")
+    hyphen_min = rf"\lefthyphenmin={SET['hyphen_min']} \righthyphenmin={SET['hyphen_min']}" "\n" if SET.get("hyphen_min") else ""
     barcode_tex = ""
     if BARCODE:
         barcode_tex = (
@@ -102,7 +112,7 @@ def tex(guides: bool) -> str:
 \definecolor{{inkmute}}{{HTML}}{{61697A}}
 \pagestyle{{empty}}
 \setlength{{\parindent}}{{0pt}}\frenchspacing
-\begin{{document}}
+{hyphen_min}\begin{{document}}
 \noindent\begin{{tikzpicture}}[x=1in, y=1in, remember picture, overlay, shift={{(current page.south west)}}]
   \fill[ground] (0,0) rectangle ({W},{H});
 
@@ -120,9 +130,8 @@ def tex(guides: bool) -> str:
   % genre ornament in place of the rule, as on the site's covers since 9 Nov 2026 (lib/genres/ornaments.ts)
   \node[inner sep=0] at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 3.80}) {{\includegraphics[width=0.62in]{{{ORNAMENT}}}}};
   \node[inksoft, font=\fontsize{{14}}{{16}}\selectfont\addfontfeatures{{Letters=SmallCaps, LetterSpace=8}}]
-    at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 3.20}) {{{COVER["author"]}}};
-  \node[inkmute, font=\itshape\fontsize{{12}}{{14}}\selectfont]
-    at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 2.88}) {{{COVER["dates"]}}};
+    at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 3.20}) {{{AUTHORS[0]}}};
+  {second_line}
   \node[inkmute, align=center, font=\fontsize{{10}}{{13}}\selectfont]
     at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 1.55}) {{{COVER["credit_tex"]}}};
   % bottom band: S mark
@@ -132,7 +141,7 @@ def tex(guides: bool) -> str:
 
   % ---------- SPINE ----------
   \node[rotate=-90, ondark, font=\itshape\fontsize{{11}}{{11}}\selectfont, anchor=west]
-    at ({SPINE_X0 + SPINE/2},{TOP - 0.55}) {{{SET["title"]}\hspace{{0.9em}}{{\upshape\color{{ondarksoft}}\addfontfeatures{{Letters=SmallCaps, LetterSpace=8}}{COVER["author"]}}}}};
+    at ({SPINE_X0 + SPINE/2},{TOP - 0.55}) {{{SET["title"]}\hspace{{0.9em}}{{\upshape\color{{ondarksoft}}\addfontfeatures{{Letters=SmallCaps, LetterSpace=8}}{COVER.get("spine_author", AUTHORS[0])}}}}};
   \node[inner sep=0] at ({SPINE_X0 + SPINE/2},{BOTTOM + 0.45}) {{\includegraphics[width=0.22in]{{{MARK}}}}};
 
   % ---------- BACK ----------
@@ -149,7 +158,7 @@ def tex(guides: bool) -> str:
   \node[anchor=south west, inner sep=0] at ({BACK_X0 + 0.57},{BOTTOM + 2.38})
     {{\includegraphics[width=0.78in]{{qr.png}}}};
   \node[anchor=south west, inksoft, text width=2.75in, font=\fontsize{{9.5}}{{12.5}}\selectfont, inner sep=0]
-    at ({BACK_X0 + 1.55},{BOTTOM + 2.41}) {{Read this text free online, beside hundreds of other Christian classics, at\\[3pt]{{\courier\fontsize{{9}}{{11}}\selectfont thestromata.com}}}};
+    at ({BACK_X0 + 1.55},{BOTTOM + 2.41}) {{{COVER.get("online", "Read this text free online")}, beside hundreds of other Christian classics, at\\[3pt]{{\courier\fontsize{{9}}{{11}}\selectfont thestromata.com}}}};
   \draw[ink, opacity=0.35, line width=0.5pt] ({BACK_X0 + 0.57},{BOTTOM + 2.10}) -- ({SPINE_X0 - 0.57},{BOTTOM + 2.10});
   % barcode, bottom right, on the panel's margins (white box, as KDP requires)
 {barcode_tex}
