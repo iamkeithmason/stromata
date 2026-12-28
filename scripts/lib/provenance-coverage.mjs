@@ -52,7 +52,40 @@ export const GAPS = {
   unrecorded: 'Neither the source nor the edition is recorded: research',
 };
 
-const SITE = /https?:\/\/|\b(?:archive\.org|newadvent\.org|ccel\.org|gutenberg\.org|wikisource\.org|anglicanhistory\.org)\b|\bNew Advent\b|\bWikisource\b|\bProject (?:Gutenberg|Wittenberg)\b/i;
+/** Every way a record names a site, and the host its pages live on. */
+const SITES = [
+  [/\barchive\.org\b|\bInternet Archive\b/i, 'archive.org'],
+  [/\bnewadvent\.org\b|\bNew Advent\b/i, 'newadvent.org'],
+  [/\bccel\.org\b|\bCCEL\b|\bChristian Classics Ethereal Library\b/i, 'ccel.org'],
+  [/\bgutenberg\.org\b|\bProject Gutenberg\b/i, 'gutenberg.org'],
+  [/\bwikisource\.org\b|\bWikisource\b/i, 'wikisource.org'],
+  [/\bprojectwittenberg\.org\b|\bProject Wittenberg\b/i, 'projectwittenberg.org'],
+  [/\banglicanhistory\.org\b|\bProject Canterbury\b/i, 'anglicanhistory.org'],
+  [/\bandrewjacobs\.org\b/i, 'andrewjacobs.org'],
+];
+
+/** "Checked against the CCEL text" says what a text was compared with, not where it came from. */
+const COMPARISON = /\b(?:checked|compared|matched|verified)\s+(?:against|with|to)\b.*?(?=[.;](?:\s|$)|$)/gims;
+const withoutComparisons = (text) => String(text ?? '').replace(COMPARISON, '');
+
+const bareHost = (h) => h.toLowerCase().replace(/^www\./, '');
+
+/** The hosts a piece of text names, by site name or by full URL. */
+export function namedHosts(text) {
+  const t = String(text ?? '');
+  const hosts = SITES.filter(([re]) => re.test(t)).map(([, host]) => host);
+  for (const [, h] of t.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) hosts.push(bareHost(h));
+  return [...new Set(hosts)];
+}
+
+/** Does `host` belong to `site`? en.wikisource.org is wikisource.org; notccel.org is not ccel.org. */
+const onSite = (host, site) => bareHost(host) === site || bareHost(host).endsWith(`.${site}`);
+
+/** The item an Archive.org address or mention points at, or null. */
+export function archiveItem(text) {
+  return String(text ?? '').match(/\barchive\.org\/(?:details|download|stream)\/([A-Za-z0-9._-]*[A-Za-z0-9])/i)?.[1] ?? null;
+}
+
 const ARCHIVE = /earlier version of The Stromata|personal archive folder/i;
 
 /**
@@ -62,8 +95,8 @@ const ARCHIVE = /earlier version of The Stromata|personal archive folder/i;
  */
 export function classifyGap(row) {
   if (!blank(row.source_url)) return null;
-  const record = `${row.source_attribution ?? ''}\n${row.provenance_notes ?? ''}`;
-  if (SITE.test(record)) return 'site-named';
+  const record = `${withoutComparisons(row.source_attribution)}\n${withoutComparisons(row.provenance_notes)}`;
+  if (namedHosts(record).length) return 'site-named';
   if (ARCHIVE.test(record)) return 'personal-archive';
   return blank(row.source_attribution) ? 'unrecorded' : 'edition-only';
 }
@@ -99,7 +132,8 @@ const EVIDENCE_FIELDS = ['source_attribution', 'provenance_notes'];
 /**
  * May this proposal be written? Returns { ok, why, match }.
  *
- * @param {object} entry { slug, source_url, evidence: { field, quote }, ocr?: boolean }
+ * @param {object} entry { slug, source_url, evidence: { field, quote }, check_url?, ocr?: boolean }
+ *   check_url: the plain text of the same Archive.org item, where source_url is a viewer page
  * @param {object|undefined} row   the text as the database holds it, body included
  * @param {string} page            the readable text of the page
  */
@@ -112,8 +146,17 @@ export function checkProposal(entry, row, page) {
   if (url.protocol !== 'https:') return no('source_url is not https');
   const { field, quote } = entry.evidence ?? {};
   if (!EVIDENCE_FIELDS.includes(field)) return no(`evidence must come from ${EVIDENCE_FIELDS.join(' or ')}`);
-  if (blank(quote) || !SITE.test(quote)) return no('the quoted evidence names no site');
+  const sites = namedHosts(quote);
+  if (!sites.length) return no('the quoted evidence names no site');
+  if (!sites.some((s) => onSite(url.hostname, s))) return no(`the record names ${sites.join(', ')}, not ${url.hostname}`);
+  const item = archiveItem(entry.source_url);
+  const quotedItem = archiveItem(quote);
+  if (quotedItem && item !== quotedItem) return no(`the record names the Archive.org item ${quotedItem}, not ${item}`);
+  if (entry.check_url && (!item || archiveItem(entry.check_url) !== item)) {
+    return no('check_url must be the same Archive.org item as source_url');
+  }
   if (!String(row[field] ?? '').includes(quote)) return no(`the quoted evidence is not in this text's ${field}`);
+  if (!withoutComparisons(row[field]).includes(quote)) return no('the quoted evidence says what the text was compared with, not where it came from');
   const match = textMatch(row.body, page, { ocr: entry.ocr });
   const min = entry.ocr ? MIN_MATCH_OCR : MIN_MATCH;
   if (match < min) return no(`only ${(match * 100).toFixed(1)}% of the text is on that page (needs ${min * 100}%)`, match);

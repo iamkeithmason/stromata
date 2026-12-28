@@ -85,9 +85,14 @@ function report(rows) {
 
 /** The readable text of a page, or of a plain-text file. */
 async function fetchPage(url) {
-  const res = await fetch(url, {
+  const get = () => fetch(url, {
     headers: { 'user-agent': 'provenance-coverage/1.0' }, signal: AbortSignal.timeout(30000),
   });
+  let res = await get();
+  if (res.status === 429) { // asked to slow down: wait once, then give up
+    await new Promise((r) => setTimeout(r, 15000));
+    res = await get();
+  }
   if (!res.ok) throw new Error(`answered ${res.status}`);
   const raw = await res.text();
   if (!/html/i.test(res.headers.get('content-type') ?? '')) return raw;
@@ -99,8 +104,8 @@ async function fetchPage(url) {
 
 async function backfill(db) {
   const { entries } = JSON.parse(fs.readFileSync(path.join(DIR, 'source-urls.json'), 'utf8'));
-  const chosen = entries.filter((e) => !onlySlug || e.slug === onlySlug);
-  if (!chosen.length) throw new Error(onlySlug ? `No proposal for ${onlySlug}.` : 'No proposals.');
+  const chosen = entries.filter((e) => onlySlug === undefined || e.slug === onlySlug);
+  if (!chosen.length) throw new Error(onlySlug !== undefined ? `No proposal for ${onlySlug}.` : 'No proposals.');
   const { data, error } = await db.from('texts')
     .select('id, slug, body, source_url, source_attribution, provenance_notes')
     .eq('published', true).in('slug', chosen.map((e) => e.slug));
@@ -113,7 +118,10 @@ async function backfill(db) {
     const row = bySlug.get(entry.slug);
     let verdict;
     // One page at a time: these are other people's servers.
-    try { verdict = checkProposal(entry, row, await fetchPage(entry.check_url ?? entry.source_url)); }
+    try {
+      const page = await fetchPage(entry.source_url); // fetched even with a check_url: it is what gets stored
+      verdict = checkProposal(entry, row, entry.check_url ? await fetchPage(entry.check_url) : page);
+    }
     catch (e) { verdict = { ok: false, why: `could not read the page: ${e.message}`, match: null }; }
     const pct = verdict.match === null ? '     -' : `${(verdict.match * 100).toFixed(1)}%`.padStart(6);
     console.log(`${verdict.ok ? 'pass  ' : 'REFUSE'} ${pct}  ${entry.slug}\n               ${entry.source_url}${verdict.ok ? '' : `\n               ${verdict.why}`}`);
@@ -141,6 +149,7 @@ async function backfill(db) {
 async function main() {
   const odd = args.filter((a) => !known(a));
   if (odd.length) throw new Error(`Unknown option: ${odd.join(' ')}`);
+  if (onlySlug === '') throw new Error('--slug= needs a slug.');
   if (has('write') && !has('backfill')) throw new Error('--write only applies to --backfill.');
   const db = client('NEXT_PUBLIC_SUPABASE_ANON_KEY');
   if (has('backfill')) return backfill(db);

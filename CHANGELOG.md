@@ -16,7 +16,7 @@ published texts, all with an edition named, 656 (86.8%) with a `source_url`, up 
 sorted by what could fill it: 15 name the site they came from, 53 came from Keith's own archive and have no web source, and
 32 name only the printed edition. Today's report is `outputs/provenance-audit/2026-12-28.md`.
 
-`--backfill` checks proposed addresses before storing any. The text's own record must name the site, quoted word for word,
+`--backfill` checks proposed addresses before storing any. The text's own record must name that site, quoted word for word,
 and the page must hold the text itself. The first batch is 14 texts: seven letters of Ignatius, the Didache, Tertullian's
 *On Prayer*, Cyprian's *On the Lord's Prayer*, the Scillitan Martyrs, two chapters of *The Great Didactic*, and Erskine's *On
 Frequent Communicating*. All 14 pass: 98 to 100% of the text found on the page, and 66% for Erskine, whose scan is poor OCR.
