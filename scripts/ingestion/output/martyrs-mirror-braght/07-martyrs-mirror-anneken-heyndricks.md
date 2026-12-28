@@ -1,0 +1,39 @@
+---
+title: "Anneken Heyndricks (1571)"
+slug: "martyrs-mirror-anneken-heyndricks"
+author: "Thieleman J. van Braght"
+genre: "Hagiography"
+themes: [martyrdom, suffering, conscience]
+collection: "martyrs-mirror-braght"
+collection_order: 7
+source_url: "https://www.gutenberg.org/ebooks/65855"
+source_attribution: "Translated by Joseph F. Sohm. From The Bloody Theatre, or Martyrs Mirror of the Defenseless Christians (Elkhart, Indiana: Mennonite Publishing Company, 1886)."
+provenance_notes: "Text sourced from Project Gutenberg eBook #65855. Accessed December 2026. One complete account from a much larger book. The engravings and the edition's footnotes are omitted."
+translation_notes: "Joseph F. Sohm's translation from the Dutch, published 1886; public domain. Words in square brackets are the edition's own."
+ocr_quality: "high"
+published: false
+copyright_safe: true
+note_draft: "\"Neighbor Evert, what is your wish? if you seek me, you can easily find me.\" The under-bailiff who came for her lived nearby, and he led her across Amsterdam on a rope. She was about fifty-three and could not read or write. Hung up by the hands, she gave no names; before she was thrown into the fire they filled her mouth with gunpowder so that she could not speak. The court's sentence is printed after the story, with the date of her torture."
+---
+
+In the year 1571, there was burnt alive, at Amsterdam in Holland, for the testimony of Jesus, a woman named Anneken Heyndricks, aged about fifty-three years. Having come from Friesland to Amsterdam, she was betrayed by her neighbor, the under-bailiff, who entered her house, in order to apprehend her. She said to him with a meek spirit: “Neighbor Evert, what is your wish? if you seek me, you can easily find me; here I am at your service.” This Judas the traitor said: “Surrender, in the name of the King.” And he bound Anneken with a rope, and led her along with him, as Judas and the scribes had done with our predecessor, Jesus. When they had arrived on the Dam, Anneken said, that they should not hesitate to look at her, since she was neither a harlot nor a thief, but a prisoner for the name of Jesus. After arriving in prison, she thanked and praised her Lord and Creator with an humble heart, for counting her worthy to suffer for his name’s sake. And she boldly confessed her faith before Pieter the Bailiff and the other lords. They greatly tormented her with Baal’s priests, in order to cause her to apostatize; but through the grace of God she valiantly resisted it. This greatly astonished the bailiff, that she did not pay more regard to his spiritual lords, and he said to Anneken: “Sir Albert, our chaplain, is such a holy fellow, that he ought to be mounted in fine gold; and you will not hear him, but make sport of him; hence you must die in your sins, so far are you strayed from God.”
+
+Thus they suspended this godfearing aged woman (who could neither read nor write) by her hands, even as Christ had been, and by severe torturing sought to extort from her the names of her fellow-believers, for they thirsted for more innocent blood. But they obtained nothing from Anneken, so faithfully did God keep her lips. Hence the Bailiff preferred against her the charge of being infected with heresy, having forsaken the mother, the holy church, now about six years ago and having adopted the cursed doctrine of the Mennonists, by whom she had been baptized on her faith, and married a husband among them. Thereupon she was sentenced to be burnt alive. She thanked the lords, and said with humility, that if she had done amiss to any one, she asked them to forgive her. But the lords arose and made no reply. She was then tied on a ladder. Then she said to Evert the under-bailiff, her neighbor: “Thou Judas, I have not deserved it, that I should be thus murdered.” And she asked him not to do this any more, or God should avenge it on him. Thereupon Evert angrily said, that he would bring all those that were of her mind into the same trouble. Then the other bailiff came once more with a priest, tormenting her, and saying that if she did not renounce, she should go from this fire into the eternal. Thereupon Anneken steadfastly said: “Though I am sentenced and condemned by you, yet what you say does not come from God; for I firmly trust in God, who shall help me out of my distress, and deliver me out of all my trouble.” They did not let her speak any more but filled her mouth with gunpowder, and carried her thus from the city hall to the fire into which they cast her alive. This done, the traitor Evert, the under-bailiff, was seen to laugh, as though he thought he had done God an acceptable service. But the merciful God, who is the comfort of the pious, shall give this faithful witness, for this brief and temporal tribulation, an everlasting reward, when her stopped mouth shall be opened in fullness of joy, and these sad tears (for the truth’s sake) shall be wiped away, and she be crowned with eternal joy with God in heaven.
+
+Concerning this, see a hymn in some old hymn books.
+
+Note.—We have obtained the sentence of death of this pious and valiant heroine of Jesus Christ, as the same was read to her in court: as also, the record of her torture, which, as it appears, took place two weeks before her death; which we shall place here one after the other, as they were copied by the secretary from the criminal records of the city.
+
+## Sentence of Death of Anneken Heyndricks, Surnamed de Vlaster
+
+Whereas, Anna Heyndricks daughter, *alias*, Anna de Vlaster, formerly citizeness of this city, at present a prisoner here, unmindful of her soul’s salvation, and the obedience which she owed to our mother, the holy church, and to His Royal Majesty, as her natural lord and prince, rejecting the ordinances of the holy church, has neither been to confession, nor to the holy, worthy sacrament, for six or seven years since [but has dared], to go into the assembly of the reprobated sect of the Mennonists, or Anabaptists, and has also held conventicles or meetings at her house; and has further, about three years ago, forsaking and renouncing the baptism received in her infancy from the holy church, been rebaptized, and then received the breaking of bread according to the manner of the Mennonist sect, and was also married to her present husband in Mennonist manner, by night, in a country house; and though she, the prisoner, has, by my lords of the court, as well as by divers ecclesiastical persons, been urged and repeatedly admonished, to leave the aforementioned reprobated sect, she nevertheless refuses to do it, persisting in her obstinacy and stubbornness, so that she, the prisoner, according to what has been mentioned, has committed crime against divine and human majesty, as by said sect disturbing the common peace and welfare of the land, according to the import of the decrees of His Majesty, existing in regard to this; which misdemeanors, for an example unto others, ought not to go unpunished; therefore, my lord of the court, having heard the demand of my lord the Bailiff, seen the confession of the prisoner, and having had regard to her obstinacy and stubbornness, have condemned her, and condemn her by these presents, to be, according to the decrees of His Royal Majesty, executed with fire, and declare all her property confiscated for the benefit of His Majesty aforesaid. Done in court, on the 10th of November, in the year 1571, in presence of the judges, by the advice of all the burgomasters, in my knowledge, as secretary, and as was subscribed:
+
+W. Pieterss.
+
+*Concerning the torturing of the aforementioned Anna Heyndricks, and when this occurred.*
+
+She was tortured on the 27th of October, in the year 1571, according to the previous sentence of the judges, as appears from the record of the confession.
+
+Thus extracted from the book of criminal sentences of the city of Amsterdam. Preserved in the archives there.
+
+N. N.
