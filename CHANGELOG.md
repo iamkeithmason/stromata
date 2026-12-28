@@ -7,6 +7,79 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-28 — The Fathers on Education builds from the repo
+
+Card: none
+
+The second paperback, *The Fathers on Education* (four works, 214 pages, ISBN 9798148095330, printed proof on its way), now
+builds from `print/` like the first. Its kit had a copy of the build scripts extended for a book of several works; those
+extensions are merged into the shared scripts, and `edition.json` says which shape a title has (`books` or `works`).
+Both books come out as the files KDP has: every word and every pixel of the 214 pages and cover, and On the Priesthood's
+170 pages and cover still match word for word, from TeX that differs only by macros it does not use.
+
+- All eight kinds of its apparatus are in `print_edition_apparatus` and read back identical. The introduction, headnotes and
+  glossary are Keith's own writing, so they live there and not in this public repo. A build from the database alone matches.
+- The table hangs off `print_editions`, so the book has a row there: **unpublished**, linked to no texts, and with the
+  stand-in ASIN `PENDINGKDP` (the column is required). Put the real ASIN in at /admin/print-editions once the book is live,
+  then link its four texts and publish the row.
+- `check_apparatus.py` now also fails on a question heading that names no part of the book.
+- Learned: the word check passed a cover whose subtitle had lost its italic on one line. Only the image comparison caught it,
+  so the README now asks for both.
+
+---
+
+## 2026-12-28 — The next part leads at the end of a collection's texts
+
+Card: Collection navigation UI
+
+Previous and next links already existed at the end of every collection text, but in small type above a large cover for a
+different work. From 2 November to 20 December about 414 likely-human visits reached a collection text, 99 got three
+quarters through a text, and 6 clicked those links. The next part now leads with its cover, short title, place and reading
+time (`CollectionNext`), then the previous part and "All N parts". While there is a next part, "Read next" becomes a plain
+list; on the last part it leads again. The order rules are `lib/collections/place.ts`, unit-tested.
+
+The reader's dark theme gains its own `--accent`: the slate blue was 2:1 on the dark ground, which also made the phone
+sheet's "All N parts", Home and Library links hard to read.
+
+Analytics: `collection-nav` keeps its name, `from` and values, and next and prev also carry `text` (slug). "All N parts" is
+`collection-open` from `text-end`. Expect `text-open` from `read-next` to fall on collection texts from this release, because
+it lost its cover there: compare it on standalone texts, or add the two together. Measure of success: `collection-nav` next
+clicks in more than 5% of reader visits to collection texts (1.4% before, counting all directions).
+
+Merged on Keith's word on 28 December, so it goes live while the reader tests on the same part of the page (Save, reading
+plan, the poll) run to 17 January. Reading those tests on 18 January, compare collection texts before and after this
+release, or judge them on standalone texts, whose layout did not change.
+
+Also in the database: Lady Jane Grey's "First Letter to Henry Bullinger" had no position in its collection, so it came last
+of ten; it is now part 1 (Keith's approval).
+
+Also checked, report only (STR-283): second-text reads are recorded properly from every onward link. No code change.
+
+---
+
+## 2026-12-27 — The print build moves into the repo
+
+Card: Print editions: move the print build into the repo and store each edition's apparatus in Supabase
+
+On the Priesthood was built from a zip on Drive. The build is now in `print/`: shared scripts, fonts and map data, and a folder
+per title whose `edition.json` holds the names, copyright page and cover copy that used to be written into the scripts.
+From the repo it gives the printed book back exactly: 170 pages and the cover, every word and every pixel (at 100 and 150
+dpi). `verify_build.py` keeps that checkable, from page fingerprints of the files KDP has (the card said 168 pages; that was the
+9 Nov proof).
+
+- Migration `051_print_edition_apparatus.sql`: one row per edition and kind (notes, corrections, introduction, map,
+  frontispiece, timeline, preface, questions), service role only. It hangs off `print_editions`, not `collections`, because
+  The Fathers on Education has no collection. **Applied to the live database on 28 Dec 2026** (Keith's go-ahead), with all
+  eight kinds of On the Priesthood loaded and read back identical. A build from the stored rows alone, with the private
+  files moved aside, matches the printed book.
+- The build reads the database where it holds a kind and the file where it doesn't, and says which. `push_apparatus.py` copies
+  files in, one kind at a time if wanted, and never replaces a stored kind that differs.
+- This repo is public, so Keith's preface, questions and timeline are gitignored, along with every built PDF.
+
+Still in files: the base text and its paragraph breaks. `print/` was already on `SITE_IRRELEVANT`, with its test.
+
+---
+
 ## 2026-12-27 — Drafts are grouped by collection, in collection order
 
 Card: none

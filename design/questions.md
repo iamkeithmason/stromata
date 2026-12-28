@@ -1,5 +1,17 @@
 # Intake questions
 
+## Collection navigation at the end of a text (28 Dec 2026)
+
+Brief: guide readers from one part of a collection to the next. The links exist but are quieter than "Read next". Card "Collection navigation UI".
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| What sits below the next part | One cover for the next part, then other works as a short list; the alternative keeps both covers | One cover, then a short list (Keith, 28 Dec) |
+| Collisions | Fake doors and return poll run to 17 Jan on the same pages, so the default was to ship after they end | Merge now (Keith, 28 Dec) |
+| Must stay reachable | Previous, next, the collection page, and every Read next pick | (default) |
+| Scope edge | The end of the text only; the collection page and the phone sheet's layout stay as they are | (default) |
+| Accessibility | WCAG 2.2 AA | (default) |
+
 ## Admin overview and navigation (22 Dec 2026)
 
 Brief: make /admin a console rather than an index: alerts, funnel, next action, and navigation to three surfaces. Nothing on it grows with the corpus. Card "Admin: overview shell & primary navigation".

@@ -711,8 +711,18 @@ async function checkCollectionNav(context, site) {
       case: `direction=${direction}`,
       // `collection` here is the collection TITLE, not a slug — pre-existing and
       // left alone for data continuity, so presence is what we assert.
-      expect: { from: 'text-reader', direction, collection: true },
+      expect: { from: 'text-reader', direction, collection: true, ...(direction === 'end' ? {} : { text: SLUG }) },
       action: () => clickFirst(found.page, sel),
+    });
+  }
+  // The full list, offered beside the next part (absent on a collection's last part).
+  const list = '[data-umami-event="collection-open"][data-umami-event-from="text-end"]';
+  if (await found.page.locator(list).first().count()) {
+    await expectEvent({
+      event: 'collection-open',
+      case: 'from=text-end',
+      expect: { from: 'text-end', collection: SLUG },
+      action: () => clickFirst(found.page, list),
     });
   }
   await found.page.close();
@@ -1011,7 +1021,7 @@ async function main() {
   const suites = [
     ['session depth', ['text-session-depth'], checkSessionDepth],
     ['theme chips', ['theme-click'], checkThemeClick],
-    ['collection nav', ['collection-nav'], checkCollectionNav],
+    ['collection nav', ['collection-nav', 'collection-open'], checkCollectionNav],
     ['author page', ['text-open', 'collection-open', 'collection-expand', 'era-click', 'author-open'], checkAuthorPage],
     ['citation', ['citation-copy'], checkCitationCopy],
     ['email signup', ['email-signup'], checkEmailSignup],

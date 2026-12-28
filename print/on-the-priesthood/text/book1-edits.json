@@ -1,0 +1,43 @@
+{
+  "_about": "Editorial layout for Book One. The words are Stephens's 1889 text, untouched; this file only says where to start new paragraphs and which passages are reported speech. Each break is the opening words of the sentence that should begin a new paragraph.",
+  "breaks": [
+    "For no words are adequate to describe",
+    "And if the departed one should have left",
+    "None of these things, however, induced me",
+    "Yet do not think that I say these things",
+    "When, then, you shall have committed my body",
+    "Do not, I pray you, oppose God in vain",
+    "As soon as I heard this rumor",
+    "But that noble youth having come to me privately",
+    "Perceiving then his eagerness",
+    "But after a short time, when one who was to ordain us",
+    "Having yielded to these remonstrances",
+    "Seeing, then, his tearful and agitated condition",
+    "As for me, I cannot bear to go into the market place",
+    "But I am too much ashamed and abashed",
+    "Of this, however, I will not take much account",
+    "Those who from the dawn of manhood",
+    "I am perpetually assailed by persons",
+    "Nevertheless, as I said, I do not now accuse you",
+    "For you know yourself that you have inflicted",
+    "And I never ceased reminding you of these things",
+    "Such things and more I was continually saying",
+    "For if it should ever be my lot to undergo calumny",
+    "But let all this pass",
+    "For if the evil of deception is absolute",
+    "For a well-timed deception",
+    "But one who has been able to gain the victory by stratagem",
+    "And not in war only, but also in peace",
+    "For as a proof that it is beneficial",
+    "But, if you please, I will relate to you",
+    "Do you see the advantage of deceit?",
+    "For great is the value of deceit",
+    "For I would not call Phinees a murderer",
+    "But this is not the case: away with the audacious thought!"
+  ],
+  "speech_starts": [
+    "My child, it was not the will of Heaven",
+    "If you have rejected the part allotted to you"
+  ],
+  "speech_ends_before_paragraph": [6, 9]
+}
