@@ -22,6 +22,31 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2026-12-28 — Provenance coverage is a command, with a guarded backfill
+
+Card: Published provenance coverage backfill
+
+The 21 November coverage report was counted by hand. `node scripts/provenance-coverage.mjs` now gives it on demand: 756
+published texts, all with an edition named, 656 (86.8%) with a `source_url`, up from 68%. Each of the 100 without one is
+sorted by what could fill it: 15 name the site they came from, 53 came from Keith's own archive and have no web source, and
+32 name only the printed edition. Today's report is `outputs/provenance-audit/2026-12-28.md`.
+
+`--backfill` checks proposed addresses before storing any. The text's own record must name that site, quoted word for word,
+and the page must hold the text itself. The first batch is 14 texts: seven letters of Ignatius, the Didache, Tertullian's
+*On Prayer*, Cyprian's *On the Lord's Prayer*, the Scillitan Martyrs, two chapters of *The Great Didactic*, and Erskine's *On
+Frequent Communicating*. All 14 pass: 98 to 100% of the text found on the page, and 66% for Erskine, whose scan is poor OCR.
+**Nothing has been written to the database.** `--write` edits published rows, so it waits for Keith; it would take coverage to
+88.6%.
+
+Left open: *Proslogion* names Archive.org, but at least five scans of that 1903 edition are there and the record does not
+say which. Texts that name only an edition are not matched to New Advent, even where it has the same translation, because
+that would record a guess as a source.
+
+Also found: 31 chapters of *The Great Didactic* all carry the address of Chapter 3 on Wikisource, which has a page for each
+chapter. The report lists every shared address. The backfill never replaces an existing value, so these need a decision.
+
+---
+
 ## 2026-12-28 — The Fathers on Education builds from the repo
 
 Card: none
