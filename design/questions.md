@@ -7,7 +7,7 @@ Brief: guide readers from one part of a collection to the next. The links exist 
 | Question | Proposed default | Keith's answer |
 |---|---|---|
 | What sits below the next part | One cover for the next part, then other works as a short list; the alternative keeps both covers | One cover, then a short list (Keith, 28 Dec) |
-| Collisions | Fake doors and return poll run to 17 Jan on the same pages, so this ships after they end | (default, sent 28 Dec) |
+| Collisions | Fake doors and return poll run to 17 Jan on the same pages, so the default was to ship after they end | Merge now (Keith, 28 Dec) |
 | Must stay reachable | Previous, next, the collection page, and every Read next pick | (default) |
 | Scope edge | The end of the text only; the collection page and the phone sheet's layout stay as they are | (default) |
 | Accessibility | WCAG 2.2 AA | (default) |
