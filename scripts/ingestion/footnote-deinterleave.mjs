@@ -24,6 +24,8 @@
  * Heuristic, tuned for the NPNF/Scribner-style scholarly editions this corpus
  * draws on. It is conservative: a block is only treated as footnotes when it
  * starts with a small note number (1–9) and sits directly above a page number.
+ * The search for note 1 stops at the previous page break. Until 22 Dec 2026 it did
+ * not, and a page with no footnotes was deleted whole (18 passages of De Ecclesia).
  */
 
 const isBlank = l => !l.trim()
@@ -36,7 +38,8 @@ const isPageBreakMarker = l => {
   const t = l.trim().replace(/\s{2,}/g, ' ')
   if (!t) return false
   if (/^\d{1,4}$/.test(t)) return true
-  const core = t.replace(/^\d{1,4}\s+/, '').replace(/\s+\d{1,4}$/, '').trim()
+  // The page number may be misread: "n6 THE CHURCH", "i6o THE CHURCH".
+  const core = t.replace(/^(?=\S*\d)[\dA-Za-z]{1,4}\s+/, '').replace(/\s+\d{1,4}$/, '').trim()
   return core.length >= 6 && core.length <= 60 && core === core.toUpperCase() && /[A-Z]/.test(core) && !/[a-z]/.test(core)
 }
 const isRunningHead = isPageBreakMarker
@@ -50,7 +53,9 @@ export function deinterleaveFootnotes(raw) {
   let removedBlocks = 0
 
   const isNoteStart = l => /^\s*[1-9]\d?\s+["“(A-Za-z]/.test(l)
-  const isFirstNote = l => /^\s*1\s+["“(A-Za-z]/.test(l)
+  // "1 Peter 2 : 18" at the start of a line is a reference in the text, not a note.
+  const isScriptureRef = l => /^\s*1\s+[A-Z][a-z]+\.?\s+\d+\s*:/.test(l)
+  const isFirstNote = l => /^\s*1\s+["“(A-Za-z]/.test(l) && !isScriptureRef(l)
 
   for (let i = 0; i < lines.length; i++) {
     if (!isPageBreakMarker(lines[i])) continue
@@ -64,6 +69,9 @@ export function deinterleaveFootnotes(raw) {
     if (b >= 0) {
       const limit = Math.max(0, b - 45)
       for (let k = b; k >= limit; k--) {
+        // Never look past the top of this page: the "1" above it is the previous
+        // page's note, and everything between the two is body text.
+        if (isPageBreakMarker(lines[k])) break
         if (isFirstNote(lines[k])) { top = k; break }
       }
     }

@@ -7,6 +7,7 @@ import {
   type Ranked,
   type Kpi,
   type SelectionMode,
+  type WeeklyTrend,
 } from '@/lib/analytics/dashboard'
 
 // Live data — never statically cached; the numbers change and the fetch can fail.
@@ -79,6 +80,136 @@ function KpiTile({ kpi }: { kpi: Kpi }) {
         <div className={`text-[11px] mt-1 ${kpi.hero ? 'text-stone-300' : 'text-stone-400'}`}>{kpi.note}</div>
       )}
     </div>
+  )
+}
+
+// "14 Dec" from a YYYY-MM-DD Monday.
+const shortDay = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+
+// The North Star as a trend: one pair of bars per complete week. Plain HTML bars
+// rather than SVG so the labels stay legible at 390px; no chart library.
+function WeeklyChart({ trend }: { trend: WeeklyTrend }) {
+  const { points, markers } = trend
+  if (points.length === 0) return null
+  const peak = Math.max(1, ...points.map((p) => Math.max(p.repeatVisits, p.returningReaders ?? 0)))
+  const last = points[points.length - 1]
+  const markerAt = new Map<number, number[]>()
+  markers.forEach((m, i) => markerAt.set(m.week, [...(markerAt.get(m.week) ?? []), i + 1]))
+  const pct = (v: number) => `${Math.max(v > 0 ? 2 : 0, (v / peak) * 100)}%`
+  const labelEvery = Math.ceil(points.length / 5)
+
+  return (
+    <figure className="mt-8">
+      <figcaption className="mb-3">
+        <h3 className="text-xs text-stone-400 uppercase tracking-wide mb-1">
+          Week by week – last {points.length} complete weeks
+        </h3>
+        <p className="text-sm text-stone-700">
+          Week of {shortDay(last.start)}:{' '}
+          <span className="font-semibold tabular-nums">{last.returningReaders ?? '–'}</span> returning readers,{' '}
+          <span className="font-semibold tabular-nums">{n(last.repeatVisits)}</span> repeat visits ({n(last.visitors)}{' '}
+          visitors).
+        </p>
+      </figcaption>
+
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-500 mb-2">
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-stone-800" aria-hidden />
+          Returning readers: devices back from an earlier week (reader-return)
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-stone-300" aria-hidden />
+          Repeat visits: visits − visitors within the week
+        </span>
+      </div>
+
+      {markers.length > 0 && (
+        <div className="flex gap-0.5 sm:gap-1.5 mb-1" aria-hidden>
+          {points.map((p, i) => (
+            <span key={p.start} className="flex-1 text-center whitespace-nowrap">
+              {markerAt.has(i) && (
+                <span className="text-[10px] leading-none bg-amber-100 text-amber-800 rounded px-1">
+                  {markerAt.get(i)!.join(',')}
+                </span>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="relative h-40 flex items-end gap-0.5 sm:gap-1.5 border-b border-stone-300" aria-hidden>
+        {points.map((p, i) => (
+          <div
+            key={p.start}
+            className="relative flex-1 h-full flex items-end justify-center gap-px"
+            title={`Week of ${shortDay(p.start)}: ${p.returningReaders ?? 'not tracked'} returning readers, ${p.repeatVisits} repeat visits, ${p.visitors} visitors`}
+          >
+            {markerAt.has(i) && (
+              <span className="absolute inset-y-0 left-1/2 border-l border-dashed border-amber-500" />
+            )}
+            {p.returningReaders == null ? (
+              <span className="relative w-1/2 max-w-3 h-full border border-dashed border-stone-200 rounded-t-sm" />
+            ) : (
+              <span className="relative w-1/2 max-w-3 bg-stone-800 rounded-t-sm" style={{ height: pct(p.returningReaders) }} />
+            )}
+            <span className="relative w-1/2 max-w-3 bg-stone-300 rounded-t-sm" style={{ height: pct(p.repeatVisits) }} />
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-0.5 sm:gap-1.5 mt-1" aria-hidden>
+        {points.map((p, i) => (
+          <span key={p.start} className="flex-1 text-[10px] text-stone-400 text-center whitespace-nowrap overflow-visible">
+            {i % labelEvery === 0 || i === points.length - 1 ? shortDay(p.start) : ''}
+          </span>
+        ))}
+      </div>
+
+      {markers.length > 0 && (
+        <ol className="mt-3 space-y-0.5">
+          {markers.map((m, i) => (
+            <li key={`${m.date}-${m.label}`} className="text-[11px] text-stone-500">
+              <span className="text-amber-800 bg-amber-100 rounded px-1 mr-1.5 tabular-nums">{i + 1}</span>
+              {shortDay(m.date)}: {m.label}
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <p className="text-[11px] text-stone-400 mt-3">
+        Weeks run Monday to Sunday (UTC), and the current week is left out until it ends, whatever range
+        is selected above. Returning readers counts devices, not people, and is unknown before 21 Sep 2026
+        (dashed). Weekly repeat visits don’t add up to a month’s tile: a visitor returning across two weeks
+        is new in each week, so cross-week returns show only in the dark bars.
+      </p>
+
+      <details className="mt-3">
+        <summary className="text-xs text-stone-500 cursor-pointer">Table</summary>
+        <div className="overflow-x-auto">
+          <table className="mt-2 text-xs tabular-nums w-full">
+            <thead>
+              <tr className="text-stone-400 text-left">
+                <th className="font-normal py-1 pr-3">Week of</th>
+                <th className="font-normal py-1 pr-3 text-right">Returning readers</th>
+                <th className="font-normal py-1 pr-3 text-right">Repeat visits</th>
+                <th className="font-normal py-1 pr-3 text-right">Visits</th>
+                <th className="font-normal py-1 text-right">Visitors</th>
+              </tr>
+            </thead>
+            <tbody className="text-stone-700">
+              {[...points].reverse().map((p) => (
+                <tr key={p.start} className="border-t border-stone-100">
+                  <td className="py-1 pr-3">{p.start}</td>
+                  <td className="py-1 pr-3 text-right">{p.returningReaders ?? '–'}</td>
+                  <td className="py-1 pr-3 text-right">{n(p.repeatVisits)}</td>
+                  <td className="py-1 pr-3 text-right">{n(p.visits)}</td>
+                  <td className="py-1 text-right">{n(p.visitors)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
   )
 }
 
@@ -223,6 +354,7 @@ function Digest({ data }: { data: Extract<Awaited<ReturnType<typeof getDashboard
           Undercount: ad/tracking blockers drop the beacon, so treat these as lower bounds and read
           shares and trends, not absolutes.
         </p>
+        {data.weekly && <WeeklyChart trend={data.weekly} />}
       </section>
 
       {/* Acquisition — where visits come from and land */}

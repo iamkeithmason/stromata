@@ -2,8 +2,265 @@
 
 Working-state log, newest entry on top. Written at the end of a session, in plain prose — not a
 formal spec or the git log. Purpose: let a fresh session (or future you) get oriented fast without
-re-deriving what's already settled. Forward-looking feature ideas belong in the Notion Feature
+re-deriving what's already settled. Forward-looking feature ideas belong in the Hord Feature
 Backlog, not here; this is what actually happened and why.
+
+---
+
+## 2026-12-28 — The next part leads at the end of a collection's texts
+
+Card: Collection navigation UI
+
+Previous and next links already existed at the end of every collection text, but in small type above a large cover for a
+different work. From 2 November to 20 December about 414 likely-human visits reached a collection text, 99 got three
+quarters through a text, and 6 clicked those links. The next part now leads with its cover, short title, place and reading
+time (`CollectionNext`), then the previous part and "All N parts". While there is a next part, "Read next" becomes a plain
+list; on the last part it leads again. The order rules are `lib/collections/place.ts`, unit-tested.
+
+The reader's dark theme gains its own `--accent`: the slate blue was 2:1 on the dark ground, which also made the phone
+sheet's "All N parts", Home and Library links hard to read.
+
+Analytics: `collection-nav` keeps its name, `from` and values, and next and prev also carry `text` (slug). "All N parts" is
+`collection-open` from `text-end`. Expect `text-open` from `read-next` to fall on collection texts from this release, because
+it lost its cover there: compare it on standalone texts, or add the two together. Measure of success: `collection-nav` next
+clicks in more than 5% of reader visits to collection texts (1.4% before, counting all directions).
+
+Merged on Keith's word on 28 December, so it goes live while the reader tests on the same part of the page (Save, reading
+plan, the poll) run to 17 January. Reading those tests on 18 January, compare collection texts before and after this
+release, or judge them on standalone texts, whose layout did not change.
+
+Also in the database: Lady Jane Grey's "First Letter to Henry Bullinger" had no position in its collection, so it came last
+of ten; it is now part 1 (Keith's approval).
+
+Also checked, report only (STR-283): second-text reads are recorded properly from every onward link. No code change.
+
+---
+
+## 2026-12-27 — The print build moves into the repo
+
+Card: Print editions: move the print build into the repo and store each edition's apparatus in Supabase
+
+On the Priesthood was built from a zip on Drive. The build is now in `print/`: shared scripts, fonts and map data, and a folder
+per title whose `edition.json` holds the names, copyright page and cover copy that used to be written into the scripts.
+From the repo it gives the printed book back exactly: 170 pages and the cover, every word and every pixel (at 100 and 150
+dpi). `verify_build.py` keeps that checkable, from page fingerprints of the files KDP has (the card said 168 pages; that was the
+9 Nov proof).
+
+- Migration `051_print_edition_apparatus.sql`: one row per edition and kind (notes, corrections, introduction, map,
+  frontispiece, timeline, preface, questions), service role only. It hangs off `print_editions`, not `collections`, because
+  The Fathers on Education has no collection. **Applied to the live database on 28 Dec 2026** (Keith's go-ahead), with all
+  eight kinds of On the Priesthood loaded and read back identical. A build from the stored rows alone, with the private
+  files moved aside, matches the printed book.
+- The build reads the database where it holds a kind and the file where it doesn't, and says which. `push_apparatus.py` copies
+  files in, one kind at a time if wanted, and never replaces a stored kind that differs.
+- This repo is public, so Keith's preface, questions and timeline are gitignored, along with every built PDF.
+
+Still in files: the base text and its paragraph breaks. `print/` was already on `SITE_IRRELEVANT`, with its test.
+
+---
+
+## 2026-12-27 — Drafts are grouped by collection, in collection order
+
+Card: none
+
+Keith found the Chesterton drafts in a confusing order. `/admin/drafts` listed every draft newest first, and an import writes
+chapters first to last, so each collection read backwards. The page now shows one group per collection (most recent import
+first), each in collection order with its chapter number and a link to the same collection in the review queue; texts in no
+collection come last. The arrangement is `lib/admin/draft-groups.ts`, unit-tested, and the review queue uses its sort too. A
+failed load now says so, where it used to read "everything is published".
+
+---
+
+## 2026-12-25 — The weekly traffic history leaves out visits that look automated
+
+Card: none
+
+The four-week retention review found that about a third of visits since 30 November look automated: Chrome on Windows 10, no
+referring site, nothing done on the page, and never a returning reader. They made visitor growth look better than it was and
+the return rate look flat. `scripts/weekly-traffic.ts` now also prints `reader_visits` and `reader_visitors`, which leave them
+out (the rule is `lib/analytics/automated.ts`, unit-tested), and the growth dashboard charts those. Umami's own totals stay in
+the table beside them. A week whose event rows don't add up to Umami's total is printed unfiltered, with a warning. The rule is
+a judgement: it drops a few real people who looked once and left. /admin/analytics still shows Umami's unfiltered numbers.
+
+---
+
+## 2026-12-23 — A weekly traffic history that outlasts Umami's six months
+
+Card: none
+
+Umami's free plan keeps six months of data, so any longer chart needs its own record. `scripts/weekly-traffic.ts` prints
+each complete week's visits, visitors and returning readers, using the same definitions as /admin/analytics
+(`lib/analytics/weekly.ts`). A Monday scheduled task adds the missing weeks to a new Hord table, `weekly-traffic`, which a
+private growth dashboard reads beside the library's size. The script only reads, and stops at 16 weeks a run, because Umami
+answers longer spans in months even when asked for days, which would put events in the wrong week.
+
+---
+
+## 2026-12-22 — A credit can link to its source; the colophon allows for modern translations
+
+Card: none
+
+The Journal of Markets & Morality gave permission for André A. Gazal's translation of Jewel's *Paper on Usury*, on terms that
+include a link to the original article. "About this edition" showed a written credit as plain text, so a web address inside
+one is now a link (`attributionParts` in `lib/edition.ts`, tested). No other text's credit holds an address, so no other page
+changes. The colophon said every translation is out of copyright, which stopped being true with the Creative Commons texts;
+it now says the few modern ones are here under an open licence or with the publisher's permission.
+
+---
+
+## 2026-12-22 — Seven /today quotes follow their restored texts
+
+Card: none
+
+Baxter's *Call to the Unconverted* and Andrewes's Gunpowder sermon were replaced with the authors' own wording (see the
+run log for the day). Four Baxter quotes and three from Andrewes in `lib/liturgical/bcp1662/quotes.json` still used the
+old copies' words, so each is now the same line as the restored text has it. `quote-marks.json` on PR #323 needs the
+same swap.
+
+---
+
+## 2026-12-22 — The import tool no longer drops pages with their footnotes
+
+Card: none
+
+`scripts/ingestion/footnote-deinterleave.mjs` lifts page-bottom footnotes out of scanned prose. On Hus's *De Ecclesia* it
+also lifted 18 passages of the text itself, about 7,100 words. To find where a page's notes began, it searched upwards
+for note 1 and could run past the top of the page into the page before; everything from there down was then treated as
+notes, and notes are dropped by default. A misread page number beside a running head ("n6 THE CHURCH") made this
+likelier, because the tool didn't recognise it as a page break.
+
+- The search now stops at the previous page break.
+- Misread page numbers beside a running head count as page breaks.
+- A line that opens with a numbered Bible book ("1 Peter 2 : 18") is no longer taken for a note.
+- `footnote-deinterleave.test.mjs` holds the failing cases. On the De Ecclesia scan, body words lost fell from 9,798 to 0.
+
+The tool now leans the other way: three or four real notes on that scan stay in the text, where a reader can see them.
+
+---
+
+## 2026-12-22 — Quotes on /today: a line from the day's text replaces its summary
+
+Card: none
+
+Keith asked (10 Dec) for quotable lines that tempt readers into a whole text, and approved the pilot set and a second run
+over every /today text (22 Dec). `lib/liturgical/bcp1662/quotes.json` holds up to five ranked quotes for 129 of the 130
+texts in `picks-2027.json`, each checked word for word against the text body (`the-stromata-book-iii` has none: its body
+is Latin). Quotes over 240 characters were left out so the panel fits a phone screen, and verse keeps its line
+breaks. `quotes.ts` chooses one per day: the top-ranked quote the first time a text is shown, the next rank each later
+time it returns in the year. The /today panel shows it in place of the summary, with an ellipsis where the quote starts or
+ends inside a sentence; a text with no quote keeps its summary. The homepage strip is unchanged.
+
+`text-open` from the panel now carries `quote` (the rank shown), so later we can see which ranks draw readers in. Checked
+on the wire against a local build: `{"from":"today-day","text":"family-duty","quote":"1"}`. The data is a file in the
+repo, so the pages stay cached and nothing public reads `passage_reads`.
+
+---
+
+## 2026-12-21 — "Also in print": texts and collections link their Stromata paperback
+
+Card: Link print editions from the texts and collections they contain
+
+On the Priesthood (Annotated) is live on Amazon (ASIN B0HRQR7VX9), but no page said so. Now a print edition is a row,
+not code:
+
+- Migration `050_print_editions.sql`: `print_editions` (slug, title, subtitle, ISBN, ASIN, format, price label, cover
+  path, published) and `print_edition_items` (each row links one text or one collection). Public read of published
+  editions only. Seeds On the Priesthood, linked to its collection, so all six books show it.
+- `AlsoInPrint` renders into the cached page (no client fetch): at the end of a text, after the collection nav and
+  Reading band, and below a collection's contents. Plain Amazon UK and US links, no Associates tag, no location
+  detection. A text shows editions linked to it or to its collection. Nothing goes above the text.
+- `/admin/print-editions` (under Steward in the admin navigation) creates and edits an edition and its links. Saving refreshes only the linked texts,
+  collections and chapters (`printEditionPaths` + `revalidatePaths`, no PDF rebuild, no route-wide purge).
+- Analytics: `print-edition-click` with `from` (`text-end`, new, or `collection-page`), `store` (`uk`/`us`) and
+  `edition` (slug). `text-end` added to `from-surfaces.mjs` and the CLAUDE.md vocabulary. `verify-analytics.mjs`
+  gains a print-editions suite; all four cases passed on a local build with fixture data, since 050 is not applied yet.
+
+No cover image yet: put the file in `public/print-editions/` and set its path in the admin form.
+
+## 2026-12-22 — Prayer Book picks: no Latin Stromata Book III
+
+Card: none
+
+The library's *Stromata* Book III is Migne's Latin (the ANF left the book untranslated), and the 2027 pick
+file offered it on six days. `EXCLUDED_SLUGS` in `lib/liturgical/bcp1662/picks.ts` now keeps it off every rung, with
+its reason, so a rebuild cannot bring it back. Only those six days of `picks-2027.json` changed, each re-picked by
+the same ladder while every other day stayed fixed (a replacement could not use a text offered within 30 days
+either side, nor a lessons author within a week): 31 Jan, 1 Apr, 27 Jun and 6 Aug fall to the season's reading;
+19 Sep takes Stromata Book IV on its lessons; 5 Dec, Clement's day, takes The Paedagogus, Book III. Two tests:
+an excluded text never wins any rung, and the year file offers none.
+
+---
+
+## 2026-12-22 — The admin home becomes a console, with one navigation on every admin page
+
+Card: Admin: overview shell & primary navigation
+
+`/admin` was an index: twelve count cards above a list of every collection. It is now an Overview with three parts,
+none of which grows with the library:
+
+- **Needs attention**: published texts whose author or collection is still a draft, five rows at most, then "and N more".
+- **Next for you**: one action, then whatever else is waiting. The work closest to being live comes first (approved
+  drafts, then undecided drafts, fetched texts, Sourcer bundles, introductions, sections, paragraph breaks, "Begin with"
+  picks). The order is `lib/admin/next-action.ts`, tested. A count that fails to load is named as unread, never shown as zero.
+- **From prospect to published**: the pipeline's lanes as counts, each linking to its lane on `/admin/pipeline`.
+
+Every admin page except login now carries the navigation: Overview, Acquire (Pipeline, Sourcer), Review (Queue, Drafts,
+Sections, Paragraphs, Begin with), Steward (Library, Collections, Authors, Readings, Themes, Eras, Traditions, Locations)
+and Analytics. The card named these three surfaces in its outcome and a different six-item list in its suggestion; the
+three won because the six would have left Audience, Growth and System with one page between them. On a phone the second
+row hides on editing screens. `lib/admin/nav.ts` is the list, and `nav.test.ts` fails if an admin page is missing from it.
+
+The collections list moved to `/admin/collections`, with a filter for introductions waiting to be edited; saving a
+collection returns there. The review queue and the Overview share one count of waiting proposals
+(`lib/admin/editorial-waiting.ts`). No table, API route or public page changed.
+
+Fixed on the way: `/admin/drafts` was prerendered at build, so on production it could list the drafts as of the last
+release (it is now read live); and a failed live-status check showed published works as drafts without a word (the pages
+now say so).
+
+---
+
+## 2026-12-21 — Admin analytics: chart of repeat visits over time
+
+Card: Admin analytics: chart of repeat visits over time
+
+`/admin/analytics` now shows the North Star as a trend: the last 16 complete Monday–Sunday weeks (UTC), below the
+Growth tiles and independent of the selected range. Two bars per week, because the two numbers answer different
+questions:
+
+- **Returning readers** (dark): `reader-return` events, one per device that visits in a different ISO week from its
+  last visit. This is the closer match for "returning readers per week". One `events/series` call (unit day) is
+  bucketed into weeks; the share token refuses `unit=week`. Weeks before 21 Sep 2026 show as unknown (dashed),
+  because the event never reached Umami until that day's fix.
+- **Repeat visits** (light): visits − visitors from `/stats`, one call per week, the same definition as the tile.
+  Within a week it only counts people who came back *that same week*, so it is not a cross-week return measure;
+  the chart says so.
+
+Markers for dated changes (the reader-return fix, release #263's email signup and resume marker, the next-reads
+test closing, the return-lever tests and the /today launch) live in `WEEK_MARKERS` in `lib/analytics/weekly.ts`;
+add a line when a release or test lands. The pure half (weeks, bucketing, markers) is unit-tested. Cost: 17 Umami
+GETs per page load, four at a time; a refusal degrades only the chart, with a note.
+
+Checked against the data: November's reader-return sum from the daily series is 48, the same as
+`monthly-metrics.mjs --month 2026-11`. The week of 14 Dec reads 12 returning readers and 43 repeat visits from
+316 visitors.
+
+---
+
+## 2026-12-21 — CLAUDE.md points at Hord instead of Notion
+
+Card: none
+
+Keith moved the working tables to Hord on 14 Dec 2026, but CLAUDE.md still sent sessions to Notion,
+which has stopped changing since then. On 21 Dec the weekly review read the backlog from Notion and reported a
+card as Planned that Hord already had as Built. CLAUDE.md now names the Hord collections:
+`stromata-backlog`, `stromata-epics`, `content-prospects`, `growth-digest` and the research bank's
+`findings` and `conventions`. The Notion free-tier section and the SQL prospect query are replaced by
+Hord `query` calls. Prospect `Score` is now a stored number set by hand, so the sync recomputes it
+before ranking. Hord also offers Tradition and Era options with no site slug (Greek East, Latin West,
+Church of the East, Witness, Second Temple), so a prospect carrying one is held. The Events Register,
+Growth Tracker and Print Prospects stay in Notion. Not changed: `scripts/check-prospect-urls.mjs`,
+`/next-agent-card`, and the `backlog-triage` and `stromata-analytics` skills still read Notion.
 
 ---
 
@@ -50,6 +307,26 @@ were queued as pending prospects: Hippolytus, *On Christ and Antichrist* (ANF 5)
 PPTS) and Epiphanius's letter to Jerome (Jerome, Letter 91, NPNF).
 
 ---
+
+## 2026-12-14 — Bug: homepage Recently added shows 5 items instead of 8
+
+Card: Bug: homepage Recently added shows 5 items instead of 8
+
+On 11 Dec Keith saw the homepage's Recently added grid stop after five cards, where it should hold eight
+behind the lead. The feed read the 50 newest published texts and then collapsed each published collection
+into one card, and the three newest collections held 49 texts between them (Keble 11, Irenaeus 5, Comenius
+31), so the window ran out after the lead and five cards. The same window undercounted a large collection's
+book count and accession range, since it only saw the books inside it.
+
+The feed is now planned in `lib/homepage-feed.ts`. A light list of published texts (id, date, collection;
+no body, no summary) is read newest first, 200 rows a page, until the lead and eight cards are found; only
+those nine representatives are then read in full, and each collection's book count and accession range are
+counted over all its published texts (paged, so PostgREST's row cap cannot cut that short either). Three
+spare entries are planned so a text unpublished between the two reads is replaced, not left as a gap. Collapsing, the lead and newest-first order are unchanged, the page is
+still ISR-cached (`/` prerenders with a 3600s window in `next build`), and a query failure still throws
+rather than rendering an empty library. The 11 Dec shape is a unit test, so a big import cannot bring it
+back. Against today's data the feed is the lead plus eight cards from one page of the light list, a few KB
+against the ~50 fuller rows it read before.
 
 ## 2026-12-14 — Links stop prefetching whole pages (ISR reads)
 

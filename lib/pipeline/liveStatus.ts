@@ -84,7 +84,8 @@ async function readFrontmatterSlug(filePath: string): Promise<string | null> {
 
 /**
  * Resolve live/draft/unknown for a batch of collection_slugs (2 Supabase
- * queries total, regardless of how many slugs).
+ * queries total, regardless of how many slugs). Throws if a query fails: a
+ * caller that carried on would show published works as drafts without saying so.
  */
 export async function resolveLiveStatuses(collectionSlugs: string[]): Promise<Map<string, LiveStatusResult>> {
   const result = new Map<string, LiveStatusResult>()
@@ -118,7 +119,8 @@ export async function resolveLiveStatuses(collectionSlugs: string[]): Promise<Ma
 
   if (singleTextSlugByCollectionSlug.size > 0) {
     const slugs = [...singleTextSlugByCollectionSlug.values()]
-    const { data } = await supabase.from('texts').select('slug, published').in('slug', slugs)
+    const { data, error } = await supabase.from('texts').select('slug, published').in('slug', slugs)
+    if (error) throw new Error(`Reading live status failed: ${error.message}`)
     const publishedBySlug = new Map<string, boolean>((data ?? []).map((t: { slug: string; published: boolean }) => [t.slug, t.published]))
     for (const [cs, slug] of singleTextSlugByCollectionSlug) {
       result.set(cs, classifySingleText(slug, publishedBySlug))
@@ -126,12 +128,14 @@ export async function resolveLiveStatuses(collectionSlugs: string[]): Promise<Ma
   }
 
   if (multiFileSlugs.length > 0) {
-    const { data: collections } = await supabase.from('collections').select('id, slug').in('slug', multiFileSlugs)
+    const { data: collections, error: collectionsError } = await supabase.from('collections').select('id, slug').in('slug', multiFileSlugs)
+    if (collectionsError) throw new Error(`Reading live status failed: ${collectionsError.message}`)
     const idByCollectionSlug = new Map<string, string>((collections ?? []).map((c: { id: string; slug: string }) => [c.slug, c.id]))
     const ids = [...idByCollectionSlug.values()]
-    const { data: texts } = ids.length
+    const { data: texts, error: textsError } = ids.length
       ? await supabase.from('texts').select('collection_id, published').in('collection_id', ids)
-      : { data: [] as { collection_id: string; published: boolean }[] }
+      : { data: [] as { collection_id: string; published: boolean }[], error: null }
+    if (textsError) throw new Error(`Reading live status failed: ${textsError.message}`)
     const publishedFlagsByCollectionId = new Map<string, boolean[]>()
     for (const t of (texts ?? []) as { collection_id: string; published: boolean }[]) {
       const arr = publishedFlagsByCollectionId.get(t.collection_id) ?? []

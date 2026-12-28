@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { TodayEntry, TodayLesson } from '@/lib/liturgical/bcp1662/today'
 import type { Pick } from '@/lib/liturgical/bcp1662/picks'
+import type { DayQuote } from '@/lib/liturgical/bcp1662/quotes'
 import type { WeekDay } from '@/lib/liturgical/bcp1662/month'
 import { displayBookName } from '@/lib/scripture/books'
 import { YearRibbon } from './YearRibbon'
@@ -21,6 +22,8 @@ export type TodaySurface = 'today-page' | 'today-day'
 export type TodayDay = Omit<TodayEntry, 'pick'> & {
   pick: (Pick & {
     summary: string | null
+    /** A line from the text, shown in place of the summary (lib/liturgical/bcp1662/quotes.ts). */
+    quote: DayQuote | null
     wordCount: number | null
     authorSlug: string | null
     /** On an author's feast day, where the day is kept (authors.feast_day_note). */

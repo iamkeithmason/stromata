@@ -181,8 +181,9 @@ export default function ColophonPage() {
 
         <Prose>
           <p>
-            Every author here died before 1900, and every translation used is out of copyright. That
-            is not a formality; it is checked per text, against a named translator and a dated
+            Every author here died before 1900, and almost every translation used is out of copyright.
+            The few modern translations are here under an open licence or with the publisher’s
+            permission, and each says so on its own page. That is not a formality; it is checked per text, against a named translator and a dated
             edition, before anything is published. Where the rule and the reality differ, the
             reality governs: a translation published before 1929 is in the public domain in the
             United States whatever became of its translator afterwards, and several texts here rest

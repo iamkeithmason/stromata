@@ -13,9 +13,10 @@ export default async function SourcerPage() {
   // just be wasted Supabase round-trips.
   const liveStatuses = await resolveLiveStatuses(
     bundles.filter(b => b.bridgeStatus === 'imported').map(b => b.slug)
-  )
+  ).catch(() => null)
+  const liveUnread = liveStatuses === null
   const bundlesWithLiveStatus = bundles.map(b => {
-    const live = liveStatuses.get(b.slug)
+    const live = liveStatuses?.get(b.slug)
     return { ...b, liveStatus: live?.status ?? ('unknown' as const), liveHref: live?.href ?? null }
   })
 
@@ -33,6 +34,12 @@ export default async function SourcerPage() {
         <Link href="/admin/drafts" className="underline hover:text-stone-700">Drafts</Link> as{' '}
         <span className="font-medium">unpublished</span>.
       </p>
+
+      {liveUnread && (
+        <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2 mb-6">
+          Couldn&rsquo;t check which works are published, so published ones may appear as drafts. Reload to try again.
+        </p>
+      )}
 
       {!isDev && (
         <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-3 py-2 mb-6">

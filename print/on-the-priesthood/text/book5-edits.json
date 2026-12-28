@@ -1,0 +1,25 @@
+{
+ "_about": "Editorial paragraph breaks proposed by rule (see autobreak.py). The words are Stephens's 1889 text, untouched. Each entry is the opening of the sentence that begins a new paragraph; delete or move any you disagree with.",
+ "breaks": [
+  "For to begin with, the",
+  "Nay, often where he has",
+  "Therefore the Bishop ought not",
+  "Thus then must the Priest",
+  "For as they who revel",
+  "But the former, unless they",
+  "None of these things, as",
+  "For they will not only",
+  "For if a man, being",
+  "For not having the energy",
+  "For if they who are",
+  "But if he is bold",
+  "How then could any one",
+  "If then there be any",
+  "Some do this through ignorance alone",
+  "For this man is not allowed to avail himself"
+ ],
+ "speech_starts": [],
+ "speech_paragraphs": [],
+ "speech_ends_before_paragraph": [],
+ "_reviewed": "Breaks read in context on 9 Nov 2026: breaks that split a question from its answer or cut a quotation were moved or removed, and paragraphs over about 220 words were divided at a turn in the argument."
+}

@@ -16,11 +16,12 @@ export default async function PipelinePage() {
   // would just be wasted Supabase round-trips. Batched to 2 queries total.
   const liveStatuses = await resolveLiveStatuses(
     queue.prospects.filter(p => p.status === 'imported').map(p => p.collection_slug || p.id)
-  )
+  ).catch(() => null)
+  const liveUnread = liveStatuses === null
 
   const prospects = await Promise.all(
     queue.prospects.map(async p => {
-      const live = liveStatuses.get(p.collection_slug || p.id)
+      const live = liveStatuses?.get(p.collection_slug || p.id)
       return {
         ...p,
         _actions: availableActions(p),
@@ -55,6 +56,12 @@ export default async function PipelinePage() {
         <span className="font-medium">unpublished drafts</span> – review and publish from{' '}
         <Link href="/admin/drafts" className="underline hover:text-stone-700">Drafts</Link>.
       </p>
+
+      {liveUnread && (
+        <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2 mb-6">
+          Couldn&rsquo;t check which works are published, so published ones may appear as drafts. Reload to try again.
+        </p>
+      )}
 
       {!isDev && (
         <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-3 py-2 mb-6">

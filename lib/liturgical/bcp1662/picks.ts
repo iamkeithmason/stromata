@@ -48,6 +48,16 @@ export const AUTHOR_GAP_DAYS = 7
 /** Lesson matches need at least this many citations of the day's chapters. */
 export const MIN_LESSON_SCORE = 2
 
+/**
+ * Published texts no rung may offer, with the reason. A day's pick is the
+ * page's invitation to read, so it must be readable in English.
+ */
+export const EXCLUDED_SLUGS: Record<string, string> = {
+  // The library's Book III is the Latin of Migne's edition: the ANF left it
+  // untranslated, so the body has no English (checked 22 Dec 2026).
+  'the-stromata-book-iii': 'Body is untranslated Latin.',
+}
+
 const iso = (d: Date) => d.toISOString().slice(0, 10)
 const ddmm = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`
 
@@ -70,7 +80,8 @@ export function buildYear(opts: {
   handPicks?: Record<string, string>              // 'YYYY-MM-DD' → slug
   seasonPicks: Record<Season, string | null>       // season → slug
 }): Pick[] {
-  const bySlug = new Map(opts.corpus.map((t) => [t.slug, t]))
+  const corpus = opts.corpus.filter((t) => !(t.slug in EXCLUDED_SLUGS))
+  const bySlug = new Map(corpus.map((t) => [t.slug, t]))
   const lastUsed = new Map<string, number>()
   const authorLast = new Map<string, number>()
   const out: Pick[] = []
@@ -89,7 +100,7 @@ export function buildYear(opts: {
     }
 
     // 1. An author's feast day.
-    const feast = opts.corpus
+    const feast = corpus
       .filter((t) => t.feastDay === ddmm(date) && fresh(t, i))
       .sort((a, b) => readability(a) - readability(b) || a.slug.localeCompare(b.slug))[0]
     if (feast) { take(feast, 'feast', `Today the church remembers ${feast.author}.`); continue }
@@ -101,7 +112,7 @@ export function buildYear(opts: {
 
     // 3. A text that cites today's lessons.
     const chapters = chaptersOf(readings)
-    const scored = opts.corpus
+    const scored = corpus
       .filter((t) => fresh(t, i) && !(i - (authorLast.get(t.author) ?? -Infinity) < AUTHOR_GAP_DAYS))
       .map((t) => ({ t, score: lessonScore(t, chapters) }))
       .filter((x) => x.score >= MIN_LESSON_SCORE)

@@ -15,6 +15,8 @@ export const FROM_SURFACES = Object.freeze([
   // Reader: phone header and its sheet (PR #187)
   'text-hero-contents', 'text-running-head', 'text-sheet-contents', 'text-sheet-next',
   'text-sheet-read-next', 'text-sheet-prev', 'text-sheet',
+  // Reader: the end of a text, below the body (print-edition-click, from 21 Dec 2026)
+  'text-end',
   // Browse and index
   'ten-minutes', 'texts-index', 'authors-index', 'locations-index', 'search-results', 'search-chip',
   // Entity pages

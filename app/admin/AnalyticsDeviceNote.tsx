@@ -30,13 +30,13 @@ export default function AnalyticsDeviceNote() {
   }
 
   return (
-    <span className="text-xs text-stone-400">
+    <span className="text-xs text-stone-300 text-right">
       {disabled ? 'Analytics disabled on this device' : 'Analytics active on this device'}
       {' · '}
       <button
         type="button"
         onClick={toggle}
-        className="underline underline-offset-2 hover:text-white transition-colors"
+        className="underline underline-offset-2 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {disabled ? 'Re-enable' : 'Disable'}
       </button>

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { LANES, groupByLane, type LaneId, type LaneInput } from '@/lib/pipeline/lanes'
 
 type Row = LaneInput & { id: string; title?: string; author?: string; collection_slug?: string; _liveHref?: string | null }
@@ -20,6 +20,20 @@ const OWNER_TONE: Record<string, string> = {
 // it is. Lane placement is lib/pipeline/lanes.ts.
 export default function LaneView<T extends Row>({ prospects, onEdit }: { prospects: T[]; onEdit: (p: T) => void }) {
   const groups = useMemo(() => groupByLane(prospects), [prospects])
+
+  // A link to a lane (from the Overview, or the counts above) opens it, since
+  // the finished lanes start closed.
+  useEffect(() => {
+    const openLane = () => {
+      const lane = document.getElementById(window.location.hash.slice(1))
+      if (!(lane instanceof HTMLDetailsElement)) return
+      lane.open = true
+      lane.scrollIntoView()
+    }
+    openLane()
+    window.addEventListener('hashchange', openLane)
+    return () => window.removeEventListener('hashchange', openLane)
+  }, [])
 
   return (
     <div className="space-y-4">
