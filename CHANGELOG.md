@@ -19,8 +19,9 @@ dpi). `verify_build.py` keeps that checkable, from page fingerprints of the file
 
 - Migration `051_print_edition_apparatus.sql`: one row per edition and kind (notes, corrections, introduction, map,
   frontispiece, timeline, preface, questions), service role only. It hangs off `print_editions`, not `collections`, because
-  The Fathers on Education has no collection. **Not applied yet.** Tested on a scratch Postgres: all eight kinds come back
-  identical, and a build from the stored rows alone matches the printed book.
+  The Fathers on Education has no collection. **Applied to the live database on 28 Dec 2026** (Keith's go-ahead), with all
+  eight kinds of On the Priesthood loaded and read back identical. A build from the stored rows alone, with the private
+  files moved aside, matches the printed book.
 - The build reads the database where it holds a kind and the file where it doesn't, and says which. `push_apparatus.py` copies
   files in, one kind at a time if wanted, and never replaces a stored kind that differs.
 - This repo is public, so Keith's preface, questions and timeline are gitignored, along with every built PDF.

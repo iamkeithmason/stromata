@@ -30,8 +30,9 @@ book, or the timeline cites a section that does not exist.
 | Fingerprints of the files sent to KDP | `<slug>/printed.json` |
 
 **This repository is public.** `private/` is gitignored because it holds the editor's own writing. A fresh clone has no
-`private/`: until those kinds are in the database, copy `preface.txt`, `timeline.json` and `study-guide.txt` (as
-`questions.txt`) from the title's build kit on Drive. Never commit finished PDFs either.
+`private/` and doesn't need it for On the Priesthood, whose eight kinds have been in the database since 28 Dec 2026. For a
+title that has not moved yet, copy `preface.txt`, `timeline.json` and `study-guide.txt` (as `questions.txt`) from its build
+kit on Drive. Never commit finished PDFs either.
 
 ## The apparatus in the database
 
