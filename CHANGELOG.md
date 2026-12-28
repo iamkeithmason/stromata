@@ -7,6 +7,19 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-28 — Two write-ups from the weekly review
+
+Card: none
+
+The weekly review found two lessons from December that nobody had written down. Docs only.
+
+- `docs/research/2026-12-28-a-tool-that-deletes-reports-what-it-deleted.md`: the footnote tool that removed about 7,100
+  words of *De Ecclesia*, and why nothing noticed.
+- `docs/research/2026-12-28-growth-in-the-total-is-a-question-about-who.md`: the crawler that doubled visits while readers
+  stayed level.
+
+---
+
 ## 2026-12-28 — Weekly pipeline run: Gildas, Tract 90, Luther's Life, The Heavenly Banquet
 
 Card: none
