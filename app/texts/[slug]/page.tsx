@@ -28,6 +28,8 @@ import { CitationButton } from '@/app/components/CitationButton'
 import { resolveLicense } from '@/lib/licenses'
 import { attributionParts, PROVENANCE_INLINE_MAX, hostLabel, isBareUrl } from '@/lib/edition'
 import { ContinueExploring } from '@/app/components/ContinueExploring'
+import { CollectionNext } from '@/app/components/CollectionNext'
+import { placeInCollection } from '@/lib/collections/place'
 import { ReadingBand } from '@/app/components/ReadingBand'
 import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { AlsoInPrint } from '@/app/components/AlsoInPrint'
@@ -199,31 +201,19 @@ export default async function TextPage({ params }: Props) {
   // If this text belongs to a collection, fetch siblings for prev/next navigation
   // and for the frontispiece's "Part N of M" position marker.
   type Sibling = { id: string; title: string; slug: string; collection_order: number | null; author: { name: string } | null }
-  let prevText: Sibling | null = null
-  let nextText: Sibling | null = null
-  let collectionPart: number | null = null
-  let collectionTotal: number | null = null
+  let siblings: Sibling[] = []
 
   if (collection && text.collection_id) {
-    const { data: siblings } = await supabase
+    const { data } = await supabase
       .from('texts')
       .select('id, title, slug, collection_order, author:authors(name)')
       .eq('collection_id', text.collection_id)
       .eq('published', true)
       .order('collection_order', { ascending: true, nullsFirst: false })
       .order('title')
-
-    if (siblings) {
-      const rows = siblings as unknown as Sibling[]
-      const idx = rows.findIndex(s => s.id === text.id)
-      if (idx > 0) prevText = rows[idx - 1]
-      if (idx < rows.length - 1) nextText = rows[idx + 1]
-      if (idx >= 0 && rows.length > 1) {
-        collectionPart = idx + 1
-        collectionTotal = rows.length
-      }
-    }
+    siblings = (data ?? []) as unknown as Sibling[]
   }
+  const place = placeInCollection(siblings, text.id)
 
   // ── Continue exploring — candidate pools for lib/read-next.ts ───────────────
   // Metadata only (never `body`); each pool is capped. Three small reads,
@@ -244,7 +234,7 @@ export default async function TextPage({ params }: Props) {
     genreName: r.genre?.name ?? null,
   })
   const themeSlugList = themes.map(t => t.slug)
-  const [editorialRow, authorRows, genreRows, themeRows] = await Promise.all([
+  const [editorialRow, authorRows, genreRows, themeRows, nextPartRow] = await Promise.all([
     // The editor's pick (migration 033), if one is set; published only.
     text.read_next_text_id
       ? supabase.from('texts').select(CAND).eq('id', text.read_next_text_id).eq('published', true).maybeSingle()
@@ -266,6 +256,11 @@ export default async function TextPage({ params }: Props) {
           .order('text_id')
           .limit(300)
       : Promise.resolve({ data: [], error: null }),
+    // The next part's cover and length: one row, rather than widening the read
+    // of every sibling (a collection can have 124).
+    place?.next
+      ? supabase.from('texts').select(CAND).eq('id', place.next.id).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
   ])
   // Optional module: a failed read degrades to "no module", never to a failed
   // reader page (unlike the primary text read above, which must throw).
@@ -282,6 +277,9 @@ export default async function TextPage({ params }: Props) {
   const editorialPick = editorialRow.error || !editorialRow.data
     ? null
     : { candidate: toCand(editorialRow.data as unknown as CandRow), note: text.read_next_note ?? null }
+  const nextPart = nextPartRow.error || !nextPartRow.data
+    ? null
+    : toCand(nextPartRow.data as unknown as CandRow)
   const readNextPicks = pickReadNext({
     editorial: editorialPick,
     self: { id: text.id, collectionId: collection ? text.collection_id : null, authorId: text.author_id, wordCount: text.word_count },
@@ -303,7 +301,8 @@ export default async function TextPage({ params }: Props) {
     fetchPrintEditionsForText(supabase, text.id, collection ? text.collection_id : null),
   ])
   const readingNextSlugs = new Set(readingPlaces.map(p => p.next?.slug).filter(Boolean))
-  const readNext = readNextPicks.filter(p => !readingNextSlugs.has(p.slug))
+  // An editor may pick a sibling part; the collection block already offers the next one.
+  const readNext = readNextPicks.filter(p => !readingNextSlugs.has(p.slug) && p.slug !== place?.next?.slug)
 
   // ── Structured data — built from real fields only (no null values) ──────────
   const canonicalUrl = `${SITE_URL}/texts/${slug}`
@@ -496,14 +495,14 @@ export default async function TextPage({ params }: Props) {
               className="font-serif italic flex flex-wrap items-center gap-x-2"
               style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-mute)' }}
             >
-              {(outline.entries.length > 1 || (collection && collectionPart && collectionTotal)) ? (
+              {(outline.entries.length > 1 || (collection && place)) ? (
                 <>
                   <span>Approx. {minutes} min</span>
                   <span aria-hidden>·</span>
                   <ReaderNavTrigger slug={slug}>
                     {outline.entries.length > 1
                       ? `${outline.kind === 'sections' ? 'Sections' : 'Contents'} (${outline.entries.length}) ▾`
-                      : `Part ${collectionPart} of ${collectionTotal} ▾`}
+                      : `Part ${place?.part} of ${place?.total} ▾`}
                   </ReaderNavTrigger>
                 </>
               ) : (
@@ -522,7 +521,7 @@ export default async function TextPage({ params }: Props) {
               </div>
             )}
 
-            {collection && collectionPart && collectionTotal && (
+            {collection && place && (
               <Link prefetch={false}
                 href={`/collections/${collection.slug}`}
                 className="font-serif hover:opacity-70 transition-opacity"
@@ -729,74 +728,24 @@ export default async function TextPage({ params }: Props) {
               {publicTranslationNote(text.translation_notes) ? <><br />Translation: {publicTranslationNote(text.translation_notes)}</> : null}
             </p>
 
-            {/* Prev / next within collection */}
-            {(prevText || nextText || collection) && (
-              <nav
-                className="flex justify-between gap-4 mb-12 pt-6 border-t print:hidden"
-                style={{ borderColor: 'var(--rule)' }}
-              >
-                {prevText ? (
-                  <Link prefetch={false}
-                    href={`/texts/${prevText.slug}`}
-                    className="group flex flex-col max-w-[45%]"
-                    data-umami-event="collection-nav" data-umami-event-from="text-reader"
-                    data-umami-event-direction="prev"
-                    data-umami-event-collection={collection?.title}
-                  >
-                    <span className="smallcaps mb-1 group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink-mute)' }}>
-                      ← Previous
-                    </span>
-                    <span className="font-serif text-sm group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>
-                      {prevText.title}
-                    </span>
-                    {prevText.author && (
-                      <span className="text-xs mt-0.5 group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink-mute)' }}>
-                        {prevText.author.name}
-                      </span>
-                    )}
-                  </Link>
-                ) : <span />}
-                {nextText ? (
-                  <Link prefetch={false}
-                    href={`/texts/${nextText.slug}`}
-                    className="group flex flex-col text-right max-w-[45%]"
-                    data-umami-event="collection-nav" data-umami-event-from="text-reader"
-                    data-umami-event-direction="next"
-                    data-umami-event-collection={collection?.title}
-                  >
-                    <span className="smallcaps mb-1 group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink-mute)' }}>
-                      Next →
-                    </span>
-                    <span className="font-serif text-sm group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>
-                      {nextText.title}
-                    </span>
-                    {nextText.author && (
-                      <span className="text-xs mt-0.5 group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink-mute)' }}>
-                        {nextText.author.name}
-                      </span>
-                    )}
-                  </Link>
-                ) : collection ? (
-                  <Link prefetch={false}
-                    href={`/collections/${collection.slug}`}
-                    className="group flex flex-col text-right max-w-[45%]"
-                    data-umami-event="collection-nav" data-umami-event-from="text-reader"
-                    data-umami-event-direction="end"
-                    data-umami-event-collection={collection.title}
-                  >
-                    <span className="smallcaps mb-1 group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink-mute)' }}>
-                      End of collection
-                    </span>
-                    <span className="font-serif text-sm group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>
-                      Return to {collection.title} →
-                    </span>
-                  </Link>
-                ) : <span />}
-              </nav>
+            {/* The next part of the collection leads; "Read next" steps back to a list while there is one. */}
+            {collection && (
+              <CollectionNext
+                collection={collection}
+                place={place}
+                details={nextPart && {
+                  wordCount: nextPart.word_count,
+                  accessionNumber: nextPart.accessionNumber ?? null,
+                  authorName: nextPart.authorName,
+                  deathYear: nextPart.deathYear ?? null,
+                  traditionSlug: nextPart.traditionSlug ?? null,
+                  genreName: nextPart.genreName ?? null,
+                }}
+              />
             )}
             <ReadingBand places={readingPlaces} />
             <AlsoInPrint editions={printEditions} from="text-end" />
-            <ContinueExploring picks={readNext} />
+            <ContinueExploring picks={readNext} quiet={Boolean(place?.next)} />
             {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
             <ReturnPoll slug={slug} />
             <EmailSignup from="text-page" />
@@ -851,13 +800,13 @@ export default async function TextPage({ params }: Props) {
         minutes={minutes}
         runningHead={showsRunningHead(minutes)}
         outline={outline}
-        collection={collection && collectionPart && collectionTotal ? {
+        collection={collection && place ? {
           title: collection.title,
           slug: collection.slug,
-          part: collectionPart,
-          total: collectionTotal,
-          prev: prevText ? { slug: prevText.slug, title: prevText.title, authorName: prevText.author?.name ?? null } : null,
-          next: nextText ? { slug: nextText.slug, title: nextText.title, authorName: nextText.author?.name ?? null } : null,
+          part: place.part,
+          total: place.total,
+          prev: place.prev ? { slug: place.prev.slug, title: place.prev.title, authorName: place.prev.author?.name ?? null } : null,
+          next: place.next ? { slug: place.next.slug, title: place.next.title, authorName: place.next.author?.name ?? null } : null,
         } : null}
         readNext={readNext.map(p => ({ slug: p.slug, title: p.title, authorName: p.authorName, kind: p.kind }))}
       />

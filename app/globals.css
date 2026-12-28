@@ -346,6 +346,9 @@
   --rule:       #3A342B;
   --rule-soft:  #2C2720;
 
+  --accent:       #9DB8D6;  /* the slate blue is 2:1 on this ground */
+  --accent-hover: #BFD1E6;
+
   --gold-ink:   var(--gold);  /* the base gold already has ample contrast against dark surfaces */
 
   --reader-text:       #E6E0D2;
