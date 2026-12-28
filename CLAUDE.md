@@ -1456,7 +1456,7 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 
 The paperback build lives in `print/` (read `print/README.md` first): shared scripts plus one folder per title, with
 each title's apparatus in the `print_edition_apparatus` table and files as the fallback. **This repo is public:** the
-editor's preface, questions and timeline stay in the gitignored `print/<slug>/private/`, and finished PDFs are never
+editor's own writing (preface, questions, timeline, Keith's introductions and headnotes) stays in the gitignored `print/<slug>/private/`, and finished PDFs are never
 committed. After any change, `python3 print/scripts/verify_build.py <slug>` says whether the words still match the
 printed book.
 

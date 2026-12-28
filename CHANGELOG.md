@@ -32,6 +32,27 @@ chapter. The report lists every shared address. The backfill never replaces an e
 
 ---
 
+## 2026-12-28 — The Fathers on Education builds from the repo
+
+Card: none
+
+The second paperback, *The Fathers on Education* (four works, 214 pages, ISBN 9798148095330, printed proof on its way), now
+builds from `print/` like the first. Its kit had a copy of the build scripts extended for a book of several works; those
+extensions are merged into the shared scripts, and `edition.json` says which shape a title has (`books` or `works`).
+Both books come out as the files KDP has: every word and every pixel of the 214 pages and cover, and On the Priesthood's
+170 pages and cover still match word for word, from TeX that differs only by macros it does not use.
+
+- All eight kinds of its apparatus are in `print_edition_apparatus` and read back identical. The introduction, headnotes and
+  glossary are Keith's own writing, so they live there and not in this public repo. A build from the database alone matches.
+- The table hangs off `print_editions`, so the book has a row there: **unpublished**, linked to no texts, and with the
+  stand-in ASIN `PENDINGKDP` (the column is required). Put the real ASIN in at /admin/print-editions once the book is live,
+  then link its four texts and publish the row.
+- `check_apparatus.py` now also fails on a question heading that names no part of the book.
+- Learned: the word check passed a cover whose subtitle had lost its italic on one line. Only the image comparison caught it,
+  so the README now asks for both.
+
+---
+
 ## 2026-12-28 — The next part leads at the end of a collection's texts
 
 Card: Collection navigation UI

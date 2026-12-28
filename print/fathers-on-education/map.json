@@ -1,0 +1,108 @@
+{
+ "_about": "Places for this book's map. Coordinates are modern (WGS84). No routes are drawn. Stridon, Jerome's birthplace, is not marked, because its site is unknown.",
+ "title": "The world of the four Fathers",
+ "inset": false,
+ "caption": "Places in the four lives. Basil: Caesarea, Athens. Jerome: Rome, Bethlehem. John Chrysostom: Antioch, Constantinople. Augustine: Thagaste, Carthage, Milan, Hippo.",
+ "frame": {
+  "lon": [
+   5.2,
+   37.8
+  ],
+  "lat": [
+   30.9,
+   46.3
+  ]
+ },
+ "places": [
+  {
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "label": "e"
+  },
+  {
+   "name": "Milan",
+   "lat": 45.46,
+   "lon": 9.19,
+   "label": "e"
+  },
+  {
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "label": "e"
+  },
+  {
+   "name": "Hippo",
+   "lat": 36.88,
+   "lon": 7.75,
+   "label": "n"
+  },
+  {
+   "name": "Thagaste",
+   "lat": 36.29,
+   "lon": 7.95,
+   "label": "s"
+  },
+  {
+   "name": "Athens",
+   "lat": 37.98,
+   "lon": 23.73,
+   "label": "w"
+  },
+  {
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.98,
+   "label": "n"
+  },
+  {
+   "name": "Caesarea",
+   "lat": 38.72,
+   "lon": 35.48,
+   "label": "s"
+  },
+  {
+   "name": "Antioch",
+   "lat": 36.2,
+   "lon": 36.16,
+   "label": "w"
+  },
+  {
+   "name": "Bethlehem",
+   "lat": 31.7,
+   "lon": 35.2,
+   "label": "w"
+  }
+ ],
+ "routes": [],
+ "regions": [
+  {
+   "name": "Italia",
+   "lat": 42.6,
+   "lon": 13.4
+  },
+  {
+   "name": "Africa",
+   "lat": 34.0,
+   "lon": 9.2
+  },
+  {
+   "name": "Cappadocia",
+   "lat": 39.7,
+   "lon": 33.6
+  }
+ ],
+ "seas": [
+  {
+   "name": "Mediterranean Sea",
+   "lat": 34.4,
+   "lon": 19.5
+  },
+  {
+   "name": "Black Sea",
+   "lat": 43.3,
+   "lon": 33.5
+  }
+ ]
+}

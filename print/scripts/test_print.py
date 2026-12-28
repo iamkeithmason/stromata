@@ -6,11 +6,14 @@ import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from edition import ApparatusError, Edition  # noqa: E402
+from check_apparatus import check  # noqa: E402
+from edition import PRINT, ApparatusError, Edition  # noqa: E402
 from push_apparatus import plan  # noqa: E402
 from verify_build import compare  # noqa: E402
 
 OTP = "on-the-priesthood"
+FOE = "fathers-on-education"
+JEROME, EVELYN = "letter-107-to-laeta", "the-golden-book-on-the-education-of-children"
 
 
 def edition(source="auto", rows=None, error=None):
@@ -71,6 +74,55 @@ class Notes(unittest.TestCase):
         notes = {b["text_slug"]: [] for b in edition("files")[0].settings["books"]}
         with self.assertRaises(SystemExit):
             edition("db", rows={"notes": notes})[0].book(1)
+
+
+class Works(unittest.TestCase):
+    """A title of several works: The Fathers on Education, from the files in the repository."""
+
+    def setUp(self):
+        self.ed = Edition(FOE, "files")
+
+    def notes(self, paras):
+        return [s["fn"] for p in paras for s in p.get("segs", []) if "fn" in s]
+
+    def test_every_work_and_every_part_finds_its_own_notes(self):
+        self.assertEqual([len(self.notes(p)) for _, p in self.ed.parts()], [68, 21, 73, 183])
+        self.assertEqual(len(self.notes(self.ed.work(EVELYN, "dedication"))), 5)
+        self.assertEqual(self.notes(self.ed.work(EVELYN, "epitaph")), [])
+
+    def test_repairs_reach_the_notes_and_the_file_is_untouched(self):
+        self.assertTrue(any("not reprinted here" in n for n in self.notes(self.ed.work(JEROME))))
+        self.assertFalse(any("not reprinted here" in n for n in self.ed.apparatus("notes")[JEROME]))
+
+    def test_a_repair_that_matches_nothing_stops_the_build(self):
+        rows = {"corrections": {"fixes": [], "repairs": [{"text": JEROME, "find": "no such words", "replace": "x"}]}}
+        with contextlib.redirect_stdout(io.StringIO()):
+            ed = Edition(FOE, "auto", lambda slug: rows)
+        with self.assertRaises(SystemExit):
+            ed.work(JEROME)
+
+
+class Check(unittest.TestCase):
+    def problems(self, questions):
+        ed = Edition(FOE, "db", lambda slug: {**{k: Edition(FOE, "files").file(k) for k in ("notes", "corrections")},
+                                              "questions": {"text": questions}, "timeline": {"rows": [["400", "x (Letter to Laeta, §99)"]]}})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            return check(ed), out.getvalue()
+
+    def test_a_quotation_must_be_in_its_own_work_and_a_heading_must_name_one(self):
+        good = "# Letter to Laeta\n\n“offer prizes for good spelling”"
+        self.assertEqual(self.problems(good)[0], 1)   # only the timeline's section 99
+        n, said = self.problems(good.replace("Letter to Laeta", "The Golden Book"))
+        self.assertEqual(n, 2)
+        self.assertIn("it is in letter to laeta", said)
+        self.assertEqual(self.problems(good.replace("Letter to Laeta", "Letter to Leta"))[0], 2)
+
+
+class Private(unittest.TestCase):
+    def test_the_editors_introduction_is_never_beside_the_public_files(self):
+        """The repository is public, and this introduction and its headnotes are the editor's own writing."""
+        self.assertFalse((PRINT / FOE / "introduction.json").exists())
 
 
 class Push(unittest.TestCase):

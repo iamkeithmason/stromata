@@ -24,6 +24,8 @@ DEFAULT_URL = "https://hhfjfbuiuhhdhwhfwlpv.supabase.co"
 
 # kind -> its file under print/<slug>/. Those in private/ are the editor's own writing: this repository is
 # public, so private/ is gitignored and those kinds live in the database (and in the Drive kit) only.
+# Any kind can sit in private/ instead of its place here: On the Priesthood's introduction is Stephens's and
+# public domain, The Fathers on Education's is the editor's and so is private/introduction.json.
 FILES = {
     "corrections": "corrections.json",
     "notes": "notes.json",
@@ -83,9 +85,13 @@ class Edition:
                     sys.exit(f"apparatus: the database can't be read: {e}")
                 print(f"apparatus: the database can't be read ({e}); using the files")
 
+    def path(self, kind):
+        private = self.dir / "private" / pathlib.Path(FILES[kind]).name
+        return private if private.exists() else self.dir / FILES[kind]
+
     def file(self, kind):
         """A kind's content from its file, in the shape the database holds, or None."""
-        f = self.dir / FILES[kind]
+        f = self.path(kind)
         if not f.exists():
             return None
         raw = f.read_text(encoding="utf-8")
@@ -95,15 +101,14 @@ class Edition:
         filed, stored = self.file(kind), self._db.get(kind)
         if stored is not None:
             if filed is not None and filed != stored and kind not in self.used:
-                print(f"apparatus: {kind} differs between the database and {FILES[kind]}; using the database")
+                print(f"apparatus: {kind} differs between the database and {self.path(kind).relative_to(self.dir)}; using the database")
             self.used[kind] = "database"
             return stored
         if self.source == "db":
             sys.exit(f"apparatus: the database has no {kind} for {self.settings['edition_slug']}")
         if filed is None:
-            sys.exit(f"apparatus: no {kind}. It is not in the database, and {self.dir / FILES[kind]} is missing"
-                     + (" (the editor's own writing is not kept in this public repository; copy it from the title's "
-                        "Drive kit)" if "private/" in FILES[kind] else ""))
+            sys.exit(f"apparatus: no {kind}. It is not in the database, and {self.dir / FILES[kind]} is missing "
+                     "(the editor's own writing is not kept in this public repository; a title's Drive kit has it)")
         self.used[kind] = "file"
         return filed
 
@@ -112,14 +117,47 @@ class Edition:
 
     def book(self, n):
         """Book n's paragraphs, with the wording of its notes taken from the apparatus, in order."""
-        paras = self.text(f"book{n}-1889.json")
-        slots = [s for p in paras for s in p["segs"] if "fn" in s]
-        notes = self.apparatus("notes")[self.settings["books"][n - 1]["text_slug"]]
+        return self._noted(self.text(f"book{n}-1889.json"), self.settings["books"][n - 1]["text_slug"])
+
+    def _noted(self, paras, key):
+        """Put the apparatus's wording of the notes stored under `key` into the text's note markers, in order."""
+        slots = [s for p in paras for s in p.get("segs", []) if "fn" in s]
+        notes = self.apparatus("notes").get(key, [])
         if len(slots) != len(notes):
-            sys.exit(f"book {n}: {len(slots)} note markers in the text but {len(notes)} notes in the apparatus")
+            sys.exit(f"{key}: {len(slots)} note markers in the text but {len(notes)} notes in the apparatus")
         for slot, note in zip(slots, notes):
             slot["fn"] = note
         return paras
+
+    def work(self, text_slug, part=None):
+        """One work of a title made of several (settings "works"), or a named part of it: "notice", or a section
+        of a file that holds more than the work itself (Evelyn's dedication, epitaph, notes). Its notes come from
+        the apparatus and the repairs in `corrections` are applied; a repair that does not match exactly once stops
+        the build."""
+        w = next(x for x in self.settings["works"] if x["text_slug"] == text_slug)
+        paras = self.text(w["notice"] if part == "notice" else w["text"])
+        if isinstance(paras, dict):
+            paras = paras[part or w["part"]]
+        name = part or "text"
+        paras = self._noted(paras, text_slug if name == "text" else f"{text_slug}/{name}")
+        for r in self.apparatus("corrections").get("repairs", []):
+            if (r["text"], r.get("part", "text")) != (text_slug, name):
+                continue
+            hits = 0
+            for seg in (s for p in paras for s in p.get("segs", [])):
+                for k in ("t", "i", "sc", "fn"):
+                    if k in seg and r["find"] in seg[k]:
+                        hits += seg[k].count(r["find"])
+                        seg[k] = seg[k].replace(r["find"], r["replace"])
+            if hits != 1:
+                sys.exit(f"repair {r['find']!r} ({text_slug}/{name}) matched {hits} times, expected 1")
+        return paras
+
+    def parts(self):
+        """Every book or work, as (heading, paragraphs), in reading order."""
+        if "works" in self.settings:
+            return [(w["toc"], self.work(w["text_slug"])) for w in self.settings["works"]]
+        return [(b["heading"], self.book(n)) for n, b in enumerate(self.settings["books"], 1)]
 
     def report(self):
         by = {}

@@ -25,14 +25,16 @@ book, or the timeline cites a section that does not exist.
 |---|---|
 | Names, title page, copyright page, ISBN, page count, cover copy | `<slug>/edition.json` |
 | The base text and the editor's paragraph breaks | `<slug>/text/` (`bookN-1889.json` is never edited; `bookN-edits.json` is) |
+| The four works of *The Fathers on Education*, and which file, breaks and extras each has | `edition.json` `works`, `<slug>/text/` |
 | Notes, corrections, introduction, map, frontispiece | the database, with `<slug>/*.json` as the fallback |
-| Preface, questions, timeline | the database, with `<slug>/private/` as the fallback |
+| Preface, questions, timeline, and an introduction the editor wrote | the database, with `<slug>/private/` as the fallback |
 | Fingerprints of the files sent to KDP | `<slug>/printed.json` |
 
 **This repository is public.** `private/` is gitignored because it holds the editor's own writing. A fresh clone has no
-`private/` and doesn't need it for On the Priesthood, whose eight kinds have been in the database since 28 Dec 2026. For a
-title that has not moved yet, copy `preface.txt`, `timeline.json` and `study-guide.txt` (as `questions.txt`) from its build
-kit on Drive. Never commit finished PDFs either.
+`private/` and doesn't need it: both titles' eight kinds have been in the database since 28 Dec 2026. *The Fathers on
+Education*'s introduction, headnotes and glossary of names are Keith's too, so they are one private kind, `introduction`
+(`{text, headnotes, names}`); On the Priesthood's introduction is Stephens's and public domain. For a title that has not
+moved yet, put its files in `private/` under the names in `scripts/edition.py`. Never commit finished PDFs either.
 
 ## The apparatus in the database
 
@@ -62,9 +64,22 @@ that script reads the table.
 - After a deliberate change, `verify_build.py` fails and names the first page. Compare the pages as images; once the new
   files have gone to KDP, re-record them with `--record=<interior.pdf>,<cover.pdf>`.
 
-`parse_ccel.py` (CCEL page to JSON) and `autobreak.py` (proposed paragraph breaks) help start a title. The build here sets
-a work divided into books. *The Fathers on Education*, four works with their own headnotes and endnotes, was built from
-an extended copy of these scripts that is still in its own kit.
+## The two shapes of a title
+
+- **One work in books** (`books` in `edition.json`): On the Priesthood, a dialogue with speakers and reported speech.
+- **Several works** (`works`): The Fathers on Education. Each has its own opener, headnote and running head, and any of: the
+  translator's argument, notice or outline set small before the text, chapter headings, endnotes or a glossary after it.
+  An `appendix` can reprint a first edition's front matter. Notes, headnotes and repairs are keyed by the site's text slug.
+
+`hyphen_min` (Keith, 1 Dec 2026: no word broken with only two or three letters either side) is on for The Fathers on
+Education and for every later title. On the Priesthood was printed before the rule; adding it there changes line breaks, so
+it waits for a new printing.
+
+`verify_build.py` compares words. A style lost on a line (italic to roman) passes it, so compare the pages as images as well.
+
+`parse_ccel.py` (CCEL page to JSON) and `autobreak.py` (proposed paragraph breaks) help start a title. The one-off scripts
+that made this book's texts from OCR and the EEBO transcription, with the scans' OCR and the record of checks, stay in its
+build kit in the print project's files; the build does not need them.
 
 Tests: `python3 -m unittest discover -s print/scripts -p 'test_*.py'`
 

@@ -1,14 +1,39 @@
 """Extract a CCEL NPNF book page into a JSON list of paragraphs with inline footnotes.
 
-Usage: python3 -I parse_ccel.py <page.html> <out.json>
-Footnotes are kept inline as {"fn": "..."} segments; small caps as {"sc": "..."}.
+Usage: python3 -I parse_ccel.py <page.html> <out.json> [classes] [smallcaps]
+classes: comma-separated <p> classes to keep; "-" means a <p> with no class (default "c9,c10", the
+Chrysostom pages). smallcaps: the span class CCEL uses for small capitals on that page (default "c12").
+Footnotes are kept inline as {"fn": "..."} segments, with italics as *...*; small caps as {"sc": "..."}.
 """
 import json, re, sys
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 src, out = sys.argv[1], sys.argv[2]
+KEEP = set((sys.argv[3] if len(sys.argv) > 3 else "c9,c10").split(","))
+SC = sys.argv[4] if len(sys.argv) > 4 else "c12"
 soup = BeautifulSoup(open(src, encoding="utf-8", errors="replace").read(), "html.parser")
 content = soup.find("div", class_="book-content")
+
+
+def note_text(node):
+    """A footnote's text, with CCEL's italics kept as *...* (the build sets them in italic)."""
+    out = []
+    for ch in node.children:
+        if isinstance(ch, NavigableString):
+            out.append(str(ch))
+        elif ch.name in ("i", "em"):
+            t = ch.get_text()
+            core = t.strip()
+            if core:
+                lead, trail = t[:len(t) - len(t.lstrip())], t[len(t.rstrip()):]
+                out.append(lead + "*" + core + "*" + trail)
+            else:
+                out.append(t)
+        elif ch.name == "br":
+            out.append(" ")
+        else:
+            out.append(note_text(ch))
+    return "".join(out)
 
 
 def walk(node, segs):
@@ -26,9 +51,9 @@ def walk(node, segs):
                 continue  # marker; the note text comes from the mnote span that follows
             if ch.name == "span" and "mnote" in cls:
                 fn = ch.find("span", class_="Footnote")
-                segs.append({"fn": re.sub(r"\s+", " ", fn.get_text()).strip()})
+                segs.append({"fn": re.sub(r"\s+", " ", note_text(fn)).strip()})
                 continue
-            if ch.name == "span" and "c12" in cls:
+            if ch.name == "span" and SC in cls:
                 segs.append({"sc": ch.get_text()})
                 continue
             if ch.name in ("i", "em"):
@@ -40,7 +65,7 @@ def walk(node, segs):
 paras = []
 for p in content.find_all("p"):
     cls = p.get("class", [])
-    if not ({"c9", "c10"} & set(cls)):
+    if not (KEEP & (set(cls) or {"-"})):
         continue
     segs = []
     walk(p, segs)
