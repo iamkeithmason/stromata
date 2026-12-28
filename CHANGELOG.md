@@ -7,6 +7,35 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-28 — The next part leads at the end of a collection's texts
+
+Card: Collection navigation UI
+
+Previous and next links already existed at the end of every collection text, but in small type above a large cover for a
+different work. From 2 November to 20 December about 414 likely-human visits reached a collection text, 99 got three
+quarters through a text, and 6 clicked those links. The next part now leads with its cover, short title, place and reading
+time (`CollectionNext`), then the previous part and "All N parts". While there is a next part, "Read next" becomes a plain
+list; on the last part it leads again. The order rules are `lib/collections/place.ts`, unit-tested.
+
+The reader's dark theme gains its own `--accent`: the slate blue was 2:1 on the dark ground, which also made the phone
+sheet's "All N parts", Home and Library links hard to read.
+
+Analytics: `collection-nav` keeps its name, `from` and values, and next and prev also carry `text` (slug). "All N parts" is
+`collection-open` from `text-end`. Expect `text-open` from `read-next` to fall on collection texts from this release, because
+it lost its cover there: compare it on standalone texts, or add the two together. Measure of success: `collection-nav` next
+clicks in more than 5% of reader visits to collection texts (1.4% before, counting all directions).
+
+Merged on Keith's word on 28 December, so it goes live while the reader tests on the same part of the page (Save, reading
+plan, the poll) run to 17 January. Reading those tests on 18 January, compare collection texts before and after this
+release, or judge them on standalone texts, whose layout did not change.
+
+Also in the database: Lady Jane Grey's "First Letter to Henry Bullinger" had no position in its collection, so it came last
+of ten; it is now part 1 (Keith's approval).
+
+Also checked, report only (STR-283): second-text reads are recorded properly from every onward link. No code change.
+
+---
+
 ## 2026-12-27 — The print build moves into the repo
 
 Card: Print editions: move the print build into the repo and store each edition's apparatus in Supabase
