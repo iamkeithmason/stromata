@@ -15,9 +15,20 @@ import { readingMinutes } from '@/lib/reading-time'
  * Every click fires `text-open` from `read-next`, as before, so the series
  * continues across the redesign, and carries `pick` (editorial / author /
  * theme / genre) so the editor's picks can be compared with the rules'.
+ *
+ * `quiet` is for a text whose collection has a next part: that part is the one
+ * confident next read, so every pick here becomes a plain line under it.
  */
-export function ContinueExploring({ picks }: { picks: ReadNextPick[] }) {
+export function ContinueExploring({ picks, quiet = false }: { picks: ReadNextPick[]; quiet?: boolean }) {
   if (picks.length === 0) return null
+  if (quiet) {
+    return (
+      <nav aria-label="Read something else" className="mb-12 pt-6 border-t print:hidden" style={{ borderColor: 'var(--rule)' }}>
+        <p className="kicker" style={{ marginBottom: '0.5rem' }}>Or read something else</p>
+        <PickList picks={picks} />
+      </nav>
+    )
+  }
   const [lead, ...rest] = picks
   const minutes = readingMinutes(lead.wordCount)
   return (
@@ -61,30 +72,36 @@ export function ContinueExploring({ picks }: { picks: ReadNextPick[] }) {
       {rest.length > 0 && (
         <div className="mt-7">
           <p className="kicker" style={{ marginBottom: '0.5rem' }}>Or</p>
-          <ul className="flex flex-col gap-3">
-            {rest.map(p => (
-              <li key={p.slug}>
-                <Link prefetch={false}
-                  href={`/texts/${p.slug}`}
-                  className="group font-serif"
-                  data-umami-event="text-open"
-                  data-umami-event-from="read-next"
-                  data-umami-event-text={p.slug}
-                  data-umami-event-pick={p.kind}
-                >
-                  <span className="group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>{p.title}</span>
-                  {p.authorName && (
-                    <span style={{ color: 'var(--ink-mute)' }}> · {p.authorName}</span>
-                  )}
-                  <span className="block smallcaps" style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)' }}>
-                    {p.reason}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <PickList picks={rest} />
         </div>
       )}
     </nav>
+  )
+}
+
+function PickList({ picks }: { picks: ReadNextPick[] }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      {picks.map(p => (
+        <li key={p.slug}>
+          <Link prefetch={false}
+            href={`/texts/${p.slug}`}
+            className="group block font-serif"
+            data-umami-event="text-open"
+            data-umami-event-from="read-next"
+            data-umami-event-text={p.slug}
+            data-umami-event-pick={p.kind}
+          >
+            <span className="group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>{p.title}</span>
+            {p.authorName && (
+              <span style={{ color: 'var(--ink-mute)' }}> · {p.authorName}</span>
+            )}
+            <span className="block smallcaps" style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)' }}>
+              {p.reason}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
