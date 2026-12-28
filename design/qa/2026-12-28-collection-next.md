@@ -40,3 +40,4 @@ How: the running dev server, Playwright, eight texts at 390 and 1440 in light an
 - 1 and 4: `--accent` and `--accent-hover` now have dark values in `globals.css`.
 - 2 and 3: questions, CHANGELOG and vocabulary entries added; the release is held until after 17 Jan.
 - Hydration error: not seen in 12 dark desktop page loads of a production build, 4 of them this chapter.
+- Re-check of the fixes only (28 Dec): 1 to 4 resolved, dark accent 9.05:1 on `--paper` and 8.26:1 on `--vellum`. Its two record gaps (the hold in CHANGELOG, the last-part event in CLAUDE.md) are filled.

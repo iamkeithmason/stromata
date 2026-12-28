@@ -25,6 +25,9 @@ Analytics: `collection-nav` keeps its name, `from` and values, and next and prev
 it lost its cover there: compare it on standalone texts, or add the two together. Measure of success: `collection-nav` next
 clicks in more than 5% of reader visits to collection texts (1.4% before, counting all directions).
 
+Held for the 18 January release: the reader tests on the same part of the page (Save, reading plan, the poll) end on
+17 January, so PR #337 must not merge into `main` until the 11 January release has gone out.
+
 Also checked, report only (STR-283): second-text reads are recorded properly from every onward link. No code change.
 
 ---
