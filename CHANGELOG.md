@@ -36,6 +36,29 @@ Also checked, report only (STR-283): second-text reads are recorded properly fro
 
 ---
 
+## 2026-12-27 — The print build moves into the repo
+
+Card: Print editions: move the print build into the repo and store each edition's apparatus in Supabase
+
+On the Priesthood was built from a zip on Drive. The build is now in `print/`: shared scripts, fonts and map data, and a folder
+per title whose `edition.json` holds the names, copyright page and cover copy that used to be written into the scripts.
+From the repo it gives the printed book back exactly: 170 pages and the cover, every word and every pixel (at 100 and 150
+dpi). `verify_build.py` keeps that checkable, from page fingerprints of the files KDP has (the card said 168 pages; that was the
+9 Nov proof).
+
+- Migration `051_print_edition_apparatus.sql`: one row per edition and kind (notes, corrections, introduction, map,
+  frontispiece, timeline, preface, questions), service role only. It hangs off `print_editions`, not `collections`, because
+  The Fathers on Education has no collection. **Applied to the live database on 28 Dec 2026** (Keith's go-ahead), with all
+  eight kinds of On the Priesthood loaded and read back identical. A build from the stored rows alone, with the private
+  files moved aside, matches the printed book.
+- The build reads the database where it holds a kind and the file where it doesn't, and says which. `push_apparatus.py` copies
+  files in, one kind at a time if wanted, and never replaces a stored kind that differs.
+- This repo is public, so Keith's preface, questions and timeline are gitignored, along with every built PDF.
+
+Still in files: the base text and its paragraph breaks. `print/` was already on `SITE_IRRELEVANT`, with its test.
+
+---
+
 ## 2026-12-27 — Drafts are grouped by collection, in collection order
 
 Card: none
