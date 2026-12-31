@@ -23,6 +23,7 @@ import {
   type WeekMarker,
   type WeekPoint,
 } from './weekly'
+import { buildReturnWeek, RETURN_LANDING_SINCE, type ReturnSplitWeek } from './return-landing'
 
 // ── Public types ────────────────────────────────────────────────────────────
 
@@ -252,7 +253,35 @@ function buildKpis(stats: Record<string, unknown>): { kpis: Kpi[]; repeatRate: n
 // share token refuses unit=week on the series endpoints) plus one events/series
 // call for reader-return, bucketed by day. 17 GETs for 16 weeks, four at a time.
 
-export type WeeklyTrend = { points: WeekPoint[]; markers: (WeekMarker & { week: number })[] }
+export type WeeklyTrend = {
+  points: WeekPoint[]
+  markers: (WeekMarker & { week: number })[]
+  returnSplit: ReturnSplitWeek[] | null // null when Umami refused it
+}
+
+// What each week's reader-return events landed on: one more GET per week since
+// the property began, and none before. A refusal costs this panel only.
+async function getReturnSplit(umami: UmamiClient, points: WeekPoint[]): Promise<ReturnSplitWeek[] | null> {
+  const tracked = points.filter((p) => p.start >= RETURN_LANDING_SINCE)
+  const out: ReturnSplitWeek[] = []
+  try {
+    for (let i = 0; i < tracked.length; i += 4) {
+      const batch = tracked.slice(i, i + 4).map(async (p) => {
+        const values = await umami.get('websites/{id}/event-data/values', {
+          startAt: p.startAt,
+          endAt: p.endAt,
+          eventName: 'reader-return',
+          propertyName: 'landing',
+        })
+        return buildReturnWeek(p.start, p.returningReaders ?? 0, rows(values, 'value'))
+      })
+      out.push(...(await Promise.all(batch)))
+    }
+    return out
+  } catch {
+    return null
+  }
+}
 
 async function getWeeklyTrend(umami: UmamiClient, now = new Date()): Promise<WeeklyTrend> {
   const weeks = completeWeeks(now)
@@ -263,10 +292,8 @@ async function getWeeklyTrend(umami: UmamiClient, now = new Date()): Promise<Wee
     const batch = weeks.slice(i, i + 4)
     stats.push(...(await Promise.all(batch.map((w) => umami.get('websites/{id}/stats', w)))))
   }
-  return {
-    points: buildWeekPoints(weeks, stats, sumEventByWeek(series, 'reader-return', weeks)),
-    markers: markersInWeeks(weeks),
-  }
+  const points = buildWeekPoints(weeks, stats, sumEventByWeek(series, 'reader-return', weeks))
+  return { points, markers: markersInWeeks(weeks), returnSplit: await getReturnSplit(umami, points) }
 }
 
 // ── Landing pages (entry-page paths -> page type + enriched label) ──────────

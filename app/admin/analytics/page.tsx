@@ -9,6 +9,7 @@ import {
   type SelectionMode,
   type WeeklyTrend,
 } from '@/lib/analytics/dashboard'
+import { ReturnSplit } from './ReturnSplit'
 
 // Live data — never statically cached; the numbers change and the fetch can fail.
 export const dynamic = 'force-dynamic'
@@ -355,6 +356,7 @@ function Digest({ data }: { data: Extract<Awaited<ReturnType<typeof getDashboard
           shares and trends, not absolutes.
         </p>
         {data.weekly && <WeeklyChart trend={data.weekly} />}
+        {data.weekly && <ReturnSplit weeks={data.weekly.returnSplit} />}
       </section>
 
       {/* Acquisition — where visits come from and land */}
