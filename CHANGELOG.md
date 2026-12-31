@@ -7,6 +7,27 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-31 — What returning readers come back to
+
+Card: Admin Growth: retention diagnostics
+
+The 25 Dec retention review could match only 21 returns to an earlier visit, because Umami's anonymous IDs reset each
+month. The reader's own device can tell, so `reader-return` now carries one property, `landing`.
+
+- **Values:** `read-before`, `new-text`, `not-recent`, `other-page` (`lib/analytics/return-landing.ts`). The card asked for
+  three. The reading history keeps only four texts, so once it is full a text missing from it may be new or may have
+  been read longer ago; `not-recent` says so instead of calling it new.
+- **Nothing else sent.** Only the category leaves the browser. When and how often the event fires is unchanged, so the
+  weekly series stays comparable.
+- **Read before the visit is recorded.** The landing is worked out while rendering, because a text page writes its own
+  visit to the history in an effect that runs earlier.
+- **Admin:** `/admin/analytics` has a "What returning readers came back to" panel under the weekly chart, with "not
+  recorded" for returns sent by the old code. It appears once the week of 4 Jan is complete.
+- **Verified on the wire** against a local build: `node scripts/verify-analytics.mjs --only=reader-return` seeds four
+  devices and checks each value, and that the event is sent once.
+
+---
+
 ## 2026-12-31 — Reader figures beside Umami's totals
 
 Card: Admin analytics and weekly digest: show reader figures beside Umami's raw totals

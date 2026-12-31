@@ -758,6 +758,40 @@ async function checkPrintEditionClick(context, site) {
   }
 }
 
+/**
+ * reader-return: what a device back from an earlier week landed on, and that
+ * the event still fires once. Four seeded devices, one per value.
+ */
+async function checkReaderReturn(context, site) {
+  const [here, ...others] = site.texts.map((p) => p.split('/').pop());
+  const cases = [
+    ['read-before', `/texts/${here}`, [others[0], here]],
+    ['new-text', `/texts/${here}`, [others[0]]],
+    ['not-recent', `/texts/${here}`, others.slice(0, 4)],
+    ['other-page', '/themes', [here]],
+  ];
+  for (const [landing, path, slugs] of cases) {
+    // Seed a device last seen in an earlier week, then load the page afresh.
+    const page = await open(context, '/themes');
+    await page.waitForTimeout(500);
+    await page.evaluate((s) => {
+      localStorage.setItem('stromata-last-week', '2020-W1');
+      const entries = s.map((slug) => ({ slug, title: slug, visitedAt: 1 }));
+      localStorage.setItem('stromata:reading-history', JSON.stringify(entries));
+    }, slugs);
+    reset();
+    await gotoOnce(page, BASE + path);
+    const event = await waitForEvent('reader-return', { expected: { landing } });
+    await page.waitForTimeout(500);
+    const sent = captured.filter((e) => e.name === 'reader-return').length;
+    const got = event?.data?.landing;
+    const ok = got === landing && sent === 1;
+    row('reader-return', landing, ok ? 'pass' : 'fail', ok ? `landing=${got}, sent once` : `landing=${got}, sent ${sent} times`);
+    await page.evaluate(() => localStorage.removeItem('stromata:reading-history'));
+    await page.close();
+  }
+}
+
 async function checkEmailSignup(context, site) {
   const page = await open(context, site.texts[0]);
   const input = page.locator('#email-signup-address');
@@ -1029,6 +1063,7 @@ async function main() {
     ['reader settings', ['reader-setting-change'], checkReaderSettings],
     ['downloads', ['text-download', 'collection-download'], checkDownloads],
     ['text page load', ['text-open'], checkNoTextOpenOnLoad],
+    ['reader return', ['reader-return'], checkReaderReturn],
     ['reader nav', ['text-sheet-open', 'text-jump', 'text-open'], checkReaderNav],
     ['navigation links', ['text-open', 'author-open', 'collection-open'], checkNavEvents],
   ];

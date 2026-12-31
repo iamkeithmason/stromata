@@ -1,5 +1,6 @@
 const KEY = 'stromata:reading-history'
-const MAX = 4
+/** How many texts the history keeps, newest first. */
+export const HISTORY_MAX = 4
 
 /** Below this a text counts as opened, not started. */
 export const PROGRESS_NOT_STARTED = 0.05
@@ -36,7 +37,7 @@ export function recordVisit(entry: Omit<ReadingHistoryEntry, 'visitedAt' | 'prog
       visitedAt: Date.now(),
       ...(existing?.progress != null ? { progress: existing.progress, progressUpdatedAt: existing.progressUpdatedAt } : {}),
       ...(existing?.position != null ? { position: existing.position } : {}),
-    }, ...filtered].slice(0, MAX)
+    }, ...filtered].slice(0, HISTORY_MAX)
     localStorage.setItem(KEY, JSON.stringify(updated))
   } catch {}
 }
