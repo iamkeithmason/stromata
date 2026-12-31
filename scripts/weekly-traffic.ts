@@ -14,26 +14,14 @@
  * In a cloud session set NODE_USE_ENV_PROXY=1. Meters: a few Umami GETs per week plus one; no Supabase.
  */
 import { createUmamiClient } from './lib/umami.mjs'
-import { countReaders, type EventRow } from '../lib/analytics/automated'
+import { fetchEventRows } from './lib/reader-figures.mjs'
+import { countReaders } from '../lib/analytics/automated'
 import { buildWeekPoints, completeWeeks, DEFAULT_WEEKS, sumEventByWeek } from '../lib/analytics/weekly'
 
 // reader-return began on 21 Sep 2026 part-way through the week, so the first full week is the next.
 const FIRST_FULL_RETURN_WEEK = '2026-09-28'
 
 type Umami = { get: (path: string, params?: Record<string, unknown>) => Promise<unknown> }
-
-const PAGE = 500
-
-/** Every event row in one week, page by page. */
-async function weekRows(umami: Umami, week: { startAt: number; endAt: number }): Promise<EventRow[]> {
-  const rows: EventRow[] = []
-  for (let page = 1; ; page++) {
-    const res = (await umami.get('websites/{id}/events', { ...week, page, pageSize: PAGE })) as { data?: EventRow[]; count?: number }
-    const data = res.data ?? []
-    rows.push(...data)
-    if (data.length === 0 || rows.length >= (res.count ?? 0)) return rows
-  }
-}
 
 async function main() {
   const arg = process.argv.find((a) => a.startsWith('--weeks='))
@@ -54,7 +42,7 @@ async function main() {
   const points = buildWeekPoints(weeks, stats, sumEventByWeek(series, 'reader-return', weeks), FIRST_FULL_RETURN_WEEK)
   const readers: ({ visits: number; visitors: number } | null)[] = []
   for (let i = 0; i < weeks.length; i += 4) {
-    const batch = await Promise.all(weeks.slice(i, i + 4).map((w) => weekRows(umami, w)))
+    const batch = await Promise.all(weeks.slice(i, i + 4).map((w) => fetchEventRows(umami, w)))
     batch.forEach((rows, j) => {
       const p = points[i + j]
       const c = countReaders(rows)

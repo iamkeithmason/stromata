@@ -14,6 +14,7 @@ import { createClient } from '@supabase/supabase-js'
 // Reused, unmodified, from the analytics CLI. These are untyped .mjs modules,
 // so their exports arrive as `any` — the shapes are pinned by the types below.
 import { createUmamiClient, rangeToWindow } from '@/scripts/lib/umami.mjs'
+import { loadReaderFigures, type ReaderFigures } from '@/scripts/lib/reader-figures.mjs'
 import { buildDigest } from '@/scripts/analytics/aggregate.mjs'
 import {
   buildWeekPoints,
@@ -99,6 +100,8 @@ export type DashboardData =
       eventCounts: EventCount[]
       umamiMode: string
       growthNotes: string[] // soft warnings (e.g. a metric the share token refused)
+      readerFigures: ReaderFigures | null // readers beside Umami's totals; null if Umami refused a call
+      prevReaderFigures: ReaderFigures | null // the previous period, for deltas; null for all time
       weekly: WeeklyTrend | null // the last complete weeks, whatever range is selected
     }
   | {
@@ -398,14 +401,21 @@ export async function getDashboardData(selection: Selection): Promise<DashboardD
 
     // Growth extras — fetched tolerantly: a share token that refuses `entry` or
     // `referrer` degrades just that panel, never the whole page.
-    const [entryRes, referrerRes, weeklyRes] = await Promise.allSettled([
+    const [entryRes, referrerRes, weeklyRes, readerRes, prevReaderRes] = await Promise.allSettled([
       umami.get('websites/{id}/metrics', { ...rangeParams, type: 'entry', limit: 25 }),
       umami.get('websites/{id}/metrics', { ...rangeParams, type: 'referrer', limit: 20 }),
       getWeeklyTrend(umami),
+      loadReaderFigures(umami, rangeParams),
+      mode === 'range' && range === 'all'
+        ? null
+        : loadReaderFigures(umami, { startAt: 2 * win.startAt - win.endAt - 1, endAt: win.startAt - 1 }),
     ])
     const growthNotes: string[] = []
     const weekly = weeklyRes.status === 'fulfilled' ? weeklyRes.value : null
     if (!weekly) growthNotes.push('Weekly trend unavailable: Umami refused a per-week call.')
+
+    const readerFigures = readerRes.status === 'fulfilled' ? readerRes.value : null
+    const prevReaderFigures = prevReaderRes.status === 'fulfilled' ? prevReaderRes.value : null
 
     let landingPages: Ranked[] = []
     let landingByType: Ranked[] = []
@@ -448,6 +458,8 @@ export async function getDashboardData(selection: Selection): Promise<DashboardD
       eventCounts,
       umamiMode: umami.mode,
       growthNotes,
+      readerFigures,
+      prevReaderFigures,
       weekly,
     }
   } catch (err) {

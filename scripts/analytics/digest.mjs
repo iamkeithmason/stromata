@@ -24,6 +24,7 @@ import { fileURLToPath } from 'url';
 import path from 'path';
 import { createClient } from '@supabase/supabase-js';
 import { createUmamiClient, rangeToWindow } from '../lib/umami.mjs';
+import { loadReaderFigures, readerFiguresMarkdown } from '../lib/reader-figures.mjs';
 import { buildDigest } from './aggregate.mjs';
 import { buildReadingDepth, READ_NEXT_SURFACES } from './reading-depth.mjs';
 
@@ -143,7 +144,7 @@ function readingDepthSection(rd) {
   return out.join('\n');
 }
 
-function render(digest, { stats, eventCounts, window, readingDepth }) {
+function render(digest, { stats, eventCounts, window, readingDepth, readerFigures }) {
   const s = (k) => (stats?.[k] && typeof stats[k] === 'object' ? stats[k].value : stats?.[k]);
   const t = digest.totals;
   const lines = [];
@@ -154,6 +155,7 @@ function render(digest, { stats, eventCounts, window, readingDepth }) {
   lines.push(`**Reading:** ${n(t.totalTextOpens)} text-opens across ${n(t.distinctTextsOpened)} texts` +
     (t.unmatchedOpens ? ` · ⚠ ${n(t.unmatchedOpens)} opens on slugs not in the DB` : ''));
   lines.push('');
+  lines.push(readerFiguresMarkdown(readerFigures));
 
   lines.push('## Demand by content dimension');
   lines.push('_What readers actually open, rolled up the way Umami can\'t. Feeds pipeline + backlog priority._');
@@ -229,7 +231,7 @@ async function main() {
   const range = { startAt: window.startAt, endAt: window.endAt };
 
   const umami = await createUmamiClient();
-  const [stats, textVals, collectionVals, fromVals, eventMetrics, depthVals, pickVals] = await Promise.all([
+  const [stats, textVals, collectionVals, fromVals, eventMetrics, depthVals, pickVals, readerFigures] = await Promise.all([
     umami.get('websites/{id}/stats', range),
     umami.get('websites/{id}/event-data/values', { ...range, eventName: 'text-open', propertyName: 'text' }),
     umami.get('websites/{id}/event-data/values', { ...range, eventName: 'collection-open', propertyName: 'collection' }),
@@ -237,6 +239,11 @@ async function main() {
     umami.get('websites/{id}/metrics', { ...range, type: 'event', limit: 100 }),
     umami.get('websites/{id}/event-data/values', { ...range, eventName: 'text-session-depth', propertyName: 'depth' }),
     umami.get('websites/{id}/event-data/values', { ...range, eventName: 'text-open', propertyName: 'pick' }),
+    // An extra view: if it fails, the rest of the digest still goes out and says so.
+    loadReaderFigures(umami, range).catch((err) => {
+      console.error(`Reader figures unavailable: ${err.message}`);
+      return null;
+    }),
   ]);
   const readingDepth = buildReadingDepth({ depthValues: depthVals, fromValues: fromVals, pickValues: pickVals });
 
@@ -250,10 +257,10 @@ async function main() {
   const eventCounts = rows(eventMetrics, 'key').sort((a, b) => b.count - a.count);
 
   if (flags.json) {
-    console.log(JSON.stringify({ window, stats, digest, readingDepth, eventCounts }, null, 2));
+    console.log(JSON.stringify({ window, stats, digest, readingDepth, readerFigures, eventCounts }, null, 2));
     return;
   }
-  console.log(render(digest, { stats, eventCounts, window, readingDepth }));
+  console.log(render(digest, { stats, eventCounts, window, readingDepth, readerFigures }));
 }
 
 main().catch((err) => die(err.message || String(err)));
