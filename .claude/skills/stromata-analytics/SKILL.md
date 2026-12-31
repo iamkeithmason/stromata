@@ -36,7 +36,8 @@ node scripts/analytics/digest.mjs --range=30d --json  # structured, for further 
 `--range` = `24h|today|7d|30d|90d|all` (default `30d`); `--limit=N` caps list rows.
 `--from=<time> --to=<time>` pins an exact window instead (e.g. to re-check a past week).
 
-The digest prints: traffic summary; **demand by theme / author / era / tradition
+The digest prints: traffic summary; **readers beside Umami's totals** (visits, visitors, repeat visits,
+views per visit, organic search and second-text rate, with likely automated visits left out); **demand by theme / author / era / tradition
 / genre**; top texts opened (labelled); collections; **reading depth** (the
 second-text rate and read-next clicks by `pick`); reading entry points (`from`); data-quality flags (slugs opened but missing from the DB); and the
 events-firing list for Events Register reconciliation.
@@ -64,7 +65,8 @@ events-firing list for Events Register reconciliation.
    faster than repeat visits. In the page body, cite the read-next split by `pick`
    (editorial / author / theme / genre, with the click total), so the curated-reads
    test can be read across weeks without hand queries. Counts are small, so say
-   the raw numbers, not only shares. If the digest flags that picks do not sum to
+   the raw numbers, not only shares. Keep the row's number properties on Umami's totals, so the series
+   does not break, and judge the trend on the **Readers** column, quoting it in the page body. If the digest flags that picks do not sum to
    the read-next clicks, report it as a wire problem. Depth 3+ is deliberately not
    instrumented; don't ask for it.
 5. **Events Register reconciliation.** Compare the events-firing list against

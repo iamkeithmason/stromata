@@ -10,6 +10,7 @@ import {
   type WeeklyTrend,
 } from '@/lib/analytics/dashboard'
 import { ReturnSplit } from './ReturnSplit'
+import { FIGURE_ROWS, type Figures, type ReaderFigures } from '@/scripts/lib/reader-figures.mjs'
 
 // Live data — never statically cached; the numbers change and the fetch can fail.
 export const dynamic = 'force-dynamic'
@@ -44,7 +45,7 @@ function fmtKpi(value: number, format: Kpi['format']): string {
 
 // A ▲/▼ delta vs the previous equivalent period, coloured by whether the move is
 // favourable for that metric (bounce rate falling is good; visits rising is good).
-function DeltaChip({ kpi }: { kpi: Kpi }) {
+function DeltaChip({ kpi }: { kpi: Pick<Kpi, 'value' | 'prev' | 'higherIsBetter'> }) {
   if (kpi.prev == null) return null
   if (kpi.prev === 0) {
     if (kpi.value === 0) return null
@@ -80,6 +81,54 @@ function KpiTile({ kpi }: { kpi: Kpi }) {
       {kpi.note && (
         <div className={`text-[11px] mt-1 ${kpi.hero ? 'text-stone-300' : 'text-stone-400'}`}>{kpi.note}</div>
       )}
+    </div>
+  )
+}
+
+// The same six figures for readers and for everything Umami counted. Readers leaves out visits that
+// look automated (scripts/lib/automated-visits.mjs); the tiles below stay on Umami's totals.
+function ReaderTable({ now, prev }: { now: ReaderFigures | null; prev: ReaderFigures | null }) {
+  if (!now) {
+    return <p className="text-[11px] text-amber-700 mb-6">⚠ Reader figures unavailable: Umami refused a call.</p>
+  }
+  const cell = (key: keyof Figures, text: string, current: Figures | null, before: Figures | null | undefined) => {
+    const value = current?.[key]
+    return (
+      <span className="inline-flex flex-wrap items-baseline justify-end gap-x-2">
+        {current ? text : '–'}
+        {value != null && <DeltaChip kpi={{ value, prev: before?.[key] ?? null, higherIsBetter: true }} />}
+      </span>
+    )
+  }
+  return (
+    <div className="mb-8">
+      <table className="w-full sm:max-w-xl text-sm tabular-nums">
+        <caption className="text-left text-xs text-stone-500 mb-2">
+          Readers leaves out visits that look automated: Chrome on Windows 10, no referrer, nothing done on the
+          page. A judgement, not proof.
+        </caption>
+        <thead>
+          <tr className="text-xs text-stone-500">
+            <th scope="col" className="font-normal text-left py-1.5 pr-3">Figure</th>
+            <th scope="col" className="font-medium text-stone-800 text-right py-1.5 pr-3">Readers</th>
+            <th scope="col" className="font-normal text-right py-1.5">Umami’s total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FIGURE_ROWS.map(({ key, label, format }) => (
+            <tr key={key} className="border-t border-stone-100">
+              <th scope="row" className="font-normal text-left text-stone-600 py-1.5 pr-3">{label}</th>
+              <td className="text-right font-semibold text-stone-800 py-1.5 pr-3">
+                {cell(key, now.readers ? format(now.readers) : '', now.readers, prev?.readers)}
+              </td>
+              <td className="text-right text-stone-500 py-1.5">{cell(key, format(now.raw), now.raw, prev?.raw)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {now.warnings.map((w) => (
+        <p key={w} className="text-[11px] text-amber-700 mt-2">⚠ {w}</p>
+      ))}
     </div>
   )
 }
@@ -346,6 +395,8 @@ function Digest({ data }: { data: Extract<Awaited<ReturnType<typeof getDashboard
           not unique returning visitors, which Umami’s stats endpoint doesn’t split out). Each tile
           shows the change vs the previous equivalent period.
         </p>
+        <ReaderTable now={data.readerFigures} prev={data.prevReaderFigures} />
+        <h3 className="text-xs text-stone-500 mb-2">Umami’s totals, automated visits included</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {kpis.map((k) => (
             <KpiTile key={k.key} kpi={k} />
