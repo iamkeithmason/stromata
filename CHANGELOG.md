@@ -7,6 +7,31 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2026-12-31 — Reader figures beside Umami's totals
+
+Card: Admin analytics and weekly digest: show reader figures beside Umami's raw totals
+
+`/admin/analytics` and the weekly digest now show six figures twice: for readers, and as Umami counts them. They are visits,
+visitors, repeat visits, views per visit, organic search and second-text rate. For the week of 21 December that is 198
+reader visits against 534, organic search 36.6% against 12.0%, and a second-text rate of 2.0% against 0.8%. The 198 visits
+and 164 visitors match that week's row in `weekly-traffic`. Umami's own totals keep their place and definitions.
+
+The automated-visit rule moved unchanged to `scripts/lib/automated-visits.mjs`, because the digest runs under plain `node`;
+`lib/analytics/automated.ts` re-exports it, so there is still one copy. The figures are in `scripts/lib/reader-figures.mjs`.
+
+Three things about Umami learned on the way:
+
+- `/stats` covers whole hours: it skips a part-hour at the start and takes all of the last hour. Event rows are now read over
+  the same hours, and matched on all 12 spans tried. Before that, half the spans were a visit or two out.
+- Paging through events can repeat a row and miss another, since rows share timestamps. `fetchEventRows` halves the span
+  instead, and `weekly-traffic.ts` uses it too.
+- Event rows do not say which text of the session they mark, so a crawler's second text is looked up one event at a time.
+  Any that cannot be tied to a visit stay with the readers, and the output says how many.
+
+If the event rows ever disagree with Umami's totals, the reader column is left blank with a warning.
+
+---
+
 ## 2026-12-28 — Two write-ups from the weekly review
 
 Card: none

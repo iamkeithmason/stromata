@@ -40,6 +40,12 @@ test('counts match /stats: a visit needs a page view, and a visitor counts once'
     row({ visitId: 'c', sessionId: 's2' }),
     event('text-read', { visitId: 'd', sessionId: 's3' }), // no page view, so /stats leaves it out
   ]
-  assert.deepEqual(countReaders(rows), { all: { visits: 3, visitors: 2 }, readers: { visits: 1, visitors: 1 } })
-  assert.deepEqual(countReaders([]), { all: { visits: 0, visitors: 0 }, readers: { visits: 0, visitors: 0 } })
+  assert.deepEqual(countReaders(rows), {
+    all: { visits: 3, visitors: 2, pageviews: 3 },
+    readers: { visits: 1, visitors: 1, pageviews: 1 },
+  })
+  assert.deepEqual(countReaders([]), {
+    all: { visits: 0, visitors: 0, pageviews: 0 },
+    readers: { visits: 0, visitors: 0, pageviews: 0 },
+  })
 })
