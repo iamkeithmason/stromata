@@ -129,6 +129,14 @@ Approve inserts them into `body`, and `applyBreaks` refuses unless every word is
 editor's line to `provenance_notes` and refreshes only that text's page. Verse, lists, blockquotes, headings
 and footnotes are never broken. All of it lives in `scripts/lib/paragraphs.mjs`; keep every caller there.
 
+**Author bios** (`/admin/review/authors`, linked from the queue) replace Wikipedia, missing and unsourced bios with the
+editor's. Who is waiting is read from `authors.bio` and `bio_source` (`bioNeedsWork`), never stored. Drafts live in
+`author_bio_drafts` (migration 052), a separate table because the author page selects `*` with the public key. Approve
+writes the live bio, sets `bio_source` to "Editorial, <date>" and keeps the old bio in `replaced_bio`.
+`npm run generate:review-drafts -- --authors` drafts them (`--limit=`, `--slug=`, `--force`, `--dry-run`);
+`--from=<drafts.json>` loads drafts written in a session, with no API key. The rules and prompt are in
+`scripts/lib/author-bios.mjs`; keep every caller there.
+
 **Introductions** for collections and Readings are drafted by Claude and edited by Keith: "Draft with AI" on
 `/admin/collections/[id]/edit` (stored in `collections.description_draft`) and on `/admin/readings/[id]` (handed
 back to the form, not stored). `npm run generate:review-drafts -- --intros` backfills every collection with no

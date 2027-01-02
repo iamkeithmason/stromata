@@ -42,6 +42,11 @@
  *                                 on 26 Nov 2026, about 1–3k input tokens each,
  *                                 well under $1 on Opus. Reviewed at
  *                                 /admin/review/begin-with.
+ *   author_bio_drafts           — a house-voice bio for a live author whose page
+ *                                 shows Wikipedia's, none, or one with no
+ *                                 recorded source (scripts/lib/author-bios.mjs).
+ *                                 Only with --authors, never on a plain run.
+ *                                 Reviewed at /admin/review/authors.
  *   texts.paragraphs_draft      — proposed editorial paragraph breaks for
  *                                 texts with a prose paragraph of 800+ words
  *                                 (scripts/lib/paragraphs.mjs). Anchors only,
@@ -91,8 +96,12 @@
  *   node scripts/generate-review-drafts.mjs --begin-with --slug=<author-slug>
  *   node scripts/generate-review-drafts.mjs --intros                 # only collection introductions, live collections too
  *   node scripts/generate-review-drafts.mjs --intros --slug=<collection-slug>
+ *   node scripts/generate-review-drafts.mjs --authors --limit=10     # only author bios, most texts first
+ *   node scripts/generate-review-drafts.mjs --authors --slug=<author-slug>
+ *   node scripts/generate-review-drafts.mjs --authors --from=<drafts.json>  # load drafts, no API call
  */
 
+import { readFileSync } from 'fs';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -146,9 +155,18 @@ import {
   promptFor as beginWithPromptFor,
   validatePick as validateBeginWithPick,
 } from './lib/begin-with.mjs';
+import {
+  AUTHOR_BIO_PROMPT,
+  cleanBio,
+  draftProblems,
+  promptFor as bioPromptFor,
+  publishedTextCounts,
+  selectBioTargets,
+} from './lib/author-bios.mjs';
 
 const SECTIONS_MODEL = process.env.SECTIONS_MODEL || NOTE_MODEL;
 const PARAGRAPHS_MODEL = process.env.PARAGRAPHS_MODEL || NOTE_MODEL;
+const AUTHOR_BIO_MODEL = process.env.AUTHOR_BIO_MODEL || NOTE_MODEL;
 const BEGIN_WITH_MODEL = process.env.BEGIN_WITH_MODEL || NOTE_MODEL;
 // Texts per `paragraph_wall_stats` call; 60 measured at 0.2–0.7 s a page.
 const WALL_STATS_PAGE = 60;
@@ -176,6 +194,8 @@ const MODE = {
   paragraphs: hasFlag('--paragraphs'),
   beginWith: hasFlag('--begin-with'),
   intros: hasFlag('--intros'),
+  authors: hasFlag('--authors'),
+  from: flagValue('--from'),
   tier: flagValue('--tier') ? parseInt(flagValue('--tier'), 10) : 1,
   slug: flagValue('--slug'),
 };
@@ -221,8 +241,8 @@ const supabase = createClient(
   requireEnv('NEXT_PUBLIC_SUPABASE_URL'),
   requireEnv('SUPABASE_SERVICE_ROLE_KEY')
 );
-// The API key is only needed for a real run; a dry run should work without it.
-const anthropic = MODE.dryRun
+// The API key is only needed for a real run; a dry run, or loading bios from a file, works without it.
+const anthropic = MODE.dryRun || (MODE.authors && MODE.from)
   ? null
   : new Anthropic({ apiKey: requireEnv('ANTHROPIC_API_KEY') });
 
@@ -961,7 +981,156 @@ async function fillBeginWithDrafts() {
   return done;
 }
 
+// ── Step 7 (--authors): author_bio_drafts ────────────────────────────────────
+//
+// Live authors whose page shows a Wikipedia bio, no bio, or one with no recorded
+// source (104 on 2 Jan 2027), most published texts first. Only run when asked
+// for: a plain run never drafts bios. A draft with problems is sent back once,
+// then dropped and reported, never saved.
+//
+// Meter: titles, summaries and bios, no bodies; about 0.5 MB of egress for every
+// author. Roughly 3k input and 400 output tokens each, so about $3 on Opus for
+// all 104. The script prints the exact cost.
+//
+// --from=<file> loads finished drafts from JSON ({ "<author-slug>": "<bio>" })
+// through the same checks and calls no API, for drafts written in a Claude session.
+async function fillAuthorBioDrafts() {
+  const { data: rows, error } = await supabase
+    .from('authors')
+    .select(
+      'id, name, slug, birth_year, death_year, bio, bio_source, tradition:traditions(name), era:eras(label), ' +
+      'review:author_bio_drafts(draft, state)'
+    )
+    .eq('draft', false)
+    .not('slug', 'is', null);
+  if (error) {
+    console.error(
+      'Failed to load authors for bios:', error.message,
+      /author_bio_drafts/.test(error.message) ? '(has migration 052 been applied?)' : ''
+    );
+    return 0;
+  }
+  const counts = await publishedTextCounts(supabase);
+  if (!counts) {
+    console.error('Failed to count published texts.');
+    return 0;
+  }
+  const authors = (rows ?? []).map((a) => ({
+    ...a,
+    tradition: [a.tradition].flat()[0]?.name ?? null,
+    era: [a.era].flat()[0]?.label ?? null,
+    texts: counts.get(a.id) ?? 0,
+    review: [a.review].flat()[0] ?? null,
+  }));
+
+  const given = MODE.from ? JSON.parse(readFileSync(MODE.from, 'utf8')) : null;
+  let targets = selectBioTargets(authors, { force: MODE.force, slug: MODE.slug });
+  if (given) {
+    const wanted = targets.filter((a) => given[a.slug]);
+    for (const slug of Object.keys(given)) {
+      if (!wanted.some((a) => a.slug === slug)) {
+        console.warn(`  ${slug}: skipped (no such live author, already drafted, held or approved)`);
+      }
+    }
+    targets = wanted;
+  }
+  if (MODE.limit) targets = targets.slice(0, MODE.limit);
+  console.log(`Author bios: ${targets.length} author(s) (${given ? `from ${MODE.from}` : `model: ${AUTHOR_BIO_MODEL}`}).`);
+
+  let done = 0;
+  for (let i = 0; i < targets.length; i++) {
+    const author = targets[i];
+    const tag = `  [${i + 1}/${targets.length}] ${author.name}`;
+
+    let draft = null;
+    let problems = [];
+    if (given) {
+      draft = cleanBio(given[author.slug]);
+      problems = draftProblems(draft, author);
+    } else if (MODE.dryRun) {
+      console.log(`${tag}: ${author.texts} text(s), ${author.bio_source ?? (author.bio ? 'source not recorded' : 'no bio')}`);
+      done++;
+      continue;
+    } else {
+      const works = await worksOf(author.id);
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const message = await anthropic.messages.create({
+            model: AUTHOR_BIO_MODEL,
+            max_tokens: 800,
+            system: AUTHOR_BIO_PROMPT,
+            messages: [{ role: 'user', content: bioPromptFor(author, works, problems) }],
+          });
+          record(AUTHOR_BIO_MODEL, {
+            inputTokens: message.usage?.input_tokens ?? 0,
+            outputTokens: message.usage?.output_tokens ?? 0,
+          });
+          draft = cleanBio(message.content?.[0]?.text);
+          problems = draftProblems(draft, author);
+        } catch (err) {
+          draft = null;
+          problems = [err.message];
+          break;
+        }
+        if (problems.length === 0) break;
+      }
+    }
+    if (problems.length) {
+      console.error(`${tag}: ✗ not saved. ${problems.join(' ')}`);
+      continue;
+    }
+    if (MODE.dryRun) {
+      console.log(`${tag}: passes, ${draft.split(/\s+/).length} words`);
+      done++;
+      continue;
+    }
+
+    const { error: writeError } = await supabase
+      .from('author_bio_drafts')
+      .upsert({ author_id: author.id, draft, state: 'pending', updated_at: new Date().toISOString() });
+    if (writeError) {
+      console.error(`${tag}: ✗ write error: ${writeError.message}`);
+      continue;
+    }
+    console.log(`${tag}: ✓ ${draft.split(/\s+/).length} words`);
+    done++;
+  }
+  console.log('');
+  return done;
+}
+
+/** An author's works as the author page lists them: collections, then texts outside one. */
+async function worksOf(authorId) {
+  const { data } = await supabase
+    .from('texts')
+    .select('title, summary, collection:collections(title, description, published)')
+    .eq('author_id', authorId)
+    .eq('published', true)
+    .order('title');
+  const works = new Map();
+  for (const t of data ?? []) {
+    const c = [t.collection].flat()[0];
+    const work = c?.published ? { title: c.title, about: c.description } : { title: t.title, about: t.summary };
+    if (!works.has(work.title)) works.set(work.title, work);
+  }
+  return [...works.values()];
+}
+
 async function main() {
+  if (MODE.authors) {
+    console.log(
+      `Drafting author bios${MODE.slug ? ` for "${MODE.slug}"` : ''}` +
+      `${MODE.dryRun ? ' (dry run — no API calls, no writes)' : ''}` +
+      `${MODE.force ? ' (force — redrafting waiting drafts)' : ''}\n`
+    );
+    const bios = await fillAuthorBioDrafts();
+    console.log(`── Summary ─────────────────────────────────────────────────`);
+    console.log(`  Author bios ${MODE.dryRun ? 'would draft' : 'drafted'}: ${bios}`);
+    reportSpend();
+    if (!MODE.dryRun && bios > 0) console.log('\nReview them at /admin/review/authors.');
+    return;
+  }
+
   if (MODE.intros) {
     console.log(
       `Drafting collection introductions${MODE.slug ? ` for "${MODE.slug}"` : ''}` +

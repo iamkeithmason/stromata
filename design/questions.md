@@ -135,3 +135,17 @@ Brief: show an approved, verbatim line from the day's text on /today, to tempt r
 | Analytics | `quote` (rank) on text-open from today-page and today-day | Default |
 | Length | At most 240 characters, so the panel fits a phone screen | Added after QA |
 | Accessibility | WCAG 2.2 AA; screen readers hear "From the text:" before the quote | Added after QA |
+
+## Author bios in the phone review queue (2 Jan 2027)
+
+Brief: backlog card STR-202, approved 31 Dec 2026. An admin screen, no public layout change.
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| One card per author on one long page, or a page each | A page each: a bio is 150 to 200 words, and 104 open editors would not be usable on a phone | Default (from the card's pattern) |
+| Order | Most published texts first | Default |
+| Who is in the queue | Live authors with a published text whose bio is missing, Wikipedia's or unsourced | From the card |
+| A current bio that is already good | "Start from this bio", then Approve: the words stay and the source is recorded | Default |
+| What Approve touches | bio and bio_source only; the old bio is kept for undo | From the card |
+| Analytics | None: admin devices are opted out | Default |
+| Accessibility | WCAG 2.2 AA, 44px targets | Standing |

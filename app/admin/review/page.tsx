@@ -54,7 +54,7 @@ export default async function ReviewQueuePage() {
     return b.states.length - a.states.length
   })
 
-  // Editor's sections, paragraph breaks and Begin with picks are reviewed on
+  // Editor's sections, paragraph breaks, Begin with picks and author bios are reviewed on
   // their own pages: their texts are mostly published, so they never appear in
   // the draft groups below.
   const waiting = await countEditorialWaiting(supabase)
@@ -82,7 +82,7 @@ export default async function ReviewQueuePage() {
         className="mt-4 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
       >
         <span className="text-stone-800 font-medium">Sections</span>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-stone-500">
           {waitingLabel(waiting.sections)}
         </span>
       </Link>
@@ -92,7 +92,7 @@ export default async function ReviewQueuePage() {
         className="mt-2 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
       >
         <span className="text-stone-800 font-medium">Begin with</span>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-stone-500">
           {waitingLabel(waiting.beginWith)}
         </span>
       </Link>
@@ -102,8 +102,18 @@ export default async function ReviewQueuePage() {
         className="mt-2 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
       >
         <span className="text-stone-800 font-medium">Paragraph breaks</span>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-stone-500">
           {waitingLabel(waiting.paragraphs)}
+        </span>
+      </Link>
+
+      <Link
+        href="/admin/review/authors"
+        className="mt-2 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
+      >
+        <span className="text-stone-800 font-medium">Author bios</span>
+        <span className="text-xs text-stone-500">
+          {waitingLabel(waiting.authorBios)}
         </span>
       </Link>
 
