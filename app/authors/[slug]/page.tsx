@@ -115,7 +115,7 @@ function buildMetaDescription(
     const m = bio.match(/^[^.!?]+[.!?]/)
     const first = m?.[0]?.trim() ?? null
     if (first && desc.length + 1 + first.length <= 160) {
-      desc += ` ${first}`
+      desc += ` ${first.replace(/\*+/g, '')}`
     }
   }
 
@@ -326,7 +326,7 @@ export default async function AuthorPage({ params }: Props) {
     name: author.name,
     url: canonicalUrl,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-    ...(!author.draft && author.bio ? { description: (author.bio as string).slice(0, 300) } : {}),
+    ...(!author.draft && author.bio ? { description: (author.bio as string).replace(/\*+/g, '').slice(0, 300) } : {}),
     ...(author.birth_year ? { birthDate: String(author.birth_year) } : {}),
     ...(author.death_year ? { deathDate: String(author.death_year) } : {}),
     ...((tradition || topThemes.length > 0)
