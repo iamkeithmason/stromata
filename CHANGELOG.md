@@ -40,6 +40,26 @@ Translators' footnotes no longer count in the match, since restored notes came f
 
 ---
 
+## 2027-01-02 — Read next looks at the whole library
+
+Card: Read next: search the whole library and require a shared theme
+
+The link audit (STR-123) found that the automatic next reads came from a slice of the library: the first 60 texts by
+title for author and genre, and the first 300 theme rows by id. 123 texts got a weaker theme match than one that
+existed, and 333 of 733 genre picks shared no theme with the text above them.
+
+- **Every published text is now considered** (`lib/read-next-library.ts`), and a genre pick must share a theme. With no
+  such text the slot stays empty, so a few more pages show two suggestions instead of three.
+- **Measured over the 756 published texts:** never offered 280 → 224; standalone works never offered 18 → 11; the
+  most-offered text appears on 41 pages, down from 73; three suggestions on 482 pages, was 501.
+- **Meter: Supabase egress.** One library read is about 89 KB on the wire (332 KB unpacked, no bodies). The request is the
+  same for every page, so Next's data cache shares one copy for the week. Names and covers are read for the picks only.
+- **Unchanged:** the editor's pick leads, three at most, the layout, and the analytics values.
+- **Still odd in places.** Shared themes are broad: William Thorpe's trial still leads to Theodoret's *Eranistes*. The
+  hand-picked pairs card (STR-291) is the fix for those.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

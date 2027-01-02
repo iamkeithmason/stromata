@@ -3,7 +3,8 @@
  *
  * Up to three next reads, each with a rationale that is a plain rule, never a
  * score the reader can't see: more from the same author, a text sharing one of
- * this text's themes, another text of the same genre by someone else. The
+ * this text's themes, another text of the same genre by someone else that also
+ * shares a theme. The
  * selection is pure and deterministic (same inputs → same three), so a pilot
  * comparison against texts without the module is not muddied by shuffling.
  *
@@ -19,7 +20,7 @@ export type ReadNextCandidate = {
   collection_id: string | null
   authorId: string | null
   authorName: string | null
-  /** Slugs of the themes this candidate carries (theme pool only). */
+  /** Slugs of the themes this candidate carries. The theme and genre slots need them. */
   themeSlugs?: string[]
   /** Cover fields, for the lead pick's book cover. */
   accessionNumber?: number | null
@@ -134,9 +135,12 @@ export function pickReadNext(input: ReadNextInput): ReadNextPick[] {
     take(theme.c, `On ${lead.name}`, 'theme')
   }
 
-  // 3. Another text of the same genre by a different author.
+  // 3. Another text of the same genre by a different author, and on a shared
+  //    theme: genre and length alone offered Comenius on teaching after Ussher on
+  //    bishops. With no such text the slot stays empty.
   const genre = input.sameGenre
     .filter(c => eligible(c) && !(self.authorId && c.authorId === self.authorId))
+    .filter(c => (c.themeSlugs ?? []).some(s => mine.has(s)))
     .sort(cmp)[0]
   take(genre, input.genreName ? `Another ${input.genreName.toLowerCase()}` : 'In the same genre', 'genre')
 
