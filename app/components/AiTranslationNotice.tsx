@@ -22,9 +22,9 @@ export function AiTranslationNotice({ work, text, title }: {
       aria-label="About this translation"
       className="font-serif mb-10 px-4 pt-3 scroll-mt-24"
       style={{
-        background: 'var(--notice-bg)',
-        border: '1px solid var(--notice-border)',
-        color: 'var(--notice-text)',
+        background: 'var(--advisory-bg)',
+        border: '1px solid var(--advisory-border)',
+        color: 'var(--advisory-text)',
         fontSize: 'var(--text-base)',
         lineHeight: 1.5,
         paddingBottom: text ? '0.25rem' : '0.75rem',

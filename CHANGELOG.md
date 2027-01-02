@@ -42,6 +42,8 @@ Keith chose a labelled pilot in place of the November rule that a named reader c
   the doubtful places and the mistranslation the Franks were themselves arguing with.
 - **The label** sits above the text and the collection, and goes into the downloads. "Show the Latin" sets each
   Latin paragraph under its English one. It is keyed on the slug in `lib/ai-translations/`, so an edit can't drop it.
+  It is blue, an advisory (Keith, 2 Jan): new `--advisory-*` tokens, leaving the amber `--notice-*` for warnings such
+  as a poor scan.
 - **The collection page lists all 120 chapters and four prefaces,** with a Request button on each one not yet
   translated. New event `translation-request` (`from`, `collection`, `chapter`), once per chapter per browser.
 - Rules for doing this again are in CLAUDE.md, "AI translations".
