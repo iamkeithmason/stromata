@@ -28,6 +28,28 @@ downloaded was never seen.
 
 ---
 
+## 2027-01-02 — Author addresses and the lists behind them
+
+Card: Taxonomy & author data integrity sweep
+
+The card's September list was rechecked against the live data and a wider sweep made of authors, eras and summaries.
+Keith approved the list the same day.
+
+- **Applied to the database on 2 Jan:** 29 corrections (wrong or stray dates, eras, traditions and countries on author
+  records, two era introductions, one title, ten summaries) and ten missing birth years. The list, SQL and undo files are
+  in the project's files, under `author-corrections/`. Pages show them after the next release, or within a week.
+- **Four author addresses** are due to change: two carried a whole attribution note, and two had lost an accented letter
+  (`vincent-of-lrins`, `juan-de-valds`). `next.config.ts` redirects the old ones. The database slugs must change just
+  before the release that carries this, or the redirects land on a 404.
+- **The cause is fixed.** The slug rule dropped accented letters instead of their accents. One shared, tested rule
+  (`scripts/lib/slugify.mjs`) now serves the admin forms for authors, texts, collections and locations, the pipeline
+  import and the Word extractor. No existing address changes because of it. Print editions and Readings keep their own
+  rule, which also drops a leading "The".
+- **Already right since September:** authors with no published texts are hidden from the index, and the Ko-fi click is in
+  the Events Register. Pliny's label (STR-218) and the "Imperial" name (STR-268) stay with their own cards.
+
+---
+
 ## 2027-01-02 — Kindred authors by subject and period
 
 Card: Related authors: choose by era and shared themes, not alphabet
