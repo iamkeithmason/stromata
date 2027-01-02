@@ -133,7 +133,7 @@ export default function AboutPage() {
               href="https://ko-fi.com/stromata"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 hover:opacity-70 transition-opacity"
+              className="inline-flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity"
               style={{ color: 'var(--ink)' }}
             >
               Support on Ko-fi →

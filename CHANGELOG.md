@@ -34,6 +34,31 @@ published NPNF/ANF texts. Run log: `scripts/ingestion/run-log/2027-01-02-transla
 
 ---
 
+## 2027-01-02 — Phone tidy-up after the audit
+
+Card: Phone tidy-up: small tap targets, faint grey text and 320px overflow
+
+The phone audit (STR-234) measured 34 public page views at 390px and found the same small faults across them. Keith
+approved the fixes the same day.
+
+- **Tap targets:** the menu button, reading settings, search fields, ten-minutes themes, 404 links, and the small text
+  links on text, collection, location, theme, Scripture and author pages are now 44px tall. Most use the new `.tap-area` class
+  (`app/globals.css`), which adds padding and takes the same space back in margin, so the words stay put.
+  On phones the location and Scripture lists do get longer, because their rows were closer together than 44px; an author's
+  details, the ten-minutes themes and the About page's Ko-fi line also take a little more room (those last two on desktop too).
+- **Left as they are:** links inside running text, footnote and Scripture markers, the 28px chapter links on theme pages
+  (accepted 7 Dec), and the homepage lead's title and byline.
+- **Grey text:** `#9c9589` (2.6:1) is gone from the location, search and Scripture chapter pages. All three now use tokens
+  only and are off the `legacyRawColour` list; their near-black text becomes the site's ink.
+- **320px:** home, authors, library, Scripture and the 404 no longer scroll sideways, and the homepage
+  search no longer runs off the right edge.
+- **Search page:** the focus ring now sits on the box rather than inside it.
+- **Focus ring:** gold on a text page's navy header, where the brown ring was too dark to see well (2.5:1).
+- **Review:** a fresh QA pass found five things, all fixed and rechecked: `design/qa/2027-01-02-phone-tidy-up.md`, with
+  before and after pictures beside it.
+
+---
+
 ## 2027-01-02 — The admin text record in tabs
 
 Card: Admin text record: tabbed canonical workspace
@@ -103,6 +128,23 @@ existed, and 333 of 733 genre picks shared no theme with the text above them.
 
 ---
 
+## 2027-01-02 — Editing a text updates its Scripture references
+
+Card: none
+
+The follow-up to the import fix below. Saving a new body in the admin form left the text's old citations in the index.
+
+- **All three admin routes that write a body now re-index that text** (`lib/scripture/schedule-index.ts`): creating a text,
+  saving the edit form, and approving paragraph breaks. It runs after the save has answered, because the longest bodies take a
+  few seconds to parse. A save that leaves the body alone does nothing.
+- **Lookups:** the `/scripture` index refreshes at once; the chapter and verse pages keep their daily refresh.
+- **If it fails,** the save stands and the server log gives the command that repairs it. The admin does not show it.
+- **One implementation** (`lib/scripture/sync-index.ts`), shared with `backfill-scripture-refs.ts`. A test fails on an admin
+  route that writes a body without re-indexing. Scripts that edit bodies directly still need the backfill command.
+- **Meter: Supabase egress.** One extra read of the saved body per changed save, and one of the old body on every form save.
+
+---
+
 ## 2027-01-02 — Every import now indexes its own Scripture references
 
 Card: none
@@ -122,8 +164,7 @@ published texts that cite Scripture, about 12,600 citations. Looking up Matthew 
 - **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
   edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
 
-**Still open:** editing a body in the admin form does not re-index it. Until it does, run
-`npx tsx scripts/backfill-scripture-refs.ts --slug=<slug>` after changing citations in a published text.
+Editing a body in the admin form did not re-index it either; the entry above fixes that.
 
 ---
 

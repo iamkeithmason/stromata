@@ -29,7 +29,7 @@ export default function ScriptureSearch({ initialValue = '' }: { initialValue?: 
   return (
     <form onSubmit={handleSubmit} role="search" aria-label="Scripture lookup" className="relative max-w-2xl mx-auto">
       <div
-        className="flex items-center gap-3 px-0 py-3"
+        className="flex items-center gap-3 px-0 py-[5px]"
         style={{
           borderBottom: focused ? '2px solid var(--gold)' : '1px solid var(--gold-rule)',
           transition: 'border-color var(--dur-state) var(--ease-state), border-width var(--dur-state) var(--ease-state)',
@@ -60,7 +60,7 @@ export default function ScriptureSearch({ initialValue = '' }: { initialValue?: 
           onBlur={() => setFocused(false)}
           placeholder="Look up a verse, e.g. John 3:16"
           aria-label="Look up a Bible verse, e.g. John 3:16"
-          className="field-input flex-1 outline-none"
+          className="field-input flex-1 min-w-0 min-h-[44px] outline-none"
           style={{
             background: 'transparent',
             fontFamily: 'var(--serif)',
