@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { publicTranslationNote } from '@/lib/provenance/public-note'
+import { PhoneFold } from '@/app/components/PhoneFold'
 import { EditorNote } from '@/app/components/EditorNote'
 import { notFound } from 'next/navigation'
 import { textPageFallbackDescription, textPageTitle } from '@/lib/text-title'
@@ -400,8 +401,9 @@ export default async function TextPage({ params }: Props) {
                 // The editor's line sits above the summary and is attributed, so a
                 // reader who arrives from search sees the pick as a note to them
                 // and does not mistake it for the generated summary below.
+                // On phones it sits below this row instead, at full width.
                 <blockquote
-                  className="font-serif"
+                  className="hidden md:block font-serif"
                   style={{ margin: 0, paddingLeft: '1rem', borderLeft: '2px solid var(--on-dark-gold-soft)', maxWidth: '30rem' }}
                 >
                   <EditorNote note={featuredNote} linkColor="var(--on-dark-gold)" style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--on-dark-body)' }} />
@@ -503,6 +505,16 @@ export default async function TextPage({ params }: Props) {
             ))}
           </div>
         </div>
+        {/* Phones: the editor's note on a featured text, at full width and folded.
+            Beside the cover it ran in a narrow column and filled the first screen. */}
+        {text.featured && featuredNote && (
+          <div className="md:hidden print:hidden pb-6" style={{ paddingInline: 'var(--content-pad)' }}>
+            <blockquote className="font-serif" style={{ margin: 0, paddingLeft: '1rem', borderLeft: '2px solid var(--on-dark-gold-soft)' }}>
+              <EditorNote note={featuredNote} lines={3} linkColor="var(--on-dark-gold)" style={{ fontSize: 'var(--text-prose)', lineHeight: 1.6, color: 'var(--on-dark-body)' }} />
+              <footer style={{ fontSize: 'var(--text-label)', fontStyle: 'italic', color: 'var(--on-dark-mute)', marginTop: '0.5rem' }}>– the editor</footer>
+            </blockquote>
+          </div>
+        )}
       </section>
 
       {/* ─── Reading container — marginalia rail + main reading column ─── */}
@@ -647,20 +659,22 @@ export default async function TextPage({ params }: Props) {
             {/* Editorial introduction */}
             {editorialIntro && (
               <div
-                className="mb-12 pb-10 border-b"
+                className="mb-6 pb-2 md:mb-12 md:pb-10 border-b"
                 style={{ borderColor: 'var(--rule)' }}
               >
                 <p className="kicker" style={{ marginBottom: '1rem' }}>Introduction</p>
-                <div className="prose-body" style={{ color: 'var(--ink-soft)' }}>
-                  <MarkdownBody content={editorialIntro} numbered={false} noteIdPrefix="intro-note" />
-                </div>
+                <PhoneFold lines={5} label="Introduction">
+                  <div className="prose-body" style={{ color: 'var(--ink-soft)' }}>
+                    <MarkdownBody content={editorialIntro} numbered={false} noteIdPrefix="intro-note" />
+                  </div>
+                </PhoneFold>
               </div>
             )}
 
-            {/* Phones: the theme chips moved out of the frontispiece land here,
-                after the introduction, where they no longer push the text down. */}
+            {/* Tablets: the theme chips moved out of the frontispiece land here,
+                after the introduction. On phones they follow the text instead. */}
             {themes.length > 0 && (
-              <div className="flex flex-wrap gap-x-2 mb-10 lg:hidden print:hidden">
+              <div className="hidden md:flex flex-wrap gap-x-2 mb-10 lg:hidden print:hidden">
                 {themes.map(theme => (
                   <ThemeChip key={theme.slug} href={`/themes/${theme.slug}`} name={theme.name} source="text-page" />
                 ))}
@@ -672,6 +686,15 @@ export default async function TextPage({ params }: Props) {
               <MarkdownBody content={body} sections={locatedSections} />
             </article>
             <TrackPassageCopy slug={slug} bodySelector="#text-body" />
+
+            {/* Phones: the theme chips, after the text rather than ahead of it. */}
+            {themes.length > 0 && (
+              <div className="flex flex-wrap gap-x-2 mb-10 md:hidden print:hidden">
+                {themes.map(theme => (
+                  <ThemeChip key={theme.slug} href={`/themes/${theme.slug}`} name={theme.name} source="text-page" />
+                ))}
+              </div>
+            )}
 
             {/* Paper only: where the printout came from, and the terms. */}
             <p className="print-only print-colophon">

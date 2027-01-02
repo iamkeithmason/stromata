@@ -34,6 +34,25 @@ published NPNF/ANF texts. Run log: `scripts/ingestion/run-log/2027-01-02-transla
 
 ---
 
+## 2027-01-02 — Text pages on phones start sooner
+
+Card: Text pages on phones: start the text sooner
+
+The phone audit (STR-234) found that the text itself began 1.5 to 2.6 phone screens down, mostly because the whole
+introduction came first. Keith chose five lines over two from real screenshots. **Not to go live before 18 Jan 2027**, so
+the page does not change during the Save / Reading plan interest test (ends 17 Jan).
+
+- **Introduction:** phones show its first five lines, then "Read more" (`app/components/PhoneFold.tsx`, `.phone-fold` in
+  `app/globals.css`). It folds by lines because most introductions are one or two long paragraphs. The whole of it stays in
+  the page's HTML and in print, and an introduction that already fits shows no button.
+- **Theme links:** after the text on phones, where they used to come before it. Same event and same `source`.
+- **The editor's note on a featured text:** full width below the cover on phones, folded to three lines, where it used to
+  run in a narrow column beside the cover.
+- **Measured at 390 x 844 with the interest test closed:** the text begins 634px down on Pliny's letters, 619 on the
+  Practical Life, 600 on the Dialogue with Trypho and 918 on Psychomachia. Tablet and desktop layouts are unchanged.
+
+---
+
 ## 2027-01-02 — Phone tidy-up after the audit
 
 Card: Phone tidy-up: small tap targets, faint grey text and 320px overflow
