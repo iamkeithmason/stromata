@@ -854,6 +854,33 @@ async function checkEmailSignup(context, site) {
   await home.close();
 }
 
+// A serial's part, whose slug is fixed in lib/email/serial.ts. Skipped until it is published.
+const SERIAL_PART = '/texts/eben-ezer-part-one-okeley';
+
+async function checkSerial(context) {
+  const page = await open(context, SERIAL_PART);
+  const box = page.locator('#serial-signup-address');
+  if (!(await box.count())) {
+    row('serial-end', 'end of part one', 'skip', 'the part is not published, or its Kit form is not set');
+    await page.close();
+    return;
+  }
+  await expectEvent({
+    event: 'serial-end',
+    case: 'end of part one',
+    expect: { text: 'eben-ezer-part-one-okeley' },
+    action: () => box.scrollIntoViewIfNeeded(),
+  });
+  await box.fill('verify-analytics@example.invalid');
+  await expectEvent({
+    event: 'email-signup',
+    case: 'end of part one',
+    expect: { from: 'serial-part', text: 'eben-ezer-part-one-okeley' },
+    action: () => page.locator('button[data-umami-event-from="serial-part"]').click(),
+  });
+  await page.close();
+}
+
 async function checkCitationCopy(context, site) {
   const page = await open(context, site.texts[0]);
   const button = page.getByRole('button', { name: /cite this text/i }).first();
@@ -1086,6 +1113,7 @@ async function main() {
     ['author page', ['text-open', 'collection-open', 'collection-expand', 'era-click', 'author-open'], checkAuthorPage],
     ['citation', ['citation-copy'], checkCitationCopy],
     ['email signup', ['email-signup'], checkEmailSignup],
+    ['serial', ['serial-end'], checkSerial],
     ['print editions', ['print-edition-click'], checkPrintEditionClick],
     ['translation requests', ['translation-request'], checkTranslationRequest],
     ['reader settings', ['reader-setting-change'], checkReaderSettings],
