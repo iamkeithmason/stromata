@@ -114,13 +114,15 @@ export function AuthorAside({ name, slug, birthYear, deathYear, locationName, er
       )}
 
       {slug && (
+        <p style={{ marginTop: '0.85rem' }}>
         <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="text-reader" data-umami-event-author={name}
           href={`/authors/${slug}`}
-          className="kicker inline-block hover:opacity-70 transition-opacity"
-          style={{ marginTop: '0.85rem', textDecoration: 'none' }}
+          className="kicker tap-area inline-block hover:opacity-70 transition-opacity"
+          style={{ textDecoration: 'none' }}
         >
           Read More →
         </Link>
+        </p>
       )}
     </section>
   )

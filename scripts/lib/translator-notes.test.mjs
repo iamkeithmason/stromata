@@ -5,7 +5,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  alignEditionNotes, applyNotes, isScriptureOnly, locateSpan, looksGarbled, norm, parseVolumeNumber, placeMarkers, readDefinitions,
+  alignEditionNotes, applyNotes, isScriptureOnly, locateSpan, looksGarbled, norm, parseVolumeNumber, placeMarkers, printsReferences, readDefinitions,
   stripNotes, volumeFor, withoutDefinitions,
 } from './translator-notes.mjs'
 
@@ -40,7 +40,8 @@ test('the cited volume is read from the attribution, both citation styles', () =
   assert.equal(volumeFor('Translated by John Gibb and James Innes (NPNF, Series I, Vol. VII).'), 'npnf107')
   assert.equal(volumeFor('Translated by Edwin Hamilton Gifford. From Nicene and Post-Nicene Fathers, Second Series, Vol. 7.'), 'npnf207')
   assert.equal(volumeFor('Translated by Frederick Crombie (ANF, Vol. IV).'), 'anf04')
-  assert.equal(volumeFor('Translated by Allan Menzies (ANF, Vol. X — Additional Volume).'), 'anf10')
+  assert.equal(volumeFor('Translated by Allan Menzies (ANF, Vol. X — Additional Volume).'), 'anf09')
+  assert.equal(volumeFor('Translated by Ernest Cushing Richardson (NPNF2 Vol. 3; series ed. W. H. Fremantle).'), 'npnf203')
   // No series named: Schaff alone is Series I; Wace is credited only on Series II.
   assert.equal(volumeFor('From Nicene and Post-Nicene Fathers, Vol. 1. Edited by Philip Schaff.'), 'npnf101')
   assert.equal(volumeFor('From Nicene and Post-Nicene Fathers, Vol. 3. Edited by Philip Schaff and Henry Wace.'), 'npnf203')
@@ -144,4 +145,44 @@ test('alignEditionNotes pairs by order, keeps the Greek, and refuses a different
 test('transliterated Greek from CCEL plain text counts as garbled', () => {
   assert.equal(looksGarbled('"hoi ten >imarmn?en eis?gontes," sc. The Stoics.'), true)
   assert.equal(looksGarbled('Is it so? Yes.'), false)
+})
+
+test('a definition keeps its later paragraphs, a number on its own line, and loses link numbers', () => {
+  const defs = readDefinitions(`   Text.
+     ______________________________
+
+   [24]
+
+   ["How charming is divine philosophy!
+
+   Not harsh and crabbed."--Milton, Comus.]
+
+   [25] [See [186]p. 303, supra.]
+
+   [26] 1 [3] Kings x. 6-8.
+
+   [27]
+     ______________________________
+
+   Chap. V.--That the Knowledge of Many Things is Necessary.
+`)
+  assert.equal(defs.get(24), '["How charming is divine philosophy! Not harsh and crabbed."--Milton, Comus.]')
+  assert.equal(defs.get(25), '[See p. 303, supra.]')
+  assert.equal(defs.get(26), '1 [3] Kings x. 6-8.')
+  assert.equal(defs.get(27), '')
+})
+
+test('looksGarbled flags broken entities, lost first letters and asterisks inside a word', () => {
+  assert.equal(looksGarbled('Text, kai ouk ekstas tes hu& 187;kes idiotetos.'), true)
+  assert.equal(looksGarbled('This conception of the idea (?nnoia) is thoroughly Gnostic.'), true)
+  assert.equal(looksGarbled('askes*s (so throughout the Vita).'), true)
+  assert.equal(looksGarbled('Cicero asks: "Quonam modo amicus esse poterit?" and so on.'), false)
+})
+
+test('printsReferences is false only when a page shows almost none of its notes\' references', () => {
+  const defs = new Map([[1, 'Isa. vii. 14.'], [2, 'Luke i. 2.'], [3, 'Gen. i. 26.'], [4, 'i.e., the Jews.']])
+  const placed = [1, 2, 3, 4].map(n => ({ n, at: n * 5 }))
+  assert.equal(printsReferences('Behold, a virgin shall conceive, and so it was written.', placed, defs), false)
+  assert.equal(printsReferences('Behold, a virgin Isaiah 7:14 shall conceive, and so on.', placed, defs), true)
+  assert.equal(printsReferences('Behold, a virgin shall conceive.', placed.slice(0, 2), defs), true)
 })

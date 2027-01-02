@@ -115,8 +115,9 @@ export function AuthorCard({
             {dates}
             {/* The era on its own line, unbroken: run together with the
                 dates, "Nicene & Post-Nicene" broke at its hyphen and the
-                separator dot was left hanging at the end of a line. */}
-            {era && <span className="block" style={{ whiteSpace: 'nowrap' }}>{era}</span>}
+                separator dot was left hanging at the end of a line. Under 360px
+                the column is narrower than that era, so it may wrap there. */}
+            {era && <span className="block min-[360px]:whitespace-nowrap">{era}</span>}
           </p>
         )}
         {author.traditionName && (

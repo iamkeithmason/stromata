@@ -41,7 +41,7 @@ export function SectionHeader({
           (asideHref ? (
             <Link prefetch={false}
               href={asideHref}
-              className={`${asideClass} section-aside-link`}
+              className={`${asideClass} section-aside-link tap-area inline-block shrink-0`}
               style={asideStyle}
               {...asideEvent}
             >

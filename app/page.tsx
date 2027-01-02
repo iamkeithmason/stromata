@@ -595,8 +595,8 @@ function CollectionLead({ entry }: { entry: Extract<FeedEntry, { kind: 'collecti
           {truncateAtWord(editorialPara, 280)}
         </LeadPara>
         <div className="flex flex-wrap items-center gap-3">
-          <Link prefetch={false} href={`/collections/${collection.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none', borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }} className="hover:opacity-70 transition-opacity" data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
-            Browse collection →
+          <Link prefetch={false} href={`/collections/${collection.slug}`} style={{ fontFamily: 'var(--serif)', fontSize: 'var(--text-label)', color: 'var(--gold-ink)', textDecoration: 'none' }} className="inline-flex items-center min-h-[44px] -my-2.5 hover:opacity-70 transition-opacity" data-umami-event="collection-open" data-umami-event-from="recency-lead" data-umami-event-collection={collection.slug}>
+            <span style={{ borderBottom: '1px solid var(--gold-rule)', paddingBottom: '1px' }}>Browse collection →</span>
           </Link>
           <span style={{ color: 'var(--ink-faint)', fontSize: 'var(--text-sm)', fontFamily: 'var(--serif)' }}>
             {bookCount} {bookCount === 1 ? 'book' : 'books'}

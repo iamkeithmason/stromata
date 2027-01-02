@@ -178,7 +178,7 @@ export function ReaderSettings() {
                   type="button"
                   onClick={() => update({ theme: t.value }, 'theme', t.value)}
                   aria-pressed={active}
-                  className="flex-1 py-1 transition-opacity hover:opacity-80"
+                  className="flex-1 min-h-[44px] transition-opacity hover:opacity-80"
                   style={{
                     fontFamily: 'var(--serif)',
                     fontSize: 'var(--text-sm)',
@@ -204,7 +204,7 @@ export function ReaderSettings() {
                   type="button"
                   onClick={() => update({ scale: s.value }, 'font-size', String(s.value))}
                   aria-pressed={active}
-                  className="flex-1 py-1 transition-opacity hover:opacity-80"
+                  className="flex-1 min-h-[44px] transition-opacity hover:opacity-80"
                   style={{
                     fontFamily: 'var(--serif)',
                     fontSize: 'var(--text-sm)',
@@ -234,7 +234,7 @@ export function ReaderSettings() {
                   type="button"
                   onClick={() => update({ measure: m.value }, 'measure', m.value)}
                   aria-pressed={active}
-                  className="flex-1 py-1 transition-opacity hover:opacity-80"
+                  className="flex-1 min-h-[44px] transition-opacity hover:opacity-80"
                   style={{
                     fontFamily: 'var(--serif)',
                     fontSize: 'var(--text-sm)',
