@@ -4,6 +4,7 @@ import { SiteHeader } from '@/app/components/SiteHeader'
 import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 import { uniqueFacets } from '@/lib/facets'
 import { AuthorsBrowser, type AuthorItem } from '@/app/components/AuthorsBrowser'
+import { portraitForCard } from '@/scripts/lib/portrait-card.mjs'
 
 // tradition and era are both direct FKs on authors.
 // Incremental Static Regeneration: serve a cached render and refresh it at most
@@ -21,6 +22,7 @@ type AuthorRow = {
   image_focus_x: number | null
   image_focus_y: number | null
   image_zoom: number | null
+  image_card_url: string | null
   tradition: { name: string; slug: string } | null
   era: { label: string; slug: string; year_start: number | null } | null
 }
@@ -43,7 +45,7 @@ export default async function AuthorsPage() {
     supabase
       .from('authors')
       .select(
-        'id, name, slug, birth_year, death_year, image_url, image_focus_x, image_focus_y, image_zoom, tradition:traditions(name, slug), era:eras(label, slug, year_start)',
+        'id, name, slug, birth_year, death_year, image_url, image_focus_x, image_focus_y, image_zoom, image_card_url, tradition:traditions(name, slug), era:eras(label, slug, year_start)',
       )
       .not('slug', 'is', null)
       .eq('draft', false)
@@ -72,10 +74,10 @@ export default async function AuthorsPage() {
     slug: a.slug,
     birth_year: a.birth_year,
     death_year: a.death_year,
-    imageUrl: a.image_url,
+    // The small copy cut to this author's framing, or the full portrait.
+    ...portraitForCard(a),
     imageFocusX: a.image_focus_x,
     imageFocusY: a.image_focus_y,
-    imageZoom: a.image_zoom,
     tradition: a.tradition,
     era: a.era ? { slug: a.era.slug, label: a.era.label } : null,
     textCount: textCounts[a.id] ?? 0,
