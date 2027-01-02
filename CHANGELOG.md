@@ -9,7 +9,7 @@ Backlog, not here; this is what actually happened and why.
 
 ## 2027-01-02 — The first labelled AI translation: three chapters of the Libri Carolini
 
-Card: Machine-assisted translations, reviewed by a Greek/Latin reader (CC BY)
+Card: none (STR-260 stays open for reviewed translations)
 
 Keith wanted to read the Carolingian reply to the image-restoring council of 787. A Latin reviewer is unlikely, so
 Keith chose a labelled pilot in place of the November rule that a named reader checks every translation first.
