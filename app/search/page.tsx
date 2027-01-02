@@ -4,7 +4,7 @@ import { BookCover } from '@/app/components/BookCover'
 import { SiteHeader } from '@/app/components/SiteHeader'
 import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 import { readingMinutes } from '@/lib/reading-time'
-import { contentWords, labelMatches, needsWordPass, mergeResults, allFailed, snippetFocus } from '@/lib/search/query'
+import { contentWords, labelMatches, needsWordPass, mergeResults, allFailed, someFailed, snippetFocus } from '@/lib/search/query'
 import { findBodyMatches, type Excerpt } from '@/lib/search/body-matches'
 
 type Props = { searchParams: Promise<{ q?: string }> }
@@ -134,6 +134,7 @@ export default async function SearchPage({ searchParams }: Props) {
   let authors: AuthorResult[] = []
   let suggested: SuggestedText[] | null = null
   let searchFailed = false
+  let searchIncomplete = false
 
   // NO QUERY HERE SELECTS `body`.
   //
@@ -235,8 +236,8 @@ export default async function SearchPage({ searchParams }: Props) {
       ...(uniqueAuthorIds.length > 0 ? [published().in('author_id', uniqueAuthorIds).order('title').limit(20).then(track)] : []),
     ])
 
-    // Body matches: whole words, ranked (migration 036), falling back to the
-    // old substring match while that migration is not applied. Never selects
+    // Body matches: whole words, ranked (migrations 036 and 054), tried twice;
+    // the old substring match only while the function is missing. Never selects
     // `body` (lib/supabase/no-body-in-listings.test.ts).
     const body = await findBodyMatches<TextResult>({
       ranked: () => supabase.rpc('search_texts_body', { term: query, max_results: 20 }),
@@ -254,6 +255,7 @@ export default async function SearchPage({ searchParams }: Props) {
     )
     texts = merged.texts
     searchFailed = allFailed(outcomes)
+    searchIncomplete = someFailed(outcomes)
 
     // Snippets for the body matches that survived the merge. The ranked search
     // brings its own; the fallback asks text_excerpts. If that fails too, those
@@ -272,7 +274,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const total = texts.length + authors.length
 
   // Suggested texts for zero-results state
-  if (query && total === 0 && !searchFailed) {
+  if (query && total === 0 && !searchFailed && !searchIncomplete) {
     const { data } = await supabase
       .from('texts')
       .select('id, title, slug, genre:genres(name), author:authors(name)')
@@ -327,9 +329,16 @@ export default async function SearchPage({ searchParams }: Props) {
           <p className="text-sm mb-8" style={{ color: 'var(--ink-faint)' }}>
             {searchFailed
               ? 'Search is unavailable right now. Please try again in a moment.'
+              : searchIncomplete && total === 0
+              ? 'Search could not finish. Please try again in a moment.'
               : total === 0
               ? `No results for "${query}"`
               : `${total} result${total === 1 ? '' : 's'} for "${query}"`}
+            {searchIncomplete && total > 0 && (
+              <span role="status" className="block mt-1" style={{ color: 'var(--ink-soft)' }}>
+                Part of the search did not finish, so some texts may be missing. Please try again in a moment.
+              </span>
+            )}
           </p>
         )}
 
@@ -440,7 +449,7 @@ export default async function SearchPage({ searchParams }: Props) {
         )}
 
         {/* Zero-results suggestions */}
-        {query && total === 0 && !searchFailed && <TrackPageEvent event="search-no-results" data={{ query }} />}
+        {query && total === 0 && !searchFailed && !searchIncomplete && <TrackPageEvent event="search-no-results" data={{ query }} />}
         {query && total === 0 && suggested && suggested.length > 0 && (
           <section className="mt-10">
             <div className="mb-4">

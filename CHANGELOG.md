@@ -241,6 +241,32 @@ Translators' footnotes no longer count in the match, since restored notes came f
 
 ---
 
+## 2027-01-02 — Search stops dropping results for common words
+
+Card: Search: common words time out and silently drop results
+
+Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to say the list was short.
+
+- **Cause:** every visitor search read the stored word list of all 756 published texts, twice over for a common word. That
+  takes milliseconds when the data is in memory and seconds when it has dropped out after a quiet spell, and visitors'
+  queries are cancelled at 3 s. The page then showed what it had as if it were everything.
+- **Why every list:** a migration of 25 Nov (`search_texts_body_security_invoker`, never added to this folder) made the
+  function run as the visitor. Under the row-security rule on `texts`, Postgres will not use the search index.
+- **Migrations 054 and 055 (applied 2 Jan with Keith's approval):** `search.common_words`, about 6 MB and rebuilt nightly,
+  lets the function rank a shortlist instead of every match. Two runs of 15 public calls each passed 14: the first call
+  of each still timed out.
+- **Migration 056 (applied 2 Jan with Keith's approval):** one helper, outside the public API, does the index lookup and
+  returns only the ids of published texts. Excerpts come from a text's first 20,000 characters when the search matches
+  there. Same results and order for 10 searches, 2,148 pages read instead of 6,052.
+- **Result:** grace, faith and prayer each returned the same 20 texts on five public calls out of five, the slowest 2.3 s
+  and most under 1 s. "grace" after two quiet minutes took 1.5 s.
+- **The page** works with or without the migrations. It tries a failed body search once more, no longer swaps in the weaker
+  search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
+  sending `search-no-results`, when the truth is that the search failed.
+- **Lesson:** time a public query as `anon`. Checks run as `postgres` skip row security and looked fast throughout.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

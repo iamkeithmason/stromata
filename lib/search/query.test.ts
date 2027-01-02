@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { contentWords, labelMatches, needsWordPass, mergeResults, allFailed, snippetFocus } from './query'
+import { contentWords, labelMatches, needsWordPass, mergeResults, allFailed, someFailed, snippetFocus } from './query'
 import { findBodyMatches } from './body-matches'
 
 test('contentWords drops stop words, punctuation and duplicates', () => {
@@ -51,6 +51,12 @@ test('allFailed is true only when every query failed', () => {
   assert.equal(allFailed([]), false)
 })
 
+test('someFailed is true only for a partial failure, so the page can say results may be missing', () => {
+  assert.equal(someFailed([{ error: new Error('x') }, { error: null }]), true)
+  assert.equal(someFailed([{ error: new Error('x') }]), false, 'a total failure has its own message')
+  assert.equal(someFailed([{ error: null }]), false)
+})
+
 test('snippetFocus centres on the phrase, else the first word the text contains', () => {
   assert.equal(snippetFocus('He wrote of usury at length', 'usury'), 'usury')
   assert.equal(snippetFocus('the providence of the Lord', 'on the providence of god'), 'providence')
@@ -75,9 +81,9 @@ test('ranked results come back in relevance order, with their excerpts', async (
   assert.equal(r.error, null)
 })
 
-test('when the search function is missing or errors, the old substring search runs', async () => {
+test('when the search function is missing, the old substring search runs', async () => {
   const r = await findBodyMatches({
-    ranked: () => fail('function search_texts_body does not exist'),
+    ranked: () => Promise.resolve({ data: null, error: { code: 'PGRST202', message: 'no such function' } }),
     fetchByIds: () => { throw new Error('must not fetch by ids') },
     substring: () => ok([t('a', 'Alpha')]),
   })
@@ -87,13 +93,37 @@ test('when the search function is missing or errors, the old substring search ru
   assert.equal(r.error, null)
 })
 
-test('when fetching the ranked rows fails, the substring search runs instead', async () => {
+test('a ranked search that times out once is tried again and returns the full ranked list', async () => {
+  let calls = 0
+  const r = await findBodyMatches({
+    ranked: () => (++calls === 1 ? fail('canceling statement due to statement timeout') : ok([hit('b', 3), hit('a', 1)])),
+    fetchByIds: () => ok([t('a', 'Alpha'), t('b', 'Beta')]),
+    substring: () => { throw new Error('a timeout must not fall back to the weaker search') },
+  })
+  assert.equal(calls, 2)
+  assert.deepEqual(r.rows.map((x) => x.id), ['b', 'a'])
+  assert.equal(r.error, null)
+})
+
+test('a ranked search that keeps failing reports it after two tries, never a shorter list', async () => {
+  let calls = 0
+  const r = await findBodyMatches({
+    ranked: () => { calls++; return fail('timeout') },
+    fetchByIds: () => { throw new Error('nothing to fetch') },
+    substring: () => { throw new Error('a timeout must not fall back to the weaker search') },
+  })
+  assert.equal(calls, 2)
+  assert.deepEqual(r.rows, [])
+  assert.notEqual(r.error, null)
+})
+
+test('a failed fetch of the ranked rows is retried, then reported', async () => {
   const r = await findBodyMatches({
     ranked: () => ok([hit('a', 1)]),
     fetchByIds: () => fail('timeout'),
-    substring: () => ok([t('a', 'Alpha')]),
+    substring: () => { throw new Error('must not fall back') },
   })
-  assert.equal(r.source, 'substring')
+  assert.notEqual(r.error, null)
 })
 
 test('a ranked search with no hits is a real empty answer, not a failure', async () => {
@@ -104,14 +134,4 @@ test('a ranked search with no hits is a real empty answer, not a failure', async
   })
   assert.deepEqual(r.rows, [])
   assert.equal(r.error, null)
-})
-
-test('when both body searches fail, the error is reported, never an empty success', async () => {
-  const r = await findBodyMatches({
-    ranked: () => fail('down'),
-    fetchByIds: () => fail('down'),
-    substring: () => fail('down'),
-  })
-  assert.deepEqual(r.rows, [])
-  assert.notEqual(r.error, null)
 })
