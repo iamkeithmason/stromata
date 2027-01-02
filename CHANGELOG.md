@@ -29,6 +29,33 @@ Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to
 
 ---
 
+## 2027-01-02 — Translators' notes imported across the library
+
+Card: Import translators' notes into published NPNF/ANF texts
+
+Keith approved the import on 2 Jan. **28,362 notes went into 388 published texts**, after a dry run over all 433
+published NPNF/ANF texts. Run log: `scripts/ingestion/run-log/2027-01-02-translators-notes.md`.
+
+- **Left out:** 347 notes that could not be placed and 273 with Greek damaged in CCEL's file. `--leave-out` imports the
+  rest of a text instead of refusing it. 38 texts had nothing to import, six were done in November, and Stromata Book
+  III is in Latin.
+- **Scripture references:** the November rule skips notes that only cite Scripture, because New Advent prints the
+  reference inline. In 38 texts (*Against Heresies*, *Contra Celsum*, *Dialogue with Trypho* and others) it prints
+  almost none, so those keep them (Keith, 2 Jan; `printsReferences`).
+- **The script had stopped working on the full corpus:** one query for every body now passes the anon statement
+  timeout. It reads in pages of 40.
+- **Notes that were wrong and passed as fine:** 22 lost their later paragraphs; about 250 carried link numbers from
+  CCEL's export ("[186]p. 303"); about 100 had damaged Greek the check missed. Fixed, and flagged, respectively.
+- **Texts that were missed:** Origen on John (cited as ANF Vol. X, which is CCEL's anf09), Jerome's *On Illustrious
+  Men* ("NPNF2"), and Justin's two Apologies and *On the Resurrection* (no volume named).
+- **Safety:** `--write` needs `--backup=<dir>`, and skips a text someone saved since it was read.
+- **Checked:** every live body equals the expected one by checksum, and equals its backup once the notes are stripped.
+- **Page weight:** *Against Heresies* IV, with 651 notes, is 2.1 MB of HTML (392 KB compressed), under Vercel's 4.5 MB.
+  Cache reads per page rise, so watch ISR reads for a week after release.
+- **Not done:** stored PDFs predate the notes; pages refresh with the next release.
+
+---
+
 ## 2027-01-02 — Phone tidy-up after the audit
 
 Card: Phone tidy-up: small tap targets, faint grey text and 320px overflow
