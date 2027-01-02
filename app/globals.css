@@ -1447,6 +1447,23 @@ a:focus-visible .lancet { filter: var(--shadow-arch-lift); }
   margin-bottom: 0;
 }
 
+/* phone-fold: the first few lines of an introduction or note on a phone screen
+   (PhoneFold.tsx adds "Read more"). Screen only, so paper carries the whole. */
+@media screen and (max-width: 767.98px) {
+  .phone-fold[data-folded="true"] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--fold-lines, 5);
+    line-clamp: var(--fold-lines, 5);
+    overflow: hidden;
+  }
+}
+/* No JavaScript, no way to open it: show everything. */
+@media (scripting: none) {
+  .phone-fold[data-folded="true"] { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+  .phone-fold-more { display: none; }
+}
+
 /* tap-area: grows a small text link to a 44px tap target without moving anything.
    The padding is what 44px needs beyond one line of the link's own text, and the
    equal negative margin gives the space back. Needs inline-block (or a block), and
