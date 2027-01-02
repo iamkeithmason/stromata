@@ -22,6 +22,30 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2027-01-02 — Author bios in the phone review queue
+
+Card: Author bio review in the mobile queue
+
+`/admin/review/authors` lists every live author whose page shows a Wikipedia bio (71), no bio (9) or one with no recorded
+source (24), most published texts first. Each opens its own page: edit the draft, then Hold or Approve. Edits autosave.
+Only Approve changes the site: it writes `authors.bio`, sets `bio_source` to "Editorial, <date>" and refreshes the author's
+page and text pages.
+
+- **Migration 052, applied 2 Jan:** a new table, `author_bio_drafts`. The card suggested columns on `authors`, but the
+  author page selects every column with the public key, so a draft there would be readable by anyone.
+- **Undo:** approving keeps the bio it replaced in `replaced_bio`.
+- **Some "Wikipedia" labels are wrong.** Augustine, Comenius, Jewel and Hooper have bios rewritten by hand whose source
+  line was never updated. "Start from this bio", then Approve, keeps the words and corrects the source.
+- **Drafting:** `npm run generate:review-drafts -- --authors` (`--limit=`, `--slug=`, `--force`, `--dry-run`), or
+  `--from=<drafts.json>` for drafts written in a Claude session, which needs no API key. Both go through the same checks,
+  including one that rejects any run of nine words shared with the Wikipedia text. A plain run never drafts bios.
+- **First ten drafts** were written in the session: Chesterton, Cyril of Jerusalem, Cassian, Tertullian, Luther, Julian,
+  Taylor, Spurgeon, the anonymous Early Church entry and Keble. They were loaded on 2 Jan as pending; no live bio changed.
+- **Cost of approving:** the reader's aside prints the bio, so each approval refreshes that author's text pages too (208 for
+  Augustine). Approving all 104 refreshes nearly every text page once, about what one release costs.
+
+---
+
 ## 2027-01-02 — Read next looks at the whole library
 
 Card: Read next: search the whole library and require a shared theme
