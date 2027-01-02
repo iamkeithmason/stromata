@@ -393,7 +393,7 @@ export default async function TextPage({ params }: Props) {
       })() : undefined} />
 
       {/* ─── Frontispiece hero — book cover + title on the dark ink ground ─── */}
-      <section style={{ background: 'var(--hero-ground)' }}>
+      <section style={{ background: 'var(--hero-ground)', ['--focus-ring' as string]: 'var(--on-dark-gold)' }}>
         {/* frontispiece: on phones the cover drops to a thumbnail beside the
             title (globals.css), so the text starts in the first screen —
             most readers land here straight from search. */}
@@ -476,7 +476,7 @@ export default async function TextPage({ params }: Props) {
                 {author.slug ? (
                   <Link prefetch={false}
                     href={`/authors/${author.slug}`}
-                    className="hover:opacity-70 transition-opacity"
+                    className="tap-area inline-block hover:opacity-70 transition-opacity"
                     style={{ color: 'var(--on-dark-body)' }}
                     data-umami-event="author-open"
                     data-umami-event-from="text-page"
@@ -522,7 +522,7 @@ export default async function TextPage({ params }: Props) {
             {collection && place && (
               <Link prefetch={false}
                 href={`/collections/${collection.slug}`}
-                className="font-serif hover:opacity-70 transition-opacity"
+                className="tap-area font-serif hover:opacity-70 transition-opacity"
                 style={{ fontSize: 'var(--text-base)', color: 'rgba(250,246,236,0.7)', textDecoration: 'none' }}
                 data-umami-event="collection-open"
                 data-umami-event-from="text-page"
@@ -536,7 +536,7 @@ export default async function TextPage({ params }: Props) {
               <Link prefetch={false}
                 key={p.reading.slug}
                 href={`/readings/${p.reading.slug}`}
-                className="font-serif hover:opacity-70 transition-opacity"
+                className="tap-area font-serif hover:opacity-70 transition-opacity"
                 style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-soft)', textDecoration: 'none' }}
                 data-umami-event="reading-open"
                 data-umami-event-from="text-page"
@@ -624,7 +624,7 @@ export default async function TextPage({ params }: Props) {
                   {text.provenance_notes && (
                     text.provenance_notes.length > PROVENANCE_INLINE_MAX ? (
                       <details>
-                        <summary className="cursor-pointer" style={{ color: 'var(--ink-soft)' }}>
+                        <summary className="tap-area cursor-pointer" style={{ color: 'var(--ink-soft)' }}>
                           Notes on this edition
                         </summary>
                         <p className="mt-2">{text.provenance_notes}</p>
@@ -640,7 +640,7 @@ export default async function TextPage({ params }: Props) {
                         href={license.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+                        className="tap-area inline-block underline underline-offset-2 hover:opacity-70 transition-opacity"
                       >
                         {license.name}
                       </a>
@@ -768,7 +768,7 @@ export default async function TextPage({ params }: Props) {
               Support the library on Ko-fi →
             </a>
           </p>
-          <p className="mt-2">
+          <p className="mt-4">
             <CitationButton
               title={text.title}
               authorName={author?.name ?? null}
