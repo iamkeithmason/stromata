@@ -49,6 +49,7 @@ already Built.)
 | Weekly traffic (the growth dashboard's history) | `weekly-traffic` |
 | Amazon rank log | `amazon-rank-log` |
 | Pages: Growth Model, Source Guide, Content Pipeline — How To | pages in the `stromata` area |
+| Page: [Stromata: Current state](https://hord-keith.vercel.app/r/eb4dd05a-211d-44c3-a5fa-8ffa6c07bcb9), for Keith's Monday briefing | page in the `stromata` area; see "Keeping the record current" |
 
 **Still in Notion, not moved:** the Growth Tracker (with its **Events Register**) and **Print
 Prospects**. Read and write those in Notion as before.
@@ -621,6 +622,20 @@ preview" unless one was requested.
   at once.
   Delete the branch when he is done (`git push origin --delete preview/<short-name>`). The working
   branch and its PR are unchanged, and there is no commit-message tag any more.
+- **If a cloud session's preview push is refused,** don't retry it or look for a way round. A cloud session may
+  push only its own branch unless Keith has said yes to the preview in that session. Even then it can go either
+  way: the push was refused on 18 Nov 2026 and went through on 26 Nov. Push the working branch, then give Keith
+  these commands for his laptop, with both names filled in (the empty commit is what makes Vercel build):
+
+  ```bash
+  git fetch origin <working-branch>
+  git switch -C preview/<short-name> origin/<working-branch>
+  git commit --allow-empty -m "Preview build"
+  git push -u origin preview/<short-name>
+  git switch -
+  ```
+
+  If deleting the branch is refused too, give him the delete command above.
 - **The ignore step is the second gate.** `scripts/vercel-ignore-build.sh` skips any non-production
   build whose branch does not start with `preview/`, so a misconfigured `deploymentEnabled` degrades
   to the old cancelled-deployment behaviour rather than to building every push.
@@ -815,6 +830,16 @@ in a run-log is invisible.
 | **Analytics digest** | Hord `growth-digest` (+ committed report under `scripts/analytics/reports/`) | Weekly, by the digest routine/workflow. |
 | **Weekly traffic history** | Hord `weekly-traffic`, one row per complete week | Mondays, by a scheduled task that runs `scripts/weekly-traffic.ts` and adds only the missing weeks. Umami's free plan keeps six months, so this table is the long record. Its "Returning readers" counts `reader-return` events; the column of that name in `growth-digest` is visits minus visitors, a different measure. |
 | **Backlog card lifecycle** | Hord `stromata-backlog` `Status` | `Agent-ready` → `Planned` (at PR open, by the builder) → `Built` (once the change is on `release` — after the weekly promotion, not at the merge into `main` — by the next `/next-agent-card` run's reconciliation sweep, step 0, or by whoever merges the release). |
+
+**Before a session ends, bring the "Current state" page up to date** ([Stromata: Current state](https://hord-keith.vercel.app/r/eb4dd05a-211d-44c3-a5fa-8ffa6c07bcb9), in Hord).
+Keith's Monday briefing reads it to say what is waiting on him, so a stale line there misleads him. Do this when the
+session shipped something, opened or closed a PR, or left something waiting on Keith; otherwise leave the page alone.
+
+- `fetch` the page first, then change only the lines your work affected, with `update` and its `edits`, plus the
+  "Last updated" line. Several sessions can run at once, so never replace the whole body.
+- Remove lines that are finished. The page is a summary of under about 400 words, never a log: detail stays in the
+  records above.
+- If the Hord tools are missing, say in your last message which lines need changing.
 
 **The two loop-closers that make this self-healing:**
 
