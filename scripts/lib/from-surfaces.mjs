@@ -17,6 +17,8 @@ export const FROM_SURFACES = Object.freeze([
   'text-sheet-read-next', 'text-sheet-prev', 'text-sheet',
   // Reader: the end of a text, below the body (print-edition-click, from 21 Dec 2026)
   'text-end',
+  // Serial tests: the box at the end of a part (email-signup), and the page after confirming
+  'serial-part', 'serial-confirmed',
   // Browse and index
   'ten-minutes', 'texts-index', 'authors-index', 'locations-index', 'search-results', 'search-chip',
   // The header's Browse menu and the indexes it opens (STR-213)

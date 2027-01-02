@@ -49,6 +49,7 @@ already Built.)
 | Weekly traffic (the growth dashboard's history) | `weekly-traffic` |
 | Amazon rank log | `amazon-rank-log` |
 | Pages: Growth Model, Source Guide, Content Pipeline — How To | pages in the `stromata` area |
+| Page: [Stromata: Current state](https://hord-keith.vercel.app/r/eb4dd05a-211d-44c3-a5fa-8ffa6c07bcb9), for Keith's Monday briefing | page in the `stromata` area; see "Keeping the record current" |
 
 **Still in Notion, not moved:** the Growth Tracker (with its **Events Register**) and **Print
 Prospects**. Read and write those in Notion as before.
@@ -292,7 +293,7 @@ Two traps worth knowing:
 
 | Property | Meaning | Value form |
 |---|---|---|
-| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`, `homepage-signup` (the email signup form below Recently added; from 7 Dec 2026). Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. The end of a text, below the body: `text-end` (the "Also in print" block, on print-edition-click, from 21 Dec 2026; on a collection page the same event uses collection-page; and the "All N parts" link of a collection text, on collection-open; on the last part that link still sends collection-nav, direction end, from text-reader). Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. The header's Browse menu: `site-menu` (on browse-open), and the indexes it opens: `themes-index` (on theme-click, as its source), `traditions-index` (on tradition-click), `eras-index` (on era-click). Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. The 1662 Prayer Book day (the /today page, from 18 Jan 2027): `today-page` (its text from the library, on text-open, and its lesson links, on scripture-lookup), `today-strip` (the homepage line, on the today-open event). Its day and month pages (from 10 Dec 2026): `today-day` (a day page, /today/2027-01-25, on the same events as the /today page), `today-month` (the month page, /today/january: its days on today-open, its authors on author-open, other months on today-month-open). Its lessons reader (/today/2027-01-25/lessons, opened by lessons-open from today-page or today-day): `today-lessons`, on the today-open link back to the day. On /today and day pages, a today-open from the week strip or the previous/next links keeps the page as its surface and names the control in the state property (week-strip or day-nav). **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
+| `from` | the surface the click originated on | kebab-case surface name. Homepage: `seasonal-panel`, `recency-lead` (the newest text or collection; was `featured-lead` until 2026-11-09), `editorial-pick` (the editor's featured text or the author's feast day), `homepage-grid`, `featured-band`, `reading-history`, `short-reads`, `homepage-signup` (the email signup form below Recently added; from 7 Dec 2026). Reader: `text-reader`, `text-page`, `related-figures`, `read-next`; the phone reading header and its sheet (PR #187): `text-hero-contents`, `text-running-head`, `text-sheet-contents`, `text-sheet-next`, `text-sheet-read-next`, `text-sheet-prev`, `text-sheet`. The end of a text, below the body: `text-end` (the "Also in print" block, on print-edition-click, from 21 Dec 2026; on a collection page the same event uses collection-page; and the "All N parts" link of a collection text, on collection-open; on the last part that link still sends collection-nav, direction end, from text-reader). Serial tests: `serial-part` (the signup box at the end of a part, on email-signup, with the part's slug as the text property; from Feb 2027), `serial-confirmed` (the page after confirming, on text-open). Browse and index: `ten-minutes`, `texts-index`, `authors-index`, `locations-index`, `search-results`, `search-chip`. The header's Browse menu: `site-menu` (on browse-open), and the indexes it opens: `themes-index` (on theme-click, as its source), `traditions-index` (on tradition-click), `eras-index` (on era-click). Entity pages: `author-page`, `collection-page`, `theme-page`, `era-page`, `tradition-page`, `scripture-page`, `location-page`. Readings (an editor's selections, migration 048): `reading-page` (the Reading's own text list), `reading-band` (the end-of-text band on a member text), `readings-index`. The 1662 Prayer Book day (the /today page, from 18 Jan 2027): `today-page` (its text from the library, on text-open, and its lesson links, on scripture-lookup), `today-strip` (the homepage line, on the today-open event). Its day and month pages (from 10 Dec 2026): `today-day` (a day page, /today/2027-01-25, on the same events as the /today page), `today-month` (the month page, /today/january: its days on today-open, its authors on author-open, other months on today-month-open). Its lessons reader (/today/2027-01-25/lessons, opened by lessons-open from today-page or today-day): `today-lessons`, on the today-open link back to the day. On /today and day pages, a today-open from the week strip or the previous/next links keeps the page as its surface and names the control in the state property (week-strip or day-nav). **The list is the vocabulary — a new surface gets a new value here, in the Events Register, and nowhere else.** |
 | `text` | which text was opened (also on `collection-nav` next and prev, from the release carrying STR-3) | **slug**, never the title |
 | `collection` | which collection was opened | **slug** |
 | `reading` | which Reading (an editor's selection, `reading-open`, `reading-view`, and `text-open` from `reading-page`/`reading-band`) | **slug** |
@@ -338,6 +339,10 @@ from **one** event with no session joins: each depth fires at most once per sess
 `sessionStorage['stromata-session-texts']`, so it counts every route onto a text page — organic
 landing included — not just the ones that fire a click event. Depth 3+ is deliberately not
 instrumented. The ledger is `lib/session-depth.ts`; its tests are the specification.
+
+`serial-end` (from Feb 2027) is a third: the signup box at the end of a serial's part came on screen after the reader
+scrolled. It carries `text`, no `from`, and fires once per session per part (`lib/analytics/serial-end.ts`). `text-read`
+fires at 75%, so it does not answer "did they reach the end".
 
 ### The Monthly Log row — `node scripts/monthly-metrics.mjs --month 2026-09`
 
@@ -623,6 +628,20 @@ preview" unless one was requested.
   at once.
   Delete the branch when he is done (`git push origin --delete preview/<short-name>`). The working
   branch and its PR are unchanged, and there is no commit-message tag any more.
+- **If a cloud session's preview push is refused,** don't retry it or look for a way round. A cloud session may
+  push only its own branch unless Keith has said yes to the preview in that session. Even then it can go either
+  way: the push was refused on 18 Nov 2026 and went through on 26 Nov. Push the working branch, then give Keith
+  these commands for his laptop, with both names filled in (the empty commit is what makes Vercel build):
+
+  ```bash
+  git fetch origin <working-branch>
+  git switch -C preview/<short-name> origin/<working-branch>
+  git commit --allow-empty -m "Preview build"
+  git push -u origin preview/<short-name>
+  git switch -
+  ```
+
+  If deleting the branch is refused too, give him the delete command above.
 - **The ignore step is the second gate.** `scripts/vercel-ignore-build.sh` skips any non-production
   build whose branch does not start with `preview/`, so a misconfigured `deploymentEnabled` degrades
   to the old cancelled-deployment behaviour rather than to building every push.
@@ -817,6 +836,16 @@ in a run-log is invisible.
 | **Analytics digest** | Hord `growth-digest` (+ committed report under `scripts/analytics/reports/`) | Weekly, by the digest routine/workflow. |
 | **Weekly traffic history** | Hord `weekly-traffic`, one row per complete week | Mondays, by a scheduled task that runs `scripts/weekly-traffic.ts` and adds only the missing weeks. Umami's free plan keeps six months, so this table is the long record. Its "Returning readers" counts `reader-return` events; the column of that name in `growth-digest` is visits minus visitors, a different measure. |
 | **Backlog card lifecycle** | Hord `stromata-backlog` `Status` | `Agent-ready` → `Planned` (at PR open, by the builder) → `Built` (once the change is on `release` — after the weekly promotion, not at the merge into `main` — by the next `/next-agent-card` run's reconciliation sweep, step 0, or by whoever merges the release). |
+
+**Before a session ends, bring the "Current state" page up to date** ([Stromata: Current state](https://hord-keith.vercel.app/r/eb4dd05a-211d-44c3-a5fa-8ffa6c07bcb9), in Hord).
+Keith's Monday briefing reads it to say what is waiting on him, so a stale line there misleads him. Do this when the
+session shipped something, opened or closed a PR, or left something waiting on Keith; otherwise leave the page alone.
+
+- `fetch` the page first, then change only the lines your work affected, with `update` and its `edits`, plus the
+  "Last updated" line. Several sessions can run at once, so never replace the whole body.
+- Remove lines that are finished. The page is a summary of under about 400 words, never a log: detail stays in the
+  records above.
+- If the Hord tools are missing, say in your last message which lines need changing.
 
 **The two loop-closers that make this self-healing:**
 
@@ -1475,7 +1504,8 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 
 Keith's ruling, 2 Jan 2027: a short AI translation may be published without a specialist's review where no free
 human translation exists, if the page says so first and shows the original. The pilot is the *Libri Carolini*
-(`libri-carolini`, three chapters).
+(`libri-carolini`, three chapters); the second work is John of Odzun's *Against the Paulicians*, a single
+text, so its entry has `collectionSlug: null` and no chapter list.
 
 - **The label lives in code, not in the notes:** `lib/ai-translations/` lists each work's text slugs, its original
   paragraph by paragraph, and its chapter list. That puts the notice on the text and collection pages and in the

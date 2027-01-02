@@ -7,6 +7,72 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — A signup box for the next part of a serial
+
+Card: Okeley serial test: part one with its own signup for part two
+
+William Okeley's escape from Algiers is going up one part at a time, and the first part asks readers whether they want the
+second. Keith approved the text, the page plan and the dates on 2 Jan: live Monday 1 February, result read Monday 1 March.
+
+- **The box** (`SerialSignup`) stands where part one stops and replaces "New texts by email" on that page only. It posts to a
+  second Kit form, so these readers never join the ordinary list; a test fails if the two addresses are ever the same. The
+  form is number 10433864, set in `lib/email/serial.ts`.
+- **Two short unlisted pages** for Kit to send readers to: `/serial/check-inbox` and `/serial/confirmed`.
+- **A new count, `serial-end`:** the box came on screen after the reader scrolled, once per session. `text-read` stops at 75%.
+- **Checked** on a local copy at 390px and 1440px with part one's real text: both events seen leaving the browser with the
+  right details, nothing scrolls sideways, and all 19 notes show.
+- **The text** is in Drafts as `eben-ezer-part-one-okeley`.
+
+---
+
+## 2027-01-02 — The second labelled AI translation: John of Odzun, Against the Paulicians
+
+Card: none (STR-260 stays open for reviewed translations)
+
+Keith picked this from the shortlist of untranslated works. John, head of the Armenian Church from 717 to 728, answers
+opponents who called crosses and painted images idols. No full English version was found on 2 January 2027.
+
+- **One text is in Drafts** (`against-the-paulicians-john-of-odzun`, about 4,900 words with 21 notes; draft author John
+  of Odzun). The Armenian is J. B. Aucher's, from a complete scan of the 1833 Venice printing.
+- **How it was made:** the Armenian was transcribed and checked line by line against the scan, which corrected seven
+  readings. Two translations were made separately and compared; the doubtful places are footnoted.
+- **The label now covers a work that is a single text:** `collectionSlug` in `lib/ai-translations/` can be null. "Show
+  the Armenian" sets each Armenian paragraph under its English one. Nothing else on the site changes.
+
+---
+
+## 2027-01-02 — Security updates for the site's packages
+
+`npm audit` listed 43 known flaws on 2 Jan (16 moderate, 24 high, 3 critical; it was 29 on 18 Nov). Now 13 (4 moderate, 9 high),
+none critical: `npm audit fix` without `--force`, then two major upgrades Keith approved.
+
+- **The one that matters is Next.js, 15.5.18 to 15.5.31**, which closes 17 advisories. Its critical ones are in image
+  optimisation and on Windows servers; Stromata uses plain `<img>` and runs on Vercel, so neither is an obvious way in.
+- **The two major upgrades:** `sharp` 0.34 to 0.35 (era image upload in the admin, and scripts) and `@vercel/blob` 2 to 3
+  (PDF storage). Blob 3 needs Node 22 or later; production runs 24. The era upload's resize gives a normal JPEG, Blob 3
+  sends the same save and delete requests as version 2 (compared against a local stand-in), and it read a stored PDF's
+  details from the live store. A real upload and a real PDF save are still to be seen after the release.
+- **Checked:** 1,211 tests, lint, types, the motion, em-dash and test-coverage checks, and `next build`, where the cached
+  public routes still show as static (○ or ●).
+- **Left, with no safe fix yet:** `cheerio` (scripts only; npm offers a downgrade to 0.22), the copy of `postcss` inside
+  Next (build only; needs Next 16), and the selector parser inside `@tailwindcss/typography` (build only; npm offers a
+  downgrade). None of them handles anything a visitor sends.
+
+---
+
+## 2027-01-02 — Two repo instructions put right: previews from the cloud, and the Current state page
+
+Card: none (two parked actions from November)
+
+- **Previews from a cloud session.** CLAUDE.md assumed a session could always push a `preview/` branch. One was refused on
+  18 Nov and another went through on 26 Nov (`preview/author-pages`), so the recipe stays and gains a fallback: if the push
+  is refused, the session gives Keith the commands to run on his laptop.
+- **The Current state page.** The Notion page made for Keith's Monday briefing had not changed since 9 Nov, because nothing
+  told sessions to update it. A fresh copy is in Hord ("Stromata: Current state"), and CLAUDE.md asks each session to
+  correct the lines its work affected, in place, before it ends.
+
+---
+
 ## 2027-01-02 — Find authors by their other names
 
 Card: Author alternate names / disambiguation
