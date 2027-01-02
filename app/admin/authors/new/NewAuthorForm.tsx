@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { TRADITIONS, ERAS } from '@/lib/constants'
 import { slugify, fetchWikipediaSuggestions } from '@/lib/authors/wikipedia'
 import { AuthorImageField, DEFAULT_FRAMING } from '../AuthorImageField'
+import { AlternateNamesField } from '../AlternateNamesField'
 
 const input = 'w-full px-3 py-2 border border-stone-300 rounded text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-400 bg-white'
 const label = 'block text-sm font-medium text-stone-700 mb-1'
@@ -17,6 +18,8 @@ export default function NewAuthorForm() {
   const [error, setError] = useState('')
 
   const [name, setName] = useState('')
+  const [alternateNames, setAlternateNames] = useState('')
+  const [wikiNames, setWikiNames] = useState<string[]>([])
   const [slug, setSlug] = useState('')
   const [slugEdited, setSlugEdited] = useState(false)
   const [birthYear, setBirthYear] = useState('')
@@ -70,6 +73,7 @@ export default function NewAuthorForm() {
     setBio(s.bio)
     setBioSource(s.bioSource)
     setWikiImageUrl(s.imageUrl)
+    setWikiNames(s.otherNames)
 
     setWikiNote({ type: 'success', text: `Suggestions loaded from Wikipedia: "${s.title}". Review every field before saving.` })
   }
@@ -80,6 +84,7 @@ export default function NewAuthorForm() {
     const payload = {
       name,
       slug: slug || null,
+      alternate_names: alternateNames,
       tradition_slug: traditionSlug,
       birth_year: birthYear ? Number(birthYear) : null,
       death_year: deathYear ? Number(deathYear) : null,
@@ -144,6 +149,8 @@ export default function NewAuthorForm() {
           </p>
         )}
       </div>
+
+      <AlternateNamesField value={alternateNames} suggestions={wikiNames} onChange={setAlternateNames} />
 
       {/* Slug */}
       <div>

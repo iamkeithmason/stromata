@@ -7,29 +7,23 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
-## 2027-01-02 — A Browse menu, and pages for themes, traditions and eras
+## 2027-01-02 — Find authors by their other names
 
-Card: Browse menu + /themes, /traditions, /eras index pages
+Card: Author alternate names / disambiguation
 
-The header offered Authors, Locations, Library and About, so themes could only be reached from the foot of the homepage or
-a text's tags, and `/themes`, `/traditions` and `/eras` were 404s. Now Browse holds all five ways in (Themes, Traditions,
-Eras, Locations, Scripture): a small panel on desktop, a list inside the phone menu, always showing rather than
-folded (Keith's choice, 2 Jan). Locations moved into it.
+Searching "John Huss" or "Albertus Magnus" found no author, because search matched the printed name alone. Each author now
+has a list of other names (`authors.alternate_names`, migration 057).
 
-- **`/themes`** is the five rooms of the library, each a lancet doorway with a woodcut from the cover ornaments. On a phone
-  the doors are a row that jumps to each room's list. **`/traditions`** runs in order of age in the cover colours;
-  **`/eras`** in date order with the era plates. All carry live counts of published texts, from one slugs-only read
-  (`lib/browse/counts.ts`), cached for a week and refreshed by a publish.
-- **Ready for the taxonomy rename (STR-268).** Names come from the database and the traditions' lines are keyed by name,
-  so Imperial becoming Greek East, or a new tradition or era, needs no change to these pages.
-- **Already fixed before this:** unknown theme, tradition and era addresses return a real 404. Added the missing redirect
-  from `/traditions/byzantine` to `/traditions/imperial`, and the three pages to the sitemap and `llms.txt`.
-- **Analytics:** new events `browse-open` (`from: site-menu`, `index`) and `tradition-click` (`from: traditions-index`);
-  new surfaces `themes-index` and `eras-index` on the existing theme and era events.
-- **After the fresh review** (`design/qa/2027-01-02-browse-menu.md`): the Browse links are in every page's HTML even while
-  the panel is closed, the phone menu returns focus on Escape and closes when focus leaves, and an author save also
-  refreshes `/traditions` and `/eras`.
-- **Timing:** held out of `main` until after the 18 January retention review, so the menu cannot colour its figures.
+- **Search** matches them, and says "also known as John Huss" beside the author. It also ignores accents ("Valdes" finds
+  Valdés, "Aelfric" finds Ælfric) and a leading "St" or "Saint". Matching lives in `lib/authors/names.ts`, tested.
+- **How it reads:** the author list (106 rows, 21 kB before compression) comes back whole and is shared by every search for
+  an hour, replacing one or two author queries per search. As a visitor the database part takes 10 ms.
+- **The author page** prints "Also known as" under the name and puts the names in its structured data. The card also asked
+  for meta keywords and a hidden label; both are left out, because search engines ignore the first and distrust the second.
+- **Admin:** an "Also known as" field on both author forms. The Wikipedia lookup offers the names that redirect to the
+  article as buttons and never fills them in, because some are topics or misspellings.
+- **Live database:** migration 057 and the 110 drafted names for 80 authors were applied on 2 Jan, with Keith's approval. The
+  names file is `author-names/names.sql` in the project's files.
 
 ---
 
@@ -344,6 +338,32 @@ Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to
   search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
   sending `search-no-results`, when the truth is that the search failed.
 - **Lesson:** time a public query as `anon`. Checks run as `postgres` skip row security and looked fast throughout.
+
+---
+
+## 2027-01-02 — A Browse menu, and pages for themes, traditions and eras
+
+Card: Browse menu + /themes, /traditions, /eras index pages
+
+The header offered Authors, Locations, Library and About, so themes could only be reached from the foot of the homepage or
+a text's tags, and `/themes`, `/traditions` and `/eras` were 404s. Now Browse holds all five ways in (Themes, Traditions,
+Eras, Locations, Scripture): a small panel on desktop, a list inside the phone menu, always showing rather than
+folded (Keith's choice, 2 Jan). Locations moved into it.
+
+- **`/themes`** is the five rooms of the library, each a lancet doorway with a woodcut from the cover ornaments. On a phone
+  the doors are a row that jumps to each room's list. **`/traditions`** runs in order of age in the cover colours;
+  **`/eras`** in date order with the era plates. All carry live counts of published texts, from one slugs-only read
+  (`lib/browse/counts.ts`), cached for a week and refreshed by a publish.
+- **Ready for the taxonomy rename (STR-268).** Names come from the database and the traditions' lines are keyed by name,
+  so Imperial becoming Greek East, or a new tradition or era, needs no change to these pages.
+- **Already fixed before this:** unknown theme, tradition and era addresses return a real 404. Added the missing redirect
+  from `/traditions/byzantine` to `/traditions/imperial`, and the three pages to the sitemap and `llms.txt`.
+- **Analytics:** new events `browse-open` (`from: site-menu`, `index`) and `tradition-click` (`from: traditions-index`);
+  new surfaces `themes-index` and `eras-index` on the existing theme and era events.
+- **After the fresh review** (`design/qa/2027-01-02-browse-menu.md`): the Browse links are in every page's HTML even while
+  the panel is closed, the phone menu returns focus on Escape and closes when focus leaves, and an author save also
+  refreshes `/traditions` and `/eras`.
+- **Timing:** held out of `main` until after the 18 January retention review, so the menu cannot colour its figures.
 
 ---
 
