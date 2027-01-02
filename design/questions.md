@@ -1,5 +1,19 @@
 # Intake questions
 
+## Admin text record in tabs (2 Jan 2027)
+
+Brief: reorganise the long text edit form into tabs over one canonical record, so a text can be reviewed without changing page. Card "Admin text record: tabbed canonical workspace".
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| Tabs | Content, Metadata, Source, Related, History; "Relationships" shortened so five fit at 390px | (default, sent 2 Jan) |
+| Saving | One save for all tabs, always in view with the Published box; saving stays on the text | (default, sent 2 Jan) |
+| History | Read-only, from what the database already holds; no new edit log | (default, sent 2 Jan) |
+| Must stay reachable | Every field the old form had, and the provenance panel | (default, sent 2 Jan) |
+| Scope edge | The phone review queue and the new-text form do not change | (default, sent 2 Jan) |
+| Collisions | No public page changes, so no running test is touched; the Authors tab in the review queue is a separate card | (default) |
+| Accessibility | WCAG 2.2 AA | (default) |
+
 ## Collection navigation at the end of a text (28 Dec 2026)
 
 Brief: guide readers from one part of a collection to the next. The links exist but are quieter than "Read next". Card "Collection navigation UI".
