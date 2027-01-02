@@ -38,7 +38,8 @@ import { EmailSignup } from '@/app/components/EmailSignup'
 import { InterestTest } from '@/app/components/InterestTest'
 import { ReturnPoll } from '@/app/components/ReturnPoll'
 import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
-import { pickReadNext, type ReadNextCandidate } from '@/lib/read-next'
+import { pickReadNext } from '@/lib/read-next'
+import { CARD_COLUMNS, fetchReadNextLibrary, readNextPools, toCandidate, withCardDetails, type CardRow } from '@/lib/read-next-library'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
 import { buildOutline, readSections, showsRunningHead, type SectionsDoc } from '@/lib/reader/outline'
 import { locateSections } from '@/lib/markdown/section-anchors'
@@ -213,81 +214,36 @@ export default async function TextPage({ params }: Props) {
   }
   const place = placeInCollection(siblings, text.id)
 
-  // ── Continue exploring — candidate pools for lib/read-next.ts ───────────────
-  // Metadata only (never `body`); each pool is capped. Three small reads,
-  // regenerated with the page, so the module costs nothing per view.
-  const CAND = 'id, title, slug, word_count, collection_id, author_id, accession_number, author:authors(name, death_year, tradition:traditions(slug)), genre:genres(name)'
-  type CandRow = {
-    id: string; title: string; slug: string; word_count: number | null
-    collection_id: string | null; author_id: string | null; accession_number: number | null
-    author: { name: string; death_year: number | null; tradition: { slug: string } | null } | null
-    genre: { name: string } | null
-  }
-  const toCand = (r: CandRow, themeSlugs?: string[]): ReadNextCandidate => ({
-    id: r.id, title: r.title, slug: r.slug, word_count: r.word_count,
-    collection_id: r.collection_id, authorId: r.author_id,
-    authorName: r.author?.name ?? null, themeSlugs,
-    accessionNumber: r.accession_number, deathYear: r.author?.death_year ?? null,
-    traditionSlug: r.author?.tradition?.slug ?? null,
-    genreName: r.genre?.name ?? null,
-  })
-  const themeSlugList = themes.map(t => t.slug)
-  const [editorialRow, authorRows, genreRows, themeRows, nextPartRow] = await Promise.all([
+  // ── Continue exploring: the whole library's metadata, never `body` ──────────
+  // lib/read-next-library.ts says what this costs and why it is one shared read.
+  const [library, editorialRow, nextPartRow] = await Promise.all([
+    fetchReadNextLibrary(supabase),
     // The editor's pick (migration 033), if one is set; published only.
     text.read_next_text_id
-      ? supabase.from('texts').select(CAND).eq('id', text.read_next_text_id).eq('published', true).maybeSingle()
+      ? supabase.from('texts').select(CARD_COLUMNS).eq('id', text.read_next_text_id).eq('published', true).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
-    text.author_id
-      ? supabase.from('texts').select(CAND).eq('author_id', text.author_id).eq('published', true).neq('id', text.id).order('title').limit(60)
-      : Promise.resolve({ data: [], error: null }),
-    text.genre_id
-      ? supabase.from('texts').select(CAND).eq('genre_id', text.genre_id).eq('published', true).neq('id', text.id)
-          .neq('author_id', text.author_id ?? '00000000-0000-0000-0000-000000000000').order('title').limit(60)
-      : Promise.resolve({ data: [], error: null }),
-    themeSlugList.length > 0
-      ? supabase
-          .from('text_themes')
-          .select(`theme:themes!inner(slug), text:texts!inner(${CAND})`)
-          .in('theme.slug', themeSlugList)
-          .eq('text.published', true)
-          .neq('text.id', text.id)
-          .order('text_id')
-          .limit(300)
-      : Promise.resolve({ data: [], error: null }),
     // The next part's cover and length: one row, rather than widening the read
     // of every sibling (a collection can have 124).
     place?.next
-      ? supabase.from('texts').select(CAND).eq('id', place.next.id).maybeSingle()
+      ? supabase.from('texts').select(CARD_COLUMNS).eq('id', place.next.id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
   ])
   // Optional module: a failed read degrades to "no module", never to a failed
   // reader page (unlike the primary text read above, which must throw).
-  const authorPool = (authorRows.error ? [] : authorRows.data ?? []) as unknown as CandRow[]
-  const genrePool = (genreRows.error ? [] : genreRows.data ?? []) as unknown as CandRow[]
-  const themePoolRaw = (themeRows.error ? [] : themeRows.data ?? []) as unknown as { theme: { slug: string } | null; text: CandRow | null }[]
-  const themeByText = new Map<string, { row: CandRow; slugs: string[] }>()
-  for (const r of themePoolRaw) {
-    if (!r.text || !r.theme) continue
-    const e = themeByText.get(r.text.id) ?? { row: r.text, slugs: [] }
-    e.slugs.push(r.theme.slug)
-    themeByText.set(r.text.id, e)
-  }
   const editorialPick = editorialRow.error || !editorialRow.data
     ? null
-    : { candidate: toCand(editorialRow.data as unknown as CandRow), note: text.read_next_note ?? null }
+    : { candidate: toCandidate(editorialRow.data as unknown as CardRow), note: text.read_next_note ?? null }
   const nextPart = nextPartRow.error || !nextPartRow.data
     ? null
-    : toCand(nextPartRow.data as unknown as CandRow)
-  const readNextPicks = pickReadNext({
+    : toCandidate(nextPartRow.data as unknown as CardRow)
+  const readNextPicks = await withCardDetails(supabase, pickReadNext({
     editorial: editorialPick,
     self: { id: text.id, collectionId: collection ? text.collection_id : null, authorId: text.author_id, wordCount: text.word_count },
     authorName: author?.name ?? null,
     genreName: genre?.name ?? null,
     themes,
-    sameAuthor: authorPool.map(r => toCand(r)),
-    sameGenre: genrePool.map(r => toCand(r)),
-    sameTheme: [...themeByText.values()].map(e => toCand(e.row, e.slugs)),
-  })
+    ...readNextPools(library, { id: text.id, authorId: text.author_id, genreId: text.genre_id, themeSlugs: themes.map(t => t.slug) }),
+  }))
 
   // Readings this text belongs to (an editor's selection across authors,
   // migration 048). Their next text leads the end of the page, so "Read next"
