@@ -90,8 +90,8 @@ export default async function ScriptureLookupPage({ params }: Props) {
     return shell(
       <>
         <div className="mb-8">
-          <h1 className="font-serif text-3xl mb-3" style={{ color: '#1b1b1b' }}>Scripture</h1>
-          <p className="font-serif leading-relaxed" style={{ color: '#1b1b1b' }}>
+          <h1 className="font-serif text-3xl mb-3" style={{ color: 'var(--ink)' }}>Scripture</h1>
+          <p className="font-serif leading-relaxed" style={{ color: 'var(--ink)' }}>
             We couldn&rsquo;t read a verse reference in{' '}
             <span style={{ fontStyle: 'italic' }}>&ldquo;{raw}&rdquo;</span>. Try something like{' '}
             <span style={{ fontStyle: 'italic' }}>John 3:16</span>.
@@ -236,10 +236,10 @@ export default async function ScriptureLookupPage({ params }: Props) {
     <>
       {reader ?? (
         <div className="mb-8">
-          <div className="smallcaps mb-2" style={{ color: '#6f6a60' }}>
+          <div className="smallcaps mb-2" style={{ color: 'var(--ink-faint)' }}>
             Texts citing
           </div>
-          <h1 className="font-serif text-3xl mb-4" style={{ color: '#1b1b1b' }}>{label}</h1>
+          <h1 className="font-serif text-3xl mb-4" style={{ color: 'var(--ink)' }}>{label}</h1>
           <ScriptureSearch initialValue={raw} />
         </div>
       )}
@@ -248,15 +248,15 @@ export default async function ScriptureLookupPage({ params }: Props) {
         <div className={reader ? 'mt-16' : undefined}>
           <div className="mb-6">
             <div className="flex items-baseline justify-between mb-3">
-              <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>
+              <h2 className="font-serif italic text-base" style={{ color: 'var(--ink)' }}>
                 {reader ? `Every text citing ${label}` : 'Referenced in'}
               </h2>
-              <span className="smallcaps" style={{ color: '#6f6a60' }}>{texts.length}</span>
+              <span className="smallcaps" style={{ color: 'var(--ink-faint)' }}>{texts.length}</span>
             </div>
-            <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+            <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
           </div>
 
-          <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
+          <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
             {entries.map(entry => {
               if (entry.kind === 'text') {
                 const t = entry.text
@@ -265,21 +265,21 @@ export default async function ScriptureLookupPage({ params }: Props) {
                     <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="scripture-page" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-start justify-between py-4 group">
                       <div>
                         <div>
-                          <span className="font-serif group-hover:opacity-70 transition-opacity" style={{ color: '#1b1b1b' }}>
+                          <span className="font-serif group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>
                             {t.title}
                           </span>
                           {t.author && (
-                            <span className="text-xs ml-3" style={{ color: '#6f6a60' }}>
+                            <span className="text-xs ml-3" style={{ color: 'var(--ink-faint)' }}>
                               {t.author.name}
                               {t.author.tradition && ` · ${t.author.tradition.name}`}
                             </span>
                           )}
                         </div>
-                        <div className="text-xs mt-0.5" style={{ color: '#9c9589' }}>
+                        <div className="text-xs mt-0.5" style={{ color: 'var(--ink-faint)' }}>
                           approx. {readingMinutes(t.word_count)} min read
                         </div>
                       </div>
-                      <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: '#6f6a60' }}>{t.genre?.name}</span>
+                      <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: 'var(--ink-faint)' }}>{t.genre?.name}</span>
                     </Link>
                   </li>
                 )
@@ -287,27 +287,27 @@ export default async function ScriptureLookupPage({ params }: Props) {
 
               const author = entry.matched[0]?.author
               return (
-                <li key={entry.id} className="py-4">
-                  <Link prefetch={false} data-umami-event="collection-open" data-umami-event-from="scripture-page" data-umami-event-collection={entry.slug} href={`/collections/${entry.slug}`} className="flex items-start justify-between group">
+                <li key={entry.id} className="pb-4">
+                  <Link prefetch={false} data-umami-event="collection-open" data-umami-event-from="scripture-page" data-umami-event-collection={entry.slug} href={`/collections/${entry.slug}`} className="flex items-start justify-between pt-4 pb-1 group">
                     <div>
-                      <span className="font-serif group-hover:opacity-70 transition-opacity" style={{ color: '#1b1b1b' }}>
+                      <span className="font-serif group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>
                         {entry.title}
                       </span>
                       {author && (
-                        <span className="text-xs ml-3" style={{ color: '#6f6a60' }}>
+                        <span className="text-xs ml-3" style={{ color: 'var(--ink-faint)' }}>
                           {author.name}
                           {author.tradition && ` · ${author.tradition.name}`}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: '#6f6a60' }}>
+                    <span className="text-xs ml-4 shrink-0 mt-0.5" style={{ color: 'var(--ink-faint)' }}>
                       {entry.matched.length} of {entry.totalCount} books
                     </span>
                   </Link>
-                  <div className="flex flex-wrap gap-x-1.5 gap-y-1 mt-2">
+                  <div className="flex flex-wrap gap-x-1.5 gap-y-0 md:mt-1 md:gap-y-1">
                     {entry.matched.map((m, i) => (
-                      <span key={m.id} className="text-xs" style={{ color: '#9c9589' }}>
-                        <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="scripture-page" data-umami-event-text={m.slug} href={`/texts/${m.slug}`} className="hover:opacity-70 transition-opacity" style={{ textDecoration: 'underline', textDecorationColor: '#d6d0c8' }}>
+                      <span key={m.id} className="text-xs" style={{ color: 'var(--ink-faint)' }}>
+                        <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="scripture-page" data-umami-event-text={m.slug} href={`/texts/${m.slug}`} className="inline-block py-3.5 md:py-0 hover:opacity-70 transition-opacity" style={{ textDecoration: 'underline', textDecorationColor: 'var(--rule)' }}>
                           {m.title}
                         </Link>
                         {i < entry.matched.length - 1 ? ' ·' : ''}
@@ -320,7 +320,7 @@ export default async function ScriptureLookupPage({ params }: Props) {
           </ul>
         </div>
       ) : reader ? null : (
-        <p className="text-sm" style={{ color: '#6f6a60' }}>
+        <p className="text-sm" style={{ color: 'var(--ink-faint)' }}>
           No texts in the library cite {label} yet.
         </p>
       )}

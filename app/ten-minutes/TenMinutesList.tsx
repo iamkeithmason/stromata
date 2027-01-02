@@ -26,7 +26,7 @@ export function TenMinutesList({ texts, choices }: { texts: ListText[]; choices:
   return (
     <>
       {choices.length > 0 && (
-        <div role="group" aria-label="Narrow by theme" className="mb-10 flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="Narrow by theme" className="mb-10 flex flex-wrap items-center gap-x-2">
           <span className="kicker mr-2">Any theme?</span>
           {[{ slug: null, name: 'All' }, ...choices].map(c => (
             <button
@@ -34,13 +34,13 @@ export function TenMinutesList({ texts, choices }: { texts: ListText[]; choices:
               type="button"
               aria-pressed={theme === c.slug}
               onClick={() => setTheme(c.slug)}
-              className="inline-flex items-center hover:opacity-70 transition-opacity"
-              style={chipStyle(theme === c.slug)}
+              // The button is the 44px tap target; the tag is drawn on the inner span.
+              className="inline-flex items-center min-h-[44px] hover:opacity-70 transition-opacity"
               data-umami-event="ten-minutes-theme"
               data-umami-event-from="ten-minutes"
               data-umami-event-theme={c.slug ?? 'all'}
             >
-              {c.name}
+              <span style={chipStyle(theme === c.slug)}>{c.name}</span>
             </button>
           ))}
         </div>
@@ -100,6 +100,5 @@ function chipStyle(active: boolean): React.CSSProperties {
     letterSpacing: '0.08em',
     padding: '2px 8px',
     background: 'transparent',
-    cursor: 'pointer',
   }
 }
