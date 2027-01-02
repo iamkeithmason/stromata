@@ -100,6 +100,39 @@ published texts that cite Scripture, about 12,600 citations. Looking up Matthew 
 
 ---
 
+## 2027-01-02: 35 missing sources found, and the right page for 326 shared addresses
+
+Card: Published provenance coverage backfill
+
+The second pass on source addresses. Coverage had not moved since 28 December: 656 of 756 published texts (86.8%) carry a
+`source_url`. **It is now 691 (91.4%), and 326 more texts point at their own page.** Keith approved all 361 addresses on
+2 Jan; they were stored that day and read back from the database, every one as listed. Only that column was
+written: bodies, attributions and provenance notes are identical before and after.
+
+**21 more sources found, 35 in all with December's 14.** They take coverage to 691 of 756 (91.4%).
+`--backfill` now accepts two further kinds of evidence beside the text's own record:
+
+- *A committed pipeline file that names the site.* *On the Priesthood* (six books) and John of Damascus's *Exact Exposition*
+  (four) are recorded as New Advent imports. *Proslogion*'s review summary of 8 May names its scan, `stanselmeproslog00anseuoft`,
+  which answers December's open question: the staged file also repeats misreadings found in that scan and no other.
+- *The site's own wording.* New Advent revises the translations it reprints. *Against Marcion* (five books), *Against
+  Hermogenes*, *Of Patience*, *On Baptism*, *The Martyrdom of Ignatius* and *Homily 50 on Matthew* follow New Advent's wording in
+  hundreds to thousands of places, and the printed edition's (from CCEL) in six at most. December's rule stands where the wording
+  settles nothing: *Theophilus to Autolycus* matches both about equally, so it stays empty.
+
+**326 texts carried an address that did not hold them.** When a work came from several pages, the import gave every part the
+work's index or its first page: all 124 *Tractates on John* shared one address. `--correct` checks a replacement for each.
+The new page must be on the same site and hold at least 90% of the text, and the old one must not hold it. All 326 pass, the
+lowest at 97.1%. The cause is fixed too: `fetch-texts.mjs` now records each page's own address.
+
+**What stays empty, on purpose: 65.** 53 came from Keith's own archive. 12 name a printed edition and nothing shows where the
+text was taken from. Some have a candidate link in the prospect list, but those links were never checked (the one for
+*Of Patience* leads to *On Prayer*). The report now also names the texts missing each other field.
+
+Translators' footnotes no longer count in the match, since restored notes came from a different copy than the text.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics
