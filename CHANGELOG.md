@@ -7,6 +7,140 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Find authors by their other names
+
+Card: Author alternate names / disambiguation
+
+Searching "John Huss" or "Albertus Magnus" found no author, because search matched the printed name alone. Each author now
+has a list of other names (`authors.alternate_names`, migration 057).
+
+- **Search** matches them, and says "also known as John Huss" beside the author. It also ignores accents ("Valdes" finds
+  Valdés, "Aelfric" finds Ælfric) and a leading "St" or "Saint". Matching lives in `lib/authors/names.ts`, tested.
+- **How it reads:** the author list (106 rows, 21 kB before compression) comes back whole and is shared by every search for
+  an hour, replacing one or two author queries per search. As a visitor the database part takes 10 ms.
+- **The author page** prints "Also known as" under the name and puts the names in its structured data. The card also asked
+  for meta keywords and a hidden label; both are left out, because search engines ignore the first and distrust the second.
+- **Admin:** an "Also known as" field on both author forms. The Wikipedia lookup offers the names that redirect to the
+  article as buttons and never fills them in, because some are topics or misspellings.
+- **Live database:** migration 057 and the 110 drafted names for 80 authors were applied on 2 Jan, with Keith's approval. The
+  names file is `author-names/names.sql` in the project's files.
+
+---
+
+## 2027-01-02 — Approve a whole collection of drafts together
+
+Card: Review queue: collection-level batch approve with exceptions
+
+A collection in `/admin/review` now opens with "Approve together": what every draft shares, which drafts need their own
+look and why, and one button for the rest ("Approve 36 of 43"), with Undo. The provenance check it depended on already
+existed, and still has to be pressed first.
+
+- **Exceptions are holds.** Hold a draft from the list or its card and the button stops covering it. Drafts with no
+  introduction or summary, under 50 words, or with a warning the others don't share are left out automatically.
+- **AI translations are never covered**, so the Libri Carolini chapters can't be approved in a sweep before the release
+  that carries their label. Approving one on its own card is still possible.
+- **Nothing is published by approving.** Publish is a separate press through the same publish path. It now covers every
+  approved draft in the collection, in groups of 20, where it used to cover only the page shown.
+- **The queue is ordered by closest to done**, and says how many drafts in each collection still need a summary.
+- **Less Supabase traffic:** opening a collection used to download the body of every unpublished text on the site. It
+  now reads only the bodies on the page shown.
+- **The card's figures were old:** it described 251 drafts, and there are 125. On 2 Jan, 100 of them have no summary, so
+  today the button covers only *The Writings of St. Francis of Assisi* (19 of 20). `npm run generate:review-drafts`
+  writes the missing summaries.
+
+---
+
+## 2027-01-02 — The first labelled AI translation: three chapters of the Libri Carolini
+
+Card: none (STR-260 stays open for reviewed translations)
+
+Keith wanted to read the Carolingian reply to the image-restoring council of 787. A Latin reviewer is unlikely, so
+Keith chose a labelled pilot in place of the November rule that a named reader checks every translation first.
+
+- **Three chapters are in Drafts** (II.21, II.23, III.17; collection `libri-carolini`, draft author Theodulf of
+  Orléans). Latin from Bastgen's 1924 edition. Each was translated twice, separately, and compared; seven notes mark
+  the doubtful places and the mistranslation the Franks were themselves arguing with.
+- **The label** sits above the text and the collection, and goes into the downloads. "Show the Latin" sets each
+  Latin paragraph under its English one. It is keyed on the slug in `lib/ai-translations/`, so an edit can't drop it.
+  It is blue, an advisory (Keith, 2 Jan): new `--advisory-*` tokens, leaving the amber `--notice-*` for warnings such
+  as a poor scan.
+- **The collection page lists all 120 chapters and four prefaces,** with a Request button on each one not yet
+  translated. New event `translation-request` (`from`, `collection`, `chapter`), once per chapter per browser.
+- Rules for doing this again are in CLAUDE.md, "AI translations".
+
+---
+
+## 2027-01-02 — Small portraits in the homepage's featured authors
+
+Card: none
+
+The homepage's four featured authors now use the small copies built for `/authors` (STR-275), and wait to load until the
+reader scrolls near them. Portraits on the homepage's first load go from 831 KB to none, then 65 KB when the band comes
+into view, at phone and desktop widths. The band looks the same. No setup: the copies already exist.
+
+---
+
+## 2027-01-02 — Small portraits on the authors page
+
+Card: Display-sized, lazy-loaded portraits on /authors
+
+Lazy loading had already shipped, so the card's figures were out of date. What was left was size: each portrait is drawn
+140px wide, but the browser downloaded the whole stored image, and most are zoomed to about 2x, so most of what it
+downloaded was never seen.
+
+- **The change:** each portrait now has a small copy, cut to the author's framing and sized for the grid, in the same
+  `authors` bucket (`authors.image_card_url`, migration 053). A plain smaller copy would have blurred at those zooms.
+- **Measured** on a production build at 390px: portraits on first load 2.0 MB → 0.2 MB, scrolled to the end 9.1 MB →
+  1.5 MB, the whole page 0.8 MB on first load. Desktop first load 3.0 MB → 0.4 MB. Layout shift is under 0.001 at both
+  widths, as before. All 82 portraits were compared with the originals in place
+  (`design/qa/2027-01-02-author-portrait-cards.jpg`, before and after in pairs).
+- **No stale crops:** the file name carries the portrait and framing it was cut from. If either changes without a new
+  card, the page shows the full portrait. Admin saves build the card; a failure there never fails the save.
+- **Live database:** migration 053 applied and all 85 copies built (1.6 MB in all) on 2 Jan, with Keith's approval.
+- **Not changed:** the homepage's four featured authors and the author pages still use the full portraits.
+
+---
+
+## 2027-01-02 — Author addresses and the lists behind them
+
+Card: Taxonomy & author data integrity sweep
+
+The card's September list was rechecked against the live data and a wider sweep made of authors, eras and summaries.
+Keith approved the list the same day.
+
+- **Applied to the database on 2 Jan:** 29 corrections (wrong or stray dates, eras, traditions and countries on author
+  records, two era introductions, one title, ten summaries) and ten missing birth years. The list, SQL and undo files are
+  in the project's files, under `author-corrections/`. Pages show them after the next release, or within a week.
+- **Four author addresses** are due to change: two carried a whole attribution note, and two had lost an accented letter
+  (`vincent-of-lrins`, `juan-de-valds`). `next.config.ts` redirects the old ones. The database slugs must change just
+  before the release that carries this, or the redirects land on a 404.
+- **The cause is fixed.** The slug rule dropped accented letters instead of their accents. One shared, tested rule
+  (`scripts/lib/slugify.mjs`) now serves the admin forms for authors, texts, collections and locations, the pipeline
+  import and the Word extractor. No existing address changes because of it. Print editions and Readings keep their own
+  rule, which also drops a leading "The".
+- **Already right since September:** authors with no published texts are hidden from the index, and the Ko-fi click is in
+  the Events Register. Pliny's label (STR-218) and the "Imperial" name (STR-268) stay with their own cards.
+
+---
+
+## 2027-01-02 — Kindred authors by subject and period
+
+Card: Related authors: choose by era and shared themes, not alphabet
+
+The row at the foot of an author page took the first six names in the alphabet from the same tradition, so Prudentius and
+Evagrius got the same six and half the library's authors were never offered.
+
+- **The rule** (`lib/kindred-authors.ts`, pure and tested): what the two authors write about, with a rare shared theme worth
+  more than a common one, plus how near their eras are (a distant one counts against) and a shared tradition. Ties break on
+  the name. Themes are a share of each author's texts, so Augustine's 208 do not swamp the rest.
+- **Other traditions are allowed.** Some hold one or two authors. The heading names a tradition only when all six share it.
+- **Measured on 106 authors:** never offered 54 before, 4 after; pages with fewer than six authors 12 before, none after.
+- **Meter: Supabase egress.** Two reads that are the same for every author page, so one cached copy serves them all. The
+  larger is the text pages' own library read (about 89 KB on the wire). No bodies.
+- Not changed: the row's design, six at most, no drafts, nobody without a published text, and `from = related-figures`.
+
+---
+
 ## 2027-01-02 — Translators' notes imported across the library
 
 Card: Import translators' notes into published NPNF/ANF texts
@@ -198,6 +332,32 @@ text was taken from. Some have a candidate link in the prospect list, but those 
 *Of Patience* leads to *On Prayer*). The report now also names the texts missing each other field.
 
 Translators' footnotes no longer count in the match, since restored notes came from a different copy than the text.
+
+---
+
+## 2027-01-02 — Search stops dropping results for common words
+
+Card: Search: common words time out and silently drop results
+
+Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to say the list was short.
+
+- **Cause:** every visitor search read the stored word list of all 756 published texts, twice over for a common word. That
+  takes milliseconds when the data is in memory and seconds when it has dropped out after a quiet spell, and visitors'
+  queries are cancelled at 3 s. The page then showed what it had as if it were everything.
+- **Why every list:** a migration of 25 Nov (`search_texts_body_security_invoker`, never added to this folder) made the
+  function run as the visitor. Under the row-security rule on `texts`, Postgres will not use the search index.
+- **Migrations 054 and 055 (applied 2 Jan with Keith's approval):** `search.common_words`, about 6 MB and rebuilt nightly,
+  lets the function rank a shortlist instead of every match. Two runs of 15 public calls each passed 14: the first call
+  of each still timed out.
+- **Migration 056 (applied 2 Jan with Keith's approval):** one helper, outside the public API, does the index lookup and
+  returns only the ids of published texts. Excerpts come from a text's first 20,000 characters when the search matches
+  there. Same results and order for 10 searches, 2,148 pages read instead of 6,052.
+- **Result:** grace, faith and prayer each returned the same 20 texts on five public calls out of five, the slowest 2.3 s
+  and most under 1 s. "grace" after two quiet minutes took 1.5 s.
+- **The page** works with or without the migrations. It tries a failed body search once more, no longer swaps in the weaker
+  search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
+  sending `search-no-results`, when the truth is that the search failed.
+- **Lesson:** time a public query as `anon`. Checks run as `postgres` skip row security and looked fast throughout.
 
 ---
 

@@ -134,6 +134,9 @@ export default function DesignPage() {
               <ColourSwatch token="--quote-mark-wet" label="Quote underline, still wet" />
               <ColourSwatch token="--highlight-2" label="Green highlight" />
               <ColourSwatch token="--highlight-3" label="Pink highlight" />
+              <ColourSwatch token="--advisory-bg" label="Advisory note: ground" />
+              <ColourSwatch token="--advisory-text" backdrop="--advisory-bg" label="Advisory note: text" />
+              <ColourSwatch token="--advisory-border" label="Advisory note: border" />
             </div>
           </SubSection>
 

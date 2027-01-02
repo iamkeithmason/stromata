@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase/server'
 import { revalidateAuthor } from '@/lib/authors/revalidate'
+import { parseAlternateNames } from '@/lib/authors/names'
+import { syncPortraitCardById } from '@/scripts/lib/portrait-card-store.mjs'
 
 export async function GET() {
   const supabase = createServerClient()
@@ -15,7 +17,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
-  const { name, slug, tradition_slug, birth_year, death_year, era_slug, bio, bio_source,
+  const { name, slug, alternate_names, tradition_slug, birth_year, death_year, era_slug, bio, bio_source,
     location_id, location, draft, image_url, image_source,
     image_focus_x, image_focus_y, image_zoom } = body
 
@@ -48,6 +50,7 @@ export async function POST(request: NextRequest) {
   const { data: created, error } = await supabase.from('authors').insert({
     name,
     slug: slug || null,
+    alternate_names: parseAlternateNames(alternate_names, name),
     tradition_id: tradition.id,
     birth_year: birth_year ?? null,
     death_year: death_year ?? null,
@@ -66,7 +69,11 @@ export async function POST(request: NextRequest) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  if (created?.id) await revalidateAuthor(supabase, created.id as string)
+  if (created?.id) {
+    // Before the refresh, so /authors re-renders with the new card.
+    await syncPortraitCardById(supabase, created.id as string)
+    await revalidateAuthor(supabase, created.id as string)
+  }
 
   return NextResponse.json({ ok: true })
 }

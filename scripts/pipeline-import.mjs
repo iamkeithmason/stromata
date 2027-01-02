@@ -35,6 +35,7 @@ import { FLAG_WORDS, paragraphStats } from './lib/paragraphs.mjs';
 import { loadProspects, saveProspects, changedProspects } from './lib/prospect-store.mjs';
 import { copyrightClear } from './lib/copyright.mjs';
 import { indexScripture } from './lib/index-scripture.mjs';
+import { slugify } from './lib/slugify.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '..', '.env.local') });
@@ -55,14 +56,6 @@ const scannoAllowlist = loadAllowlist();
 // ---------------------------------------------------------------------------
 // Author resolution — find by name, or create a draft stub.
 // ---------------------------------------------------------------------------
-
-function slugify(str) {
-  return str
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
-}
 
 async function resolveAuthor(prospect) {
   const { data: existing, error: authorError } = await supabase

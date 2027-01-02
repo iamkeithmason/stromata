@@ -111,6 +111,12 @@ queue reopens at the first pending card), then "Publish N approved". Every publi
 `lib/publishing/publish-text.ts` — the one publish path, which the admin edit form now shares; never
 add a second one.
 
+**Approve together** (STR-205) sits above the cards on a collection: it shows the warnings every draft shares once,
+lists the drafts that need their own look, and approves the rest in one press, with Undo. It approves only; Publish is
+still a second press, and now covers the whole collection rather than the page shown. Which drafts it may cover is
+`planBatch` in `lib/review/batch.ts`, which the server runs again before writing. An AI translation (said in
+`translation_notes`), a text under 50 words, and any warning not shared by every draft are always left for their own card.
+
 **Sections** (`/admin/review/sections`, linked from the queue) are reviewed separately, because their texts
 are mostly already published. A long text with no contents list (9,000+ words and fewer than three
 headings, `needsSections` in `scripts/lib/sections.mjs`; 33 texts on 2 Nov 2026) gets an editor's division
@@ -302,6 +308,7 @@ Two traps worth knowing:
 | `month` | which month page a `today-month-open` opens | month slug, `january` … `december` |
 | `gap` | days since this browser last saw `/today` (`today-return`, a threshold event with no `from`: fires once a day when there was an earlier visit; `today-page-view` counts every visit, so the week-return rate is visitors with `gap` ≤ 7 over `today-page-view` visitors) | integer |
 | `landing` | what a device back from an earlier week landed on (`reader-return`, a threshold event with no `from`; from the 4 Jan 2027 release). Worked out in the browser before the page records its own visit; the reading history itself is never sent. The history holds four texts, so `not-recent` means it was full and the text was not in it: new, or read longer ago | `read-before` \| `new-text` \| `not-recent` \| `other-page` |
+| `chapter` | which untranslated chapter a reader asked for (`translation-request`, the Request buttons on a part-translated work's collection page, from the release carrying them; once per chapter per browser) | book and chapter, `ii-24`, or `ii-preface` |
 | `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
 | `quote` | which ranked quote the /today panel showed when a reader opened its text (`text-open` from `today-page` or `today-day`, from the release carrying it); absent when the day had no quote | integer rank, `1` first |
 | `state`, `direction` | qualifiers. On `today-open` from /today or a day page, `state` names the control: `week-strip` or `day-nav` | short enum-ish string |
@@ -1462,6 +1469,23 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 
 ---
 
+## AI translations — labelled, rare, never in print
+
+Keith's ruling, 2 Jan 2027: a short AI translation may be published without a specialist's review where no free
+human translation exists, if the page says so first and shows the original. The pilot is the *Libri Carolini*
+(`libri-carolini`, three chapters).
+
+- **The label lives in code, not in the notes:** `lib/ai-translations/` lists each work's text slugs, its original
+  paragraph by paragraph, and its chapter list. That puts the notice on the text and collection pages and in the
+  Markdown and PDF downloads. A new AI translation goes in `WORKS` **before** its texts are published.
+- **The English body and the original must have the same number of paragraphs** (chapter title first, as a
+  blockquote). If an edit changes the count, the original moves to the end of the text instead of beside it.
+- **Before loading one:** translate it twice, separately, from the original; compare; settle or footnote every
+  difference in meaning. Use an edition that is out of copyright.
+- **Never in a print edition or anything sold** without a named reviewer.
+
+---
+
 ## Print editions — `print/`
 
 The paperback build lives in `print/` (read `print/README.md` first): shared scripts plus one folder per title, with
@@ -1504,6 +1528,7 @@ printed book.
 | `scripts/dedup-draft-texts.mjs` | Find draft texts that duplicate a published text (matches on title + author *name*, so it catches the draft-author-stub case) and optionally delete the redundant draft (dry-run default, `--write` deletes HIGH-confidence body matches, `--force` includes lower-confidence, `--slug=` to scope, `--fuzzy` lists near-title matches). Never touches published rows, authors, or collections. | Maintenance only |
 | `scripts/check-prospect-urls.mjs` | Fetch every `Cleared edition URL` / `Additional edition URLs` / `Reference URL` in the Notion prospect list and report the ones that no longer answer. Read-only, via the Notion REST API with `NOTION_TOKEN`. **It still reads Notion, which stopped moving on 14 Dec 2026, so it checks the frozen copy until it is repointed at Hord `content-prospects`.** Distinguishes **dead (404/410) from blocked (403, e.g. sacred-texts behind Cloudflare)** — only dead exits non-zero, because failing on a 403 every run is how a check stops being read. **Reachability only: a 200 does not mean the URL holds the right work** — the read-the-title check before Stage 2 still stands. `--cleared-only`, `--status=`, `--json`, `--fail-on=any`. Assertion half in `scripts/lib/url-check.mjs`, unit-tested | Maintenance; before a sync |
 | `scripts/shrink-author-portraits.mjs` | Replace oversized author portraits in the `authors` bucket with display-sized copies (`scripts/lib/portrait-resize.mjs`, the same rule the admin upload route applies), repointing `authors.image_url` and keeping the originals. Dry-run default reads sizes from the bucket listing and costs no egress; `--write`, `--slug=`, `--min-kb=` | Maintenance only |
+| `scripts/build-portrait-cards.mjs` | Make the small copy of each author portrait that `/authors` shows, cut to the author's framing (`authors.image_card_url`, migration 053). Admin author saves build a card on their own; run this after a script or SQL changes `image_url` or the framing. A card that no longer matches is ignored and the full portrait shown, never a stale crop. Rules in `scripts/lib/portrait-card.mjs`. Dry-run default, `--write`, `--slug=` | Maintenance only |
 | `scripts/propose-edition-metadata.mjs` | Read-only audit: propose structured edition fields (translator, series, volume, year, publisher, place, `is_translation`) from each text's three provenance columns, with a method and reason codes per row. Refuses write keys; `--slug=`/`--collection=`/`--include-drafts`/`--llm` (verbatim-evidence only; or `--llm-export=` + `--llm-answers=` to have any model, e.g. a subagent, answer without an API key)/`--input=`. Applies the curated `outputs/edition-audit/sourced-fields.json` (verbatim-cited or editor-confirmed values; `--sourced=none` to skip). Writes `outputs/edition-audit/YYYY-MM-DD/{proposals.json,proposals.csv,summary.md}`; the parser is `scripts/lib/edition-parse.mjs` | Edition metadata Step 1; before the Step 2 apply |
 | `scripts/provenance-coverage.mjs` | Report how many published texts carry each provenance field, sort the ones with no `source_url` by what could fill it, and list addresses shared by several texts (`--out` writes `outputs/provenance-audit/<date>.md`). `--backfill` checks the hand-written proposals in `outputs/provenance-audit/source-urls.json`: the site must be evidenced (the text's own record or a committed pipeline file naming it word for word, or the text following the site's own rewording of the printed edition), and the page must hold the text. `--correct` checks `source-url-corrections.json`, for parts of a work that were all given its index or first page: same site, and only the new page holds the text. Dry-run default; `--write` stores them, fills empty fields only, **and runs only with Keith's approval** (it edits published rows). An edition is not a source: never propose a URL because the same translation can be found there. Rules in `scripts/lib/provenance-coverage.mjs`, unit-tested | Maintenance; after a batch of imports |
 | `scripts/build-collection-pdfs.ts` | Render every published collection's PDF and store it in Vercel Blob, where `/collections/[slug]/download/pdf` redirects (dry-run default, `--write`, `--slug=`). Admin saves rebuild a collection's PDF on their own; run this once after connecting the store, and after a CLI script edits a chapter body | Maintenance only |

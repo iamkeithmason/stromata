@@ -8,6 +8,7 @@ import { rehypeQuoteMarks } from '@/lib/markdown/rehype-quote-marks'
 import { isPlateParagraphMdast, plateFromHast } from '@/lib/markdown/plate'
 import { remarkSmartPunctuation } from '@/lib/markdown/smart-punctuation'
 import ScriptureRef from '@/app/components/ScriptureRef'
+import { remarkFacingOriginal } from '@/lib/markdown/facing-original'
 import { remarkSectionAnchors, type LocatedSection } from '@/lib/markdown/section-anchors'
 
 // Extracts plain text from a React node tree so we can slugify heading children.
@@ -63,7 +64,7 @@ function remarkNumberParagraphs() {
   }
 }
 
-export default function MarkdownBody({ content, numbered = true, size = 'default', sections, noteIdPrefix = 'note', quotes }: {
+export default function MarkdownBody({ content, numbered = true, size = 'default', sections, noteIdPrefix = 'note', quotes, facing }: {
   content: string
   /** Prefix for the notes' element ids, so two bodies on one page (an introduction and the text) never share one. */
   noteIdPrefix?: string
@@ -73,11 +74,15 @@ export default function MarkdownBody({ content, numbered = true, size = 'default
   sections?: LocatedSection[]
   /** Approved quotable passages to mark with a soft gold underline (lib/markdown/rehype-quote-marks.ts). */
   quotes?: string[]
+  /** The original of an AI translation, set after each English paragraph and hidden until asked for. */
+  facing?: { original: string[]; lang: string }
 }) {
   const remarkPlugins: NonNullable<React.ComponentProps<typeof ReactMarkdown>['remarkPlugins']> = numbered
     ? [remarkGfm, remarkSmartPunctuation, remarkNumberParagraphs]
     : [remarkGfm, remarkSmartPunctuation]
   if (sections?.length) remarkPlugins.push([remarkSectionAnchors, sections])
+  // Last, so the original takes no paragraph number and no section id.
+  if (facing) remarkPlugins.push([remarkFacingOriginal, facing])
   const proseSize = size === 'large' ? 'var(--text-xl)' : size === 'small' ? 'var(--text-label)' : 'var(--text-prose)'
 
   return (

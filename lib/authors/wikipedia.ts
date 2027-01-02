@@ -6,9 +6,9 @@
 // app/admin/authors/new/NewAuthorForm.tsx and
 // app/admin/authors/[id]/edit/EditAuthorForm.tsx.
 
-export function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim()
-}
+import { suggestAlternateNames } from '@/lib/authors/names'
+
+export { slugify } from '@/scripts/lib/slugify.mjs'
 
 export function extractYears(text: string): { birth: number | null; death: number | null } {
   const range = text.match(/\([^)]*?(\d{3,4})\s*[–—-]\s*[^)]*?(\d{3,4})[^)]*?\)/)
@@ -49,11 +49,31 @@ export type WikipediaSuggestions = {
   bioSource: string
   /** Portrait URL from the summary (originalimage preferred over thumbnail), or null. */
   imageUrl: string | null
+  /** Titles that redirect to the article, for the editor to pick from. May be empty. */
+  otherNames: string[]
 }
 
 export type WikipediaLookupResult =
   | { ok: true; suggestions: WikipediaSuggestions }
   | { ok: false; reason: 'not-found' | 'network' }
+
+// The titles that redirect to an article. A missing list is not worth failing
+// the lookup for, so any error gives an empty one.
+async function fetchRedirectTitles(title: string): Promise<string[]> {
+  try {
+    const query = new URLSearchParams({
+      action: 'query', prop: 'redirects', rdnamespace: '0', rdlimit: '100',
+      format: 'json', formatversion: '2', origin: '*', titles: title,
+    })
+    const res = await fetch(`https://en.wikipedia.org/w/api.php?${query}`)
+    if (!res.ok) return []
+    const data = await res.json()
+    const redirects: { title?: string }[] = data.query?.pages?.[0]?.redirects ?? []
+    return redirects.map((r) => r.title ?? '')
+  } catch {
+    return []
+  }
+}
 
 // Fetch and parse a Wikipedia summary into suggested author fields.
 // Returns a discriminated result rather than throwing, so callers can render
@@ -93,6 +113,7 @@ export async function fetchWikipediaSuggestions(name: string): Promise<Wikipedia
         bio: sentences.slice(0, 3).join(' '),
         bioSource: `Wikipedia, cached ${new Date().toISOString().split('T')[0]}`,
         imageUrl,
+        otherNames: suggestAlternateNames(name, await fetchRedirectTitles(data.title ?? name.trim())),
       },
     }
   } catch {

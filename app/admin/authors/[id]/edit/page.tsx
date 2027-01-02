@@ -29,6 +29,7 @@ export default async function EditAuthorPage({ params }: Props) {
         <EditAuthorForm
           id={id}
           initialName={author.name}
+          initialAlternateNames={author.alternate_names ?? []}
           initialSlug={author.slug ?? ''}
           initialTraditionSlug={author.tradition?.slug ?? ''}
           initialEraSlug={author.era?.slug ?? ''}
