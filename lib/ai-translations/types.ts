@@ -16,7 +16,8 @@ export type AiTranslatedBook = {
 }
 
 export type AiTranslation = {
-  collectionSlug: string
+  /** The collection whose page lists the work's chapters; null for a work that is a single text. */
+  collectionSlug: string | null
   work: string
   model: string
   /** The original's language: its name, and its code for the `lang` attribute. */
@@ -27,5 +28,6 @@ export type AiTranslation = {
   scan: string
   /** Keyed by text slug. */
   texts: Record<string, AiTranslatedText>
+  /** The chapter list on the collection page; empty for a single text. */
   books: AiTranslatedBook[]
 }

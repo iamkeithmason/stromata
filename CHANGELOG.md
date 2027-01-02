@@ -7,17 +7,19 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
-## 2027-01-02 — Clearer lines on the paperback covers
+## 2027-01-02 — The second labelled AI translation: John of Odzun, Against the Paulicians
 
-Keith's proof of *The Fathers on Education* showed the front cover's lower line fainter than the upper. In the file sent
-to KDP the two are identical, so the difference was ink, but at 0.6 pt and 1.65:1 against the red they had no margin.
+Card: none (STR-260 stays open for reviewed translations)
 
-- **Template:** `print/scripts/build_cover.py` now draws the three cover lines at 1 pt in cream at 35% (2.6:1). The
-  website's own covers keep their fainter line.
-- **The Fathers on Education:** Keith is uploading a cover with the same change, made by editing those three lines in the
-  final PDF, so nothing else on it moved.
-- **On the Priesthood** is unchanged on sale. It gets the clearer lines only if its cover is rebuilt.
-- **Not run:** the full cover build, because this session had no XeLaTeX.
+Keith picked this from the shortlist of untranslated works. John, head of the Armenian Church from 717 to 728, answers
+opponents who called crosses and painted images idols. No full English version was found on 2 January 2027.
+
+- **One text is in Drafts** (`against-the-paulicians-john-of-odzun`, about 4,900 words with 21 notes; draft author John
+  of Odzun). The Armenian is J. B. Aucher's, from a complete scan of the 1833 Venice printing.
+- **How it was made:** the Armenian was transcribed and checked line by line against the scan, which corrected seven
+  readings. Two translations were made separately and compared; the doubtful places are footnoted.
+- **The label now covers a work that is a single text:** `collectionSlug` in `lib/ai-translations/` can be null. "Show
+  the Armenian" sets each Armenian paragraph under its English one. Nothing else on the site changes.
 
 ---
 
@@ -404,6 +406,20 @@ Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to
   search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
   sending `search-no-results`, when the truth is that the search failed.
 - **Lesson:** time a public query as `anon`. Checks run as `postgres` skip row security and looked fast throughout.
+
+---
+
+## 2027-01-02 — Clearer lines on the paperback covers
+
+Keith's proof of *The Fathers on Education* showed the front cover's lower line fainter than the upper. In the file sent
+to KDP the two are identical, so the difference was ink, but at 0.6 pt and 1.65:1 against the red they had no margin.
+
+- **Template:** `print/scripts/build_cover.py` now draws the three cover lines at 1 pt in cream at 35% (2.6:1). The
+  website's own covers keep their fainter line.
+- **The Fathers on Education:** Keith is uploading a cover with the same change, made by editing those three lines in the
+  final PDF, so nothing else on it moved.
+- **On the Priesthood** is unchanged on sale. It gets the clearer lines only if its cover is rebuilt.
+- **Not run:** the full cover build, because this session had no XeLaTeX.
 
 ---
 
