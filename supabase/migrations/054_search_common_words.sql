@@ -1,4 +1,4 @@
--- 053_search_common_words.sql
+-- 054_search_common_words.sql
 --
 -- WHY. Searching a common word could time out (STR-294). search_texts_body ranked
 -- EVERY matching text, and ranking reads each text's stored word list: for "grace",

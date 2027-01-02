@@ -236,7 +236,7 @@ export default async function SearchPage({ searchParams }: Props) {
       ...(uniqueAuthorIds.length > 0 ? [published().in('author_id', uniqueAuthorIds).order('title').limit(20).then(track)] : []),
     ])
 
-    // Body matches: whole words, ranked (migrations 036 and 053), tried twice;
+    // Body matches: whole words, ranked (migrations 036 and 054), tried twice;
     // the old substring match only while the function is missing. Never selects
     // `body` (lib/supabase/no-body-in-listings.test.ts).
     const body = await findBodyMatches<TextResult>({
