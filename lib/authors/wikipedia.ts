@@ -6,9 +6,7 @@
 // app/admin/authors/new/NewAuthorForm.tsx and
 // app/admin/authors/[id]/edit/EditAuthorForm.tsx.
 
-export function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim()
-}
+export { slugify } from '@/scripts/lib/slugify.mjs'
 
 export function extractYears(text: string): { birth: number | null; death: number | null } {
   const range = text.match(/\([^)]*?(\d{3,4})\s*[–—-]\s*[^)]*?(\d{3,4})[^)]*?\)/)

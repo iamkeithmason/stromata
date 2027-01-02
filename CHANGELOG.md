@@ -7,6 +7,26 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Author addresses and the lists behind them
+
+Card: Taxonomy & author data integrity sweep
+
+The card's September list was rechecked against the live data and a wider sweep made of authors, eras and summaries.
+The proposed corrections went to Keith as a list first; the database edits wait for his approval, so they are not
+recorded here as done.
+
+- **Four author addresses** are due to change: two carried a whole attribution note, and two had lost an accented letter
+  (`vincent-of-lrins`, `juan-de-valds`). `next.config.ts` redirects the old ones. The database slugs must change just
+  before the release that carries this, or the redirects land on a 404.
+- **The cause is fixed.** The slug rule dropped accented letters instead of their accents. One shared, tested rule
+  (`scripts/lib/slugify.mjs`) now serves the admin forms for authors, texts, collections and locations, the pipeline
+  import and the Word extractor. No existing address changes because of it. Print editions and Readings keep their own
+  rule, which also drops a leading "The".
+- **Already right since September:** authors with no published texts are hidden from the index, and the Ko-fi click is in
+  the Events Register. Pliny's label (STR-218) and the "Imperial" name (STR-268) stay with their own cards.
+
+---
+
 ## 2027-01-02 — Phone tidy-up after the audit
 
 Card: Phone tidy-up: small tap targets, faint grey text and 320px overflow
