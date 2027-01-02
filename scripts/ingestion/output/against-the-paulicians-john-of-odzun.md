@@ -77,7 +77,7 @@ But we are found to be as far removed from both of them as there is no fellowshi
 
 [^1]: The Armenian word means “cut” or “cropped”. Aucher, the Venice editor, took the tyrants to be the Arabs, who then ruled Armenia. Whose “shadow-written” books are meant is not said.
 [^2]: The sign of victory is the cross. John has two verbs and each keeps one English word here: *pashtel* is “worship” and *erkrpagel* is “bow down to”. He uses both for the image of Christ and for the cross, as well as for idols. He does not keep a higher word for God alone, as the council of Nicaea did in Greek in 787.
-[^3]: Either the Paulicians or the pagans he has been describing. The “mouse-hunters” two paragraphs below suggest the Paulicians.
+[^3]: Either the Paulicians or the pagans he has been describing. The “mouse-hunters” a little further on suggest the Paulicians.
 [^4]: Compare what John says later of Christ, who receives the bowing down offered before his image. The word is the same.
 [^5]: The word translated “mire” (*khohers*) is obscure; this follows Aucher's Latin. The charge is incest, which Christian writers often made against the Persians.
 [^6]: These are an enemy's accusations. Secret murders of children and eating of their blood were charged against many groups, the first Christians among them, and nothing here shows that the Paulicians did such things.
