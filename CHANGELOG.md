@@ -7,6 +7,25 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Security updates for the site's packages
+
+`npm audit` listed 43 known flaws on 2 Jan (16 moderate, 24 high, 3 critical; it was 29 on 18 Nov). `npm audit fix`, without
+`--force`, clears all three critical ones and leaves 18 (4 moderate, 14 high). Only `package-lock.json` changes.
+
+- **The one that matters is Next.js, 15.5.18 to 15.5.31**, which closes 17 advisories. Its critical ones are in image
+  optimisation and on Windows servers; Stromata uses plain `<img>` and runs on Vercel, so neither is an obvious way in.
+- **Checked:** 1,205 tests, lint, types, the motion, em-dash and test-coverage checks, and `next build`, where the cached
+  public routes still show as static (○ or ●). The built site answered on the home page, a text, search, `/today`, authors
+  and the feed, and `/admin` still sends a visitor to the login.
+- **Left, needing a major version:** `sharp` 0.35 (era image upload in the admin, and scripts) and `@vercel/blob` 3 (PDF
+  storage; its only breaking change is Node 22). Both wait for Keith's yes. In a trial copy they passed the tests and types
+  and brought the count to 13.
+- **Left, with no safe fix yet:** `cheerio` (scripts only; npm offers a downgrade to 0.22), the copy of `postcss` inside
+  Next (build only; needs Next 16), and the selector parser inside `@tailwindcss/typography` (build only; npm offers a
+  downgrade). None of them handles anything a visitor sends.
+
+---
+
 ## 2027-01-02 — Find authors by their other names
 
 Card: Author alternate names / disambiguation
