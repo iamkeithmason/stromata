@@ -32,9 +32,10 @@
  * revalidateSite() for the slugs it changed. **Run it only with Keith's approval** (the card's last
  * step): it edits published bodies.
  *
- * METERS: Supabase egress for the bodies read (all ~410 texts: ~25 MB, about 0.5% of the 5 GB cycle
- * shared with Paideia; a dry run costs the same). CCEL: one download per volume (~3 MB each, ~35
- * volumes), cached under data/ccel/ (gitignored) so a rerun downloads nothing.
+ * METERS: Supabase egress for the bodies read. Measured 2 Jan 2027: On the Priesthood (6 texts) is 250 KB, 109 KB
+ * compressed on the wire; all 433 texts are ~26 MB, so ~11 MB on the wire, about 0.2% of the 5 GB cycle shared
+ * with Paideia. A dry run costs the same as a write. CCEL: one download per volume (~3 MB each, ~35 volumes),
+ * cached under data/ccel/ (gitignored) so a rerun downloads nothing.
  */
 import dotenv from 'dotenv'
 import path from 'node:path'
@@ -59,6 +60,9 @@ if (!url || !key) {
 }
 const supabase = createClient(url, key)
 const CACHE = path.join(ROOT, 'data', 'ccel')
+const PAGE = 40
+/** Texts whose attribution names the series but no volume (Justin is ANF, Vol. I). locateSpan still has to find them there. */
+const VOLUME_OF = { 'first-apology-martyr': 'anf01', 'second-apology-martyr': 'anf01', 'on-the-resurrection-martyr': 'anf01' }
 
 /** The print edition's checked fixes for one collection's notes, or null when it has none. */
 function correctionsFor(collection) {
@@ -83,7 +87,7 @@ async function volumeText(vol) {
   mkdirSync(CACHE, { recursive: true })
   const file = path.join(CACHE, `${vol}.txt`)
   if (existsSync(file)) return readFileSync(file, 'utf8')
-  const res = await fetch(ccelUrl(vol), { headers: { 'user-agent': 'stromata-notes-backfill' } })
+  const res = await fetch(ccelUrl(vol))
   if (!res.ok) throw new Error(`CCEL ${vol}: HTTP ${res.status}`)
   const text = await res.text()
   writeFileSync(file, text)
@@ -104,14 +108,19 @@ async function texts() {
     if (!c) return []
     q = q.eq('collection_id', c.id)
   }
-  const { data, error } = await q
-  if (error) throw error
-  return data ?? []
+  // In pages: reading every body in one query passes the anon role's statement timeout (found 2 Jan 2027).
+  const out = []
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await q.range(from, from + PAGE - 1)
+    if (error) throw error
+    out.push(...(data ?? []))
+    if ((data ?? []).length < PAGE) return out
+  }
 }
 
 const rows = []
 for (const t of await texts()) {
-  const row = { slug: t.slug, collection: t.collection?.slug ?? null, volume: volumeFor(t.source_attribution) }
+  const row = { slug: t.slug, collection: t.collection?.slug ?? null, volume: volumeFor(t.source_attribution) ?? VOLUME_OF[t.slug] ?? null }
   rows.push(row)
   if (!row.volume) { row.status = 'no-volume'; continue }
   if (/\[\^\d+\]/.test(t.body)) { row.status = 'has-footnotes'; continue }
@@ -141,13 +150,17 @@ for (const t of await texts()) {
     }
   }
   const scriptureOnly = n => defs.has(n) && isScriptureOnly(defs.get(n))
-  const placed = found.filter(p => !scriptureOnly(p.n))
-  const unmatched = missed.filter(u => !scriptureOnly(u.n))
+  // A number CCEL prints with nothing after it has no note to import.
+  const empty = n => defs.get(n) === ''
+  const skip = n => scriptureOnly(n) || empty(n)
+  const placed = found.filter(p => !skip(p.n))
+  const unmatched = missed.filter(u => !skip(u.n))
   row.markers = total
   row.placed = placed.length
   row.unmatched = unmatched
   row.missingDefs = placed.filter(p => !defs.has(p.n)).map(p => p.n)
-  row.scriptureOnly = found.length - placed.length + missed.length - unmatched.length
+  row.scriptureOnly = [...found, ...missed].filter(p => scriptureOnly(p.n)).length
+  row.empty = [...found, ...missed].filter(p => empty(p.n)).length
   row.garbled = placed.filter(p => defs.has(p.n) && looksGarbled(defs.get(p.n))).map(p => p.n)
   row.status = total === 0 ? 'no-notes' : unmatched.length || row.missingDefs.length ? 'partial' : 'matched'
   if (row.status === 'matched' && placed.length === 0) row.status = 'no-notes'
@@ -180,7 +193,7 @@ for (const r of rows) {
 const markers = rows.reduce((s, r) => s + (r.markers ?? 0), 0)
 const placed = rows.reduce((s, r) => s + (r.placed ?? 0), 0)
 console.log(`\nmatched ${by('matched')} · partial ${by('partial')} · no notes ${by('no-notes')} · not located ${by('not-located')} · no volume ${by('no-volume')} · no CCEL ${by('no-ccel')} · changed text ${by('changed-text')} · edition mismatch ${by('edition-mismatch')}`)
-const scripture = rows.reduce((s, r) => s + (r.scriptureOnly ?? 0), 0)
+const scripture = rows.reduce((s, r) => s + (r.scriptureOnly ?? 0) + (r.empty ?? 0), 0)
 console.log(`notes placed ${placed} of ${markers - scripture} to import${markers - scripture ? ` (${(100 * placed / (markers - scripture)).toFixed(1)}%)` : ''}; ${scripture} left out as only a Scripture reference (New Advent already prints these inline)`)
 for (const [collection, fixes] of correctionSets) {
   if (!fixes) continue

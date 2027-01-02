@@ -7,6 +7,28 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Translators' notes: fresh dry run, and what it found
+
+Card: Import translators' notes into published NPNF/ANF texts
+
+A dry run over all 433 published NPNF/ANF texts. **Nothing was written**; the full import waits for Keith.
+
+- **Counts:** 25,028 of 25,357 notes placed (98.7%) in 388 texts: 305 texts complete, 83 with at least one unplaced
+  note (49 of them exactly one). 38 texts have nothing to import, six are done, and Stromata Book III is in Latin.
+- **The script had stopped working on the full corpus:** one query for every body now passes the anon statement
+  timeout. It reads in pages of 40.
+- **Notes that were wrong and passed as fine:** 22 lost their later paragraphs (verse, mostly); about 250 carried link
+  numbers from CCEL's export ("[186]p. 303"); about 100 had damaged Greek the check missed. The first two are fixed and
+  the third is now flagged, 273 damaged notes in all.
+- **Texts that were missed:** Origen on John (cited as ANF Vol. X, which is CCEL's anf09), Jerome's *On Illustrious
+  Men* ("NPNF2"), and Justin's two Apologies and *On the Resurrection* (no volume named).
+- **An assumption that did not hold:** Scripture-only notes are left out because New Advent prints the reference inline.
+  In 38 texts (*Against Heresies*, *Contra Celsum*, *Dialogue with Trypho* and others) it prints almost none, so about
+  3,600 references would be lost. For Keith to rule on.
+- **Egress measured:** 109 KB compressed for On the Priesthood; about 11 MB estimated for all 433.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

@@ -46,9 +46,10 @@ export function volumeFor(attribution) {
   if (!vol) return null
   const n = parseVolumeNumber(vol[1])
   if (!n) return null
-  if (/\bANF\b|Ante-Nicene/i.test(a)) return `anf${String(n).padStart(2, '0')}`
-  if (!/\bNPNF\b|Nicene and Post-Nicene/i.test(a)) return null
-  const second = /series\s*(II|2)\b|second series/i.test(a) || (!/series\s*(I|1)\b|first series/i.test(a) && /\bWace\b/.test(a))
+  // The additional volume is cited as Vol. X (its first printing) and is CCEL's anf09; anf10 is the index.
+  if (/\bANF\b|Ante-Nicene/i.test(a)) return n === 10 ? 'anf09' : `anf${String(n).padStart(2, '0')}`
+  if (!/\bNPNF[12]?\b|Nicene and Post-Nicene/i.test(a)) return null
+  const second = /series\s*(II|2)\b|second series|\bNPNF2\b/i.test(a) || (!/series\s*(I|1)\b|first series/i.test(a) && /\bWace\b/.test(a))
   return `npnf${second ? 2 : 1}${String(n).padStart(2, '0')}`
 }
 
@@ -119,24 +120,46 @@ export function withoutDefinitions(text) {
     .replace(/^\s*_{5,}\s*$/gm, '')
     // A definition starts a paragraph; a wrapped line of text can also begin with a marker
     // ("…contradictory.\n   [48] Having yielded…"), and that is text, not a definition.
-    .replace(/(^|\n[ \t]*\n)[ \t]{0,6}\[\d+\][ \t][\s\S]*?(?=\n[ \t]*\n|(?![\s\S]))/g, '$1')
+    .replace(/(^|\n[ \t]*\n)[ \t]{0,6}\[\d+\](?:[ \t]|(?=\n))[\s\S]*?(?=\n[ \t]*\n|(?![\s\S]))/g, '$1')
 }
 
-/** Every definition in a volume: `   [42] text…` up to the next blank line, joined onto one line. */
+/**
+ * Every definition in a volume, joined onto one line. A definition starts a paragraph (a wrapped line
+ * of text that happens to begin with a marker is not one) and runs to the next definition or the
+ * section's closing rule, so a note that quotes verse keeps its later paragraphs. CCEL sometimes puts
+ * the number on a line of its own; a number with nothing after it reads as ''.
+ */
 export function readDefinitions(volumeText) {
   const defs = new Map()
-  // `(?![\s\S])` is the end of the text: with the m flag, `$` would stop at the end of the first line.
-  // A definition starts a paragraph (after a blank line); a wrapped line of text that happens to
-  // begin with a marker is not one.
-  const re = /(?:^|\n[ \t]*\n)[ \t]{0,6}\[(\d+)\][ \t]+([\s\S]*?)(?=\n[ \t]*\n|(?![\s\S]))/g
-  let m
-  while ((m = re.exec(volumeText))) {
-    const n = Number(m[1])
-    // A block can run straight into the next section's rule with no blank line between.
-    if (!defs.has(n)) defs.set(n, m[2].split(/\n\s*_{5,}/)[0].replace(/\s+/g, ' ').trim())
-    re.lastIndex = m.index + m[0].length
+  let current = null
+  let extra = []
+  const close = () => {
+    // More than a few loose paragraphs is body text after a stray marker, not a note.
+    if (current !== null && extra.length <= 4) defs.set(current, cleanDefinition([defs.get(current), ...extra].join(' ')))
+    current = null
+    extra = []
   }
+  for (const para of String(volumeText).split(/\n(?:[ \t]*\n)+/)) {
+    const head = /^\s*?[ \t]{0,6}\[(\d+)\](?:[ \t]+|\s*$|(?=\s*\n\s*_{5,}))/.exec(para)
+    // A block can run straight into the next section's rule with no blank line between.
+    const [text, ...rest] = (head ? para.slice(head[0].length) : para).split(/(?:^|\n)\s*_{5,}/)
+    if (head) {
+      close()
+      const n = Number(head[1])
+      if (!defs.has(n)) { defs.set(n, cleanDefinition(text)); current = n }
+    } else if (current !== null && text.trim()) extra.push(text)
+    if (rest.length) close()
+  }
+  close()
   return defs
+}
+
+/**
+ * One line, without the numbers CCEL's export leaves where a cross-reference was a link
+ * ("[See [186]p. 303, supra.]"). "1 [3] Kings" is the Septuagint's numbering and stays.
+ */
+function cleanDefinition(text) {
+  return text.replace(/\[\d+\](?=[\p{L}\p{N}])/gu, '').replace(/\s+/g, ' ').trim()
 }
 
 function indexOfSeq(hay, needle, from = 0) {
@@ -260,9 +283,11 @@ export function isScriptureOnly(def) {
  * NPNF Greek shows two kinds: a replacement character or "??", and Greek letters turned into Windows
  * "smart" characters (™ › ‡ € …), as in "κατ™στησε" for κατέστησε in On the Priesthood (fixed against
  * the 1889 scan in print/on-the-priesthood/corrections.json).
+ * The plain-text export adds three more: a broken character entity ("hu& 187;kes"), a word whose first
+ * letter was lost ("?nnoia"), and an asterisk inside a word ("askes*s").
  */
 export function looksGarbled(def) {
-  return /�|\?{2,}|[™›‹‡†€ˆ]/.test(def) || isTransliteratedGreek(def)
+  return /�|\?{2,}|[™›‹‡†€ˆ]|& ?\d+;|(?:^|[\s(,"'])\?\p{L}|\p{L}\*\p{L}/u.test(def) || isTransliteratedGreek(def)
 }
 
 /**
