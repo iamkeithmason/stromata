@@ -7,6 +7,28 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Search stops dropping results for common words
+
+Card: Search: common words time out and silently drop results
+
+Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to say the list was short.
+
+- **Cause:** the body search ranked every matching text (521 for "grace"), which reads about 3,500 database pages. That
+  takes 10 ms when the pages are in memory and 1 to 3 s when they are not, and they drop out after about 30 idle seconds.
+  Visitors' queries are cancelled at 3 s. The page then fell back to the old substring search, or to nothing, and showed
+  what it had as if it were everything.
+- **Migration 053 (not applied yet):** `search.common_words`, about 6 MB, holds how often each text uses each common
+  word. `search_texts_body` picks a shortlist from it and ranks only that. In rolled-back transactions on production the
+  results matched the live function for 8 of 9 queries ("grace or works" shares 18 of 20), and "grace" after 33 idle seconds took 1.2 s.
+  A pg_cron job rebuilds it nightly; a text published since is always ranked, so it is findable at once.
+- **The page** works with or without the migration. It tries a failed body search once more, no longer swaps in the weaker
+  search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
+  sending `search-no-results`, when the truth is that the search failed.
+- **Found on the way:** production has `search_texts_body` as `SECURITY INVOKER`, though 036 and 037 create it as
+  `DEFINER`. Migration 053 keeps what production has.
+
+---
+
 ## 2027-01-02 — Phone tidy-up after the audit
 
 Card: Phone tidy-up: small tap targets, faint grey text and 320px overflow
