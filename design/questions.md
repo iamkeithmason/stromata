@@ -1,5 +1,20 @@
 # Intake questions
 
+## Approve a collection's drafts together (2 Jan 2027)
+
+Brief: review a collection as one pattern, set exceptions aside, approve the rest in one press. Card "Review queue: collection-level batch approve with exceptions".
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| What counts as an exception | The existing Hold, plus drafts the queue already warns about; no new state | (default) |
+| Does it publish | No. Approve and Publish stay two presses | (default) |
+| How much Publish covers | The whole collection's approved drafts, not only the 20 on the page | (default) |
+| AI translations | Never covered; approved one at a time | (default) |
+| Standalone texts | No batch approval, because they share no source or author | (default) |
+| Must stay reachable | Every card, its edits, Approve and Hold | (default) |
+| Collisions | No public page changes, so no running test is touched | (default) |
+| Accessibility | WCAG 2.2 AA; phone first | (default) |
+
 ## Admin text record in tabs (2 Jan 2027)
 
 Brief: reorganise the long text edit form into tabs over one canonical record, so a text can be reviewed without changing page. Card "Admin text record: tabbed canonical workspace".
