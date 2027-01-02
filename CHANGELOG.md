@@ -12,9 +12,11 @@ Backlog, not here; this is what actually happened and why.
 Card: Published provenance coverage backfill
 
 The second pass on source addresses. Coverage had not moved since 28 December: 656 of 756 published texts (86.8%) carry a
-`source_url`. **Nothing has been written to the database**; storing what follows waits for Keith.
+`source_url`. **It is now 691 (91.4%), and 326 more texts point at their own page.** Keith approved all 361 addresses on
+2 Jan; they were stored that day and read back from the database, every one as listed. Only that column was
+written: bodies, attributions and provenance notes are identical before and after.
 
-**21 more sources found, 35 in all with December's 14.** They would take coverage to 691 of 756 (91.4%).
+**21 more sources found, 35 in all with December's 14.** They take coverage to 691 of 756 (91.4%).
 `--backfill` now accepts two further kinds of evidence beside the text's own record:
 
 - *A committed pipeline file that names the site.* *On the Priesthood* (six books) and John of Damascus's *Exact Exposition*
@@ -25,8 +27,8 @@ The second pass on source addresses. Coverage had not moved since 28 December: 6
   hundreds to thousands of places, and the printed edition's (from CCEL) in six at most. December's rule stands where the wording
   settles nothing: *Theophilus to Autolycus* matches both about equally, so it stays empty.
 
-**326 texts carry an address that does not hold them.** When a work came from several pages, the import gave every part the
-work's index or its first page: all 124 *Tractates on John* share one address. `--correct` checks a replacement for each.
+**326 texts carried an address that did not hold them.** When a work came from several pages, the import gave every part the
+work's index or its first page: all 124 *Tractates on John* shared one address. `--correct` checks a replacement for each.
 The new page must be on the same site and hold at least 90% of the text, and the old one must not hold it. All 326 pass, the
 lowest at 97.1%. The cause is fixed too: `fetch-texts.mjs` now records each page's own address.
 
