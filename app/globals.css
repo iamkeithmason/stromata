@@ -390,6 +390,8 @@
   min-height: 0;
   overflow: hidden;
   display: grid;
+  /* minmax(0): without it the column takes the search form's own width and runs off a 320px screen. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 2.75rem 1.5rem 2.5rem;
   background:
@@ -1020,6 +1022,11 @@ body {
   outline: 2px solid var(--gold-ink);
   outline-offset: 2px;
 }
+/* A boxed field shows its focus ring on the box, not inside it. */
+@supports selector(:has(*)) {
+  .field-box:has(.field-input:focus-visible) { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+  .field-box .field-input:focus-visible { outline: none; }
+}
 
 /* Reader typography settings (app/components/ReaderSettings.tsx): the reading
    column's body size is --text-prose × a reader-set scale. At scale 1 this is
@@ -1438,6 +1445,26 @@ a:focus-visible .lancet { filter: var(--shadow-arch-lift); }
 }
 .author-bio-clamp p {
   margin-bottom: 0;
+}
+
+/* tap-area: grows a small text link to a 44px tap target without moving anything.
+   The padding is what 44px needs beyond one line of the link's own text, and the
+   equal negative margin gives the space back. Needs inline-block (or a block), and
+   room around it: two of these on neighbouring lines would overlap. */
+.tap-area {
+  position: relative; /* above the next line, so its text does not cover the padding */
+  --tap-pad: max(0px, calc((44px - 1lh) / 2));
+  padding-block: var(--tap-pad);
+  margin-block: calc(-1 * var(--tap-pad));
+}
+/* The focus ring hugs the words, not the padding, so it never crosses the next line. */
+.tap-area:focus-visible { outline: none; }
+.tap-area:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--tap-pad) - 2px) -4px;
+  outline: 2px solid var(--focus-ring);
+  border-radius: 2px;
 }
 
 /* Content shells that align to the same grid but carry no rail. */
@@ -2068,7 +2095,9 @@ article.prose-body > div:first-of-type > p::first-letter {
 /* Metadata links are real tap targets on a phone (44px), without changing
    the line's look. */
 @media (max-width: 767.98px) {
-  .author-meta a { padding: 0.7rem 0; } /* inline: a larger hit area, same line height */
+  /* Inline padding alone is not enough: when the line wraps, the next line covers it. */
+  .author-meta { line-height: 44px; }
+  .author-meta a { padding: 0.7rem 0; white-space: nowrap; }
 }
 /* The "Contents" jump under a collection cover: a 44px target. */
 .contents-jump { min-height: 44px; }

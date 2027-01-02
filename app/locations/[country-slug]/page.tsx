@@ -112,23 +112,23 @@ export default async function CountryPage({ params }: Props) {
       <main id="main-content" className="content-shell py-12">
         <div className="mb-10">
           <div className="flex items-baseline justify-between mb-3">
-            <h1 className="font-serif italic text-xl" style={{ color: '#1b1b1b' }}>{location.name}</h1>
-            <span className="smallcaps" style={{ color: '#6f6a60' }}>
+            <h1 className="font-serif italic text-xl" style={{ color: 'var(--ink)' }}>{location.name}</h1>
+            <span className="smallcaps" style={{ color: 'var(--ink-faint)' }}>
               {authors.length} {authors.length === 1 ? 'author' : 'authors'}
             </span>
           </div>
-          <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+          <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
         </div>
 
         {location.alternative_names && (
-          <p className="text-sm mb-6" style={{ color: '#6f6a60' }}>
+          <p className="text-sm mb-6" style={{ color: 'var(--ink-faint)' }}>
             Also known as: {location.alternative_names}
           </p>
         )}
 
         {location.description && (
           <div className="mb-10">
-            <p className="font-serif leading-relaxed" style={{ color: '#1b1b1b' }}>{location.description}</p>
+            <p className="font-serif leading-relaxed" style={{ color: 'var(--ink)' }}>{location.description}</p>
           </div>
         )}
 
@@ -142,29 +142,29 @@ export default async function CountryPage({ params }: Props) {
                   <div className="mb-3">
                     <Link prefetch={false}
                       href={`/authors/${a.slug}`}
-                      className="font-serif text-lg hover:opacity-70 transition-opacity"
-                      style={{ color: '#1b1b1b' }}
+                      className="tap-area inline-block font-serif text-lg hover:opacity-70 transition-opacity"
+                      style={{ color: 'var(--ink)' }}
                       data-umami-event="location-browse-click"
                       data-umami-event-from="location-page"
                     >
                       {a.name}
                     </Link>
                     {(dates || a.tradition || a.era) && (
-                      <p className="text-sm mt-0.5" style={{ color: '#6f6a60' }}>
+                      <p className="text-sm mt-0.5" style={{ color: 'var(--ink-faint)' }}>
                         {[dates, a.tradition?.name, a.era?.label].filter(Boolean).join(' · ')}
                       </p>
                     )}
                   </div>
 
                   {authorTexts.length > 0 && (
-                    <ul className="divide-y border-l-2 pl-4" style={{ borderColor: '#e5e0d8' }}>
+                    <ul className="divide-y border-l-2 pl-4" style={{ borderColor: 'var(--rule-soft)' }}>
                       {authorTexts.map(t => (
-                        <li key={t.id} className="py-2">
-                          <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="location-page" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-baseline justify-between group">
-                            <span className="font-serif text-sm group-hover:opacity-70 transition-opacity" style={{ color: '#1b1b1b' }}>
+                        <li key={t.id}>
+                          <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="location-page" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-baseline justify-between py-3 md:py-2 group">
+                            <span className="font-serif text-sm group-hover:opacity-70 transition-opacity" style={{ color: 'var(--ink)' }}>
                               {t.title}
                             </span>
-                            <span className="text-xs ml-4 shrink-0" style={{ color: '#9c9589' }}>
+                            <span className="text-xs ml-4 shrink-0" style={{ color: 'var(--ink-faint)' }}>
                               {readingMinutes(t.word_count)} min · {t.genre?.name}
                             </span>
                           </Link>
@@ -174,14 +174,14 @@ export default async function CountryPage({ params }: Props) {
                   )}
 
                   {authorTexts.length === 0 && (
-                    <p className="text-sm ml-4" style={{ color: '#9c9589' }}>No texts published yet.</p>
+                    <p className="text-sm ml-4" style={{ color: 'var(--ink-faint)' }}>No texts published yet.</p>
                   )}
                 </div>
               )
             })}
           </div>
         ) : (
-          <p className="text-sm" style={{ color: '#6f6a60' }}>No authors from this location yet.</p>
+          <p className="text-sm" style={{ color: 'var(--ink-faint)' }}>No authors from this location yet.</p>
         )}
       </main>
       <TrackPageEvent event="location-page-view" data={{ location: location.name }} />

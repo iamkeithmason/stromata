@@ -191,7 +191,7 @@ export default async function CollectionPage({ params }: Props) {
                   {/* "A", "A and B", "A, B and C" — mirrors formatAuthorNames. */}
                   {i > 0 && (i === authors.length - 1 ? ' and ' : ', ')}
                   {isLinkable(a) ? (
-                    <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="collection-page" data-umami-event-author={a.name} href={`/authors/${a.slug}`} className="hover:opacity-70 transition-opacity">
+                    <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="collection-page" data-umami-event-author={a.name} href={`/authors/${a.slug}`} className="tap-area inline-block hover:opacity-70 transition-opacity">
                       {a.name}
                     </Link>
                   ) : a.name}

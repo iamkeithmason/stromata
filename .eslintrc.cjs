@@ -119,11 +119,8 @@ const legacyRawColour = [
   'app/components/MarkdownEditor.tsx',
   'app/components/ReaderSettings.tsx',
   'app/components/TableOfContents.tsx',
-  'app/locations/\\[country-slug\\]/page.tsx',
   'app/locations/page.tsx',
-  'app/scripture/\\[ref\\]/page.tsx',
   'app/scripture/page.tsx',
-  'app/search/page.tsx',
   'app/texts/\\[slug\\]/page.tsx',
 ]
 
