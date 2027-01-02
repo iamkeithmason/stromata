@@ -76,6 +76,23 @@ existed, and 333 of 733 genre picks shared no theme with the text above them.
 
 ---
 
+## 2027-01-02 — Editing a text updates its Scripture references
+
+Card: none
+
+The follow-up to the import fix below. Saving a new body in the admin form left the text's old citations in the index.
+
+- **All three admin routes that write a body now re-index that text** (`lib/scripture/schedule-index.ts`): creating a text,
+  saving the edit form, and approving paragraph breaks. It runs after the save has answered, because the longest bodies take a
+  few seconds to parse. A save that leaves the body alone does nothing.
+- **Lookups:** the `/scripture` index refreshes at once; the chapter and verse pages keep their daily refresh.
+- **If it fails,** the save stands and the server log gives the command that repairs it. The admin does not show it.
+- **One implementation** (`lib/scripture/sync-index.ts`), shared with `backfill-scripture-refs.ts`. A test fails on an admin
+  route that writes a body without re-indexing. Scripts that edit bodies directly still need the backfill command.
+- **Meter: Supabase egress.** One extra read of the saved body per changed save, and one of the old body on every form save.
+
+---
+
 ## 2027-01-02 — Every import now indexes its own Scripture references
 
 Card: none
@@ -95,8 +112,7 @@ published texts that cite Scripture, about 12,600 citations. Looking up Matthew 
 - **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
   edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
 
-**Still open:** editing a body in the admin form does not re-index it. Until it does, run
-`npx tsx scripts/backfill-scripture-refs.ts --slug=<slug>` after changing citations in a published text.
+Editing a body in the admin form did not re-index it either; the entry above fixes that.
 
 ---
 

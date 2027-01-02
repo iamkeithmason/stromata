@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidateText } from '@/lib/publishing/publish-text'
+import { scheduleScriptureIndex } from '@/lib/scripture/schedule-index'
 import { createServerClient } from '@/lib/supabase/server'
 import { themeCapError } from '@/lib/admin/theme-cap'
 import { noteProblemMessage } from '@/lib/markdown/notes'
@@ -104,6 +105,7 @@ export async function POST(request: NextRequest) {
   // per route — this used to miss the collection, era, tradition and location
   // pages, all of which are ISR and all of which render this text.
   await revalidateText(supabase, text.id)
+  scheduleScriptureIndex(text.id)
 
   return NextResponse.json({ ok: true })
 }
