@@ -22,6 +22,9 @@ Evagrius got the same six and half the library's authors were never offered.
 - **Meter: Supabase egress.** Two reads that are the same for every author page, so one cached copy serves them all. The
   larger is the text pages' own library read (about 89 KB on the wire). No bodies.
 - Not changed: the row's design, six at most, no drafts, nobody without a published text, and `from = related-figures`.
+
+---
+
 ## 2027-01-02 — Translators' notes imported across the library
 
 Card: Import translators' notes into published NPNF/ANF texts
