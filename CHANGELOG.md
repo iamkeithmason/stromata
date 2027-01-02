@@ -22,6 +22,31 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+## 2027-01-02 — The admin text record in tabs
+
+Card: Admin text record: tabbed canonical workspace
+
+The text edit page was one form about thirty fields long, and a full review also meant opening other pages. It is now one
+record in five tabs, with a single save.
+
+- **Tabs:** Content (summary, draft note, introduction, body), Metadata (title, slug, author, genre, themes, homepage
+  feature), Source (the provenance panel and its fields), Related (collection, read next, and where else the text appears) and
+  History (dates, kept earlier versions, review state, editorial drafts waiting). `?tab=source` opens a tab directly.
+- **One form, never five.** Every tab stays mounted and the save always sends the whole record, because the route writes null
+  for anything missing. `lib/admin/text-record.ts` holds the field-to-tab map and the payload, and a test pins its keys.
+- **Saving stays on the text.** It used to go back to the Overview. The bar with Published and Save is in view from every
+  tab, and its button says "Save and publish" or "Save and unpublish" when that is what it will do.
+- **Nothing hides in a closed tab.** A tab with unsaved work carries a dot, Source carries "!" while provenance is
+  incomplete, a bad field opens its own tab, and leaving with unsaved work (a link, Back, Sign out) asks first.
+- **The provenance panel follows the fields as you type**, instead of describing the last save.
+- **Fixed on the way:** saving while the body was in Preview failed with "Required fields missing", because the preview
+  removes the textarea the form read. The page no longer fetches the search index column, about as heavy as the body.
+- **Context switches for one text** (the card's measure): checking its collection neighbours, Readings, print editions and
+  kept versions took four other admin pages or a database query. It now takes none.
+- **History is only what the database holds.** Single edits are not logged, and the tab says so.
+
+---
+
 ## 2027-01-02 — Author bios in the phone review queue
 
 Card: Author bio review in the mobile queue
@@ -63,6 +88,30 @@ existed, and 333 of 733 genre picks shared no theme with the text above them.
 - **Unchanged:** the editor's pick leads, three at most, the layout, and the analytics values.
 - **Still odd in places.** Shared themes are broad: William Thorpe's trial still leads to Theodoret's *Eranistes*. The
   hand-picked pairs card (STR-291) is the fix for those.
+
+---
+
+## 2027-01-02 — Every import now indexes its own Scripture references
+
+Card: none
+
+The Theme × Scripture investigation (STR-201) found that the Scripture index held no text added since September: 393
+published texts that cite Scripture, about 12,600 citations. Looking up Matthew 5 found 44 texts; 139 cite it.
+
+- **Cause:** indexing was a second command, chained only in `npm run pipeline:import`. The admin import button and
+  CLAUDE.md both run `node scripts/pipeline-import.mjs`, which did not do it.
+- **Import:** `pipeline-import.mjs` now indexes the texts it has just imported (`scripts/lib/index-scripture.mjs`). If
+  that fails, the texts stay imported, and the run exits non-zero with the command that repairs it.
+- **Backfill script:** `--slug=` takes a list; `--slug` and `--force` now add missing rows and then remove the ones the
+  body no longer supports. Before, a text whose citations had all gone kept its old rows. It also pages past
+  PostgREST's 1,000-row limit, and reads ten bodies at a time, because forty hit the statement timeout.
+- **Parser:** "is 4", "number 36" and a book name that ends a paragraph before a section number ("…John.\n\n10.") are no
+  longer references. A typed lookup such as "acts 2" still works.
+- **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
+  edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
+
+**Still open:** editing a body in the admin form does not re-index it. Until it does, run
+`npx tsx scripts/backfill-scripture-refs.ts --slug=<slug>` after changing citations in a published text.
 
 ---
 
