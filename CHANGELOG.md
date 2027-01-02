@@ -233,9 +233,11 @@ Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to
 - **Migrations 054 and 055 (applied 2 Jan with Keith's approval):** `search.common_words`, about 6 MB and rebuilt nightly,
   lets the function rank a shortlist instead of every match. Two runs of 15 public calls each passed 14: the first call
   of each still timed out.
-- **Migration 056 (not applied yet):** one helper, outside the public API, does the index lookup and returns only the ids
-  of published texts. Excerpts come from a text's first 20,000 characters when the search matches there. Tested as a
-  visitor and rolled back: same results and order for 10 searches, 2,148 pages read instead of 6,052, 0.2 to 0.4 s warm.
+- **Migration 056 (applied 2 Jan with Keith's approval):** one helper, outside the public API, does the index lookup and
+  returns only the ids of published texts. Excerpts come from a text's first 20,000 characters when the search matches
+  there. Same results and order for 10 searches, 2,148 pages read instead of 6,052.
+- **Result:** grace, faith and prayer each returned the same 20 texts on five public calls out of five, the slowest 2.3 s
+  and most under 1 s. "grace" after two quiet minutes took 1.5 s.
 - **The page** works with or without the migrations. It tries a failed body search once more, no longer swaps in the weaker
   search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
   sending `search-no-results`, when the truth is that the search failed.
