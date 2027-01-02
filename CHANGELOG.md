@@ -22,6 +22,14 @@ link to it. Screen readers hear a short hidden key. Print drops the band. The ma
 
 Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
 numbers: Keith chose to ship it with /today's launch week.
+
+On 2 Jan Keith asked for the underline to behave like mymind's highlighter. `app/components/QuoteInk.tsx` now draws it
+as a pen would: from a fresh random seed each visit, a line at a time as the passage scrolls into view, stronger while
+wet and then drying to the approved tone. The strokes sit in a layer behind the words (`lib/reader/quote-ink.ts` holds
+the shapes), so the text and its markup are untouched. Without script, or if drawing ever fails, the plain band stays;
+under reduced motion the strokes are simply there; high-contrast modes get a real underline. Review:
+`design/qa/2027-01-02-hand-drawn-quote-underline.md`.
+
 ## 2027-01-02 — The admin text record in tabs
 
 Card: Admin text record: tabbed canonical workspace

@@ -145,6 +145,18 @@ Brief: show an approved, verbatim line from the day's text on /today, to tempt r
 | Which passages | Approved picks only, polemical ones left out | Default |
 | Accessibility | WCAG 2.2 AA; a hidden key explains the highlights to screen readers | Added after QA |
 
+## The quote underline, drawn by hand (2 Jan 2027)
+
+Brief: make the gold underline behave like mymind's highlighter (Keith, 2 Jan).
+
+| Question | Default taken | Keith's answer |
+|---|---|---|
+| Underline or full highlight | Stays an underline, as chosen on 22 Dec | Draft for his review |
+| When it draws | Once per visit, as the passage scrolls into view | Draft for his review |
+| Long passages | One clock of at most 1.6 seconds, so lines below the screen are already drawn on arrival | Default |
+| Reduced motion, no script, high contrast | Strokes already there; the plain band; a real underline | Default |
+| Ship date | Unchanged, with the 18 Jan release | Hold until 18 Jan (Keith, 22 Dec) |
+
 ## Author bios in the phone review queue (2 Jan 2027)
 
 Brief: backlog card STR-202, approved 31 Dec 2026. An admin screen, no public layout change.

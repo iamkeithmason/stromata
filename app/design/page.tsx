@@ -131,6 +131,7 @@ export default function DesignPage() {
               <ColourSwatch token="--hero-ground" label="Frontispiece hero (stable)" />
               <ColourSwatch token="--highlight" label="Yellow highlight" />
               <ColourSwatch token="--quote-mark" label="Quote underline" />
+              <ColourSwatch token="--quote-mark-wet" label="Quote underline, still wet" />
               <ColourSwatch token="--highlight-2" label="Green highlight" />
               <ColourSwatch token="--highlight-3" label="Pink highlight" />
             </div>
@@ -338,6 +339,9 @@ export default function DesignPage() {
             <TokenValue token="--dur-sheet-out" label="Sheet closes" />
             <TokenValue token="--ease-sheet" label="Sheet easing" />
             <TokenValue token="--dur-track" label="Progress following scroll" />
+            <TokenValue token="--dur-ink" label="Quote underline, drawn" />
+            <TokenValue token="--ease-ink" label="Quote underline easing" />
+            <TokenValue token="--dur-dry" label="Quote underline, drying" />
             <TokenValue token="--lift-hover" label="Cover lift under a pointer" />
           </div>
         </Section>

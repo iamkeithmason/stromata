@@ -6,6 +6,7 @@ import { textPageFallbackDescription, textPageTitle } from '@/lib/text-title'
 import { createPublicClient } from '@/lib/supabase/public'
 import { orThrow } from '@/lib/supabase/query'
 import MarkdownBody from '@/app/components/MarkdownBody'
+import QuoteInk from '@/app/components/QuoteInk'
 import { SiteHeader } from '@/app/components/SiteHeader'
 import { RecordVisit } from '@/app/components/RecordVisit'
 import { ReadingProgressBar } from '@/app/components/ReadingProgressBar'
@@ -673,9 +674,13 @@ export default async function TextPage({ params }: Props) {
             {(quoteMarks.quotes as Record<string, string[]>)[slug] && (
               <p id={QUOTE_MARK_KEY_ID} className="sr-only">Highlighted passages are lines the editor has picked out as worth keeping.</p>
             )}
-            <article id="text-body" className="prose-body mb-16">
-              <MarkdownBody content={body} sections={locatedSections} quotes={(quoteMarks.quotes as Record<string, string[]>)[slug]} />
-            </article>
+            {/* `isolate` keeps the ink layer behind the words but in front of the page. */}
+            <div className="isolate">
+              {(quoteMarks.quotes as Record<string, string[]>)[slug] && <QuoteInk bodyId="text-body" />}
+              <article id="text-body" className="prose-body mb-16">
+                <MarkdownBody content={body} sections={locatedSections} quotes={(quoteMarks.quotes as Record<string, string[]>)[slug]} />
+              </article>
+            </div>
             <TrackPassageCopy slug={slug} bodySelector="#text-body" />
 
             {/* Paper only: where the printout came from, and the terms. */}
