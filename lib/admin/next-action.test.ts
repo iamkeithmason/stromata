@@ -9,7 +9,7 @@ import { waitingActions, type WaitingCounts } from './next-action'
 
 const NONE: WaitingCounts = {
   approvedDrafts: 0, pendingDrafts: 0, fetchedToReview: 0, sourcerBundles: 0,
-  introductions: 0, sections: 0, paragraphs: 0, beginWith: 0,
+  introductions: 0, sections: 0, paragraphs: 0, beginWith: 0, authorBios: 0,
 }
 
 test('nothing waiting', () => {
