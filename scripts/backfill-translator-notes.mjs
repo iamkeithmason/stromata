@@ -5,7 +5,7 @@
  *
  *   node scripts/backfill-translator-notes.mjs --collection=on-the-priesthood   # dry run, one work
  *   node scripts/backfill-translator-notes.mjs                                  # dry run, all NPNF/ANF texts
- *   node scripts/backfill-translator-notes.mjs --slug=on-the-priesthood-book-i --write
+ *   node scripts/backfill-translator-notes.mjs --slug=on-the-priesthood-book-i --write --backup=<dir>
  *   node scripts/backfill-translator-notes.mjs --json=<file>                    # write the report as JSON
  *   node scripts/backfill-translator-notes.mjs --collection=… --out=<dir>       # save each proposed body as <slug>.md
  *
@@ -18,6 +18,12 @@
  * prints the reference inline, and on a phone each would be a tap with nothing new behind it. They
  * are counted in the report, and an unplaced one does not hold a text back.
  *
+ * The exception is a text whose page prints almost none of those references (printsReferences; 38 texts on
+ * 2 Jan 2027, among them Against Heresies and Contra Celsum): it gets them as notes (Keith, 2 Jan 2027).
+ *
+ * --leave-out imports what can be read and leaves out each unplaced or garbled note, instead of refusing the
+ * text. --write also needs --backup=<dir>, where each original body is saved before it is changed.
+ *
  * Where a checked print edition exists, its notes are used instead of CCEL's wording:
  * print/<collection-slug>/notes.json lists each text's notes in reading order, keeping the Greek that
  * CCEL's plain-text export transliterates; they are paired with CCEL's markers by position, and only
@@ -28,7 +34,7 @@
  * matches no note is reported, so a stale file shows up.
  *
  * --write is refused for any text with an unplaced marker, a garbled definition, existing footnotes,
- * or a body that changes outside the notes. It needs SUPABASE_SERVICE_ROLE_KEY and calls
+ * or a body that changes outside the notes (--leave-out relaxes the first two). It needs SUPABASE_SERVICE_ROLE_KEY and calls
  * revalidateSite() for the slugs it changed. **Run it only with Keith's approval** (the card's last
  * step): it edits published bodies.
  *
@@ -43,7 +49,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createClient } from '@supabase/supabase-js'
 import {
-  alignEditionNotes, applyNotes, ccelUrl, isScriptureOnly, locateSpan, looksGarbled, placeMarkers, readDefinitions,
+  alignEditionNotes, applyNotes, ccelUrl, isScriptureOnly, locateSpan, looksGarbled, placeMarkers, printsReferences, readDefinitions,
   readMarkers, stripNotes, volumeFor,
 } from './lib/translator-notes.mjs'
 
@@ -52,6 +58,10 @@ dotenv.config({ path: path.join(ROOT, '.env.local'), override: false, quiet: tru
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true] }))
 const write = args.write === true
+if (write && typeof args.backup !== 'string') {
+  console.error('--write needs --backup=<dir>: each original body is saved there first')
+  process.exit(1)
+}
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = write ? process.env.SUPABASE_SERVICE_ROLE_KEY : (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)
 if (!url || !key) {
@@ -96,7 +106,7 @@ async function volumeText(vol) {
 
 async function texts() {
   let q = supabase.from('texts')
-    .select('id, slug, body, source_attribution, collection:collections(slug)')
+    .select('id, slug, body, updated_at, source_attribution, collection:collections(slug)')
     .eq('published', true)
     .or('source_attribution.ilike.%NPNF%,source_attribution.ilike.%ANF%,source_attribution.ilike.%Nicene%')
     .order('slug')
@@ -149,11 +159,12 @@ for (const t of await texts()) {
       defs.set(n, d)
     }
   }
-  const scriptureOnly = n => defs.has(n) && isScriptureOnly(defs.get(n))
+  row.keepsScripture = !printsReferences(t.body, found, defs)
+  const scriptureOnly = n => !row.keepsScripture && defs.has(n) && isScriptureOnly(defs.get(n))
   // A number CCEL prints with nothing after it has no note to import.
   const empty = n => defs.get(n) === ''
   const skip = n => scriptureOnly(n) || empty(n)
-  const placed = found.filter(p => !skip(p.n))
+  let placed = found.filter(p => !skip(p.n))
   const unmatched = missed.filter(u => !skip(u.n))
   row.markers = total
   row.placed = placed.length
@@ -162,7 +173,12 @@ for (const t of await texts()) {
   row.scriptureOnly = [...found, ...missed].filter(p => scriptureOnly(p.n)).length
   row.empty = [...found, ...missed].filter(p => empty(p.n)).length
   row.garbled = placed.filter(p => defs.has(p.n) && looksGarbled(defs.get(p.n))).map(p => p.n)
-  row.status = total === 0 ? 'no-notes' : unmatched.length || row.missingDefs.length ? 'partial' : 'matched'
+  if (args['leave-out']) {
+    placed = placed.filter(p => defs.has(p.n) && !row.garbled.includes(p.n))
+    row.importing = placed.length
+  }
+  const complete = !unmatched.length && !row.missingDefs.length && !row.garbled.length
+  row.status = total === 0 ? 'no-notes' : complete || args['leave-out'] || !(unmatched.length || row.missingDefs.length) ? 'matched' : 'partial'
   if (row.status === 'matched' && placed.length === 0) row.status = 'no-notes'
   if (row.status === 'matched') {
     const out = applyNotes(t.body, placed, defs)
@@ -173,10 +189,14 @@ for (const t of await texts()) {
       mkdirSync(args.out, { recursive: true })
       writeFileSync(path.join(args.out, `${t.slug}.md`), out.body)
     }
-    if (write && row.status === 'matched' && !row.garbled.length) {
-      const { error } = await supabase.from('texts').update({ body: out.body }).eq('id', t.id).eq('published', true)
-      row.written = !error
-      if (error) row.detail = error.message
+    if (write && row.status === 'matched' && (args['leave-out'] || !row.garbled.length)) {
+      mkdirSync(args.backup, { recursive: true })
+      writeFileSync(path.join(args.backup, `${t.slug}.md`), t.body)
+      // Only if nobody has saved the text since it was read.
+      const { data: saved, error } = await supabase.from('texts').update({ body: out.body })
+        .eq('id', t.id).eq('published', true).eq('updated_at', t.updated_at).select('id')
+      row.written = !error && saved.length === 1
+      if (!row.written) row.detail = error?.message ?? 'changed since it was read; run it again'
     }
   }
 }

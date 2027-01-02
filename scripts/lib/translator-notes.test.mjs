@@ -5,7 +5,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  alignEditionNotes, applyNotes, isScriptureOnly, locateSpan, looksGarbled, norm, parseVolumeNumber, placeMarkers, readDefinitions,
+  alignEditionNotes, applyNotes, isScriptureOnly, locateSpan, looksGarbled, norm, parseVolumeNumber, placeMarkers, printsReferences, readDefinitions,
   stripNotes, volumeFor, withoutDefinitions,
 } from './translator-notes.mjs'
 
@@ -177,4 +177,12 @@ test('looksGarbled flags broken entities, lost first letters and asterisks insid
   assert.equal(looksGarbled('This conception of the idea (?nnoia) is thoroughly Gnostic.'), true)
   assert.equal(looksGarbled('askes*s (so throughout the Vita).'), true)
   assert.equal(looksGarbled('Cicero asks: "Quonam modo amicus esse poterit?" and so on.'), false)
+})
+
+test('printsReferences is false only when a page shows almost none of its notes\' references', () => {
+  const defs = new Map([[1, 'Isa. vii. 14.'], [2, 'Luke i. 2.'], [3, 'Gen. i. 26.'], [4, 'i.e., the Jews.']])
+  const placed = [1, 2, 3, 4].map(n => ({ n, at: n * 5 }))
+  assert.equal(printsReferences('Behold, a virgin shall conceive, and so it was written.', placed, defs), false)
+  assert.equal(printsReferences('Behold, a virgin Isaiah 7:14 shall conceive, and so on.', placed, defs), true)
+  assert.equal(printsReferences('Behold, a virgin shall conceive.', placed.slice(0, 2), defs), true)
 })

@@ -279,6 +279,25 @@ export function isScriptureOnly(def) {
 }
 
 /**
+ * Whether the page already prints the Scripture references its notes give ("Isaiah 7:14" beside the
+ * quotation). True for most New Advent texts, and then Scripture-only notes are left out. False when
+ * three or more are missing and fewer than one in twenty is found within 300 characters of its place:
+ * those texts keep them (Keith, 2 Jan 2027), or the quotation would go unidentified.
+ */
+export function printsReferences(body, placed, definitions) {
+  let found = 0, absent = 0
+  for (const p of placed) {
+    const def = definitions.get(p.n)
+    if (!def || !isScriptureOnly(def)) continue
+    const ref = /([ivxlc]+)\.? ?(\d+)/.exec(def.replace(/^(?:See |Cf\. |Comp\. )?(?:[1-3] ?)?[A-Z][a-z]+\.? ?/, ''))
+    const near = body.slice(Math.max(0, p.at - 300), p.at + 300)
+    if (ref && new RegExp(`\\b(?:${parseVolumeNumber(ref[1])}:${ref[2]}|${ref[1]}\\.? ?${ref[2]})\\b`, 'i').test(near)) found++
+    else absent++
+  }
+  return absent < 3 || found / (found + absent) >= 0.05
+}
+
+/**
  * Garbled or untranscribed Greek in a definition is flagged, never guessed. CCEL's transcription of
  * NPNF Greek shows two kinds: a replacement character or "??", and Greek letters turned into Windows
  * "smart" characters (™ › ‡ € …), as in "κατ™στησε" for κατέστησε in On the Priesthood (fixed against
