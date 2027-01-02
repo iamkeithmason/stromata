@@ -27,7 +27,7 @@ test('picks one per rule, with the rule as the reason', () => {
     ...base,
     sameAuthor: [c('1', { authorId: 'a1', authorName: 'Augustine' })],
     sameTheme: [c('2', { themeSlugs: ['humility'] })],
-    sameGenre: [c('3')],
+    sameGenre: [c('3', { themeSlugs: ['prayer'] })],
   })
   assert.deepEqual(picks.map(p => [p.kind, p.reason, p.slug]), [
     ['author', 'More from Augustine', 'text-1'],
@@ -42,7 +42,7 @@ test('never repeats a text across slots or returns the text itself', () => {
     ...base,
     sameAuthor: [shared, c('self', { authorId: 'a1' })],
     sameTheme: [shared, c('2', { themeSlugs: ['prayer'] })],
-    sameGenre: [shared, c('2')],
+    sameGenre: [shared, c('2', { themeSlugs: ['prayer'] })],
   })
   const slugs = picks.map(p => p.slug)
   assert.equal(new Set(slugs).size, slugs.length)
@@ -73,8 +73,16 @@ test('theme slot prefers more shared themes and never the same author', () => {
 })
 
 test('genre slot never offers the same author', () => {
-  const picks = pickReadNext({ ...base, sameGenre: [c('1', { authorId: 'a1' })] })
+  const picks = pickReadNext({ ...base, sameGenre: [c('1', { authorId: 'a1', themeSlugs: ['prayer'] })] })
   assert.deepEqual(picks, [])
+})
+
+test('genre slot needs a shared theme, however close the length', () => {
+  const unrelated = c('1', { themeSlugs: ['education'] })
+  const related = c('2', { themeSlugs: ['humility'], word_count: 9000 })
+  const picks = pickReadNext({ ...base, sameGenre: [unrelated, c('3'), related] })
+  assert.deepEqual(picks.map(p => p.slug), ['text-2'])
+  assert.deepEqual(pickReadNext({ ...base, sameGenre: [unrelated, c('3')] }), [])
 })
 
 test('is deterministic: closest length, then title', () => {
@@ -105,7 +113,7 @@ test('the editorial pick leads with its sentence, and the rules fill the rest up
     editorial: { candidate: c('ed', { title: 'The Didache' }), note: 'The same worship, described from the inside.' },
     sameAuthor: [c('1', { authorId: 'a1', authorName: 'Augustine' })],
     sameTheme: [c('2', { themeSlugs: ['humility'] })],
-    sameGenre: [c('3')],
+    sameGenre: [c('3', { themeSlugs: ['prayer'] })],
   })
   assert.deepEqual(picks.map(p => [p.kind, p.reason, p.slug]), [
     ['editorial', 'The same worship, described from the inside.', 'text-ed'],
@@ -135,7 +143,7 @@ test('an editorial pick may be short or a sibling part, but never the text itsel
 test('picks carry the cover fields through', () => {
   const [p] = pickReadNext({
     ...base,
-    sameGenre: [c('3', { accessionNumber: 41, deathYear: 430, traditionSlug: 'patristic', word_count: 2500 })],
+    sameGenre: [c('3', { themeSlugs: ['prayer'], accessionNumber: 41, deathYear: 430, traditionSlug: 'patristic', word_count: 2500 })],
   })
   assert.deepEqual(
     [p.accessionNumber, p.deathYear, p.traditionSlug, p.wordCount],
