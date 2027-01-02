@@ -7,6 +7,31 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — The admin text record in tabs
+
+Card: Admin text record: tabbed canonical workspace
+
+The text edit page was one form about thirty fields long, and a full review also meant opening other pages. It is now one
+record in five tabs, with a single save.
+
+- **Tabs:** Content (summary, draft note, introduction, body), Metadata (title, slug, author, genre, themes, homepage
+  feature), Source (the provenance panel and its fields), Related (collection, read next, and where else the text appears) and
+  History (dates, kept earlier versions, review state, editorial drafts waiting). `?tab=source` opens a tab directly.
+- **One form, never five.** Every tab stays mounted and the save always sends the whole record, because the route writes null
+  for anything missing. `lib/admin/text-record.ts` holds the field-to-tab map and the payload, and a test pins its keys.
+- **Saving stays on the text.** It used to go back to the Overview. The bar with Published and Save is in view from every
+  tab, and its button says "Save and publish" or "Save and unpublish" when that is what it will do.
+- **Nothing hides in a closed tab.** A tab with unsaved work carries a dot, Source carries "!" while provenance is
+  incomplete, a bad field opens its own tab, and leaving with unsaved work (a link, Back, Sign out) asks first.
+- **The provenance panel follows the fields as you type**, instead of describing the last save.
+- **Fixed on the way:** saving while the body was in Preview failed with "Required fields missing", because the preview
+  removes the textarea the form read. The page no longer fetches the search index column, about as heavy as the body.
+- **Context switches for one text** (the card's measure): checking its collection neighbours, Readings, print editions and
+  kept versions took four other admin pages or a database query. It now takes none.
+- **History is only what the database holds.** Single edits are not logged, and the tab says so.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

@@ -12,6 +12,7 @@ export default function LogoutButton() {
 
   return (
     <button
+      data-leaves-page // an unsaved text form asks first
       onClick={handleLogout}
       className="shrink-0 text-sm text-stone-300 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >

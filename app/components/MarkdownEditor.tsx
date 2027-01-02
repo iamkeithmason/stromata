@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { memo, useMemo, useRef, useState } from 'react'
 import { insertEditorNote, noteProblemMessage } from '@/lib/markdown/notes'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -12,6 +12,9 @@ type Props = {
   rows?: number
   /** Show the "Insert editor's note" button and the notes check (the text body). */
   notes?: boolean
+  /** Lets a <label htmlFor> name the textarea. */
+  id?: string
+  required?: boolean
 }
 
 const MARKDOWN_REFERENCE = [
@@ -28,7 +31,10 @@ const MARKDOWN_REFERENCE = [
   { syntax: '[^ed1]: Our note.', result: "Editor's note (ed). Numbered labels are the translator's" },
 ]
 
-export default function MarkdownEditor({ name, defaultValue = '', value, onChange, rows = 24, notes = false }: Props) {
+// Memoised: a whole book sits in here, and a keystroke in some other field of the form must not re-parse it.
+export default memo(MarkdownEditor)
+
+function MarkdownEditor({ name, defaultValue = '', value, onChange, rows = 24, notes = false, id, required }: Props) {
   const [tab, setTab] = useState<'write' | 'preview'>('write')
   const area = useRef<HTMLTextAreaElement>(null)
   const [internal, setInternal] = useState(defaultValue)
@@ -55,7 +61,7 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
       el.scrollTop = el.scrollHeight
     })
   }
-  const noteProblem = notes ? noteProblemMessage(content) : null
+  const noteProblem = useMemo(() => (notes ? noteProblemMessage(content) : null), [notes, content])
 
   return (
     <div>
@@ -69,7 +75,7 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className="px-3 py-1.5 text-xs capitalize transition-colors"
+            className="min-h-11 sm:min-h-0 px-3 py-1.5 text-xs capitalize transition-colors"
             style={{
               color: tab === t ? '#1b1b1b' : '#6f6a60',
               borderBottom: tab === t ? '2px solid #1b1b1b' : '2px solid transparent',
@@ -83,7 +89,7 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
           <button
             type="button"
             onClick={insertNote}
-            className="ml-auto text-xs self-center px-2 hover:opacity-70 transition-opacity"
+            className="min-h-11 sm:min-h-0 ml-auto text-xs self-center px-2 hover:opacity-70 transition-opacity"
             style={{ color: 'var(--gold-ink)' }}
             title="Adds [^edN] at the cursor and an empty note at the end of the text"
           >
@@ -93,7 +99,7 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
         <button
           type="button"
           onClick={() => setShowRef(v => !v)}
-          className={`${notes ? '' : 'ml-auto '}text-xs self-center pr-1 hover:opacity-70 transition-opacity`}
+          className={`${notes ? '' : 'ml-auto '}min-h-11 sm:min-h-0 text-xs self-center pr-1 hover:opacity-70 transition-opacity`}
           style={{ color: '#6f6a60' }}
         >
           {showRef ? 'Hide formatting guide ↑' : 'Formatting guide ↓'}
@@ -144,7 +150,9 @@ export default function MarkdownEditor({ name, defaultValue = '', value, onChang
       {tab === 'write' ? (
         <textarea
           ref={area}
+          id={id}
           name={name}
+          required={required}
           value={content}
           onChange={e => handleChange(e.target.value)}
           rows={rows}
