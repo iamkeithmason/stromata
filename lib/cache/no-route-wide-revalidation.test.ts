@@ -59,6 +59,7 @@ test('no revalidatePath call purges a whole dynamic route or layout', () => {
 const NO_PUBLIC_WRITE: Record<string, string> = {
   'app/api/admin/texts/[id]/generate-note-draft/route.ts': 'note_draft is admin-only',
   'app/api/admin/collections/[id]/draft-introduction/route.ts': 'description_draft is admin-only (026); the live description changes only through the collection PATCH',
+  'app/api/admin/review/collections/[id]/approve/route.ts': 'review_state is admin-only (026); publishing goes through the publish route',
   // Both write the prospects table (via lib/pipeline/queue.ts); no public page reads prospects.
   'app/api/admin/pipeline/queue/route.ts': 'prospects table is admin-only',
   'app/api/admin/pipeline/run/route.ts': 'prospects table is admin-only (dev-only route)',

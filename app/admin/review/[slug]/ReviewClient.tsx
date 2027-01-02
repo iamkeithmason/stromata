@@ -1,11 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Progress, ProvenanceSummary, ReviewState } from '@/lib/review/queue'
-import { PROVENANCE_FIELDS } from '@/lib/review/queue'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { ProvenanceSummary, ReviewState } from '@/lib/review/queue'
+import { PROVENANCE_FIELDS, firstPendingIndex, progressOf } from '@/lib/review/queue'
+import { SUMMARY_LIMIT as SUMMARY_MAX, approvalBlockers, planBatch, type BatchText } from '@/lib/review/batch'
+import BatchPanel from './BatchPanel'
 
-const SUMMARY_MAX = 160
+/** Texts per publish request, so one press on a long collection never times out. */
+const PUBLISH_SLICE = 20
 const AUTOSAVE_MS = 900
 
 export type ReviewCard = {
@@ -43,26 +46,67 @@ export type CollectionHeader = {
 type Props = {
   header: CollectionHeader
   cards: ReviewCard[]
-  progress: Progress
+  /** Every draft in the group, not only this page's: what the batch panel and Publish work on. */
+  texts: BatchText[]
   page: number
   pageCount: number
   resumeId: string | null
 }
 
-export default function ReviewClient({ header, cards, progress, page, pageCount, resumeId }: Props) {
+export default function ReviewClient({ header, cards, texts, page, pageCount, resumeId }: Props) {
   const [verifiedAt, setVerifiedAt] = useState(header.provenanceVerifiedAt)
   const [descriptionApproved, setDescriptionApproved] = useState(header.descriptionApproved)
   const [states, setStates] = useState<Record<string, ReviewState>>(
-    () => Object.fromEntries(cards.map(c => [c.id, c.reviewState]))
+    () => Object.fromEntries(texts.map(t => [t.id, t.reviewState]))
   )
+  // Words saved from a card since the page loaded, so a summary written just now
+  // counts as ready without a reload. Saved, not typed: the server reads the database.
+  const [edits, setEdits] = useState<Record<string, Partial<Pick<BatchText, 'introduction' | 'summary'>>>>({})
+  // What the cards show now, to tell which drafts have words that are not saved.
+  const [typed, setTyped] = useState<typeof edits>({})
   const [error, setError] = useState<string | null>(null)
 
   const gateOpen = !header.requiresProvenanceGate || !!verifiedAt
-  const approvedOnPage = cards.filter(c => states[c.id] === 'approved')
+  const current = useMemo(
+    () => texts.map(t => {
+      const saved = { ...t, ...edits[t.id], reviewState: states[t.id] }
+      const shown = { ...saved, ...typed[t.id] }
+      return { ...saved, unsaved: shown.introduction !== saved.introduction || shown.summary !== saved.summary }
+    }),
+    [texts, edits, typed, states]
+  )
+  const plan = useMemo(() => planBatch(current), [current])
+  const approved = current.filter(t => t.reviewState === 'approved')
+  const progress = progressOf(current.map(t => t.reviewState))
+  const firstPending = firstPendingIndex(current.map(t => t.reviewState))
 
-  // Resume: scroll the first undecided card into view once, on load.
+  const setMany = (ids: string[], next: ReviewState) =>
+    setStates(s => ({ ...s, ...Object.fromEntries(ids.map(id => [id, next])) }))
+
+  const onEdit = useCallback(
+    (id: string, saved: Partial<Pick<BatchText, 'introduction' | 'summary'>>) =>
+      setEdits(e => ({ ...e, [id]: { ...e[id], ...saved } })),
+    []
+  )
+
+  const onType = useCallback(
+    (id: string, shown: Partial<Pick<BatchText, 'introduction' | 'summary'>>) =>
+      setTyped(e => ({ ...e, [id]: { ...e[id], ...shown } })),
+    []
+  )
+
+  async function holdFromPanel(id: string) {
+    setMany([id], 'held')
+    const problem = await saveState(id, 'held')
+    if (problem) setMany([id], 'pending')
+    return problem
+  }
+
+  // Resume: scroll the first undecided card into view once, on load. The page
+  // passes null when the batch panel has something to offer, which sits above.
   useEffect(() => {
-    if (!resumeId) return
+    // A link to one card (#card-…) says where to go already.
+    if (!resumeId || window.location.hash) return
     const el = document.getElementById(`card-${resumeId}`)
     if (!el) return
     // rAF so the scroll happens after the first paint, or Safari lands short.
@@ -108,6 +152,23 @@ export default function ReviewClient({ header, cards, progress, page, pageCount,
         />
       )}
 
+      {header.id && texts.length > 1 && (
+        <BatchPanel
+          collectionId={header.id}
+          slug={header.slug}
+          page={page}
+          orderedIds={texts.map(t => t.id)}
+          plan={plan}
+          progress={progress}
+          gateOpen={gateOpen}
+          firstPendingId={firstPending >= 0 ? current[firstPending].id : null}
+          onApproved={ids => setMany(ids, 'approved')}
+          onUndone={ids => setMany(ids, 'pending')}
+          onHold={holdFromPanel}
+          held={current.filter(t => t.reviewState === 'held')}
+        />
+      )}
+
       <ol className="space-y-5">
         {cards.map(card => (
           <TextCard
@@ -115,7 +176,9 @@ export default function ReviewClient({ header, cards, progress, page, pageCount,
             card={card}
             state={states[card.id]}
             gateOpen={gateOpen}
-            onState={(next) => setStates(s => ({ ...s, [card.id]: next }))}
+            onState={(next) => setMany([card.id], next)}
+            onEdit={onEdit}
+            onType={onType}
             onError={setError}
           />
         ))}
@@ -148,9 +211,9 @@ export default function ReviewClient({ header, cards, progress, page, pageCount,
         collectionPublished={header.published}
         descriptionApproved={descriptionApproved}
         hasDescriptionDraft={!!header.descriptionDraft}
-        approved={approvedOnPage}
+        approved={approved}
+        draftCount={texts.length}
         gateOpen={gateOpen}
-        onError={setError}
       />
     </div>
   )
@@ -331,15 +394,35 @@ function DescriptionCard({
   )
 }
 
+/** Save one card's decision. Returns what went wrong, or null. */
+async function saveState(id: string, next: ReviewState, note?: string): Promise<string | null> {
+  try {
+    const res = await fetch(`/api/admin/review/texts/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(
+        next === 'held' ? { review_state: next, review_note: note ?? null } : { review_state: next }
+      ),
+    })
+    if (res.ok) return null
+    const json = await res.json().catch(() => ({}))
+    return json.error ?? 'Could not save.'
+  } catch {
+    return 'Could not save. Check your connection and try again.'
+  }
+}
+
 // ── One text card ────────────────────────────────────────────────────────────
 
 function TextCard({
-  card, state, gateOpen, onState, onError,
+  card, state, gateOpen, onState, onEdit, onType, onError,
 }: {
   card: ReviewCard
   state: ReviewState
   gateOpen: boolean
   onState: (next: ReviewState) => void
+  onEdit: (id: string, saved: { introduction?: string; summary?: string }) => void
+  onType: (id: string, shown: { introduction?: string; summary?: string }) => void
   onError: (msg: string | null) => void
 }) {
   const [introduction, setIntroduction] = useState(card.introduction)
@@ -353,7 +436,9 @@ function TextCard({
     useCallback((v: string) => ({ editorial_introduction: v }), []),
     introduction,
     card.introduction,
-    onError
+    onError,
+    false,
+    useCallback((v: string) => onEdit(card.id, { introduction: v }), [onEdit, card.id])
   )
   const summarySaved = useAutosave(
     `/api/admin/review/texts/${card.id}`,
@@ -361,32 +446,19 @@ function TextCard({
     summary,
     card.summary,
     onError,
-    summary.length > SUMMARY_MAX // never autosave a value the server will reject
+    summary.length > SUMMARY_MAX, // never autosave a value the server will reject
+    useCallback((v: string) => onEdit(card.id, { summary: v }), [onEdit, card.id])
   )
 
   const over = summary.length > SUMMARY_MAX
-  const canApprove = gateOpen && introduction.trim().length > 0 && summary.trim().length > 0 && !over
+  const canApprove = gateOpen && approvalBlockers({ introduction, summary }).length === 0
 
   async function setState(next: ReviewState, note?: string) {
     const previous = state
     onState(next) // optimistic
-    onError(null)
-    try {
-      const res = await fetch(`/api/admin/review/texts/${card.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(
-          next === 'held' ? { review_state: next, review_note: note ?? null } : { review_state: next }
-        ),
-      })
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}))
-        throw new Error(json.error ?? 'Could not save.')
-      }
-    } catch (err) {
-      onState(previous) // rollback
-      onError(err instanceof Error ? err.message : 'Could not save.')
-    }
+    const problem = await saveState(card.id, next, note)
+    if (problem) onState(previous) // rollback
+    onError(problem)
   }
 
   return (
@@ -428,7 +500,7 @@ function TextCard({
           <AutoTextarea
             id={`intro-${card.id}`}
             value={introduction}
-            onChange={setIntroduction}
+            onChange={(v) => { setIntroduction(v); onType(card.id, { introduction: v }) }}
             rows={6}
             label="Introduction"
           />
@@ -449,7 +521,7 @@ function TextCard({
           <AutoTextarea
             id={`summary-${card.id}`}
             value={summary}
-            onChange={setSummary}
+            onChange={(v) => { setSummary(v); onType(card.id, { summary: v }) }}
             rows={3}
             label="Summary"
             invalid={over}
@@ -553,54 +625,81 @@ function TextCard({
 
 // ── Publish ──────────────────────────────────────────────────────────────────
 
+const UNANSWERED = 'The site did not answer in time, so some of these may already be live.'
+
 type PublishOutcome = {
   published: { id: string; title: string; slug: string }[]
   refused: { id: string; title: string; reason: string; detail: string }[]
   collection: { ok: true; title: string; slug: string } | { ok: false; reason: string; detail: string } | null
+  /** Set when a later slice failed: what went wrong. */
+  stopped: string | null
 }
 
 function PublishBar({
-  collectionId, collectionPublished, descriptionApproved, hasDescriptionDraft, approved, gateOpen, onError,
+  collectionId, collectionPublished, descriptionApproved, hasDescriptionDraft, approved, draftCount, gateOpen,
 }: {
   collectionId: string | null
   collectionPublished: boolean
   descriptionApproved: boolean
   hasDescriptionDraft: boolean
-  approved: ReviewCard[]
+  approved: { id: string; title: string }[]
+  draftCount: number
   gateOpen: boolean
-  onError: (msg: string | null) => void
 }) {
   const [confirming, setConfirming] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(0)
   const [outcome, setOutcome] = useState<PublishOutcome | null>(null)
+  const result = useRef<HTMLDivElement>(null)
+
+  useEffect(() => { if (outcome) result.current?.focus() }, [outcome])
 
   async function publish() {
     setBusy(true)
-    onError(null)
+    setDone(0)
+    const ids = approved.map(c => c.id)
+    const total: PublishOutcome = { published: [], refused: [], collection: null, stopped: null }
     try {
-      const res = await fetch('/api/admin/review/publish', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text_ids: approved.map(c => c.id), collection_id: collectionId }),
-      })
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error ?? 'Could not publish.')
-      setOutcome(json)
-      setConfirming(false)
+      for (let i = 0; i < ids.length; i += PUBLISH_SLICE) {
+        const res = await fetch('/api/admin/review/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text_ids: ids.slice(i, i + PUBLISH_SLICE), collection_id: collectionId }),
+        })
+        const json = await res.json().catch(() => null)
+        if (!res.ok || !json) throw new Error(json?.error ?? UNANSWERED)
+        total.published.push(...json.published)
+        total.refused.push(...json.refused)
+        // The first slice publishes the collection; later ones answer "already published".
+        if (!total.collection?.ok && json.collection) total.collection = json.collection
+        setDone(Math.min(i + PUBLISH_SLICE, ids.length))
+      }
+      setOutcome(total)
     } catch (err) {
-      onError(err instanceof Error ? err.message : 'Could not publish.')
-      setConfirming(false)
+      // A dropped connection is a TypeError with the browser's own wording.
+      const message = err instanceof Error && !(err instanceof TypeError) ? err.message : UNANSWERED
+      setOutcome({ ...total, stopped: message })
     } finally {
+      setConfirming(false)
       setBusy(false)
     }
   }
 
   if (outcome) {
     return (
-      <div className="fixed inset-x-0 bottom-0 bg-white border-t border-stone-300 p-4 max-h-[70vh] overflow-y-auto">
+      <div
+        ref={result}
+        tabIndex={-1}
+        className="fixed inset-x-0 bottom-0 bg-white border-t border-stone-300 p-4 max-h-[70vh] overflow-y-auto outline-none"
+      >
         <p className="text-sm font-semibold text-stone-800">
           Published {outcome.published.length} text{outcome.published.length === 1 ? '' : 's'}.
         </p>
+        {outcome.stopped && (
+          <p role="alert" className="text-xs text-red-700 mt-1">
+            {outcome.stopped} Reload to see what is left, then publish again. Nothing is published twice.
+          </p>
+        )}
         {outcome.collection?.ok && (
           <p className="text-xs text-green-700 mt-1">Collection published.</p>
         )}
@@ -623,13 +722,24 @@ function PublishBar({
             </ul>
           </>
         )}
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="mt-4 w-full min-h-[48px] rounded bg-stone-800 text-white font-medium text-sm"
-        >
-          Reload the queue
-        </button>
+        <div className="flex gap-3 mt-4">
+          {/* With every draft published this page no longer exists, so don't offer to reload it. */}
+          {outcome.published.length < draftCount && (
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="flex-1 min-h-[48px] rounded border border-stone-300 text-stone-700 font-medium text-sm"
+            >
+              Reload
+            </button>
+          )}
+          <Link
+            href="/admin/review"
+            className="flex-1 min-h-[48px] rounded bg-stone-800 text-white font-medium text-sm inline-flex items-center justify-center"
+          >
+            Review queue
+          </Link>
+        </div>
       </div>
     )
   }
@@ -639,11 +749,11 @@ function PublishBar({
   return (
     <div className="fixed inset-x-0 bottom-0 bg-white border-t border-stone-300 p-3">
       {confirming ? (
-        <div className="max-h-[60vh] overflow-y-auto">
+        <div>
           <p className="text-sm font-semibold text-stone-800">
             Publish {approved.length} text{approved.length === 1 ? '' : 's'}?
           </p>
-          <ul className="mt-2 space-y-1">
+          <ul className="mt-2 space-y-1 max-h-[40vh] overflow-y-auto" tabIndex={0} aria-label="Texts to publish">
             {approved.map(c => (
               <li key={c.id} className="text-xs text-stone-600">{c.title}</li>
             ))}
@@ -672,7 +782,7 @@ function PublishBar({
               disabled={busy}
               className="flex-1 min-h-[48px] rounded bg-green-700 text-white font-medium text-sm active:bg-green-800 disabled:opacity-60"
             >
-              {busy ? 'Publishing…' : 'Publish'}
+              {busy ? (approved.length > PUBLISH_SLICE ? `${done} of ${approved.length} done…` : 'Publishing…') : 'Publish'}
             </button>
           </div>
         </div>
@@ -706,7 +816,8 @@ function useAutosave(
   value: string,
   initial: string,
   onError: (msg: string | null) => void,
-  skip = false
+  skip = false,
+  onSaved?: (value: string) => void
 ): 'idle' | 'saving' | 'saved' {
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle')
   const lastSaved = useRef(initial)
@@ -730,6 +841,7 @@ function useAutosave(
           throw new Error(json.error ?? 'Could not save.')
         }
         lastSaved.current = value
+        onSaved?.(value)
         setStatus('saved')
       } catch (err) {
         setStatus('idle')
@@ -738,7 +850,7 @@ function useAutosave(
     }, AUTOSAVE_MS)
 
     return () => { if (timer.current) clearTimeout(timer.current) }
-  }, [value, url, toPayload, onError, skip])
+  }, [value, url, toPayload, onError, skip, onSaved])
 
   return status
 }
