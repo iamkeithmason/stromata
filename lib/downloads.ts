@@ -1,5 +1,6 @@
 import { publicTranslationNote } from '@/lib/provenance/public-note'
 import { SITE_URL } from '@/lib/metadata'
+import { aiTranslationForText, aiTranslationLabel } from '@/lib/ai-translations'
 
 // Shared builders for the downloadable representations of a text and of a
 // collection. Both the per-text route (app/texts/[slug]/download/markdown) and
@@ -66,6 +67,12 @@ function frontmatter(pairs: [string, string | null | undefined][]): string {
   return `---\n${lines.join('\n')}\n---`
 }
 
+/** The label an unreviewed AI translation carries into every download; null for every other text. */
+export function aiDownloadLabel(slug: string): string | null {
+  const ai = aiTranslationForText(slug)
+  return ai ? `AI translation, not reviewed. ${aiTranslationLabel(ai.work)}` : null
+}
+
 // A safe, slug-based filename for the download attachment.
 export function markdownFilename(slug: string): string {
   return `${slug.replace(/[^a-z0-9-]/gi, '-')}.md`
@@ -108,6 +115,9 @@ function textSection(
       .join(' · ')
     if (meta) parts.push(`*${meta}*`)
   }
+
+  const aiLabel = aiDownloadLabel(text.slug)
+  if (aiLabel) parts.push('', `> **${aiLabel}**`)
 
   parts.push('')
 

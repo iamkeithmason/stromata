@@ -2136,6 +2136,25 @@ article.prose-body > div:first-of-type > p::first-letter {
   text-indent: -1.5em;
 }
 
+/* The original under each paragraph of an AI translation (lib/markdown/facing-original.ts):
+   in the page from the start, shown when the reader asks (ShowOriginalToggle). */
+.facing-original { display: none; }
+[data-show-original] .facing-original {
+  display: block;
+  margin: -0.5rem 0 2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold-rule);
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  hyphens: auto;
+}
+
+/* A book in a part-translated work's contents (ChapterRequests): our own plus sign for the marker. */
+.chapter-book > summary { list-style: none; }
+.chapter-book > summary::-webkit-details-marker { display: none; }
+.chapter-book[open] > summary .chapter-book-mark { transform: rotate(45deg); }
+
 /* Breadcrumb links are inline (so a long title still ends in an ellipsis), but a
    20px line is too small to tap. Vertical padding on an inline link widens its tap
    area without moving the line; the wrapper's matching padding keeps the
