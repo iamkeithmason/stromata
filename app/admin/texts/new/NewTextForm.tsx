@@ -5,21 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { GENRES, THEME_CLUSTERS } from '@/lib/constants'
 import MarkdownEditor from '@/app/components/MarkdownEditor'
 import { MAX_THEMES, toggleThemeCapped } from '@/lib/admin/theme-cap'
+import { slugify } from '@/scripts/lib/slugify.mjs'
 
 type Author = { id: string; name: string }
 type Collection = { id: string; title: string }
 
 const input = 'w-full px-3 py-2 border border-stone-300 rounded text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-400 bg-white'
 const label = 'block text-sm font-medium text-stone-700 mb-1'
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim()
-}
 
 function NewTextFormInner() {
   const router = useRouter()

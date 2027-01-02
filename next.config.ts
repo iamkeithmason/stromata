@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
       ['athanasius-traditional-attribution', 'athanasius-of-alexandria'],
       ['clement-of-rome-attributed', 'clement-of-rome'],
       ['church-of-england-thomas-cranmer-et-al', 'thomas-cranmer'],
+      // Addresses tidied on 2 Jan 2027 (STR-214). Each new slug must be in the
+      // database before this ships, or the redirect lands on a 404.
+      ['boethius-adapted-into-old-english-by-alfred-the-great', 'boethius'],
+      ['albert-the-great-traditional-attribution-likely-johannes-von-kastl', 'albert-the-great'],
+      ['vincent-of-lrins', 'vincent-of-lerins'],
+      ['juan-de-valds', 'juan-de-valdes'],
     ].map(([from, to]) => ({
       source: `/authors/${from}`,
       destination: `/authors/${to}`,

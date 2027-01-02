@@ -38,6 +38,7 @@ import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 
 import { normaliseMarkdown, overrideForFile } from '../normalise-markdown.mjs';
+import { slugify } from '../lib/slugify.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -171,14 +172,6 @@ function documentXmlToMarkdown(xml) {
 // ---------------------------------------------------------------------------
 // Frontmatter stub (mirrors the shape emitted by clean-archive-ocr.mjs)
 // ---------------------------------------------------------------------------
-
-function slugify(str) {
-  return str
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
-}
 
 function buildFrontmatter({ title, slug, author, genre }) {
   const month = new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric' });
