@@ -6,13 +6,11 @@ import {
   clampPage,
   firstPendingIndex,
   pageForIndex,
-  progressOf,
   spotCheck,
   summariseProvenance,
-  taxonomyWarnings,
   STANDALONE_SLUG,
-  type ReviewState,
 } from '@/lib/review/queue'
+import { BATCH_SELECT, planBatch, toBatchText, type BatchRow } from '@/lib/review/batch'
 import { byCollectionOrder } from '@/lib/admin/draft-groups'
 import ReviewClient, { type ReviewCard, type CollectionHeader } from './ReviewClient'
 
@@ -23,29 +21,14 @@ type Props = {
   searchParams: Promise<{ page?: string }>
 }
 
-type Row = {
-  id: string
-  title: string
+type Row = BatchRow & {
   slug: string
-  body: string | null
-  note_draft: string | null
-  editorial_introduction: string | null
-  summary: string | null
-  summary_draft: string | null
-  review_state: ReviewState | null
   review_note: string | null
   ocr_quality: string | null
   collection_order: number | null
   source_attribution: string | null
   provenance_notes: string | null
-  translation_notes: string | null
   source_url: string | null
-  author: {
-    name: string
-    draft: boolean
-    death_year: number | null
-    tradition: { slug: string; name: string } | null
-  } | null
   collection: {
     id: string
     slug: string
@@ -55,32 +38,32 @@ type Row = {
     description_draft: string | null
     provenance_verified_at: string | null
   } | null
-  text_themes: { theme: { name: string } | null }[]
 }
+
+const COLLECTION_FIELDS =
+  '(id, slug, title, published, description, description_draft, provenance_verified_at)'
 
 export default async function ReviewCollectionPage({ params, searchParams }: Props) {
   const { slug } = await params
   const { page: pageParam } = await searchParams
   const supabase = createServerClient()
 
-  const { data } = await supabase
+  const isStandalone = slug === STANDALONE_SLUG
+  // Only this group's rows, and no bodies: those are read below for the one page shown.
+  const query = supabase
     .from('texts')
     .select(
-      'id, title, slug, body, note_draft, editorial_introduction, summary, summary_draft, ' +
-      'review_state, review_note, ocr_quality, collection_order, ' +
-      'source_attribution, provenance_notes, translation_notes, source_url, ' +
-      'author:authors(name, draft, death_year, tradition:traditions(slug, name)), ' +
-      'collection:collections(id, slug, title, published, description, description_draft, provenance_verified_at), ' +
-      'text_themes(theme:themes(name))'
+      `${BATCH_SELECT}, slug, review_note, ocr_quality, collection_order, ` +
+      'source_attribution, provenance_notes, source_url, ' +
+      `collection:collections${isStandalone ? '' : '!inner'}${COLLECTION_FIELDS}`
     )
     .eq('published', false)
+  const { data, error } = await (isStandalone
+    ? query.is('collection_id', null)
+    : query.eq('collection.slug', slug))
+  if (error) throw new Error(`The review queue could not be loaded: ${error.message}`)
 
-  const all = (data ?? []) as unknown as Row[]
-
-  const isStandalone = slug === STANDALONE_SLUG
-  const rows = all
-    .filter(r => (isStandalone ? !r.collection : r.collection?.slug === slug))
-    .sort(byCollectionOrder)
+  const rows = ((data ?? []) as unknown as Row[]).sort(byCollectionOrder)
 
   if (rows.length === 0) notFound()
 
@@ -89,6 +72,7 @@ export default async function ReviewCollectionPage({ params, searchParams }: Pro
 
   // Resume: the page holding the first undecided card. A hand-typed ?page=
   // overrides it, clamped to a page that exists.
+  const texts = rows.map(toBatchText)
   const states = rows.map(r => r.review_state)
   const resumeIndex = firstPendingIndex(states)
   const defaultPage = pageForIndex(resumeIndex)
@@ -97,7 +81,16 @@ export default async function ReviewCollectionPage({ params, searchParams }: Pro
   const start = (page - 1) * REVIEW_PAGE_SIZE
   const pageRows = rows.slice(start, start + REVIEW_PAGE_SIZE)
 
+  const { data: bodyRows, error: bodyError } = await supabase
+    .from('texts')
+    .select('id, body')
+    .in('id', pageRows.map(r => r.id))
+  if (bodyError) throw new Error(`The texts could not be loaded: ${bodyError.message}`)
+  const bodies = new Map((bodyRows ?? []).map(b => [b.id as string, b.body as string | null]))
+
   const cards: ReviewCard[] = pageRows.map((r, i) => {
+    const text = texts[start + i]
+    const body = bodies.get(r.id) ?? null
     const themes = r.text_themes.map(tt => tt.theme?.name).filter(Boolean) as string[]
     return {
       id: r.id,
@@ -105,25 +98,16 @@ export default async function ReviewCollectionPage({ params, searchParams }: Pro
       slug: r.slug,
       position: start + i + 1,
       total: rows.length,
-      // The introduction the operator edits: their own edit if there is one,
-      // else the generated draft. note_draft itself is never overwritten.
-      introduction: r.editorial_introduction ?? r.note_draft ?? '',
+      introduction: text.introduction,
       hadNoDraft: !r.note_draft && !r.editorial_introduction,
-      summary: r.summary ?? r.summary_draft ?? '',
-      reviewState: r.review_state ?? 'pending',
+      summary: text.summary,
+      reviewState: text.reviewState,
       reviewNote: r.review_note,
       ocrQuality: r.ocr_quality,
-      wordCount: countWords(r.body),
+      wordCount: countWords(body),
       themes,
-      spot: spotCheck(r.body),
-      warnings: taxonomyWarnings({
-        authorName: r.author?.name,
-        traditionSlug: r.author?.tradition?.slug ?? null,
-        traditionName: r.author?.tradition?.name ?? null,
-        deathYear: r.author?.death_year ?? null,
-        authorIsDraft: r.author?.draft,
-        themeCount: themes.length,
-      }),
+      spot: spotCheck(body),
+      warnings: text.warnings,
     }
   })
 
@@ -143,7 +127,9 @@ export default async function ReviewCollectionPage({ params, searchParams }: Pro
     provenance,
   }
 
-  const progress = progressOf(states)
+  // A collection with drafts ready to approve together opens at the top, where
+  // that choice is, rather than part-way down at the first undecided card.
+  const offersBatch = !isStandalone && texts.length > 1 && planBatch(texts).ready.length > 0
 
   return (
     <main>
@@ -154,10 +140,10 @@ export default async function ReviewCollectionPage({ params, searchParams }: Pro
       <ReviewClient
         header={header}
         cards={cards}
-        progress={progress}
+        texts={texts}
         page={page}
         pageCount={pageCount}
-        resumeId={resumeIndex >= 0 ? rows[resumeIndex].id : null}
+        resumeId={resumeIndex >= 0 && !offersBatch ? rows[resumeIndex].id : null}
       />
     </main>
   )

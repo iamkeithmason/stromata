@@ -111,6 +111,12 @@ queue reopens at the first pending card), then "Publish N approved". Every publi
 `lib/publishing/publish-text.ts` — the one publish path, which the admin edit form now shares; never
 add a second one.
 
+**Approve together** (STR-205) sits above the cards on a collection: it shows the warnings every draft shares once,
+lists the drafts that need their own look, and approves the rest in one press, with Undo. It approves only; Publish is
+still a second press, and now covers the whole collection rather than the page shown. Which drafts it may cover is
+`planBatch` in `lib/review/batch.ts`, which the server runs again before writing. An AI translation (said in
+`translation_notes`), a text under 50 words, and any warning not shared by every draft are always left for their own card.
+
 **Sections** (`/admin/review/sections`, linked from the queue) are reviewed separately, because their texts
 are mostly already published. A long text with no contents list (9,000+ words and fewer than three
 headings, `needsSections` in `scripts/lib/sections.mjs`; 33 texts on 2 Nov 2026) gets an editor's division
