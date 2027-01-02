@@ -310,6 +310,7 @@ Two traps worth knowing:
 | `month` | which month page a `today-month-open` opens | month slug, `january` … `december` |
 | `gap` | days since this browser last saw `/today` (`today-return`, a threshold event with no `from`: fires once a day when there was an earlier visit; `today-page-view` counts every visit, so the week-return rate is visitors with `gap` ≤ 7 over `today-page-view` visitors) | integer |
 | `landing` | what a device back from an earlier week landed on (`reader-return`, a threshold event with no `from`; from the 4 Jan 2027 release). Worked out in the browser before the page records its own visit; the reading history itself is never sent. The history holds four texts, so `not-recent` means it was full and the text was not in it: new, or read longer ago | `read-before` \| `new-text` \| `not-recent` \| `other-page` |
+| `chapter` | which untranslated chapter a reader asked for (`translation-request`, the Request buttons on a part-translated work's collection page, from the release carrying them; once per chapter per browser) | book and chapter, `ii-24`, or `ii-preface` |
 | `words`, `section` | how much was copied and where (`passage-copy`); `section` is the nearest heading or editorial section id, or empty. The copied words are never sent | integer; heading id |
 | `quote` | which ranked quote the /today panel showed when a reader opened its text (`text-open` from `today-page` or `today-day`, from the release carrying it); absent when the day had no quote | integer rank, `1` first |
 | `state`, `direction` | qualifiers. On `today-open` from /today or a day page, `state` names the control: `week-strip` or `day-nav` | short enum-ish string |
@@ -1467,6 +1468,23 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
    confirmed via verbatim phrase match, publication date wins over the simplified heuristic — note
    this explicitly in `translation_notes` and `stage_1_notes` when it applies, since it's a
    deliberate deviation from the shorthand rule, not an error.
+
+---
+
+## AI translations — labelled, rare, never in print
+
+Keith's ruling, 2 Jan 2027: a short AI translation may be published without a specialist's review where no free
+human translation exists, if the page says so first and shows the original. The pilot is the *Libri Carolini*
+(`libri-carolini`, three chapters).
+
+- **The label lives in code, not in the notes:** `lib/ai-translations/` lists each work's text slugs, its original
+  paragraph by paragraph, and its chapter list. That puts the notice on the text and collection pages and in the
+  Markdown and PDF downloads. A new AI translation goes in `WORKS` **before** its texts are published.
+- **The English body and the original must have the same number of paragraphs** (chapter title first, as a
+  blockquote). If an edit changes the count, the original moves to the end of the text instead of beside it.
+- **Before loading one:** translate it twice, separately, from the original; compare; settle or footnote every
+  difference in meaning. Use an edition that is out of copyright.
+- **Never in a print edition or anything sold** without a named reviewer.
 
 ---
 

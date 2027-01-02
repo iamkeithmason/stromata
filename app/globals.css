@@ -296,6 +296,10 @@
   --notice-bg:     #fffbeb;
   --notice-text:   #92400e;
   --notice-border: #fcd34d;
+  /* Advisory: a calm statement about the text (an AI translation), where --notice-* is a warning. */
+  --advisory-bg:     #E6EDF4;
+  --advisory-text:   #24405F;   /* 9:1 on its ground */
+  --advisory-border: #A9BACB;
 
   /* ---------------------------------------------------------------
      Layout grid — the site-wide 12-column system (from the Figma
@@ -359,6 +363,9 @@
   --notice-bg:     #2A2213;
   --notice-text:   #F2C879;
   --notice-border: #5A4A22;
+  --advisory-bg:     #18222D;
+  --advisory-text:   #BFD1E6;
+  --advisory-border: #3B5068;
 
   color-scheme: dark;
 }
@@ -2135,6 +2142,25 @@ article.prose-body > div:first-of-type > p::first-letter {
   padding-left: 1.5em;
   text-indent: -1.5em;
 }
+
+/* The original under each paragraph of an AI translation (lib/markdown/facing-original.ts):
+   in the page from the start, shown when the reader asks (ShowOriginalToggle). */
+.facing-original { display: none; }
+[data-show-original] .facing-original {
+  display: block;
+  margin: -0.5rem 0 2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold-rule);
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  hyphens: auto;
+}
+
+/* A book in a part-translated work's contents (ChapterRequests): our own plus sign for the marker. */
+.chapter-book > summary { list-style: none; }
+.chapter-book > summary::-webkit-details-marker { display: none; }
+.chapter-book[open] > summary .chapter-book-mark { transform: rotate(45deg); }
 
 /* Breadcrumb links are inline (so a long title still ends in an ellipsis), but a
    20px line is too small to tap. Vertical padding on an inline link widens its tap

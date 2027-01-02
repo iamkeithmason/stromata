@@ -12,6 +12,9 @@ import { shortCollectionTitles } from '@/lib/collections/short-titles'
 import { fetchCollectionAuthors, formatAuthorNames, isLinkable } from '@/lib/collections/author'
 import { OG_IMAGE, SITE_URL } from '@/lib/metadata'
 import { AlsoInPrint } from '@/app/components/AlsoInPrint'
+import { AiTranslationNotice } from '@/app/components/AiTranslationNotice'
+import { ChapterRequests } from '@/app/components/ChapterRequests'
+import { aiTranslationForCollection, chapterRows } from '@/lib/ai-translations'
 import { fetchPrintEditionsForCollection } from '@/lib/print-editions/print-editions'
 
 // Incremental Static Regeneration: cache the rendered page and revalidate
@@ -166,6 +169,8 @@ export default async function CollectionPage({ params }: Props) {
   // ("Book IV", not "The Refutation of All Heresies, Book IV"). Display only.
   const rowTitles = shortCollectionTitles((texts ?? []).map(t => t.title as string))
 
+  const aiTranslation = aiTranslationForCollection(slug)
+
   return (
     <div style={{ background: 'var(--paper)', paddingTop: '4rem' }} className="min-h-screen">
       <JsonLd data={collectionJsonLd} />
@@ -211,6 +216,8 @@ export default async function CollectionPage({ params }: Props) {
             </div>
           )}
         </div>
+
+        {aiTranslation && <AiTranslationNotice work={aiTranslation} />}
 
         {/* Divider */}
         <hr className="mb-8" style={{ borderColor: 'var(--rule-soft)' }} />
@@ -264,6 +271,18 @@ export default async function CollectionPage({ params }: Props) {
           <p className="text-sm italic" style={{ color: 'var(--ink-faint)' }}>
             No published texts in this collection yet.
           </p>
+        )}
+
+        {/* A part-translated work: the whole table of contents, with a request button for the rest. */}
+        {aiTranslation && (
+          <section className="mt-14" aria-labelledby="whole-work">
+            <h2 id="whole-work" className="font-serif text-xl mb-2" style={{ color: 'var(--ink)' }}>The whole work</h2>
+            <p className="font-serif mb-5" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+              Most chapters aren’t translated yet. Press Request beside any you’d like to read, and we’ll use the requests to
+              decide what comes next. The descriptions are our own short summaries of the {aiTranslation.language} headings.
+            </p>
+            <ChapterRequests collectionSlug={slug} books={chapterRows(aiTranslation, (texts ?? []).map(t => t.slug as string))} />
+          </section>
         )}
 
         {printEditions.length > 0 && (

@@ -792,6 +792,33 @@ async function checkPrintEditionClick(context, site) {
 }
 
 /**
+ * translation-request (from 2 Jan 2027): the Request buttons on a part-translated
+ * work's collection page. A second tap on the same chapter must send nothing.
+ */
+async function checkTranslationRequest(context) {
+  const page = await open(context, '/collections/libri-carolini');
+  const buttons = page.locator('.chapter-book button');
+  if (!(await buttons.count())) {
+    row('translation-request', 'from=collection-page', 'skip', 'the collection is not published here');
+    await page.close();
+    return;
+  }
+  await page.locator('.chapter-book > summary').first().click();
+  await expectEvent({
+    event: 'translation-request',
+    case: 'from=collection-page',
+    expect: { from: 'collection-page', collection: 'libri-carolini', chapter: 'i-preface' },
+    action: () => buttons.first().click(),
+  });
+  reset();
+  await buttons.first().click({ force: true }); // aria-disabled once requested
+  await page.waitForTimeout(600);
+  const again = captured.filter((e) => e.name === 'translation-request').length;
+  row('translation-request', 'second tap sends nothing', again === 0 ? 'pass' : 'fail', `sent ${again}`);
+  await page.close();
+}
+
+/**
  * reader-return: what a device back from an earlier week landed on, and that
  * the event still fires once. Four seeded devices, one per value.
  */
@@ -1094,6 +1121,7 @@ async function main() {
     ['citation', ['citation-copy'], checkCitationCopy],
     ['email signup', ['email-signup'], checkEmailSignup],
     ['print editions', ['print-edition-click'], checkPrintEditionClick],
+    ['translation requests', ['translation-request'], checkTranslationRequest],
     ['reader settings', ['reader-setting-change'], checkReaderSettings],
     ['downloads', ['text-download', 'collection-download'], checkDownloads],
     ['text page load', ['text-open'], checkNoTextOpenOnLoad],

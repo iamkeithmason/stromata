@@ -177,3 +177,17 @@ Brief: backlog card STR-213, approved 2 Jan 2027. Keith sees the look before it 
 | Tests or dates it could collide with | Interest test and poll to 17 Jan, retention review 18 Jan: merge only after the review | From the card |
 | /today in the menu | Left out: it launches 18 Jan with its own measure of success | Default |
 | Accessibility | WCAG 2.2 AA; Browse is a disclosure button, its links stay ordinary links | Standing |
+
+## AI translation label and chapter requests (2 Jan 2027)
+
+Brief: Keith's ask in chat: a labelled pilot, with the untranslated chapters listed and a request button as a gauge of interest.
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| Where the label goes | Above the introduction and text, and above the collection's list | Default |
+| The Latin | Under each paragraph, hidden until asked for; side by side is too narrow on a phone | Default |
+| The chapter list | Grouped by book, closed at first: 124 rows | Default |
+| What a request does | Counts once per chapter per browser; no form, no email | From the brief |
+| Running tests | The Save, reading-plan and poll tests run to 17 Jan on text pages; this adds nothing to other texts | Default |
+| Analytics | `translation-request` with from, collection, chapter | Default |
+| Accessibility | WCAG 2.2 AA, 44px targets | Standing |
