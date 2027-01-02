@@ -19,6 +19,8 @@ export const FROM_SURFACES = Object.freeze([
   'text-end',
   // Browse and index
   'ten-minutes', 'texts-index', 'authors-index', 'locations-index', 'search-results', 'search-chip',
+  // The header's Browse menu and the indexes it opens (STR-213)
+  'site-menu', 'themes-index', 'traditions-index', 'eras-index',
   // Entity pages
   'author-page', 'collection-page', 'theme-page', 'era-page', 'tradition-page',
   'scripture-page', 'location-page',

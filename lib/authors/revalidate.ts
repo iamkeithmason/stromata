@@ -19,6 +19,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
  *   /                — FeaturedAuthors and SeasonalPanel
  *   /authors         — AuthorsBrowser
  *   /authors/{slug}  — the author page
+ *   /traditions, /eras — counts follow the author's tradition and era
  *   /texts/{slug}    — AuthorAside, for every text of theirs
  *
  * `alsoSlugs` covers a renamed author: pass the slug as it was before the
@@ -38,7 +39,7 @@ export function authorPaths(
   authorSlugs: (string | null | undefined)[],
   textSlugs: (string | null | undefined)[] = []
 ): string[] {
-  const paths = ['/', '/authors']
+  const paths = ['/', '/authors', '/traditions', '/eras']
   const seen = new Set(paths)
   const add = (p: string) => {
     if (!seen.has(p)) { seen.add(p); paths.push(p) }

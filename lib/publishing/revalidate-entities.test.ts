@@ -10,11 +10,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { entitySurfaces, slugPaths } from './revalidate-entities'
 
-test('an era, tradition or theme refreshes only its own page', () => {
+test('an era or tradition refreshes its own page and its index; a theme only its own', () => {
   assert.deepEqual(entitySurfaces('era', ['nicene-post-nicene']), {
-    paths: ['/eras/nicene-post-nicene'],
+    paths: ['/eras', '/eras/nicene-post-nicene'],
   })
-  assert.deepEqual(entitySurfaces('tradition', ['imperial']).paths, ['/traditions/imperial'])
+  assert.deepEqual(entitySurfaces('tradition', ['imperial']).paths, ['/traditions', '/traditions/imperial'])
   assert.deepEqual(entitySurfaces('theme', ['prayer']).paths, ['/themes/prayer'])
 })
 
@@ -42,7 +42,7 @@ test('a reading refreshes the readings index and itself, old slug included', () 
 
 test('drops nullish and duplicate slugs rather than emitting /eras/undefined', () => {
   const { paths } = entitySurfaces('era', [undefined, null, 'modern', 'modern', ''])
-  assert.deepEqual(paths, ['/eras/modern'])
+  assert.deepEqual(paths, ['/eras', '/eras/modern'])
 })
 
 test('no surface is a dynamic-route pattern', () => {

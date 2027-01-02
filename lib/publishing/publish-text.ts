@@ -90,6 +90,9 @@ export function textPaths(t: TextSurfaces): string[] {
   if (t.eraSlug) add(`/eras/${t.eraSlug}`)
   if (t.traditionSlug) add(`/traditions/${t.traditionSlug}`)
   if (t.locationSlug) add(`/locations/${t.locationSlug}`)
+  add('/themes')      // the three Browse indexes count published texts
+  add('/traditions')
+  add('/eras')
   add('/scripture')   // the index counts references across published texts
 
   return paths

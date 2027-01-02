@@ -6,8 +6,7 @@ import { SITE_URL } from '@/lib/metadata'
 // cite and link The Stromata accurately when readers ask where to read a text.
 // Generated from the live library rather than hand-maintained, and deliberately
 // curated (a bounded selection of the most useful entry points) rather than a
-// full sitemap dump. Only links to routes that actually exist — the taxonomy
-// hubs have detail pages (/themes/[slug] etc.) but no bare index pages.
+// full sitemap dump. Only links to routes that actually exist.
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -106,6 +105,9 @@ ${section('Start here', [
   link('/about', 'About', 'what the library is and who it is for'),
   link('/texts', 'All texts', `browse the full library of ${publishedTexts} texts`),
   link('/authors', 'Authors', 'every author in the library, with dates and traditions'),
+  link('/themes', 'Themes', 'every subject in the library, in five groups'),
+  link('/traditions', 'Traditions', 'the churches and schools the texts come from'),
+  link('/eras', 'Eras', 'the library in date order, from the apostles to 1900'),
   link('/locations', 'Locations', 'an atlas of where these writers lived and worked'),
   link('/scripture', 'Scripture index', 'find texts by the Bible passages they cite'),
   link('/rss', 'RSS feed', 'newly published texts'),

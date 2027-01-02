@@ -36,6 +36,9 @@ test('covers every ISR surface that renders a published text', () => {
     '/eras/nicene-post-nicene',
     '/traditions/imperial',
     '/locations/turkey',
+    '/themes',
+    '/traditions',
+    '/eras',
     '/scripture',
   ]) {
     assert.ok(paths.includes(expected), `missing ${expected}`)
@@ -55,7 +58,7 @@ test('includes the four surfaces the old inline revalidation missed', () => {
 
 test('omits optional surfaces rather than emitting /undefined paths', () => {
   const paths = textPaths({ slug: 'standalone' })
-  assert.deepEqual(paths, ['/', '/texts', '/authors', '/ten-minutes', '/texts/standalone', '/scripture'])
+  assert.deepEqual(paths, ['/', '/texts', '/authors', '/ten-minutes', '/texts/standalone', '/themes', '/traditions', '/eras', '/scripture'])
   assert.ok(!paths.some(p => p.includes('undefined') || p.includes('null')))
 })
 

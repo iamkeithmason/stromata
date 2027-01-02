@@ -149,3 +149,16 @@ Brief: backlog card STR-202, approved 31 Dec 2026. An admin screen, no public la
 | What Approve touches | bio and bio_source only; the old bio is kept for undo | From the card |
 | Analytics | None: admin devices are opted out | Default |
 | Accessibility | WCAG 2.2 AA, 44px targets | Standing |
+
+## Browse menu and the themes, traditions and eras pages (2 Jan 2027)
+
+Brief: backlog card STR-213, approved 2 Jan 2027. Keith sees the look before it is merged.
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| Phone menu: the five Browse links always showing, or folded behind a Browse row | Always showing | Always showing (Keith, 2 Jan) |
+| Locations leaves the top row and sits inside Browse | Yes | Yes: stated on the card Keith answered |
+| The twelve one-line descriptions of the traditions | Drafted; keyed by name so the STR-268 rename brings its own line | Asked 2 Jan |
+| Tests or dates it could collide with | Interest test and poll to 17 Jan, retention review 18 Jan: merge only after the review | From the card |
+| /today in the menu | Left out: it launches 18 Jan with its own measure of success | Default |
+| Accessibility | WCAG 2.2 AA; Browse is a disclosure button, its links stay ordinary links | Standing |
