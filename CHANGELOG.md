@@ -22,8 +22,8 @@ has a list of other names (`authors.alternate_names`, migration 057).
   for meta keywords and a hidden label; both are left out, because search engines ignore the first and distrust the second.
 - **Admin:** an "Also known as" field on both author forms. The Wikipedia lookup offers the names that redirect to the
   article as buttons and never fills them in, because some are topics or misspellings.
-- **Before release:** apply migration 057, then the names file (`author-names/names.sql` in the project's files). Without
-  the column, search finds no authors at all.
+- **Live database:** migration 057 and the 110 drafted names for 80 authors were applied on 2 Jan, with Keith's approval. The
+  names file is `author-names/names.sql` in the project's files.
 
 ---
 
