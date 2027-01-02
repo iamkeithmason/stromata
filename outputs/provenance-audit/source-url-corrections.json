@@ -1,0 +1,446 @@
+{
+  "_about": "Works split across pages where every part was stored with the work's index or first page. Each text below gets the page that holds it. Checked and stored by scripts/provenance-coverage.mjs --correct.",
+  "works": [
+    {
+      "from": "https://www.newadvent.org/fathers/1701.htm",
+      "texts": {
+        "tractate-1-john-11-5": "https://www.newadvent.org/fathers/1701001.htm",
+        "tractate-2-john-16-14": "https://www.newadvent.org/fathers/1701002.htm",
+        "tractate-3-john-115-18": "https://www.newadvent.org/fathers/1701003.htm",
+        "tractate-4-john-119-33": "https://www.newadvent.org/fathers/1701004.htm",
+        "tractate-5-john-133": "https://www.newadvent.org/fathers/1701005.htm",
+        "tractate-6-john-132-33": "https://www.newadvent.org/fathers/1701006.htm",
+        "tractate-7-john-134-51": "https://www.newadvent.org/fathers/1701007.htm",
+        "tractate-8-john-21-4": "https://www.newadvent.org/fathers/1701008.htm",
+        "tractate-9-john-21-2": "https://www.newadvent.org/fathers/1701009.htm",
+        "tractate-10-john-212-21": "https://www.newadvent.org/fathers/1701010.htm",
+        "tractate-11-john-223-35": "https://www.newadvent.org/fathers/1701011.htm",
+        "tractate-12-john-36-21": "https://www.newadvent.org/fathers/1701012.htm",
+        "tractate-13-john-322-29": "https://www.newadvent.org/fathers/1701013.htm",
+        "tractate-14-john-329-36": "https://www.newadvent.org/fathers/1701014.htm",
+        "tractate-15-john-41-42": "https://www.newadvent.org/fathers/1701015.htm",
+        "tractate-16-john-443-54": "https://www.newadvent.org/fathers/1701016.htm",
+        "tractate-17-john-51-18": "https://www.newadvent.org/fathers/1701017.htm",
+        "tractate-18-john-519": "https://www.newadvent.org/fathers/1701018.htm",
+        "tractate-19-john-519-30": "https://www.newadvent.org/fathers/1701019.htm",
+        "tractate-20-john-519": "https://www.newadvent.org/fathers/1701020.htm",
+        "tractate-21-john-520-23": "https://www.newadvent.org/fathers/1701021.htm",
+        "tractate-22-john-524-30": "https://www.newadvent.org/fathers/1701022.htm",
+        "tractate-23-john-519-40": "https://www.newadvent.org/fathers/1701023.htm",
+        "tractate-24-john-61-14": "https://www.newadvent.org/fathers/1701024.htm",
+        "tractate-25-john-615-44": "https://www.newadvent.org/fathers/1701025.htm",
+        "tractate-26-john-641-59": "https://www.newadvent.org/fathers/1701026.htm",
+        "tractate-27-john-660-72": "https://www.newadvent.org/fathers/1701027.htm",
+        "tractate-28-john-71-13": "https://www.newadvent.org/fathers/1701028.htm",
+        "tractate-29-john-714-18": "https://www.newadvent.org/fathers/1701029.htm",
+        "tractate-30-john-719-24": "https://www.newadvent.org/fathers/1701030.htm",
+        "tractate-31-john-725-36": "https://www.newadvent.org/fathers/1701031.htm",
+        "tractate-32-john-737-39": "https://www.newadvent.org/fathers/1701032.htm",
+        "tractate-33-john-740-811": "https://www.newadvent.org/fathers/1701033.htm",
+        "tractate-34-john-812": "https://www.newadvent.org/fathers/1701034.htm",
+        "tractate-35-john-813-14": "https://www.newadvent.org/fathers/1701035.htm",
+        "tractate-36-john-815-18": "https://www.newadvent.org/fathers/1701036.htm",
+        "tractate-37-john-819-20": "https://www.newadvent.org/fathers/1701037.htm",
+        "tractate-38-john-821-25": "https://www.newadvent.org/fathers/1701038.htm",
+        "tractate-39-john-826-27": "https://www.newadvent.org/fathers/1701039.htm",
+        "tractate-40-john-828-32": "https://www.newadvent.org/fathers/1701040.htm",
+        "tractate-41-john-831-36": "https://www.newadvent.org/fathers/1701041.htm",
+        "tractate-42-john-837-47": "https://www.newadvent.org/fathers/1701042.htm",
+        "tractate-43-john-848-59": "https://www.newadvent.org/fathers/1701043.htm",
+        "tractate-44-john-9": "https://www.newadvent.org/fathers/1701044.htm",
+        "tractate-45-john-101-10": "https://www.newadvent.org/fathers/1701045.htm",
+        "tractate-46-john-1011-13": "https://www.newadvent.org/fathers/1701046.htm",
+        "tractate-47-john-1014-21": "https://www.newadvent.org/fathers/1701047.htm",
+        "tractate-48-john-1022-42": "https://www.newadvent.org/fathers/1701048.htm",
+        "tractate-49-john-111-54": "https://www.newadvent.org/fathers/1701049.htm",
+        "tractate-50-john-1155-12": "https://www.newadvent.org/fathers/1701050.htm",
+        "tractate-51-john-1212-26": "https://www.newadvent.org/fathers/1701051.htm",
+        "tractate-52-john-1227-36": "https://www.newadvent.org/fathers/1701052.htm",
+        "tractate-53-john-1237-43": "https://www.newadvent.org/fathers/1701053.htm",
+        "tractate-54-john-1244-50": "https://www.newadvent.org/fathers/1701054.htm",
+        "tractate-55-john-131-5": "https://www.newadvent.org/fathers/1701055.htm",
+        "tractate-56-john-136-10": "https://www.newadvent.org/fathers/1701056.htm",
+        "tractate-57-john-136-10-song-of-solomon-52-3": "https://www.newadvent.org/fathers/1701057.htm",
+        "tractate-58-john-1310-15": "https://www.newadvent.org/fathers/1701058.htm",
+        "tractate-59-john-1316-20": "https://www.newadvent.org/fathers/1701059.htm",
+        "tractate-60-john-1321": "https://www.newadvent.org/fathers/1701060.htm",
+        "tractate-61-john-1321-26": "https://www.newadvent.org/fathers/1701061.htm",
+        "tractate-62-john-1326-31": "https://www.newadvent.org/fathers/1701062.htm",
+        "tractate-63-john-1331-32": "https://www.newadvent.org/fathers/1701063.htm",
+        "tractate-64-john-1333": "https://www.newadvent.org/fathers/1701064.htm",
+        "tractate-65-john-1334-35": "https://www.newadvent.org/fathers/1701065.htm",
+        "tractate-66-john-1336-38": "https://www.newadvent.org/fathers/1701066.htm",
+        "tractate-67-john-141-3": "https://www.newadvent.org/fathers/1701067.htm",
+        "tractate-68-john-141-3": "https://www.newadvent.org/fathers/1701068.htm",
+        "tractate-69-john-144-6": "https://www.newadvent.org/fathers/1701069.htm",
+        "tractate-70-john-147-10": "https://www.newadvent.org/fathers/1701070.htm",
+        "tractate-71-john-1410-14": "https://www.newadvent.org/fathers/1701071.htm",
+        "tractate-72-john-1410-14": "https://www.newadvent.org/fathers/1701072.htm",
+        "tractate-73-john-1410-14": "https://www.newadvent.org/fathers/1701073.htm",
+        "tractate-74-john-1415-17": "https://www.newadvent.org/fathers/1701074.htm",
+        "tractate-75-john-1418-21": "https://www.newadvent.org/fathers/1701075.htm",
+        "tractate-76-john-1422-24": "https://www.newadvent.org/fathers/1701076.htm",
+        "tractate-77-john-1425-27": "https://www.newadvent.org/fathers/1701077.htm",
+        "tractate-78-john-1427-28": "https://www.newadvent.org/fathers/1701078.htm",
+        "tractate-79-john-1429-31": "https://www.newadvent.org/fathers/1701079.htm",
+        "tractate-80-john-151-3": "https://www.newadvent.org/fathers/1701080.htm",
+        "tractate-81-john-154-7": "https://www.newadvent.org/fathers/1701081.htm",
+        "tractate-82-john-158-10": "https://www.newadvent.org/fathers/1701082.htm",
+        "tractate-83-john-152-12": "https://www.newadvent.org/fathers/1701083.htm",
+        "tractate-84-john-1513": "https://www.newadvent.org/fathers/1701084.htm",
+        "tractate-85-john-1514-15": "https://www.newadvent.org/fathers/1701085.htm",
+        "tractate-86-john-1515-16": "https://www.newadvent.org/fathers/1701086.htm",
+        "tractate-87-john-1517-19": "https://www.newadvent.org/fathers/1701087.htm",
+        "tractate-88-john-1520-21": "https://www.newadvent.org/fathers/1701088.htm",
+        "tractate-89-john-1522-23": "https://www.newadvent.org/fathers/1701089.htm",
+        "tractate-90-john-1523": "https://www.newadvent.org/fathers/1701090.htm",
+        "tractate-91-john-1524-25": "https://www.newadvent.org/fathers/1701091.htm",
+        "tractate-92-john-1526-27": "https://www.newadvent.org/fathers/1701092.htm",
+        "tractate-93-john-161-4": "https://www.newadvent.org/fathers/1701093.htm",
+        "tractate-94-john-1644-47": "https://www.newadvent.org/fathers/1701094.htm",
+        "tractate-95-john-168-11": "https://www.newadvent.org/fathers/1701095.htm",
+        "tractate-96-john-1612-13": "https://www.newadvent.org/fathers/1701096.htm",
+        "tractate-97-john-1612-13": "https://www.newadvent.org/fathers/1701097.htm",
+        "tractate-98-john-1612-33": "https://www.newadvent.org/fathers/1701098.htm",
+        "tractate-99-john-1613": "https://www.newadvent.org/fathers/1701099.htm",
+        "tractate-100-john-1613-15": "https://www.newadvent.org/fathers/1701100.htm",
+        "tractate-101-john-1616-23": "https://www.newadvent.org/fathers/1701101.htm",
+        "tractate-102-john-1623-28": "https://www.newadvent.org/fathers/1701102.htm",
+        "tractate-103-john-1629-33": "https://www.newadvent.org/fathers/1701103.htm",
+        "tractate-104-john-171": "https://www.newadvent.org/fathers/1701104.htm",
+        "tractate-105-john-171-5": "https://www.newadvent.org/fathers/1701105.htm",
+        "tractate-106-john-176-8": "https://www.newadvent.org/fathers/1701106.htm",
+        "tractate-107-john-179-13": "https://www.newadvent.org/fathers/1701107.htm",
+        "tractate-108-john-1714-19": "https://www.newadvent.org/fathers/1701108.htm",
+        "tractate-109-john-1720": "https://www.newadvent.org/fathers/1701109.htm",
+        "tractate-110-john-1721-23": "https://www.newadvent.org/fathers/1701110.htm",
+        "tractate-111-john-1724-26": "https://www.newadvent.org/fathers/1701111.htm",
+        "tractate-112-john-181-12": "https://www.newadvent.org/fathers/1701112.htm",
+        "tractate-113-john-1813-27": "https://www.newadvent.org/fathers/1701113.htm",
+        "tractate-114-john-1828-32": "https://www.newadvent.org/fathers/1701114.htm",
+        "tractate-115-john-1833-40": "https://www.newadvent.org/fathers/1701115.htm",
+        "tractate-116-john-191-16": "https://www.newadvent.org/fathers/1701116.htm",
+        "tractate-117-john-1917-22": "https://www.newadvent.org/fathers/1701117.htm",
+        "tractate-118-john-1923-24": "https://www.newadvent.org/fathers/1701118.htm",
+        "tractate-119-john-1924-30": "https://www.newadvent.org/fathers/1701119.htm",
+        "tractate-120-john-1931-209": "https://www.newadvent.org/fathers/1701120.htm",
+        "tractate-121-john-2010-29": "https://www.newadvent.org/fathers/1701121.htm",
+        "tractate-122-john-2030-2111": "https://www.newadvent.org/fathers/1701122.htm",
+        "tractate-123-john-2112-19": "https://www.newadvent.org/fathers/1701123.htm",
+        "tractate-124-john-2119-25": "https://www.newadvent.org/fathers/1701124.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1406.htm",
+      "texts": {
+        "contra-faustum-book-i": "https://www.newadvent.org/fathers/140601.htm",
+        "contra-faustum-book-ii": "https://www.newadvent.org/fathers/140602.htm",
+        "contra-faustum-book-iii": "https://www.newadvent.org/fathers/140603.htm",
+        "contra-faustum-book-iv": "https://www.newadvent.org/fathers/140604.htm",
+        "contra-faustum-book-v": "https://www.newadvent.org/fathers/140605.htm",
+        "contra-faustum-book-vi": "https://www.newadvent.org/fathers/140606.htm",
+        "contra-faustum-book-vii": "https://www.newadvent.org/fathers/140607.htm",
+        "contra-faustum-book-viii": "https://www.newadvent.org/fathers/140608.htm",
+        "contra-faustum-book-ix": "https://www.newadvent.org/fathers/140609.htm",
+        "contra-faustum-book-x": "https://www.newadvent.org/fathers/140610.htm",
+        "contra-faustum-book-xi": "https://www.newadvent.org/fathers/140611.htm",
+        "contra-faustum-book-xii": "https://www.newadvent.org/fathers/140612.htm",
+        "contra-faustum-book-xiii": "https://www.newadvent.org/fathers/140613.htm",
+        "contra-faustum-book-xiv": "https://www.newadvent.org/fathers/140614.htm",
+        "contra-faustum-book-xv": "https://www.newadvent.org/fathers/140615.htm",
+        "contra-faustum-book-xvi": "https://www.newadvent.org/fathers/140616.htm",
+        "contra-faustum-book-xvii": "https://www.newadvent.org/fathers/140617.htm",
+        "contra-faustum-book-xviii": "https://www.newadvent.org/fathers/140618.htm",
+        "contra-faustum-book-xix": "https://www.newadvent.org/fathers/140619.htm",
+        "contra-faustum-book-xx": "https://www.newadvent.org/fathers/140620.htm",
+        "contra-faustum-book-xxi": "https://www.newadvent.org/fathers/140621.htm",
+        "contra-faustum-book-xxii": "https://www.newadvent.org/fathers/140622.htm",
+        "contra-faustum-book-xxiii": "https://www.newadvent.org/fathers/140623.htm",
+        "contra-faustum-book-xxiv": "https://www.newadvent.org/fathers/140624.htm",
+        "contra-faustum-book-xxv": "https://www.newadvent.org/fathers/140625.htm",
+        "contra-faustum-book-xxvi": "https://www.newadvent.org/fathers/140626.htm",
+        "contra-faustum-book-xxvii": "https://www.newadvent.org/fathers/140627.htm",
+        "contra-faustum-book-xxviii": "https://www.newadvent.org/fathers/140628.htm",
+        "contra-faustum-book-xxix": "https://www.newadvent.org/fathers/140629.htm",
+        "contra-faustum-book-xxx": "https://www.newadvent.org/fathers/140630.htm",
+        "contra-faustum-book-xxxi": "https://www.newadvent.org/fathers/140631.htm",
+        "contra-faustum-book-xxxii": "https://www.newadvent.org/fathers/140632.htm",
+        "contra-faustum-book-xxxiii": "https://www.newadvent.org/fathers/140633.htm"
+      }
+    },
+    {
+      "from": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_3",
+      "texts": {
+        "chapter-iv-there-are-three-stages-in-the-preparation-for": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_4",
+        "chapter-v-the-seeds-of-these-three-learning-virtue-and": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_5",
+        "chapter-vi-if-a-man-is-to-be-produced-it": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_6",
+        "chapter-vii-a-man-can-most-easily-be-formed-in": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_7",
+        "chapter-viii-the-young-must-be-educated-in-common-and": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_8",
+        "chapter-ix-all-the-young-of-both-sexes-should-be": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_9",
+        "chapter-x-the-instruction-given-in-schools-should-be-universal": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_10",
+        "chapter-xi-hitherto-there-have-been-no-perfect-schools": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_11",
+        "chapter-xii-it-is-possible-to-reform-schools": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_12",
+        "chapter-xiii-the-basis-of-school-reform-must-be-exact": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_13",
+        "chapter-xiv-the-exact-order-of-instruction-must-be-borrowed": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_14",
+        "chapter-xv-the-basis-of-the-prolongation-of-life": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_15",
+        "chapter-xvi-the-universal-requirements-of-teaching-and-of-learning": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_16",
+        "chapter-xvii-the-principles-of-facility-in-teaching-and-in": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_17",
+        "chapter-xviii-the-principles-of-thoroughness-in-teaching-and-in": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_18",
+        "chapter-xix-the-principles-of-conciseness-and-rapidity-in-teaching": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_19",
+        "chapter-xx-the-method-of-the-sciences-specifically": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_20",
+        "chapter-xxi-the-method-of-the-arts": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_21",
+        "chapter-xxii-the-method-of-languages": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_22",
+        "chapter-xxiii-the-method-of-morals": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_23",
+        "chapter-xxiv-the-method-of-instilling-piety": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_24",
+        "chapter-xxv-if-we-wish-to-reform-schools-in-accordance": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_25",
+        "chapter-xxvi-of-school-discipline": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_26",
+        "chapter-xxvii-of-the-fourfold-division-of-schools-based-on": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_27",
+        "chapter-xxviii-sketch-of-the-mother-school": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_28",
+        "chapter-xxix-sketch-of-the-vernacular-school": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_29",
+        "chapter-xxx-sketch-of-the-latin-school": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_30",
+        "chapter-xxxi-of-the-university": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_31",
+        "chapter-xxxii-of-the-universal-and-perfect-order-of-instruction": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_32",
+        "chapter-xxxiii-of-the-things-requisite-before-this-universal-method": "https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius/The_Great_Didactic/Chapter_33"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/3508.htm",
+      "texts": {
+        "conference-1": "https://www.newadvent.org/fathers/350801.htm",
+        "conference-2": "https://www.newadvent.org/fathers/350802.htm",
+        "conference-3": "https://www.newadvent.org/fathers/350803.htm",
+        "conference-4": "https://www.newadvent.org/fathers/350804.htm",
+        "conference-5": "https://www.newadvent.org/fathers/350805.htm",
+        "conference-6": "https://www.newadvent.org/fathers/350806.htm",
+        "conference-7": "https://www.newadvent.org/fathers/350807.htm",
+        "conference-8": "https://www.newadvent.org/fathers/350808.htm",
+        "conference-9": "https://www.newadvent.org/fathers/350809.htm",
+        "conference-10": "https://www.newadvent.org/fathers/350810.htm",
+        "conference-11": "https://www.newadvent.org/fathers/350811.htm",
+        "conference-13": "https://www.newadvent.org/fathers/350813.htm",
+        "conference-14": "https://www.newadvent.org/fathers/350814.htm",
+        "conference-15": "https://www.newadvent.org/fathers/350815.htm",
+        "conference-16": "https://www.newadvent.org/fathers/350816.htm",
+        "conference-17": "https://www.newadvent.org/fathers/350817.htm",
+        "conference-18": "https://www.newadvent.org/fathers/350818.htm",
+        "conference-19": "https://www.newadvent.org/fathers/350819.htm",
+        "conference-20": "https://www.newadvent.org/fathers/350820.htm",
+        "conference-21": "https://www.newadvent.org/fathers/350821.htm",
+        "conference-23": "https://www.newadvent.org/fathers/350823.htm",
+        "conference-24": "https://www.newadvent.org/fathers/350824.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1201.htm",
+      "texts": {
+        "the-city-of-god-book-i": "https://www.newadvent.org/fathers/120101.htm",
+        "the-city-of-god-book-ii": "https://www.newadvent.org/fathers/120102.htm",
+        "the-city-of-god-book-iii": "https://www.newadvent.org/fathers/120103.htm",
+        "the-city-of-god-book-iv": "https://www.newadvent.org/fathers/120104.htm",
+        "the-city-of-god-book-v": "https://www.newadvent.org/fathers/120105.htm",
+        "the-city-of-god-book-vi": "https://www.newadvent.org/fathers/120106.htm",
+        "the-city-of-god-book-vii": "https://www.newadvent.org/fathers/120107.htm",
+        "the-city-of-god-book-viii": "https://www.newadvent.org/fathers/120108.htm",
+        "the-city-of-god-book-ix": "https://www.newadvent.org/fathers/120109.htm",
+        "the-city-of-god-book-x": "https://www.newadvent.org/fathers/120110.htm",
+        "the-city-of-god-book-xi": "https://www.newadvent.org/fathers/120111.htm",
+        "the-city-of-god-book-xii": "https://www.newadvent.org/fathers/120112.htm",
+        "the-city-of-god-book-xiii": "https://www.newadvent.org/fathers/120113.htm",
+        "the-city-of-god-book-xiv": "https://www.newadvent.org/fathers/120114.htm",
+        "the-city-of-god-book-xv": "https://www.newadvent.org/fathers/120115.htm",
+        "the-city-of-god-book-xvi": "https://www.newadvent.org/fathers/120116.htm",
+        "the-city-of-god-book-xvii": "https://www.newadvent.org/fathers/120117.htm",
+        "the-city-of-god-book-xviii": "https://www.newadvent.org/fathers/120118.htm",
+        "the-city-of-god-book-xix": "https://www.newadvent.org/fathers/120119.htm",
+        "the-city-of-god-book-xx": "https://www.newadvent.org/fathers/120120.htm",
+        "the-city-of-god-book-xxi": "https://www.newadvent.org/fathers/120121.htm",
+        "the-city-of-god-book-xxii": "https://www.newadvent.org/fathers/120122.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/2501.htm",
+      "texts": {
+        "church-history-book-i": "https://www.newadvent.org/fathers/250101.htm",
+        "church-history-book-ii": "https://www.newadvent.org/fathers/250102.htm",
+        "church-history-book-iii": "https://www.newadvent.org/fathers/250103.htm",
+        "church-history-book-iv": "https://www.newadvent.org/fathers/250104.htm",
+        "church-history-book-v": "https://www.newadvent.org/fathers/250105.htm",
+        "church-history-book-vi": "https://www.newadvent.org/fathers/250106.htm",
+        "church-history-book-vii": "https://www.newadvent.org/fathers/250107.htm",
+        "church-history-book-viii": "https://www.newadvent.org/fathers/250108.htm",
+        "church-history-book-ix": "https://www.newadvent.org/fathers/250109.htm",
+        "church-history-book-x": "https://www.newadvent.org/fathers/250110.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0715.htm",
+      "texts": {
+        "apostolic-constitutions-book-i": "https://www.newadvent.org/fathers/07151.htm",
+        "apostolic-constitutions-book-ii": "https://www.newadvent.org/fathers/07152.htm",
+        "apostolic-constitutions-book-iii": "https://www.newadvent.org/fathers/07153.htm",
+        "apostolic-constitutions-book-iv": "https://www.newadvent.org/fathers/07154.htm",
+        "apostolic-constitutions-book-v": "https://www.newadvent.org/fathers/07155.htm",
+        "apostolic-constitutions-book-vi": "https://www.newadvent.org/fathers/07156.htm",
+        "apostolic-constitutions-book-vii": "https://www.newadvent.org/fathers/07157.htm",
+        "apostolic-constitutions-book-viii": "https://www.newadvent.org/fathers/07158.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0416.htm",
+      "texts": {
+        "contra-celsum-book-i": "https://www.newadvent.org/fathers/04161.htm",
+        "contra-celsum-book-ii": "https://www.newadvent.org/fathers/04162.htm",
+        "contra-celsum-book-iii": "https://www.newadvent.org/fathers/04163.htm",
+        "contra-celsum-book-iv": "https://www.newadvent.org/fathers/04164.htm",
+        "contra-celsum-book-v": "https://www.newadvent.org/fathers/04165.htm",
+        "contra-celsum-book-vi": "https://www.newadvent.org/fathers/04166.htm",
+        "contra-celsum-book-vii": "https://www.newadvent.org/fathers/04167.htm",
+        "contra-celsum-book-viii": "https://www.newadvent.org/fathers/04168.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/3701.htm",
+      "texts": {
+        "demonstration-1-of-faith": "https://www.newadvent.org/fathers/370101.htm",
+        "demonstration-5-of-wars": "https://www.newadvent.org/fathers/370105.htm",
+        "demonstration-6-of-monks": "https://www.newadvent.org/fathers/370106.htm",
+        "demonstration-8-of-the-resurrection-of-the-dead": "https://www.newadvent.org/fathers/370108.htm",
+        "demonstration-10-of-pastors": "https://www.newadvent.org/fathers/370110.htm",
+        "demonstration-17-of-christ-the-son-of-god": "https://www.newadvent.org/fathers/370117.htm",
+        "demonstration-21-of-persecution": "https://www.newadvent.org/fathers/370121.htm",
+        "demonstration-22-of-death-and-the-latter-times": "https://www.newadvent.org/fathers/370122.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0501.htm",
+      "texts": {
+        "refutation-of-all-heresies-book-i": "https://www.newadvent.org/fathers/050101.htm",
+        "refutation-of-all-heresies-book-iv": "https://www.newadvent.org/fathers/050104.htm",
+        "refutation-of-all-heresies-book-v": "https://www.newadvent.org/fathers/050105.htm",
+        "refutation-of-all-heresies-book-vi": "https://www.newadvent.org/fathers/050106.htm",
+        "refutation-of-all-heresies-book-vii": "https://www.newadvent.org/fathers/050107.htm",
+        "refutation-of-all-heresies-book-viii": "https://www.newadvent.org/fathers/050108.htm",
+        "refutation-of-all-heresies-book-ix": "https://www.newadvent.org/fathers/050109.htm",
+        "refutation-of-all-heresies-book-x": "https://www.newadvent.org/fathers/050110.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0631.htm",
+      "texts": {
+        "against-the-heathen-book-i": "https://www.newadvent.org/fathers/06311.htm",
+        "against-the-heathen-book-ii": "https://www.newadvent.org/fathers/06312.htm",
+        "against-the-heathen-book-iii": "https://www.newadvent.org/fathers/06313.htm",
+        "against-the-heathen-book-iv": "https://www.newadvent.org/fathers/06314.htm",
+        "against-the-heathen-book-v": "https://www.newadvent.org/fathers/06315.htm",
+        "against-the-heathen-book-vi": "https://www.newadvent.org/fathers/06316.htm",
+        "against-the-heathen-book-vii": "https://www.newadvent.org/fathers/06317.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0701.htm",
+      "texts": {
+        "divine-institutes-book-i": "https://www.newadvent.org/fathers/07011.htm",
+        "divine-institutes-book-ii": "https://www.newadvent.org/fathers/07012.htm",
+        "divine-institutes-book-iii": "https://www.newadvent.org/fathers/07013.htm",
+        "divine-institutes-book-iv": "https://www.newadvent.org/fathers/07014.htm",
+        "divine-institutes-book-v": "https://www.newadvent.org/fathers/07015.htm",
+        "divine-institutes-book-vi": "https://www.newadvent.org/fathers/07016.htm",
+        "divine-institutes-book-vii": "https://www.newadvent.org/fathers/07017.htm"
+      }
+    },
+    {
+      "from": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-1.html",
+      "texts": {
+        "small-catechism-the-creed": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-2.html",
+        "small-catechism-lords-prayer": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-3.html",
+        "small-catechism-holy-baptism": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-4.html",
+        "small-catechism-confession": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-5.html",
+        "small-catechism-sacrament-of-the-altar": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-6.html",
+        "small-catechism-daily-devotions": "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/little.book/web/book-appx.html"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0210.htm",
+      "texts": {
+        "the-stromata-book-ii": "https://www.newadvent.org/fathers/02102.htm",
+        "the-stromata-book-iii": "https://www.newadvent.org/fathers/02103.htm",
+        "the-stromata-book-iv": "https://www.newadvent.org/fathers/02104.htm",
+        "the-stromata-book-v": "https://www.newadvent.org/fathers/02105.htm",
+        "the-stromata-book-vi": "https://www.newadvent.org/fathers/02106.htm",
+        "the-stromata-book-vii": "https://www.newadvent.org/fathers/02107.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1015.htm",
+      "texts": {
+        "commentary-on-the-gospel-of-john-book-i": "https://www.newadvent.org/fathers/101501.htm",
+        "commentary-on-the-gospel-of-john-book-ii": "https://www.newadvent.org/fathers/101502.htm",
+        "commentary-on-the-gospel-of-john-book-vi": "https://www.newadvent.org/fathers/101506.htm",
+        "commentary-on-the-gospel-of-john-book-x": "https://www.newadvent.org/fathers/101510.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0412.htm",
+      "texts": {
+        "de-principiis-book-i": "https://www.newadvent.org/fathers/04121.htm",
+        "de-principiis-book-ii": "https://www.newadvent.org/fathers/04122.htm",
+        "de-principiis-book-iii": "https://www.newadvent.org/fathers/04123.htm",
+        "de-principiis-book-iv": "https://www.newadvent.org/fathers/04124.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1202.htm",
+      "texts": {
+        "on-christian-doctrine-book-i": "https://www.newadvent.org/fathers/12021.htm",
+        "on-christian-doctrine-book-ii": "https://www.newadvent.org/fathers/12022.htm",
+        "on-christian-doctrine-book-iii": "https://www.newadvent.org/fathers/12023.htm",
+        "on-christian-doctrine-book-iv": "https://www.newadvent.org/fathers/12024.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/2703.htm",
+      "texts": {
+        "eranistes-dialogue-i": "https://www.newadvent.org/fathers/27031.htm",
+        "eranistes-dialogue-ii": "https://www.newadvent.org/fathers/27032.htm",
+        "eranistes-dialogue-iii": "https://www.newadvent.org/fathers/27033.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1501.htm",
+      "texts": {
+        "on-merit-and-forgiveness-book-i": "https://www.newadvent.org/fathers/15011.htm",
+        "on-merit-and-forgiveness-book-ii": "https://www.newadvent.org/fathers/15012.htm",
+        "on-merit-and-forgiveness-book-iii": "https://www.newadvent.org/fathers/15013.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/0209.htm",
+      "texts": {
+        "the-paedagogus-book-i": "https://www.newadvent.org/fathers/02091.htm",
+        "the-paedagogus-book-ii": "https://www.newadvent.org/fathers/02092.htm",
+        "the-paedagogus-book-iii": "https://www.newadvent.org/fathers/02093.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1512.htm",
+      "texts": {
+        "on-the-predestination-of-the-saints-book-i": "https://www.newadvent.org/fathers/15121.htm",
+        "on-the-predestination-of-the-saints-book-ii": "https://www.newadvent.org/fathers/15122.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/1601.htm",
+      "texts": {
+        "on-the-sermon-on-the-mount-book-i": "https://www.newadvent.org/fathers/16011.htm",
+        "on-the-sermon-on-the-mount-book-ii": "https://www.newadvent.org/fathers/16012.htm"
+      }
+    },
+    {
+      "from": "https://www.newadvent.org/fathers/02011.htm",
+      "texts": {
+        "the-shepherd-of-hermas-book-ii": "https://www.newadvent.org/fathers/02012.htm",
+        "the-shepherd-of-hermas-book-iii": "https://www.newadvent.org/fathers/02013.htm"
+      }
+    }
+  ]
+}
