@@ -15,8 +15,8 @@ William Okeley's escape from Algiers is going up one part at a time, and the fir
 second. Keith approved the text, the page plan and the dates on 2 Jan: live Monday 1 February, result read Monday 1 March.
 
 - **The box** (`SerialSignup`) stands where part one stops and replaces "New texts by email" on that page only. It posts to a
-  second Kit form, so these readers never join the ordinary list; a test fails if the two addresses are ever the same. Until
-  the form's address is set in `lib/email/serial.ts`, the page shows the ordinary form.
+  second Kit form, so these readers never join the ordinary list; a test fails if the two addresses are ever the same. The
+  form is number 10433864, set in `lib/email/serial.ts`.
 - **Two short unlisted pages** for Kit to send readers to: `/serial/check-inbox` and `/serial/confirmed`.
 - **A new count, `serial-end`:** the box came on screen after the reader scrolled, once per session. `text-read` stops at 75%.
 - **Checked** on a local copy at 390px and 1440px with part one's real text: both events seen leaving the browser with the

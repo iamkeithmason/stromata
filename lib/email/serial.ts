@@ -22,7 +22,7 @@ export type Serial = {
 export const SERIALS: readonly Serial[] = [
   {
     textSlug: 'eben-ezer-part-one-okeley',
-    formAction: null,
+    formAction: 'https://app.kit.com/forms/10433864/subscriptions',
     heading: 'What happened next?',
     pitch:
       'This is the first of six parts. Part two will follow in March if enough readers ask for it. Leave your email and we’ll tell you either way.',
