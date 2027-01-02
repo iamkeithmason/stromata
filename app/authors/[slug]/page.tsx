@@ -12,6 +12,7 @@ import { LancetArch } from '@/app/components/LancetArch'
 import { eraArchPlate } from '@/lib/eras/plates'
 import { JsonLd } from '@/app/components/JsonLd'
 import { OG_IMAGE } from '@/lib/metadata'
+import { parseAlternateNames } from '@/lib/authors/names'
 import { EraStrip, type EraRow } from '@/app/components/EraStrip'
 import { TrackedDetails } from '@/app/components/TrackedDetails'
 import { BookCover } from '@/app/components/BookCover'
@@ -299,6 +300,7 @@ export default async function AuthorPage({ params }: Props) {
   const locationCity = author.location as string | null
   const dates = formatDates(author.birth_year, author.death_year)
   const imageUrl = author.image_url as string | null
+  const otherNames = parseAlternateNames(author.alternate_names, author.name)
   // No portrait: the frontispiece is the era's plate behind the initial, so
   // every author with an era gets the arch column (only an era-less one does not).
   const hasArch = Boolean(imageUrl || eraArchPlate(eraSlug))
@@ -328,6 +330,7 @@ export default async function AuthorPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: author.name,
+    ...(otherNames.length > 0 ? { alternateName: otherNames } : {}),
     url: canonicalUrl,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     ...(!author.draft && author.bio ? { description: (author.bio as string).replace(/\*+/g, '').slice(0, 300) } : {}),
@@ -522,6 +525,12 @@ export default async function AuthorPage({ params }: Props) {
             <h1 className="font-serif text-3xl md:text-4xl mb-2" style={{ color: 'var(--ink)' }}>
               {author.name}
             </h1>
+
+            {otherNames.length > 0 && (
+              <p className="font-serif italic text-base mb-2" style={{ color: 'var(--ink-mute)' }}>
+                Also known as {otherNames.join(', ')}
+              </p>
+            )}
 
             {metaBits.length > 0 && (
               <p className="author-meta smallcaps" style={{ color: 'var(--ink-mute)' }}>
