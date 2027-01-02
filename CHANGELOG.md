@@ -567,6 +567,31 @@ answers longer spans in months even when asked for days, which would put events 
 
 ---
 
+## 2026-12-22 — A soft gold underline marks the best lines inside a text
+
+Card: none
+
+Keith chose (22 Dec) to mark the approved quotable passages inside the texts themselves, with a soft gold
+underline band, over a margin rule, a pull quote or a list of lines. `lib/reader/quote-marks.json` holds 778
+approved passages for 160 texts (the 50 most-read and every /today text; polemical picks left out). A server-side
+rehype plugin, `lib/markdown/rehype-quote-marks.ts`, matches each passage word by word, so it survives
+smart punctuation, verse-line spans, italics and footnote markers, and later corrections to a body that leave
+the words alone. It wraps the matched words in `<mark>`, one per text node, and never changes the text; a
+passage it cannot find is skipped. The first piece of each passage carries `id="quote-N"`, ready for /today to
+link to it. Screen readers hear a short hidden key. Print drops the band. The marks are in the cached page.
+
+Held until after the reader test (fake doors and the return poll, 21 Dec to 17 Jan) so it doesn't move those
+numbers: Keith chose to ship it with /today's launch week.
+
+On 2 Jan Keith asked for the underline to behave like mymind's highlighter. `app/components/QuoteInk.tsx` now draws it
+as a pen would: from a fresh random seed each visit, a line at a time as the passage scrolls into view, stronger while
+wet and then drying to the approved tone. The strokes sit in a layer behind the words (`lib/reader/quote-ink.ts` holds
+the shapes), so the text and its markup are untouched. Without script, or if drawing ever fails, the plain band stays;
+under reduced motion the strokes are simply there; high-contrast modes get a real underline. Review:
+`design/qa/2027-01-02-hand-drawn-quote-underline.md`.
+
+---
+
 ## 2026-12-22 — A credit can link to its source; the colophon allows for modern translations
 
 Card: none

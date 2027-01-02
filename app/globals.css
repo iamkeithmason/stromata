@@ -85,6 +85,8 @@
   --dark-surface: #241F1A;                    /* slightly lifted dark surface */
 
   --highlight:    #F4E4A9;
+  --quote-mark:   rgba(201, 148, 58, 0.26);   /* the soft gold underline under an approved quotable passage in a text */
+  --quote-mark-wet: rgba(201, 148, 58, 0.5);  /* the same ink as it is drawn, before it dries */
   --highlight-2:  #D4E8D0;
   --highlight-3:  #E8D0E0;
 
@@ -228,6 +230,9 @@
   --dur-ambient:   650ms;  /* the celestial search line's slow glow */
   --ease-ambient:  ease-in-out;
   --dur-flash:     1.6s;   /* a footnote's highlight when you jump back to it */
+  --dur-ink:       700ms;  /* a quote's underline being drawn; QuoteInk sets each line's share */
+  --ease-ink:      cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --dur-dry:       1.4s;   /* the ink settling to its resting tone */
   --dur-orbit:     480s;   /* the celestial field's revolution */
   --lift-hover:    -2px;   /* how far a cover rises under a pointer */
   --zoom-hover:    1.05;   /* how far a portrait moves in inside its fixed lancet frame */
@@ -335,6 +340,8 @@
    ground to suit the parchment aesthetic rather than a clinical grey.
    ============================================================= */
 [data-reader-theme="dark"] {
+  --quote-mark: rgba(201, 148, 58, 0.24);
+  --quote-mark-wet: rgba(201, 148, 58, 0.46);
   --paper:      #16130F;
   --paper-deep: #1D1914;
   --paper-edge: #2A241C;
@@ -2194,4 +2201,42 @@ article.prose-body > div:first-of-type > p:has(.verse-line)::first-letter {
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+/* Approved quotable passages in a text (lib/markdown/rehype-quote-marks.ts): a soft gold
+   underline band, low enough to read through, so the line stands out without shouting. */
+.prose-body mark.quote-mark {
+  background: linear-gradient(transparent 60%, var(--quote-mark) 60%);
+  color: inherit;
+  padding: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media print { .prose-body mark.quote-mark { background: none; } }
+
+/* With script, the band becomes a hand-drawn stroke behind the words (app/components/QuoteInk.tsx):
+   drawn left to right, a line at a time, stronger while wet. */
+.prose-body[data-quote-ink] mark.quote-mark { background: none; }
+.quote-ink { position: absolute; z-index: -1; width: 0; height: 0; pointer-events: none; }
+.quote-ink-stroke { position: absolute; max-width: none; overflow: visible; fill: var(--quote-mark); }
+.quote-ink-stroke[data-ink="waiting"] { visibility: hidden; }
+.quote-ink-stroke[data-ink="drawing"] {
+  animation:
+    quote-ink-draw var(--ink-time, var(--dur-ink)) var(--ease-ink) var(--ink-delay, 0s) both,
+    quote-ink-dry var(--dur-dry) var(--ease-state) calc(var(--ink-delay, 0s) + var(--ink-time, var(--dur-ink))) both;
+}
+@keyframes quote-ink-draw {
+  from { clip-path: inset(-4px 100% -4px -4px round 0 8px 8px 0); }
+  to   { clip-path: inset(-4px -4px -4px -4px round 0 8px 8px 0); }
+}
+@keyframes quote-ink-dry {
+  from { fill: var(--quote-mark-wet); }
+  to   { fill: var(--quote-mark); }
+}
+@media (prefers-reduced-motion: reduce) { .quote-ink-stroke[data-ink="drawing"] { animation: none; } }
+@media print { .quote-ink { display: none; } }
+/* High-contrast modes paint a plate behind the words that would hide the ink: a real underline instead. */
+@media (forced-colors: active) {
+  .quote-ink { display: none; }
+  .prose-body mark.quote-mark { text-decoration: underline; }
 }
