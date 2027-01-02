@@ -14,7 +14,7 @@ Backlog, not here; this is what actually happened and why.
 
 - **The one that matters is Next.js, 15.5.18 to 15.5.31**, which closes 17 advisories. Its critical ones are in image
   optimisation and on Windows servers; Stromata uses plain `<img>` and runs on Vercel, so neither is an obvious way in.
-- **Checked:** 1,205 tests, lint, types, the motion, em-dash and test-coverage checks, and `next build`, where the cached
+- **Checked:** 1,211 tests, lint, types, the motion, em-dash and test-coverage checks, and `next build`, where the cached
   public routes still show as static (○ or ●). The built site answered on the home page, a text, search, `/today`, authors
   and the feed, and `/admin` still sends a visitor to the login.
 - **Left, needing a major version:** `sharp` 0.35 (era image upload in the admin, and scripts) and `@vercel/blob` 3 (PDF
