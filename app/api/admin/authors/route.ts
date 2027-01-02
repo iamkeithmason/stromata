@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase/server'
 import { revalidateAuthor } from '@/lib/authors/revalidate'
+import { syncPortraitCardById } from '@/scripts/lib/portrait-card-store.mjs'
 
 export async function GET() {
   const supabase = createServerClient()
@@ -66,7 +67,11 @@ export async function POST(request: NextRequest) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  if (created?.id) await revalidateAuthor(supabase, created.id as string)
+  if (created?.id) {
+    // Before the refresh, so /authors re-renders with the new card.
+    await syncPortraitCardById(supabase, created.id as string)
+    await revalidateAuthor(supabase, created.id as string)
+  }
 
   return NextResponse.json({ ok: true })
 }
