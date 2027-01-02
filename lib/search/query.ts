@@ -106,6 +106,15 @@ export function allFailed(results: { error: unknown }[]): boolean {
 }
 
 /**
+ * True when some of the page's queries failed and others answered. What came
+ * back is real but may not be everything, so the page says so beside the list
+ * instead of showing a short list as if it were complete.
+ */
+export function someFailed(results: { error: unknown }[]): boolean {
+  return results.some((r) => r.error != null) && !allFailed(results)
+}
+
+/**
  * The word a snippet should centre on: the whole query if the text contains
  * it, otherwise the first content word it contains, otherwise the query.
  */

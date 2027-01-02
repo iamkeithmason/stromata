@@ -179,7 +179,7 @@ export function TextsBrowser({
           {filtered.map(t => (
             <li key={t.id}>
               <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="texts-index" data-umami-event-text={t.slug} href={`/texts/${t.slug}`} className="flex items-start justify-between py-4 group">
-                <div>
+                <div className="min-w-0 [overflow-wrap:anywhere]">
                   <div>
                     <span
                       className="font-serif group-hover:opacity-70 transition-opacity"

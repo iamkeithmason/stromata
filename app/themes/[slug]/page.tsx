@@ -273,10 +273,10 @@ export default async function ThemePage({ params }: Props) {
 
                 const author = entry.matched[0]?.author
                 return (
-                  <li key={entry.id} className="py-4">
+                  <li key={entry.id} className="pb-4">
                     <Link prefetch={false} data-umami-event="collection-open" data-umami-event-from="theme-page" data-umami-event-collection={entry.slug}
                       href={`/collections/${entry.slug}`}
-                      className="flex items-start justify-between group"
+                      className="flex items-start justify-between pt-4 pb-1 group"
                     >
                       <div>
                         <span
@@ -296,7 +296,7 @@ export default async function ThemePage({ params }: Props) {
                         {entry.matched.length} of {entry.totalCount} books
                       </span>
                     </Link>
-                    <div className="flex flex-wrap gap-x-1.5 gap-y-0 mt-1">
+                    <div className="flex flex-wrap gap-x-1.5 gap-y-0">
                       {entry.matched.map((m, i) => (
                         <span key={m.id} className="text-xs" style={{ color: 'var(--ink-mute)' }}>
                           <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="theme-page" data-umami-event-text={m.slug} href={`/texts/${m.slug}`} className="inline-block py-1.5 hover:opacity-70 transition-opacity" style={{ textDecoration: 'underline', textDecorationColor: 'var(--rule-soft)' }}>

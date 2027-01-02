@@ -44,7 +44,7 @@ export default function SearchBar({ tone = 'paper' }: { tone?: 'paper' | 'celest
     >
       {/* Open underline field; the celestial variant glows on focus. */}
       <div
-        className="search-bar-line flex items-center gap-3 px-0 py-3"
+        className="search-bar-line flex items-center gap-3 px-0 py-[5px]"
         style={tone === 'celestial' ? undefined : {
           borderBottom: focused
             ? '2px solid var(--gold)'
@@ -84,7 +84,7 @@ export default function SearchBar({ tone = 'paper' }: { tone?: 'paper' | 'celest
           onBlur={() => setFocused(false)}
           placeholder="Find an author, a text, a tradition…"
           aria-label="Find an author, a text, a tradition"
-          className="field-input flex-1 outline-none"
+          className="field-input flex-1 min-w-0 min-h-[44px] outline-none"
           style={{
             background: 'transparent',
             fontFamily: 'var(--serif)',

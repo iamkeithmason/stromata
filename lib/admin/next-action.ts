@@ -23,6 +23,7 @@ export type WaitingCounts = {
   sections: number | null
   paragraphs: number | null
   beginWith: number | null
+  authorBios: number | null
 }
 
 export type WaitingAction = { key: keyof WaitingCounts; title: string; href: string }
@@ -38,6 +39,7 @@ const ORDER: { key: keyof WaitingCounts; name: string; href: string; title: (n: 
   { key: 'sections', name: 'sections', href: '/admin/review/sections', title: n => `Approve sections for ${s(n, 'text')}` },
   { key: 'paragraphs', name: 'paragraph breaks', href: '/admin/review/paragraphs', title: n => `Approve paragraph breaks for ${s(n, 'text')}` },
   { key: 'beginWith', name: '“Begin with” picks', href: '/admin/review/begin-with', title: n => `Approve ${s(n, '“Begin with” pick')}` },
+  { key: 'authorBios', name: 'author bios', href: '/admin/review/authors', title: n => `Approve ${s(n, 'author bio')}` },
 ]
 
 export function waitingActions(counts: WaitingCounts): { next: WaitingAction | null; then: WaitingAction[]; unread: string[] } {

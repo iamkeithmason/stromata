@@ -1,18 +1,25 @@
 /**
  * backfill-scripture-refs.ts — Populate text_scripture_references from bodies.
  *
- * Parses every text's Markdown body with lib/scripture and writes one row per
+ * Parses a text's Markdown body with lib/scripture and writes one row per
  * distinct scripture reference (deduplicated by OSIS within the text) into the
- * text_scripture_references table. This is both the one-time backfill for the
- * existing corpus and the incremental step run after each pipeline import — by
- * default it only processes texts that have no references indexed yet, so it is
- * safe and cheap to re-run.
+ * text_scripture_references table. pipeline-import.mjs runs it over the texts it
+ * has just imported, and an admin save indexes the text it changed
+ * (lib/scripture/schedule-index.ts). Run it by hand after a script edits a
+ * body, or to index texts that were missed.
  *
  * Usage:
- *   npx tsx scripts/backfill-scripture-refs.ts             # index texts not yet indexed
- *   npx tsx scripts/backfill-scripture-refs.ts --force     # re-index every text (drop + rebuild)
- *   npx tsx scripts/backfill-scripture-refs.ts --slug=foo  # index a single text by slug
- *   npx tsx scripts/backfill-scripture-refs.ts --dry-run   # report only; no writes
+ *   npx tsx scripts/backfill-scripture-refs.ts                # texts with no references indexed
+ *   npx tsx scripts/backfill-scripture-refs.ts --slug=foo,bar # only these texts, brought up to date
+ *   npx tsx scripts/backfill-scripture-refs.ts --force        # every text, brought up to date
+ *   npx tsx scripts/backfill-scripture-refs.ts --dry-run      # report only; no writes
+ *
+ * "Brought up to date" adds the missing rows first and then removes the ones the
+ * body no longer supports, so a text is never left without its index.
+ *
+ * Meter: Supabase egress. It reads texts.body, so --force costs one full-corpus
+ * read (~45 MB uncompressed), and the default mode re-reads every text that
+ * cites nothing. Prefer --slug. Parsing is slow too: about 7 minutes for all.
  *
  * Requires NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local.
  */
@@ -22,15 +29,18 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { createClient } from '@supabase/supabase-js'
 
-import { parseReferences } from '../lib/scripture'
-import type { ScriptureRef } from '../lib/scripture'
+import { syncScriptureIndex } from '../lib/scripture/sync-index'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 dotenv.config({ path: path.join(__dirname, '..', '.env.local'), override: true })
 
 const dryRun = process.argv.includes('--dry-run')
 const force = process.argv.includes('--force')
-const slugArg = process.argv.find((a) => a.startsWith('--slug='))?.split('=')[1]
+const slugs = process.argv
+  .find((a) => a.startsWith('--slug='))
+  ?.slice('--slug='.length)
+  .split(',')
+  .filter(Boolean)
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -46,100 +56,73 @@ interface TextRow {
   body: string
 }
 
-interface RefRow {
-  text_id: string
-  osis: string
-  book: string
-  chapter: number
-  verse_start: number | null
-  verse_end: number | null
-  raw: string
-}
+const PAGE = 1000 // PostgREST returns at most 1,000 rows, silently
+const SLUG_BATCH = 40 // keeps the request URL short
+const BODY_BATCH = 10 // 40 long bodies at once hit the statement timeout
 
-/** Collapse repeated citations of the same reference in one text to one row each. */
-function toRows(textId: string, refs: ScriptureRef[]): RefRow[] {
-  const byOsis = new Map<string, RefRow>()
-  for (const r of refs) {
-    if (byOsis.has(r.osis)) continue
-    byOsis.set(r.osis, {
-      text_id: textId,
-      osis: r.osis,
-      book: r.book,
-      chapter: r.chapter,
-      verse_start: r.verse,
-      verse_end: r.verseEnd,
-      raw: r.raw.trim().slice(0, 200),
-    })
+/** Ids of the texts to process. Bodies are fetched later, in batches. */
+async function selectIds(): Promise<string[]> {
+  if (slugs) {
+    const found: { id: string; slug: string }[] = []
+    for (let i = 0; i < slugs.length; i += SLUG_BATCH) {
+      const { data, error } = await supabase
+        .from('texts')
+        .select('id, slug')
+        .in('slug', slugs.slice(i, i + SLUG_BATCH))
+      if (error) throw error
+      found.push(...(data ?? []))
+    }
+    const missing = slugs.filter((s) => !found.some((t) => t.slug === s))
+    if (missing.length) throw new Error(`No such text: ${missing.join(', ')}`)
+    return found.map((t) => t.id)
   }
-  return [...byOsis.values()]
-}
 
-async function selectTexts(): Promise<TextRow[]> {
-  if (slugArg) {
-    const { data, error } = await supabase.from('texts').select('id, slug, body').eq('slug', slugArg)
+  const ids: string[] = []
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase.from('texts').select('id').order('id').range(from, from + PAGE - 1)
     if (error) throw error
-    return data ?? []
+    ids.push(...(data ?? []).map((t: { id: string }) => t.id))
+    if ((data ?? []).length < PAGE) break
   }
-
-  const { data, error } = await supabase.from('texts').select('id, slug, body')
-  if (error) throw error
-  const texts = (data ?? []) as TextRow[]
-
-  if (force) return texts
+  if (force) return ids
 
   // Incremental: skip texts that already have references indexed.
-  const { data: existing, error: exErr } = await supabase
-    .from('text_scripture_references')
-    .select('text_id')
-  if (exErr) throw exErr
-  const indexed = new Set((existing ?? []).map((r: { text_id: string }) => r.text_id))
-  return texts.filter((t) => !indexed.has(t.id))
-}
-
-async function chunkedUpsert(rows: RefRow[]): Promise<void> {
-  const size = 500
-  for (let i = 0; i < rows.length; i += size) {
-    const { error } = await supabase
+  const indexed = new Set<string>()
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
       .from('text_scripture_references')
-      .upsert(rows.slice(i, i + size), { onConflict: 'text_id,osis', ignoreDuplicates: true })
+      .select('text_id, osis')
+      .order('text_id')
+      .order('osis')
+      .range(from, from + PAGE - 1)
     if (error) throw error
+    for (const r of data ?? []) indexed.add(r.text_id)
+    if ((data ?? []).length < PAGE) break
   }
+  return ids.filter((id) => !indexed.has(id))
 }
 
 async function main() {
-  const texts = await selectTexts()
-  console.log(
-    `Processing ${texts.length} text(s)` +
-      (slugArg ? ` (slug=${slugArg})` : force ? ' (force re-index)' : ' (new/unindexed only)') +
-      (dryRun ? ' [dry run]' : '')
-  )
+  const ids = await selectIds()
+  const mode = slugs ? 'named' : force ? 'all' : 'unindexed only'
+  console.log(`Scripture index: checking ${ids.length} text(s) (${mode})${dryRun ? ' [dry run]' : ''}`)
 
-  let totalRefs = 0
-  let textsWithRefs = 0
-  for (const text of texts) {
-    const rows = toRows(text.id, parseReferences(text.body || ''))
-    if (rows.length === 0) continue
-    textsWithRefs++
-    totalRefs += rows.length
-
-    if (dryRun) {
-      console.log(`  ${text.slug.padEnd(40)} ${rows.length} refs`)
-      continue
+  let added = 0
+  let removed = 0
+  let changed = 0
+  for (let i = 0; i < ids.length; i += BODY_BATCH) {
+    const { data, error } = await supabase.from('texts').select('id, slug, body').in('id', ids.slice(i, i + BODY_BATCH))
+    if (error) throw error
+    for (const text of (data ?? []) as TextRow[]) {
+      const d = await syncScriptureIndex(supabase, text, { dryRun })
+      if (!d.added && !d.removed) continue
+      changed++
+      added += d.added
+      removed += d.removed
+      console.log(`  ${text.slug.padEnd(40)} +${d.added} -${d.removed}`)
     }
-
-    if (force) {
-      const { error } = await supabase.from('text_scripture_references').delete().eq('text_id', text.id)
-      if (error) throw error
-    }
-    await chunkedUpsert(rows)
-    console.log(`  ${text.slug.padEnd(40)} ${rows.length} refs`)
   }
-
-  console.log(
-    `\nDone. ${textsWithRefs} text(s) with references, ${totalRefs} distinct references ${
-      dryRun ? 'found' : 'written'
-    }.`
-  )
+  console.log(`\nDone. ${changed} text(s) ${dryRun ? 'would change' : 'changed'}: +${added} -${removed} references.`)
 }
 
 main().catch((err) => {

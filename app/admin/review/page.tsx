@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { createServerClient } from '@/lib/supabase/server'
 import { STANDALONE_SLUG, progressOf, type ReviewState } from '@/lib/review/queue'
+import { compareByCloseness } from '@/lib/review/batch'
 import { countEditorialWaiting } from '@/lib/admin/editorial-waiting'
 
 export const dynamic = 'force-dynamic'
@@ -10,6 +11,8 @@ export const metadata = { title: 'Review queue' }
 type DraftRow = {
   id: string
   review_state: ReviewState | null
+  summary: string | null
+  summary_draft: string | null
   collection: { id: string; slug: string; title: string; provenance_verified_at: string | null } | null
   author: { name: string } | null
 }
@@ -20,7 +23,7 @@ export default async function ReviewQueuePage() {
   const { data, error } = await supabase
     .from('texts')
     .select(
-      'id, review_state, author:authors(name), collection:collections(id, slug, title, provenance_verified_at)'
+      'id, review_state, summary, summary_draft, author:authors(name), collection:collections(id, slug, title, provenance_verified_at)'
     )
     .eq('published', false)
 
@@ -29,7 +32,7 @@ export default async function ReviewQueuePage() {
   // Group by collection, with everything collection-less in one bucket.
   const groups = new Map<
     string,
-    { slug: string; title: string; author: string | null; verified: boolean; states: (ReviewState | null)[] }
+    { slug: string; title: string; author: string | null; verified: boolean; states: (ReviewState | null)[]; noSummary: number }
   >()
 
   for (const row of rows) {
@@ -41,20 +44,24 @@ export default async function ReviewQueuePage() {
         author: row.collection ? (row.author?.name ?? null) : null,
         verified: !!row.collection?.provenance_verified_at,
         states: [],
+        noSummary: 0,
       })
     }
-    groups.get(key)!.states.push(row.review_state)
+    const group = groups.get(key)!
+    group.states.push(row.review_state)
+    const undecided = row.review_state === null || row.review_state === 'pending'
+    if (undecided && !(row.summary ?? row.summary_draft)?.trim()) group.noSummary++
   }
 
-  // Largest first, with the standalone bucket pinned last however big it is —
-  // it is a miscellany, not a work, and it is not where a session should start.
-  const ordered = [...groups.values()].sort((a, b) => {
-    if (a.slug === STANDALONE_SLUG) return 1
-    if (b.slug === STANDALONE_SLUG) return -1
-    return b.states.length - a.states.length
+  const closeness = (g: { slug: string; title: string; states: (ReviewState | null)[]; noSummary: number }) => ({
+    title: g.title,
+    standalone: g.slug === STANDALONE_SLUG,
+    waiting: g.noSummary,
+    ...progressOf(g.states),
   })
+  const ordered = [...groups.values()].sort((a, b) => compareByCloseness(closeness(a), closeness(b)))
 
-  // Editor's sections, paragraph breaks and Begin with picks are reviewed on
+  // Editor's sections, paragraph breaks, Begin with picks and author bios are reviewed on
   // their own pages: their texts are mostly published, so they never appear in
   // the draft groups below.
   const waiting = await countEditorialWaiting(supabase)
@@ -82,7 +89,7 @@ export default async function ReviewQueuePage() {
         className="mt-4 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
       >
         <span className="text-stone-800 font-medium">Sections</span>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-stone-500">
           {waitingLabel(waiting.sections)}
         </span>
       </Link>
@@ -92,7 +99,7 @@ export default async function ReviewQueuePage() {
         className="mt-2 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
       >
         <span className="text-stone-800 font-medium">Begin with</span>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-stone-500">
           {waitingLabel(waiting.beginWith)}
         </span>
       </Link>
@@ -102,8 +109,18 @@ export default async function ReviewQueuePage() {
         className="mt-2 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
       >
         <span className="text-stone-800 font-medium">Paragraph breaks</span>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-stone-500">
           {waitingLabel(waiting.paragraphs)}
+        </span>
+      </Link>
+
+      <Link
+        href="/admin/review/authors"
+        className="mt-2 flex items-baseline justify-between border border-stone-200 rounded p-4 active:bg-stone-100 hover:border-stone-400 transition-colors"
+      >
+        <span className="text-stone-800 font-medium">Author bios</span>
+        <span className="text-xs text-stone-500">
+          {waitingLabel(waiting.authorBios)}
         </span>
       </Link>
 
@@ -135,6 +152,7 @@ export default async function ReviewQueuePage() {
                       <span className="text-amber-600"> · provenance not verified</span>
                     )}
                     {progress.held > 0 && <span> · {progress.held} held</span>}
+                    {group.noSummary > 0 && <span> · {group.noSummary} need a summary</span>}
                   </p>
 
                   {/* Progress bar — approved over total. */}

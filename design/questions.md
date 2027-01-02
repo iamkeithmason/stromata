@@ -1,5 +1,34 @@
 # Intake questions
 
+## Approve a collection's drafts together (2 Jan 2027)
+
+Brief: review a collection as one pattern, set exceptions aside, approve the rest in one press. Card "Review queue: collection-level batch approve with exceptions".
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| What counts as an exception | The existing Hold, plus drafts the queue already warns about; no new state | (default) |
+| Does it publish | No. Approve and Publish stay two presses | (default) |
+| How much Publish covers | The whole collection's approved drafts, not only the 20 on the page | (default) |
+| AI translations | Never covered; approved one at a time | (default) |
+| Standalone texts | No batch approval, because they share no source or author | (default) |
+| Must stay reachable | Every card, its edits, Approve and Hold | (default) |
+| Collisions | No public page changes, so no running test is touched | (default) |
+| Accessibility | WCAG 2.2 AA; phone first | (default) |
+
+## Admin text record in tabs (2 Jan 2027)
+
+Brief: reorganise the long text edit form into tabs over one canonical record, so a text can be reviewed without changing page. Card "Admin text record: tabbed canonical workspace".
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| Tabs | Content, Metadata, Source, Related, History; "Relationships" shortened so five fit at 390px | (default, sent 2 Jan) |
+| Saving | One save for all tabs, always in view with the Published box; saving stays on the text | (default, sent 2 Jan) |
+| History | Read-only, from what the database already holds; no new edit log | (default, sent 2 Jan) |
+| Must stay reachable | Every field the old form had, and the provenance panel | (default, sent 2 Jan) |
+| Scope edge | The phone review queue and the new-text form do not change | (default, sent 2 Jan) |
+| Collisions | No public page changes, so no running test is touched; the Authors tab in the review queue is a separate card | (default) |
+| Accessibility | WCAG 2.2 AA | (default) |
+
 ## Collection navigation at the end of a text (28 Dec 2026)
 
 Brief: guide readers from one part of a collection to the next. The links exist but are quieter than "Read next". Card "Collection navigation UI".
@@ -121,3 +150,31 @@ Brief: show an approved, verbatim line from the day's text on /today, to tempt r
 | Analytics | `quote` (rank) on text-open from today-page and today-day | Default |
 | Length | At most 240 characters, so the panel fits a phone screen | Added after QA |
 | Accessibility | WCAG 2.2 AA; screen readers hear "From the text:" before the quote | Added after QA |
+
+## Author bios in the phone review queue (2 Jan 2027)
+
+Brief: backlog card STR-202, approved 31 Dec 2026. An admin screen, no public layout change.
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| One card per author on one long page, or a page each | A page each: a bio is 150 to 200 words, and 104 open editors would not be usable on a phone | Default (from the card's pattern) |
+| Order | Most published texts first | Default |
+| Who is in the queue | Live authors with a published text whose bio is missing, Wikipedia's or unsourced | From the card |
+| A current bio that is already good | "Start from this bio", then Approve: the words stay and the source is recorded | Default |
+| What Approve touches | bio and bio_source only; the old bio is kept for undo | From the card |
+| Analytics | None: admin devices are opted out | Default |
+| Accessibility | WCAG 2.2 AA, 44px targets | Standing |
+
+## AI translation label and chapter requests (2 Jan 2027)
+
+Brief: Keith's ask in chat: a labelled pilot, with the untranslated chapters listed and a request button as a gauge of interest.
+
+| Question | Proposed default | Keith's answer |
+|---|---|---|
+| Where the label goes | Above the introduction and text, and above the collection's list | Default |
+| The Latin | Under each paragraph, hidden until asked for; side by side is too narrow on a phone | Default |
+| The chapter list | Grouped by book, closed at first: 124 rows | Default |
+| What a request does | Counts once per chapter per browser; no form, no email | From the brief |
+| Running tests | The Save, reading-plan and poll tests run to 17 Jan on text pages; this adds nothing to other texts | Default |
+| Analytics | `translation-request` with from, collection, chapter | Default |
+| Accessibility | WCAG 2.2 AA, 44px targets | Standing |

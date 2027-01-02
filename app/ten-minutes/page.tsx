@@ -85,7 +85,7 @@ export default async function TenMinutesPage() {
         <p className="mt-12">
           <Link prefetch={false}
             href="/texts"
-            className="kicker transition-opacity hover:opacity-70"
+            className="tap-area inline-block kicker transition-opacity hover:opacity-70"
             style={{ textDecoration: 'none' }}
             data-umami-event="ten-minutes-continue"
             data-umami-event-from="ten-minutes"

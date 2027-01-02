@@ -296,6 +296,10 @@
   --notice-bg:     #fffbeb;
   --notice-text:   #92400e;
   --notice-border: #fcd34d;
+  /* Advisory: a calm statement about the text (an AI translation), where --notice-* is a warning. */
+  --advisory-bg:     #E6EDF4;
+  --advisory-text:   #24405F;   /* 9:1 on its ground */
+  --advisory-border: #A9BACB;
 
   /* ---------------------------------------------------------------
      Layout grid — the site-wide 12-column system (from the Figma
@@ -359,6 +363,9 @@
   --notice-bg:     #2A2213;
   --notice-text:   #F2C879;
   --notice-border: #5A4A22;
+  --advisory-bg:     #18222D;
+  --advisory-text:   #BFD1E6;
+  --advisory-border: #3B5068;
 
   color-scheme: dark;
 }
@@ -390,6 +397,8 @@
   min-height: 0;
   overflow: hidden;
   display: grid;
+  /* minmax(0): without it the column takes the search form's own width and runs off a 320px screen. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 2.75rem 1.5rem 2.5rem;
   background:
@@ -1020,6 +1029,11 @@ body {
   outline: 2px solid var(--gold-ink);
   outline-offset: 2px;
 }
+/* A boxed field shows its focus ring on the box, not inside it. */
+@supports selector(:has(*)) {
+  .field-box:has(.field-input:focus-visible) { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+  .field-box .field-input:focus-visible { outline: none; }
+}
 
 /* Reader typography settings (app/components/ReaderSettings.tsx): the reading
    column's body size is --text-prose × a reader-set scale. At scale 1 this is
@@ -1438,6 +1452,26 @@ a:focus-visible .lancet { filter: var(--shadow-arch-lift); }
 }
 .author-bio-clamp p {
   margin-bottom: 0;
+}
+
+/* tap-area: grows a small text link to a 44px tap target without moving anything.
+   The padding is what 44px needs beyond one line of the link's own text, and the
+   equal negative margin gives the space back. Needs inline-block (or a block), and
+   room around it: two of these on neighbouring lines would overlap. */
+.tap-area {
+  position: relative; /* above the next line, so its text does not cover the padding */
+  --tap-pad: max(0px, calc((44px - 1lh) / 2));
+  padding-block: var(--tap-pad);
+  margin-block: calc(-1 * var(--tap-pad));
+}
+/* The focus ring hugs the words, not the padding, so it never crosses the next line. */
+.tap-area:focus-visible { outline: none; }
+.tap-area:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--tap-pad) - 2px) -4px;
+  outline: 2px solid var(--focus-ring);
+  border-radius: 2px;
 }
 
 /* Content shells that align to the same grid but carry no rail. */
@@ -2068,7 +2102,9 @@ article.prose-body > div:first-of-type > p::first-letter {
 /* Metadata links are real tap targets on a phone (44px), without changing
    the line's look. */
 @media (max-width: 767.98px) {
-  .author-meta a { padding: 0.7rem 0; } /* inline: a larger hit area, same line height */
+  /* Inline padding alone is not enough: when the line wraps, the next line covers it. */
+  .author-meta { line-height: 44px; }
+  .author-meta a { padding: 0.7rem 0; white-space: nowrap; }
 }
 /* The "Contents" jump under a collection cover: a 44px target. */
 .contents-jump { min-height: 44px; }
@@ -2106,6 +2142,25 @@ article.prose-body > div:first-of-type > p::first-letter {
   padding-left: 1.5em;
   text-indent: -1.5em;
 }
+
+/* The original under each paragraph of an AI translation (lib/markdown/facing-original.ts):
+   in the page from the start, shown when the reader asks (ShowOriginalToggle). */
+.facing-original { display: none; }
+[data-show-original] .facing-original {
+  display: block;
+  margin: -0.5rem 0 2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold-rule);
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  hyphens: auto;
+}
+
+/* A book in a part-translated work's contents (ChapterRequests): our own plus sign for the marker. */
+.chapter-book > summary { list-style: none; }
+.chapter-book > summary::-webkit-details-marker { display: none; }
+.chapter-book[open] > summary .chapter-book-mark { transform: rotate(45deg); }
 
 /* Breadcrumb links are inline (so a long title still ends in an ellipsis), but a
    20px line is too small to tap. Vertical padding on an inline link widens its tap

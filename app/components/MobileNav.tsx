@@ -29,7 +29,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-menu"
         onClick={() => setOpen(o => !o)}
-        className="flex flex-col justify-center items-end gap-1.5 p-2 -mr-2"
+        className="flex flex-col justify-center items-end gap-1.5 w-11 h-11 pr-2 -mr-2"
       >
         {/* The lines sit 7px apart (gap-1.5 + 1px), so the outer two move 7px to meet the
             middle before rotating; at 3.5px the strokes crossed off-centre and the X looked cropped. */}

@@ -6,10 +6,13 @@ import { notFound } from 'next/navigation'
 import { createPublicClient } from '@/lib/supabase/public'
 import { orThrow } from '@/lib/supabase/query'
 import MarkdownBody from '@/app/components/MarkdownBody'
+import { fetchReadNextLibrary } from '@/lib/read-next-library'
+import { pickKindredAuthors } from '@/lib/kindred-authors'
 import { LancetArch } from '@/app/components/LancetArch'
 import { eraArchPlate } from '@/lib/eras/plates'
 import { JsonLd } from '@/app/components/JsonLd'
 import { OG_IMAGE } from '@/lib/metadata'
+import { parseAlternateNames } from '@/lib/authors/names'
 import { EraStrip, type EraRow } from '@/app/components/EraStrip'
 import { TrackedDetails } from '@/app/components/TrackedDetails'
 import { BookCover } from '@/app/components/BookCover'
@@ -74,6 +77,7 @@ type RelatedAuthor = {
   image_focus_x: number | null
   image_focus_y: number | null
   image_zoom: number | null
+  tradition_id: string | null
   era: { slug: string } | null
 }
 
@@ -115,7 +119,7 @@ function buildMetaDescription(
     const m = bio.match(/^[^.!?]+[.!?]/)
     const first = m?.[0]?.trim() ?? null
     if (first && desc.length + 1 + first.length <= 160) {
-      desc += ` ${first}`
+      desc += ` ${first.replace(/\*+/g, '')}`
     }
   }
 
@@ -225,35 +229,36 @@ export default async function AuthorPage({ params }: Props) {
 
   // Collections the texts belong to, eras for the strip, and kindred authors —
   // independent reads, so in parallel. Metadata columns only: no bodies.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const traditionId = (author as any).tradition_id as string | null
   const collectionIds = [...new Set(rows.map(t => t.collection_id).filter(Boolean))] as string[]
-  const [{ data: collectionsRaw }, { data: erasRaw }, { data: relatedRaw }] = await Promise.all([
+  const [{ data: collectionsRaw }, { data: erasRaw }, { data: authorsRaw }, library] = await Promise.all([
     collectionIds.length > 0
       ? supabase.from('collections').select('id, title, slug, published').in('id', collectionIds)
       : Promise.resolve({ data: [] }),
     supabase.from('eras').select('slug, label, year_start, year_end').order('id'),
-    // Same tradition, not self, not a draft, and with at least one published
-    // text: `!inner` drops authors with none, so the list never sends a reader
-    // to an empty page. The embedded ids are only there to make the join; one
-    // per author is enough.
-    traditionId
-      ? supabase
-          .from('authors')
-          .select('id, name, slug, birth_year, death_year, image_url, image_focus_x, image_focus_y, image_zoom, era:eras(slug), texts!inner(id)')
-          .eq('tradition_id', traditionId)
-          .eq('texts.published', true)
-          .neq('id', author.id)
-          .not('slug', 'is', null)
-          .eq('draft', false)
-          .order('name')
-          .limit(1, { referencedTable: 'texts' })
-          .limit(6)
-      : Promise.resolve({ data: [] }),
+    // Every author who could be suggested, and what each has published. Neither
+    // request mentions this author, so all author pages share one cached copy
+    // (the second is the text pages' own read, lib/read-next-library.ts).
+    supabase
+      .from('authors')
+      .select('id, name, slug, birth_year, death_year, image_url, image_focus_x, image_focus_y, image_zoom, tradition_id, era:eras(slug)')
+      .eq('draft', false)
+      .not('slug', 'is', null)
+      .order('name'),
+    fetchReadNextLibrary(supabase),
   ])
 
-  const relatedAuthors = (relatedRaw ?? []) as unknown as RelatedAuthor[]
   const eras = (erasRaw ?? []) as EraRow[]
+  const relatedAuthors = pickKindredAuthors(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    { id: author.id, name: author.name, traditionId: (author as any).tradition_id, eraSlug: (author as any).era?.slug ?? null },
+    ((authorsRaw ?? []) as unknown as RelatedAuthor[]).map(a => ({ ...a, traditionId: a.tradition_id, eraSlug: a.era?.slug ?? null })),
+    library,
+    // The first era has no start year, which sorts it first.
+    [...eras].sort((a, b) => (a.year_start ?? 0) - (b.year_start ?? 0)).map(e => e.slug),
+  )
+  // The heading names the tradition only when everyone in the row shares it.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const kindredShareTradition = relatedAuthors.every(a => a.traditionId === (author as any).tradition_id)
 
   const workTexts: WorkText[] = rows.map(t => ({
     id: t.id,
@@ -295,6 +300,7 @@ export default async function AuthorPage({ params }: Props) {
   const locationCity = author.location as string | null
   const dates = formatDates(author.birth_year, author.death_year)
   const imageUrl = author.image_url as string | null
+  const otherNames = parseAlternateNames(author.alternate_names, author.name)
   // No portrait: the frontispiece is the era's plate behind the initial, so
   // every author with an era gets the arch column (only an era-less one does not).
   const hasArch = Boolean(imageUrl || eraArchPlate(eraSlug))
@@ -324,9 +330,10 @@ export default async function AuthorPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: author.name,
+    ...(otherNames.length > 0 ? { alternateName: otherNames } : {}),
     url: canonicalUrl,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-    ...(!author.draft && author.bio ? { description: (author.bio as string).slice(0, 300) } : {}),
+    ...(!author.draft && author.bio ? { description: (author.bio as string).replace(/\*+/g, '').slice(0, 300) } : {}),
     ...(author.birth_year ? { birthDate: String(author.birth_year) } : {}),
     ...(author.death_year ? { deathDate: String(author.death_year) } : {}),
     ...((tradition || topThemes.length > 0)
@@ -518,6 +525,12 @@ export default async function AuthorPage({ params }: Props) {
             <h1 className="font-serif text-3xl md:text-4xl mb-2" style={{ color: 'var(--ink)' }}>
               {author.name}
             </h1>
+
+            {otherNames.length > 0 && (
+              <p className="font-serif italic text-base mb-2" style={{ color: 'var(--ink-mute)' }}>
+                Also known as {otherNames.join(', ')}
+              </p>
+            )}
 
             {metaBits.length > 0 && (
               <p className="author-meta smallcaps" style={{ color: 'var(--ink-mute)' }}>
@@ -717,11 +730,10 @@ export default async function AuthorPage({ params }: Props) {
             first, and the onward list is there when they are done. */}
         {relatedAuthors.length > 0 && (
           <section className="mb-10" aria-labelledby="kindred">
-            <SectionTitle id="kindred" aside={tradition ?? undefined}>Kindred authors</SectionTitle>
+            <SectionTitle id="kindred" aside={kindredShareTradition ? tradition ?? undefined : undefined}>Kindred authors</SectionTitle>
             {/* The homepage's lancet cards, so an onward author looks the same
-                wherever a reader meets one. Tradition is the section's aside
-                and the era strip sits above, so the cards carry name and
-                dates only (an era line overflowed three columns on a phone). */}
+                wherever a reader meets one. The cards carry name and dates
+                only (an era line overflowed three columns on a phone). */}
             <ul className="grid grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-8 mt-4">
               {relatedAuthors.map(a => (
                 <li key={a.id}>
@@ -740,7 +752,7 @@ export default async function AuthorPage({ params }: Props) {
                       imageZoom: a.image_zoom,
                       traditionName: null,
                       eraLabel: null,
-                      eraSlug: a.era?.slug ?? null,
+                      eraSlug: a.eraSlug,
                     }}
                   />
                 </li>

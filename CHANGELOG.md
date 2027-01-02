@@ -21,6 +21,373 @@ to KDP the two are identical, so the difference was ink, but at 0.6 pt and 1.65:
 
 ---
 
+## 2027-01-02 — Two repo instructions put right: previews from the cloud, and the Current state page
+
+Card: none (two parked actions from November)
+
+- **Previews from a cloud session.** CLAUDE.md assumed a session could always push a `preview/` branch. One was refused on
+  18 Nov and another went through on 26 Nov (`preview/author-pages`), so the recipe stays and gains a fallback: if the push
+  is refused, the session gives Keith the commands to run on his laptop.
+- **The Current state page.** The Notion page made for Keith's Monday briefing had not changed since 9 Nov, because nothing
+  told sessions to update it. A fresh copy is in Hord ("Stromata: Current state"), and CLAUDE.md asks each session to
+  correct the lines its work affected, in place, before it ends.
+
+---
+
+## 2027-01-02 — Find authors by their other names
+
+Card: Author alternate names / disambiguation
+
+Searching "John Huss" or "Albertus Magnus" found no author, because search matched the printed name alone. Each author now
+has a list of other names (`authors.alternate_names`, migration 057).
+
+- **Search** matches them, and says "also known as John Huss" beside the author. It also ignores accents ("Valdes" finds
+  Valdés, "Aelfric" finds Ælfric) and a leading "St" or "Saint". Matching lives in `lib/authors/names.ts`, tested.
+- **How it reads:** the author list (106 rows, 21 kB before compression) comes back whole and is shared by every search for
+  an hour, replacing one or two author queries per search. As a visitor the database part takes 10 ms.
+- **The author page** prints "Also known as" under the name and puts the names in its structured data. The card also asked
+  for meta keywords and a hidden label; both are left out, because search engines ignore the first and distrust the second.
+- **Admin:** an "Also known as" field on both author forms. The Wikipedia lookup offers the names that redirect to the
+  article as buttons and never fills them in, because some are topics or misspellings.
+- **Live database:** migration 057 and the 110 drafted names for 80 authors were applied on 2 Jan, with Keith's approval. The
+  names file is `author-names/names.sql` in the project's files.
+
+---
+
+## 2027-01-02 — Approve a whole collection of drafts together
+
+Card: Review queue: collection-level batch approve with exceptions
+
+A collection in `/admin/review` now opens with "Approve together": what every draft shares, which drafts need their own
+look and why, and one button for the rest ("Approve 36 of 43"), with Undo. The provenance check it depended on already
+existed, and still has to be pressed first.
+
+- **Exceptions are holds.** Hold a draft from the list or its card and the button stops covering it. Drafts with no
+  introduction or summary, under 50 words, or with a warning the others don't share are left out automatically.
+- **AI translations are never covered**, so the Libri Carolini chapters can't be approved in a sweep before the release
+  that carries their label. Approving one on its own card is still possible.
+- **Nothing is published by approving.** Publish is a separate press through the same publish path. It now covers every
+  approved draft in the collection, in groups of 20, where it used to cover only the page shown.
+- **The queue is ordered by closest to done**, and says how many drafts in each collection still need a summary.
+- **Less Supabase traffic:** opening a collection used to download the body of every unpublished text on the site. It
+  now reads only the bodies on the page shown.
+- **The card's figures were old:** it described 251 drafts, and there are 125. On 2 Jan, 100 of them have no summary, so
+  today the button covers only *The Writings of St. Francis of Assisi* (19 of 20). `npm run generate:review-drafts`
+  writes the missing summaries.
+
+---
+
+## 2027-01-02 — The first labelled AI translation: three chapters of the Libri Carolini
+
+Card: none (STR-260 stays open for reviewed translations)
+
+Keith wanted to read the Carolingian reply to the image-restoring council of 787. A Latin reviewer is unlikely, so
+Keith chose a labelled pilot in place of the November rule that a named reader checks every translation first.
+
+- **Three chapters are in Drafts** (II.21, II.23, III.17; collection `libri-carolini`, draft author Theodulf of
+  Orléans). Latin from Bastgen's 1924 edition. Each was translated twice, separately, and compared; seven notes mark
+  the doubtful places and the mistranslation the Franks were themselves arguing with.
+- **The label** sits above the text and the collection, and goes into the downloads. "Show the Latin" sets each
+  Latin paragraph under its English one. It is keyed on the slug in `lib/ai-translations/`, so an edit can't drop it.
+  It is blue, an advisory (Keith, 2 Jan): new `--advisory-*` tokens, leaving the amber `--notice-*` for warnings such
+  as a poor scan.
+- **The collection page lists all 120 chapters and four prefaces,** with a Request button on each one not yet
+  translated. New event `translation-request` (`from`, `collection`, `chapter`), once per chapter per browser.
+- Rules for doing this again are in CLAUDE.md, "AI translations".
+
+---
+
+## 2027-01-02 — Small portraits in the homepage's featured authors
+
+Card: none
+
+The homepage's four featured authors now use the small copies built for `/authors` (STR-275), and wait to load until the
+reader scrolls near them. Portraits on the homepage's first load go from 831 KB to none, then 65 KB when the band comes
+into view, at phone and desktop widths. The band looks the same. No setup: the copies already exist.
+
+---
+
+## 2027-01-02 — Small portraits on the authors page
+
+Card: Display-sized, lazy-loaded portraits on /authors
+
+Lazy loading had already shipped, so the card's figures were out of date. What was left was size: each portrait is drawn
+140px wide, but the browser downloaded the whole stored image, and most are zoomed to about 2x, so most of what it
+downloaded was never seen.
+
+- **The change:** each portrait now has a small copy, cut to the author's framing and sized for the grid, in the same
+  `authors` bucket (`authors.image_card_url`, migration 053). A plain smaller copy would have blurred at those zooms.
+- **Measured** on a production build at 390px: portraits on first load 2.0 MB → 0.2 MB, scrolled to the end 9.1 MB →
+  1.5 MB, the whole page 0.8 MB on first load. Desktop first load 3.0 MB → 0.4 MB. Layout shift is under 0.001 at both
+  widths, as before. All 82 portraits were compared with the originals in place
+  (`design/qa/2027-01-02-author-portrait-cards.jpg`, before and after in pairs).
+- **No stale crops:** the file name carries the portrait and framing it was cut from. If either changes without a new
+  card, the page shows the full portrait. Admin saves build the card; a failure there never fails the save.
+- **Live database:** migration 053 applied and all 85 copies built (1.6 MB in all) on 2 Jan, with Keith's approval.
+- **Not changed:** the homepage's four featured authors and the author pages still use the full portraits.
+
+---
+
+## 2027-01-02 — Author addresses and the lists behind them
+
+Card: Taxonomy & author data integrity sweep
+
+The card's September list was rechecked against the live data and a wider sweep made of authors, eras and summaries.
+Keith approved the list the same day.
+
+- **Applied to the database on 2 Jan:** 29 corrections (wrong or stray dates, eras, traditions and countries on author
+  records, two era introductions, one title, ten summaries) and ten missing birth years. The list, SQL and undo files are
+  in the project's files, under `author-corrections/`. Pages show them after the next release, or within a week.
+- **Four author addresses** are due to change: two carried a whole attribution note, and two had lost an accented letter
+  (`vincent-of-lrins`, `juan-de-valds`). `next.config.ts` redirects the old ones. The database slugs must change just
+  before the release that carries this, or the redirects land on a 404.
+- **The cause is fixed.** The slug rule dropped accented letters instead of their accents. One shared, tested rule
+  (`scripts/lib/slugify.mjs`) now serves the admin forms for authors, texts, collections and locations, the pipeline
+  import and the Word extractor. No existing address changes because of it. Print editions and Readings keep their own
+  rule, which also drops a leading "The".
+- **Already right since September:** authors with no published texts are hidden from the index, and the Ko-fi click is in
+  the Events Register. Pliny's label (STR-218) and the "Imperial" name (STR-268) stay with their own cards.
+
+---
+
+## 2027-01-02 — Kindred authors by subject and period
+
+Card: Related authors: choose by era and shared themes, not alphabet
+
+The row at the foot of an author page took the first six names in the alphabet from the same tradition, so Prudentius and
+Evagrius got the same six and half the library's authors were never offered.
+
+- **The rule** (`lib/kindred-authors.ts`, pure and tested): what the two authors write about, with a rare shared theme worth
+  more than a common one, plus how near their eras are (a distant one counts against) and a shared tradition. Ties break on
+  the name. Themes are a share of each author's texts, so Augustine's 208 do not swamp the rest.
+- **Other traditions are allowed.** Some hold one or two authors. The heading names a tradition only when all six share it.
+- **Measured on 106 authors:** never offered 54 before, 4 after; pages with fewer than six authors 12 before, none after.
+- **Meter: Supabase egress.** Two reads that are the same for every author page, so one cached copy serves them all. The
+  larger is the text pages' own library read (about 89 KB on the wire). No bodies.
+- Not changed: the row's design, six at most, no drafts, nobody without a published text, and `from = related-figures`.
+
+---
+
+## 2027-01-02 — Translators' notes imported across the library
+
+Card: Import translators' notes into published NPNF/ANF texts
+
+Keith approved the import on 2 Jan. **28,362 notes went into 388 published texts**, after a dry run over all 433
+published NPNF/ANF texts. Run log: `scripts/ingestion/run-log/2027-01-02-translators-notes.md`.
+
+- **Left out:** 347 notes that could not be placed and 273 with Greek damaged in CCEL's file. `--leave-out` imports the
+  rest of a text instead of refusing it. 38 texts had nothing to import, six were done in November, and Stromata Book
+  III is in Latin.
+- **Scripture references:** the November rule skips notes that only cite Scripture, because New Advent prints the
+  reference inline. In 38 texts (*Against Heresies*, *Contra Celsum*, *Dialogue with Trypho* and others) it prints
+  almost none, so those keep them (Keith, 2 Jan; `printsReferences`).
+- **The script had stopped working on the full corpus:** one query for every body now passes the anon statement
+  timeout. It reads in pages of 40.
+- **Notes that were wrong and passed as fine:** 22 lost their later paragraphs; about 250 carried link numbers from
+  CCEL's export ("[186]p. 303"); about 100 had damaged Greek the check missed. Fixed, and flagged, respectively.
+- **Texts that were missed:** Origen on John (cited as ANF Vol. X, which is CCEL's anf09), Jerome's *On Illustrious
+  Men* ("NPNF2"), and Justin's two Apologies and *On the Resurrection* (no volume named).
+- **Safety:** `--write` needs `--backup=<dir>`, and skips a text someone saved since it was read.
+- **Checked:** every live body equals the expected one by checksum, and equals its backup once the notes are stripped.
+- **Page weight:** *Against Heresies* IV, with 651 notes, is 2.1 MB of HTML (392 KB compressed), under Vercel's 4.5 MB.
+  Cache reads per page rise, so watch ISR reads for a week after release.
+- **Not done:** stored PDFs predate the notes; pages refresh with the next release.
+
+---
+
+## 2027-01-02 — Phone tidy-up after the audit
+
+Card: Phone tidy-up: small tap targets, faint grey text and 320px overflow
+
+The phone audit (STR-234) measured 34 public page views at 390px and found the same small faults across them. Keith
+approved the fixes the same day.
+
+- **Tap targets:** the menu button, reading settings, search fields, ten-minutes themes, 404 links, and the small text
+  links on text, collection, location, theme, Scripture and author pages are now 44px tall. Most use the new `.tap-area` class
+  (`app/globals.css`), which adds padding and takes the same space back in margin, so the words stay put.
+  On phones the location and Scripture lists do get longer, because their rows were closer together than 44px; an author's
+  details, the ten-minutes themes and the About page's Ko-fi line also take a little more room (those last two on desktop too).
+- **Left as they are:** links inside running text, footnote and Scripture markers, the 28px chapter links on theme pages
+  (accepted 7 Dec), and the homepage lead's title and byline.
+- **Grey text:** `#9c9589` (2.6:1) is gone from the location, search and Scripture chapter pages. All three now use tokens
+  only and are off the `legacyRawColour` list; their near-black text becomes the site's ink.
+- **320px:** home, authors, library, Scripture and the 404 no longer scroll sideways, and the homepage
+  search no longer runs off the right edge.
+- **Search page:** the focus ring now sits on the box rather than inside it.
+- **Focus ring:** gold on a text page's navy header, where the brown ring was too dark to see well (2.5:1).
+- **Review:** a fresh QA pass found five things, all fixed and rechecked: `design/qa/2027-01-02-phone-tidy-up.md`, with
+  before and after pictures beside it.
+
+---
+
+## 2027-01-02 — The admin text record in tabs
+
+Card: Admin text record: tabbed canonical workspace
+
+The text edit page was one form about thirty fields long, and a full review also meant opening other pages. It is now one
+record in five tabs, with a single save.
+
+- **Tabs:** Content (summary, draft note, introduction, body), Metadata (title, slug, author, genre, themes, homepage
+  feature), Source (the provenance panel and its fields), Related (collection, read next, and where else the text appears) and
+  History (dates, kept earlier versions, review state, editorial drafts waiting). `?tab=source` opens a tab directly.
+- **One form, never five.** Every tab stays mounted and the save always sends the whole record, because the route writes null
+  for anything missing. `lib/admin/text-record.ts` holds the field-to-tab map and the payload, and a test pins its keys.
+- **Saving stays on the text.** It used to go back to the Overview. The bar with Published and Save is in view from every
+  tab, and its button says "Save and publish" or "Save and unpublish" when that is what it will do.
+- **Nothing hides in a closed tab.** A tab with unsaved work carries a dot, Source carries "!" while provenance is
+  incomplete, a bad field opens its own tab, and leaving with unsaved work (a link, Back, Sign out) asks first.
+- **The provenance panel follows the fields as you type**, instead of describing the last save.
+- **Fixed on the way:** saving while the body was in Preview failed with "Required fields missing", because the preview
+  removes the textarea the form read. The page no longer fetches the search index column, about as heavy as the body.
+- **Context switches for one text** (the card's measure): checking its collection neighbours, Readings, print editions and
+  kept versions took four other admin pages or a database query. It now takes none.
+- **History is only what the database holds.** Single edits are not logged, and the tab says so.
+
+---
+
+## 2027-01-02 — Author bios in the phone review queue
+
+Card: Author bio review in the mobile queue
+
+`/admin/review/authors` lists every live author whose page shows a Wikipedia bio (71), no bio (9) or one with no recorded
+source (24), most published texts first. Each opens its own page: edit the draft, then Hold or Approve. Edits autosave.
+Only Approve changes the site: it writes `authors.bio`, sets `bio_source` to "Editorial, <date>" and refreshes the author's
+page and text pages.
+
+- **Migration 052, applied 2 Jan:** a new table, `author_bio_drafts`. The card suggested columns on `authors`, but the
+  author page selects every column with the public key, so a draft there would be readable by anyone.
+- **Undo:** approving keeps the bio it replaced in `replaced_bio`.
+- **Some "Wikipedia" labels are wrong.** Augustine, Comenius, Jewel and Hooper have bios rewritten by hand whose source
+  line was never updated. "Start from this bio", then Approve, keeps the words and corrects the source.
+- **Drafting:** `npm run generate:review-drafts -- --authors` (`--limit=`, `--slug=`, `--force`, `--dry-run`), or
+  `--from=<drafts.json>` for drafts written in a Claude session, which needs no API key. Both go through the same checks,
+  including one that rejects any run of nine words shared with the Wikipedia text. A plain run never drafts bios.
+- **First ten drafts** were written in the session: Chesterton, Cyril of Jerusalem, Cassian, Tertullian, Luther, Julian,
+  Taylor, Spurgeon, the anonymous Early Church entry and Keble. They were loaded on 2 Jan as pending; no live bio changed.
+- **Cost of approving:** the reader's aside prints the bio, so each approval refreshes that author's text pages too (208 for
+  Augustine). Approving all 104 refreshes nearly every text page once, about what one release costs.
+
+---
+
+## 2027-01-02 — Read next looks at the whole library
+
+Card: Read next: search the whole library and require a shared theme
+
+The link audit (STR-123) found that the automatic next reads came from a slice of the library: the first 60 texts by
+title for author and genre, and the first 300 theme rows by id. 123 texts got a weaker theme match than one that
+existed, and 333 of 733 genre picks shared no theme with the text above them.
+
+- **Every published text is now considered** (`lib/read-next-library.ts`), and a genre pick must share a theme. With no
+  such text the slot stays empty, so a few more pages show two suggestions instead of three.
+- **Measured over the 756 published texts:** never offered 280 → 224; standalone works never offered 18 → 11; the
+  most-offered text appears on 41 pages, down from 73; three suggestions on 482 pages, was 501.
+- **Meter: Supabase egress.** One library read is about 89 KB on the wire (332 KB unpacked, no bodies). The request is the
+  same for every page, so Next's data cache shares one copy for the week. Names and covers are read for the picks only.
+- **Unchanged:** the editor's pick leads, three at most, the layout, and the analytics values.
+- **Still odd in places.** Shared themes are broad: William Thorpe's trial still leads to Theodoret's *Eranistes*. The
+  hand-picked pairs card (STR-291) is the fix for those.
+
+---
+
+## 2027-01-02 — Editing a text updates its Scripture references
+
+Card: none
+
+The follow-up to the import fix below. Saving a new body in the admin form left the text's old citations in the index.
+
+- **All three admin routes that write a body now re-index that text** (`lib/scripture/schedule-index.ts`): creating a text,
+  saving the edit form, and approving paragraph breaks. It runs after the save has answered, because the longest bodies take a
+  few seconds to parse. A save that leaves the body alone does nothing.
+- **Lookups:** the `/scripture` index refreshes at once; the chapter and verse pages keep their daily refresh.
+- **If it fails,** the save stands and the server log gives the command that repairs it. The admin does not show it.
+- **One implementation** (`lib/scripture/sync-index.ts`), shared with `backfill-scripture-refs.ts`. A test fails on an admin
+  route that writes a body without re-indexing. Scripts that edit bodies directly still need the backfill command.
+- **Meter: Supabase egress.** One extra read of the saved body per changed save, and one of the old body on every form save.
+
+---
+
+## 2027-01-02 — Every import now indexes its own Scripture references
+
+Card: none
+
+The Theme × Scripture investigation (STR-201) found that the Scripture index held no text added since September: 393
+published texts that cite Scripture, about 12,600 citations. Looking up Matthew 5 found 44 texts; 139 cite it.
+
+- **Cause:** indexing was a second command, chained only in `npm run pipeline:import`. The admin import button and
+  CLAUDE.md both run `node scripts/pipeline-import.mjs`, which did not do it.
+- **Import:** `pipeline-import.mjs` now indexes the texts it has just imported (`scripts/lib/index-scripture.mjs`). If
+  that fails, the texts stay imported, and the run exits non-zero with the command that repairs it.
+- **Backfill script:** `--slug=` takes a list; `--slug` and `--force` now add missing rows and then remove the ones the
+  body no longer supports. Before, a text whose citations had all gone kept its old rows. It also pages past
+  PostgREST's 1,000-row limit, and reads ten bodies at a time, because forty hit the statement timeout.
+- **Parser:** "is 4", "number 36" and a book name that ends a paragraph before a section number ("…John.\n\n10.") are no
+  longer references. A typed lookup such as "acts 2" still works.
+- **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
+  edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
+
+Editing a body in the admin form did not re-index it either; the entry above fixes that.
+
+---
+
+## 2027-01-02: 35 missing sources found, and the right page for 326 shared addresses
+
+Card: Published provenance coverage backfill
+
+The second pass on source addresses. Coverage had not moved since 28 December: 656 of 756 published texts (86.8%) carry a
+`source_url`. **It is now 691 (91.4%), and 326 more texts point at their own page.** Keith approved all 361 addresses on
+2 Jan; they were stored that day and read back from the database, every one as listed. Only that column was
+written: bodies, attributions and provenance notes are identical before and after.
+
+**21 more sources found, 35 in all with December's 14.** They take coverage to 691 of 756 (91.4%).
+`--backfill` now accepts two further kinds of evidence beside the text's own record:
+
+- *A committed pipeline file that names the site.* *On the Priesthood* (six books) and John of Damascus's *Exact Exposition*
+  (four) are recorded as New Advent imports. *Proslogion*'s review summary of 8 May names its scan, `stanselmeproslog00anseuoft`,
+  which answers December's open question: the staged file also repeats misreadings found in that scan and no other.
+- *The site's own wording.* New Advent revises the translations it reprints. *Against Marcion* (five books), *Against
+  Hermogenes*, *Of Patience*, *On Baptism*, *The Martyrdom of Ignatius* and *Homily 50 on Matthew* follow New Advent's wording in
+  hundreds to thousands of places, and the printed edition's (from CCEL) in six at most. December's rule stands where the wording
+  settles nothing: *Theophilus to Autolycus* matches both about equally, so it stays empty.
+
+**326 texts carried an address that did not hold them.** When a work came from several pages, the import gave every part the
+work's index or its first page: all 124 *Tractates on John* shared one address. `--correct` checks a replacement for each.
+The new page must be on the same site and hold at least 90% of the text, and the old one must not hold it. All 326 pass, the
+lowest at 97.1%. The cause is fixed too: `fetch-texts.mjs` now records each page's own address.
+
+**What stays empty, on purpose: 65.** 53 came from Keith's own archive. 12 name a printed edition and nothing shows where the
+text was taken from. Some have a candidate link in the prospect list, but those links were never checked (the one for
+*Of Patience* leads to *On Prayer*). The report now also names the texts missing each other field.
+
+Translators' footnotes no longer count in the match, since restored notes came from a different copy than the text.
+
+---
+
+## 2027-01-02 — Search stops dropping results for common words
+
+Card: Search: common words time out and silently drop results
+
+Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to say the list was short.
+
+- **Cause:** every visitor search read the stored word list of all 756 published texts, twice over for a common word. That
+  takes milliseconds when the data is in memory and seconds when it has dropped out after a quiet spell, and visitors'
+  queries are cancelled at 3 s. The page then showed what it had as if it were everything.
+- **Why every list:** a migration of 25 Nov (`search_texts_body_security_invoker`, never added to this folder) made the
+  function run as the visitor. Under the row-security rule on `texts`, Postgres will not use the search index.
+- **Migrations 054 and 055 (applied 2 Jan with Keith's approval):** `search.common_words`, about 6 MB and rebuilt nightly,
+  lets the function rank a shortlist instead of every match. Two runs of 15 public calls each passed 14: the first call
+  of each still timed out.
+- **Migration 056 (applied 2 Jan with Keith's approval):** one helper, outside the public API, does the index lookup and
+  returns only the ids of published texts. Excerpts come from a text's first 20,000 characters when the search matches
+  there. Same results and order for 10 searches, 2,148 pages read instead of 6,052.
+- **Result:** grace, faith and prayer each returned the same 20 texts on five public calls out of five, the slowest 2.3 s
+  and most under 1 s. "grace" after two quiet minutes took 1.5 s.
+- **The page** works with or without the migrations. It tries a failed body search once more, no longer swaps in the weaker
+  search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
+  sending `search-no-results`, when the truth is that the search failed.
+- **Lesson:** time a public query as `anon`. Checks run as `postgres` skip row security and looked fast throughout.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

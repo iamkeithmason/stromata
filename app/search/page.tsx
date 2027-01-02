@@ -4,8 +4,9 @@ import { BookCover } from '@/app/components/BookCover'
 import { SiteHeader } from '@/app/components/SiteHeader'
 import { TrackPageEvent } from '@/app/components/TrackPageEvent'
 import { readingMinutes } from '@/lib/reading-time'
-import { contentWords, labelMatches, needsWordPass, mergeResults, allFailed, snippetFocus } from '@/lib/search/query'
+import { contentWords, labelMatches, needsWordPass, mergeResults, allFailed, someFailed, snippetFocus } from '@/lib/search/query'
 import { findBodyMatches, type Excerpt } from '@/lib/search/body-matches'
+import { matchAuthors } from '@/lib/authors/names'
 
 type Props = { searchParams: Promise<{ q?: string }> }
 
@@ -35,6 +36,9 @@ type AuthorResult = {
   name: string
   slug: string | null
   tradition: { name: string } | null
+  alternate_names: string[] | null
+  // Set when the search matched one of the author's other names.
+  matchedName?: string
 }
 
 type SuggestedText = {
@@ -134,6 +138,7 @@ export default async function SearchPage({ searchParams }: Props) {
   let authors: AuthorResult[] = []
   let suggested: SuggestedText[] | null = null
   let searchFailed = false
+  let searchIncomplete = false
 
   // NO QUERY HERE SELECTS `body`.
   //
@@ -159,35 +164,25 @@ export default async function SearchPage({ searchParams }: Props) {
 
     // Phase 1: the short vocabularies (35 themes, 17 genres, 12 traditions,
     // 9 eras) come back whole and are matched here, by phrase or by any word
-    // (labelMatches), plus authors matched by name.
-    const [themesRes, genresRes, traditionsRes, erasRes, authorPhraseRes, authorWordsRes] = await Promise.all([
+    // (labelMatches). So do the authors (about 110, a few kB), matched on every
+    // name they go by (lib/authors/names.ts). Every search shares that one
+    // cached list, so it is kept for an hour, not the usual week: a new author
+    // must not wait a week to be findable.
+    const [themesRes, genresRes, traditionsRes, erasRes, authorsRes] = await Promise.all([
       supabase.from('themes').select('id, name').then(track),
       supabase.from('genres').select('id, name').then(track),
       supabase.from('traditions').select('id, name').then(track),
       supabase.from('eras').select('id, label').then(track),
-      supabase.from('authors')
-        .select('id, name, slug, tradition:traditions(name), texts!inner(id)')
-        .ilike('name', pattern)
+      createPublicClient({ revalidate: 3600 })
+        .from('authors')
+        .select('id, name, slug, alternate_names, tradition:traditions(name), texts!inner(id)')
         .not('slug', 'is', null)
         .eq('draft', false)
         // Only authors with a published text, matching the /authors index.
         .eq('texts.published', true)
+        .limit(1, { referencedTable: 'texts' })
         .order('name')
-        .limit(10)
         .then(track),
-      wordPass
-        ? words
-            .reduce(
-              (qb, w) => qb.ilike('name', `%${w}%`),
-              supabase.from('authors').select('id, name, slug, tradition:traditions(name), texts!inner(id)')
-            )
-            .not('slug', 'is', null)
-            .eq('draft', false)
-            .eq('texts.published', true)
-            .order('name')
-            .limit(10)
-            .then(track)
-        : Promise.resolve({ data: [], error: null }),
     ])
 
     const idsWhere = <R extends { id: number | string }>(rows: R[] | null, label: (r: R) => string) =>
@@ -197,10 +192,7 @@ export default async function SearchPage({ searchParams }: Props) {
     const traditionIds = idsWhere(traditionsRes.data as { id: number; name: string }[] | null, (r) => r.name)
     const eraIds = idsWhere(erasRes.data as { id: number; label: string }[] | null, (r) => r.label)
 
-    const authorSeen = new Set<string>()
-    authors = [...((authorPhraseRes.data ?? []) as unknown as AuthorResult[]), ...((authorWordsRes.data ?? []) as unknown as AuthorResult[])]
-      .filter((a) => (authorSeen.has(a.id) ? false : (authorSeen.add(a.id), true)))
-      .slice(0, 10)
+    authors = matchAuthors((authorsRes.data ?? []) as unknown as AuthorResult[], query)
 
     // Phase 1b: which texts and authors those vocabulary matches point at.
     const [themeTextsRes, traditionAuthorsRes, eraAuthorsRes] = await Promise.all([
@@ -235,8 +227,8 @@ export default async function SearchPage({ searchParams }: Props) {
       ...(uniqueAuthorIds.length > 0 ? [published().in('author_id', uniqueAuthorIds).order('title').limit(20).then(track)] : []),
     ])
 
-    // Body matches: whole words, ranked (migration 036), falling back to the
-    // old substring match while that migration is not applied. Never selects
+    // Body matches: whole words, ranked (migrations 036 and 054), tried twice;
+    // the old substring match only while the function is missing. Never selects
     // `body` (lib/supabase/no-body-in-listings.test.ts).
     const body = await findBodyMatches<TextResult>({
       ranked: () => supabase.rpc('search_texts_body', { term: query, max_results: 20 }),
@@ -254,6 +246,7 @@ export default async function SearchPage({ searchParams }: Props) {
     )
     texts = merged.texts
     searchFailed = allFailed(outcomes)
+    searchIncomplete = someFailed(outcomes)
 
     // Snippets for the body matches that survived the merge. The ranked search
     // brings its own; the fallback asks text_excerpts. If that fails too, those
@@ -272,7 +265,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const total = texts.length + authors.length
 
   // Suggested texts for zero-results state
-  if (query && total === 0 && !searchFailed) {
+  if (query && total === 0 && !searchFailed && !searchIncomplete) {
     const { data } = await supabase
       .from('texts')
       .select('id, title, slug, genre:genres(name), author:authors(name)')
@@ -287,18 +280,18 @@ export default async function SearchPage({ searchParams }: Props) {
       <SiteHeader breadcrumb={<span>Search</span>} />
 
       <main id="main-content" className="content-shell py-12">
-        <h1 className="font-serif italic text-xl mb-6" style={{ color: '#1b1b1b' }}>Search</h1>
+        <h1 className="font-serif italic text-xl mb-6" style={{ color: 'var(--ink)' }}>Search</h1>
 
         {/* Search form */}
         <form method="GET" action="/search" role="search" aria-label="Site search" className="mb-10">
           <div
-            className="flex items-center gap-3 px-4 py-3 rounded border shadow-sm"
-            style={{ background: 'white', borderColor: '#d6d0c8' }}
+            className="field-box flex items-center gap-3 px-4 py-0.5 rounded border shadow-sm"
+            style={{ background: 'var(--vellum)', borderColor: 'var(--rule)' }}
           >
             <svg
               aria-hidden="true"
               focusable="false"
-              style={{ color: '#6f6a60' }}
+              style={{ color: 'var(--ink-faint)' }}
               className="shrink-0"
               width="18"
               height="18"
@@ -316,20 +309,27 @@ export default async function SearchPage({ searchParams }: Props) {
               defaultValue={query}
               placeholder="Search authors, titles, ideas…"
               aria-label="Search authors, titles, ideas"
-              className="field-input flex-1 bg-transparent outline-none font-serif text-base"
-              style={{ color: '#1b1b1b' }}
+              className="field-input flex-1 min-w-0 min-h-[44px] bg-transparent outline-none font-serif text-base"
+              style={{ color: 'var(--ink)' }}
               autoFocus
             />
           </div>
         </form>
 
         {query && (
-          <p className="text-sm mb-8" style={{ color: '#6f6a60' }}>
+          <p className="text-sm mb-8" style={{ color: 'var(--ink-faint)' }}>
             {searchFailed
               ? 'Search is unavailable right now. Please try again in a moment.'
+              : searchIncomplete && total === 0
+              ? 'Search could not finish. Please try again in a moment.'
               : total === 0
               ? `No results for "${query}"`
               : `${total} result${total === 1 ? '' : 's'} for "${query}"`}
+            {searchIncomplete && total > 0 && (
+              <span role="status" className="block mt-1" style={{ color: 'var(--ink-soft)' }}>
+                Part of the search did not finish, so some texts may be missing. Please try again in a moment.
+              </span>
+            )}
           </p>
         )}
 
@@ -338,11 +338,11 @@ export default async function SearchPage({ searchParams }: Props) {
           <section className="mb-10">
             <div className="mb-4">
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>Authors</h2>
+                <h2 className="font-serif italic text-base" style={{ color: 'var(--ink)' }}>Authors</h2>
               </div>
-              <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+              <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
             </div>
-            <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
+            <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
               {authors.map(a => (
                 <li key={a.id}>
                   <Link prefetch={false} data-umami-event="author-open" data-umami-event-from="search-results" data-umami-event-author={a.name}
@@ -351,11 +351,16 @@ export default async function SearchPage({ searchParams }: Props) {
                   >
                     <span
                       className="font-serif group-hover:opacity-70 transition-opacity"
-                      style={{ color: '#1b1b1b' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       {a.name}
+                      {a.matchedName && (
+                        <span className="block text-xs mt-0.5" style={{ color: 'var(--ink-faint)' }}>
+                          also known as {a.matchedName}
+                        </span>
+                      )}
                     </span>
-                    <span className="text-xs ml-4 shrink-0" style={{ color: '#6f6a60' }}>
+                    <span className="text-xs ml-4 shrink-0" style={{ color: 'var(--ink-faint)' }}>
                       {a.tradition?.name}
                     </span>
                   </Link>
@@ -370,11 +375,11 @@ export default async function SearchPage({ searchParams }: Props) {
           <section>
             <div className="mb-4">
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>Texts</h2>
+                <h2 className="font-serif italic text-base" style={{ color: 'var(--ink)' }}>Texts</h2>
               </div>
-              <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+              <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
             </div>
-            <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
+            <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
               {texts.map((t, i) => {
                 const author = t.author
                 const tradition = author?.tradition?.name
@@ -402,17 +407,17 @@ export default async function SearchPage({ searchParams }: Props) {
                         <div className="flex items-baseline flex-wrap gap-x-3">
                           <span
                             className="font-serif group-hover:opacity-70 transition-opacity"
-                            style={{ color: '#1b1b1b' }}
+                            style={{ color: 'var(--ink)' }}
                           >
                             <Highlight text={t.title} query={query} />
                           </span>
                           {author && (
-                            <span className="text-xs" style={{ color: '#6f6a60' }}>
+                            <span className="text-xs" style={{ color: 'var(--ink-faint)' }}>
                               <Highlight text={author.name} query={query} />
                             </span>
                           )}
                         </div>
-                        <p className="text-xs mt-0.5" style={{ color: '#9c9589' }}>
+                        <p className="text-xs mt-0.5" style={{ color: 'var(--ink-faint)' }}>
                           {tradition && <><Highlight text={tradition} query={query} />{eraLabel ? ' · ' : ''}</>}
                           {eraLabel && eraSlug
                             ? <Link prefetch={false} href={`/eras/${eraSlug}`} className="relative hover:opacity-70 transition-opacity" style={{ zIndex: 2 }}><Highlight text={eraLabel} query={query} /></Link>
@@ -421,12 +426,12 @@ export default async function SearchPage({ searchParams }: Props) {
                           {(tradition || eraLabel) ? ' · ' : ''}{readTime}
                         </p>
                         {snippet && (
-                          <p className="font-serif text-xs mt-1 leading-relaxed" style={{ color: '#9c9589' }}>
+                          <p className="font-serif text-xs mt-1 leading-relaxed" style={{ color: 'var(--ink-faint)' }}>
                             <Highlight text={snippet} query={query} />
                           </p>
                         )}
                       </div>
-                      <span className="text-xs mt-1 shrink-0 relative" style={{ color: '#6f6a60' }}>
+                      <span className="text-xs mt-1 shrink-0 relative" style={{ color: 'var(--ink-faint)' }}>
                         {t.genre?.name}
                       </span>
                     </div>
@@ -440,16 +445,16 @@ export default async function SearchPage({ searchParams }: Props) {
         )}
 
         {/* Zero-results suggestions */}
-        {query && total === 0 && !searchFailed && <TrackPageEvent event="search-no-results" data={{ query }} />}
+        {query && total === 0 && !searchFailed && !searchIncomplete && <TrackPageEvent event="search-no-results" data={{ query }} />}
         {query && total === 0 && suggested && suggested.length > 0 && (
           <section className="mt-10">
             <div className="mb-4">
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="font-serif italic text-base" style={{ color: '#1b1b1b' }}>From the library</h2>
+                <h2 className="font-serif italic text-base" style={{ color: 'var(--ink)' }}>From the library</h2>
               </div>
-              <hr style={{ borderColor: '#1b1b1b', borderTopWidth: '1px' }} />
+              <hr style={{ borderColor: 'var(--ink)', borderTopWidth: '1px' }} />
             </div>
-            <ul className="divide-y" style={{ borderColor: '#e5e0d8' }}>
+            <ul className="divide-y" style={{ borderColor: 'var(--rule-soft)' }}>
               {suggested.map(t => (
                 <li key={t.id}>
                   <Link prefetch={false} data-umami-event="text-open" data-umami-event-from="search-results" data-umami-event-text={t.slug}
@@ -459,17 +464,17 @@ export default async function SearchPage({ searchParams }: Props) {
                     <div>
                       <span
                         className="font-serif group-hover:opacity-70 transition-opacity"
-                        style={{ color: '#1b1b1b' }}
+                        style={{ color: 'var(--ink)' }}
                       >
                         {t.title}
                       </span>
                       {t.author && (
-                        <span className="text-xs ml-3" style={{ color: '#6f6a60' }}>
+                        <span className="text-xs ml-3" style={{ color: 'var(--ink-faint)' }}>
                           {t.author.name}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs ml-4 shrink-0" style={{ color: '#6f6a60' }}>
+                    <span className="text-xs ml-4 shrink-0" style={{ color: 'var(--ink-faint)' }}>
                       {t.genre?.name}
                     </span>
                   </Link>
@@ -480,7 +485,7 @@ export default async function SearchPage({ searchParams }: Props) {
         )}
 
         {!query && (
-          <p className="text-sm" style={{ color: '#6f6a60' }}>
+          <p className="text-sm" style={{ color: 'var(--ink-faint)' }}>
             Search by title, author, theme, or tradition.
           </p>
         )}

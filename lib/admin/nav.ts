@@ -41,6 +41,7 @@ export const ADMIN_NAV: NavSection[] = [
       { label: 'Sections', href: '/admin/review/sections' },
       { label: 'Paragraphs', href: '/admin/review/paragraphs' },
       { label: 'Begin with', href: '/admin/review/begin-with' },
+      { label: 'Author bios', href: '/admin/review/authors' },
     ],
   },
   {
