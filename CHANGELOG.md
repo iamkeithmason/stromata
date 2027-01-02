@@ -7,6 +7,26 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Find authors by their other names
+
+Card: Author alternate names / disambiguation
+
+Searching "John Huss" or "Albertus Magnus" found no author, because search matched the printed name alone. Each author now
+has a list of other names (`authors.alternate_names`, migration 057).
+
+- **Search** matches them, and says "also known as John Huss" beside the author. It also ignores accents ("Valdes" finds
+  Valdés, "Aelfric" finds Ælfric) and a leading "St" or "Saint". Matching lives in `lib/authors/names.ts`, tested.
+- **How it reads:** the author list (106 rows, 21 kB before compression) comes back whole and is shared by every search for
+  an hour, replacing one or two author queries per search. As a visitor the database part takes 10 ms.
+- **The author page** prints "Also known as" under the name and puts the names in its structured data. The card also asked
+  for meta keywords and a hidden label; both are left out, because search engines ignore the first and distrust the second.
+- **Admin:** an "Also known as" field on both author forms. The Wikipedia lookup offers the names that redirect to the
+  article as buttons and never fills them in, because some are topics or misspellings.
+- **Before release:** apply migration 057, then the names file (`author-names/names.sql` in the project's files). Without
+  the column, search finds no authors at all.
+
+---
+
 ## 2027-01-02 — Small portraits in the homepage's featured authors
 
 Card: none
