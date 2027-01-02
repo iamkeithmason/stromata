@@ -76,6 +76,30 @@ existed, and 333 of 733 genre picks shared no theme with the text above them.
 
 ---
 
+## 2027-01-02 — Every import now indexes its own Scripture references
+
+Card: none
+
+The Theme × Scripture investigation (STR-201) found that the Scripture index held no text added since September: 393
+published texts that cite Scripture, about 12,600 citations. Looking up Matthew 5 found 44 texts; 139 cite it.
+
+- **Cause:** indexing was a second command, chained only in `npm run pipeline:import`. The admin import button and
+  CLAUDE.md both run `node scripts/pipeline-import.mjs`, which did not do it.
+- **Import:** `pipeline-import.mjs` now indexes the texts it has just imported (`scripts/lib/index-scripture.mjs`). If
+  that fails, the texts stay imported, and the run exits non-zero with the command that repairs it.
+- **Backfill script:** `--slug=` takes a list; `--slug` and `--force` now add missing rows and then remove the ones the
+  body no longer supports. Before, a text whose citations had all gone kept its old rows. It also pages past
+  PostgREST's 1,000-row limit, and reads ten bodies at a time, because forty hit the statement timeout.
+- **Parser:** "is 4", "number 36" and a book name that ends a paragraph before a section number ("…John.\n\n10.") are no
+  longer references. A typed lookup such as "acts 2" still works.
+- **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
+  edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
+
+**Still open:** editing a body in the admin form does not re-index it. Until it does, run
+`npx tsx scripts/backfill-scripture-refs.ts --slug=<slug>` after changing citations in a published text.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics
