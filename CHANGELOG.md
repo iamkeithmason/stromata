@@ -23,8 +23,7 @@ downloaded was never seen.
   (`design/qa/2027-01-02-author-portrait-cards.jpg`, before and after in pairs).
 - **No stale crops:** the file name carries the portrait and framing it was cut from. If either changes without a new
   card, the page shows the full portrait. Admin saves build the card; a failure there never fails the save.
-- **Before release:** apply migration 053 (the page selects the column by name), then run
-  `node scripts/build-portrait-cards.mjs --write` once.
+- **Live database:** migration 053 applied and all 85 copies built (1.6 MB in all) on 2 Jan, with Keith's approval.
 - **Not changed:** the homepage's four featured authors and the author pages still use the full portraits.
 ---
 
