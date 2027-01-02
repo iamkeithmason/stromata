@@ -7,6 +7,29 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Approve a whole collection of drafts together
+
+Card: Review queue: collection-level batch approve with exceptions
+
+A collection in `/admin/review` now opens with "Approve together": what every draft shares, which drafts need their own
+look and why, and one button for the rest ("Approve 36 of 43"), with Undo. The provenance check it depended on already
+existed, and still has to be pressed first.
+
+- **Exceptions are holds.** Hold a draft from the list or its card and the button stops covering it. Drafts with no
+  introduction or summary, under 50 words, or with a warning the others don't share are left out automatically.
+- **AI translations are never covered**, so the Libri Carolini chapters can't be approved in a sweep before the release
+  that carries their label. Approving one on its own card is still possible.
+- **Nothing is published by approving.** Publish is a separate press through the same publish path. It now covers every
+  approved draft in the collection, in groups of 20, where it used to cover only the page shown.
+- **The queue is ordered by closest to done**, and says how many drafts in each collection still need a summary.
+- **Less Supabase traffic:** opening a collection used to download the body of every unpublished text on the site. It
+  now reads only the bodies on the page shown.
+- **The card's figures were old:** it described 251 drafts, and there are 125. On 2 Jan, 100 of them have no summary, so
+  today the button covers only *The Writings of St. Francis of Assisi* (19 of 20). `npm run generate:review-drafts`
+  writes the missing summaries.
+
+---
+
 ## 2027-01-02 — The first labelled AI translation: three chapters of the Libri Carolini
 
 Card: none (STR-260 stays open for reviewed translations)
