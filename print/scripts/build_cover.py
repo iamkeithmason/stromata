@@ -106,7 +106,7 @@ def tex(guides: bool) -> str:
 \definecolor{{cream}}{{HTML}}{{F5F0E6}}    % --cover-mid
 \definecolor{{ondark}}{{RGB}}{{237,230,221}}     % --on-dark (95%) flattened on the ground
 \definecolor{{ondarksoft}}{{RGB}}{{199,181,174}} % --on-dark-soft (70%)
-\definecolor{{ondarkrule}}{{RGB}}{{118,78,76}}   % --on-dark-rule (18%)
+\definecolor{{ondarkrule}}{{RGB}}{{144,111,108}} % cream at 35%, not the site's 18%: fainter rules vanish in print
 \definecolor{{ink}}{{HTML}}{{1E2D3D}}
 \definecolor{{inksoft}}{{HTML}}{{3D4B5C}}
 \definecolor{{inkmute}}{{HTML}}{{61697A}}
@@ -122,7 +122,7 @@ def tex(guides: bool) -> str:
     at ({FRONT_X0 + 0.42},{TOP - 0.45}) {{STROMATA}};
   \node[anchor=east, ondarksoft, font=\fontsize{{9}}{{9}}\selectfont]
     at ({FRONT_X0 + TRIM_W - 0.42},{TOP - 0.45}) {{{{\ebg №}}\,{{\courier {COVER["accession"]}}}}};
-  \draw[ondarkrule, line width=0.6pt] ({FRONT_X0},{TOP - 0.9}) -- ({FRONT_X0 + TRIM_W + BLEED},{TOP - 0.9});
+  \draw[ondarkrule, line width=1pt] ({FRONT_X0},{TOP - 0.9}) -- ({FRONT_X0 + TRIM_W + BLEED},{TOP - 0.9});
   % cream panel
   \fill[cream] ({FRONT_X0 + 0.26},{BOTTOM + 1.05}) rectangle ({FRONT_X0 + TRIM_W - 0.26},{TOP - 1.05});
   \node[ink, align=center, text width=3.6in, font=\itshape\fontsize{{34}}{{38}}\selectfont]
@@ -135,7 +135,7 @@ def tex(guides: bool) -> str:
   \node[inkmute, align=center, font=\fontsize{{10}}{{13}}\selectfont]
     at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 1.55}) {{{COVER["credit_tex"]}}};
   % bottom band: S mark
-  \draw[ondarkrule, line width=0.6pt] ({FRONT_X0},{BOTTOM + 0.9}) -- ({FRONT_X0 + TRIM_W + BLEED},{BOTTOM + 0.9});
+  \draw[ondarkrule, line width=1pt] ({FRONT_X0},{BOTTOM + 0.9}) -- ({FRONT_X0 + TRIM_W + BLEED},{BOTTOM + 0.9});
   % publisher's mark (small cut), in place of the old S, as on the site since 9 Nov 2026
   \node[inner sep=0] at ({FRONT_X0 + TRIM_W/2},{BOTTOM + 0.45}) {{\includegraphics[width=0.36in]{{{MARK}}}}};
 
@@ -149,7 +149,7 @@ def tex(guides: bool) -> str:
     at ({BACK_X0 + 0.42},{TOP - 0.45}) {{STROMATA}};
   \node[anchor=east, ondarksoft, font=\courier\fontsize{{8.5}}{{9}}\selectfont]
     at ({SPINE_X0 - 0.42},{TOP - 0.45}) {{thestromata.com}};
-  \draw[ondarkrule, line width=0.6pt] ({0},{TOP - 0.9}) -- ({SPINE_X0},{TOP - 0.9});
+  \draw[ondarkrule, line width=1pt] ({0},{TOP - 0.9}) -- ({SPINE_X0},{TOP - 0.9});
   % cream panel runs off the foot of the back, Penguin-style, so it holds KDP's barcode box
   \fill[cream] ({BACK_X0 + 0.26},0) rectangle ({SPINE_X0 - 0.26},{TOP - 1.05});
   \node[ink, anchor=north west, text width=3.85in, font=\fontsize{{11.5}}{{15.6}}\selectfont, align=justify]

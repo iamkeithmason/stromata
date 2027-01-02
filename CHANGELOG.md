@@ -7,6 +7,20 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Clearer lines on the paperback covers
+
+Keith's proof of *The Fathers on Education* showed the front cover's lower line fainter than the upper. In the file sent
+to KDP the two are identical, so the difference was ink, but at 0.6 pt and 1.65:1 against the red they had no margin.
+
+- **Template:** `print/scripts/build_cover.py` now draws the three cover lines at 1 pt in cream at 35% (2.6:1). The
+  website's own covers keep their fainter line.
+- **The Fathers on Education:** Keith is uploading a cover with the same change, made by editing those three lines in the
+  final PDF, so nothing else on it moved.
+- **On the Priesthood** is unchanged on sale. It gets the clearer lines only if its cover is rebuilt.
+- **Not run:** the full cover build, because this session had no XeLaTeX.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics
