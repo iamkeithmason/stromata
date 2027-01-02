@@ -29,6 +29,24 @@ Keith approved the list the same day.
 
 ---
 
+## 2027-01-02 — Kindred authors by subject and period
+
+Card: Related authors: choose by era and shared themes, not alphabet
+
+The row at the foot of an author page took the first six names in the alphabet from the same tradition, so Prudentius and
+Evagrius got the same six and half the library's authors were never offered.
+
+- **The rule** (`lib/kindred-authors.ts`, pure and tested): what the two authors write about, with a rare shared theme worth
+  more than a common one, plus how near their eras are (a distant one counts against) and a shared tradition. Ties break on
+  the name. Themes are a share of each author's texts, so Augustine's 208 do not swamp the rest.
+- **Other traditions are allowed.** Some hold one or two authors. The heading names a tradition only when all six share it.
+- **Measured on 106 authors:** never offered 54 before, 4 after; pages with fewer than six authors 12 before, none after.
+- **Meter: Supabase egress.** Two reads that are the same for every author page, so one cached copy serves them all. The
+  larger is the text pages' own library read (about 89 KB on the wire). No bodies.
+- Not changed: the row's design, six at most, no drafts, nobody without a published text, and `from = related-figures`.
+
+---
+
 ## 2027-01-02 — Translators' notes imported across the library
 
 Card: Import translators' notes into published NPNF/ANF texts
