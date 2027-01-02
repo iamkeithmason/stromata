@@ -2,7 +2,7 @@ import { publicTranslationNote } from '@/lib/provenance/public-note'
 import React from 'react'
 import type { Document as DocumentT, Page as PageT, Text as TextT, View as ViewT, StyleSheet as StyleSheetT } from '@react-pdf/renderer'
 import { SITE_URL } from '@/lib/metadata'
-import { COLOPHON, type DownloadableText, type DownloadableCollection } from '@/lib/downloads'
+import { COLOPHON, aiDownloadLabel, type DownloadableText, type DownloadableCollection } from '@/lib/downloads'
 import { parseMarkdownBlocks, type Block, type Run } from '@/lib/pdf/markdown'
 
 // Purpose-built PDF layout using @react-pdf's standard Times fonts (no font
@@ -256,6 +256,7 @@ function TextPages({ text, showColophon }: { text: DownloadableText; showColopho
                 <Text style={styles.accession}>{accession(text.accession_number)}</Text>
               )}
               {showColophon && <Text style={styles.colophon}>{COLOPHON}</Text>}
+              {aiDownloadLabel(text.slug) && <Text style={styles.colophon}>{aiDownloadLabel(text.slug)}</Text>}
               <View style={styles.rule} />
               {introBlocks.length > 0 && <Text style={styles.sectionLabel}>Introduction</Text>}
             </>

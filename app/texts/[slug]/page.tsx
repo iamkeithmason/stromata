@@ -40,6 +40,8 @@ import { ReturnPoll } from '@/app/components/ReturnPoll'
 import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
 import { pickReadNext } from '@/lib/read-next'
 import { CARD_COLUMNS, fetchReadNextLibrary, readNextPools, toCandidate, withCardDetails, type CardRow } from '@/lib/read-next-library'
+import { AiTranslationNotice } from '@/app/components/AiTranslationNotice'
+import { aiTranslationForText } from '@/lib/ai-translations'
 import { ReaderNav, ReaderNavTrigger } from '@/app/components/ReaderNav'
 import { buildOutline, readSections, showsRunningHead, type SectionsDoc } from '@/lib/reader/outline'
 import { locateSections } from '@/lib/markdown/section-anchors'
@@ -84,7 +86,9 @@ export async function generateMetadata({ params }: Props) {
   // Description is unconditional: prefer the editorial summary, else a sensible
   // fallback so every text page carries a description and per-page OG/Twitter cards.
   // `||` (not `??`) so an empty-string summary also falls back to the template.
-  const description = (data.summary as string | null) || textPageFallbackDescription(data.title, author)
+  const description =
+    (aiTranslationForText(slug) ? 'AI translation, not reviewed. ' : '') +
+    ((data.summary as string | null) || textPageFallbackDescription(data.title, author))
   const canonical = `/texts/${slug}`
 
   return {
@@ -295,6 +299,7 @@ export default async function TextPage({ params }: Props) {
   }
 
   const license = resolveLicense(text.license)
+  const aiTranslation = aiTranslationForText(slug)
 
   return (
     // suppressHydrationWarning: the inline script below sets data-reader-theme
@@ -443,6 +448,13 @@ export default async function TextPage({ params }: Props) {
                 ) : author.name}
                 {lifespan(author.birth_year, author.death_year)}
               </p>
+            )}
+
+            {/* Desktop's first screen ends above the notice, so the hero says it too. */}
+            {aiTranslation && (
+              <a href="#ai-translation" className="tap-area inline-block font-serif underline underline-offset-2 hover:opacity-70 transition-opacity" style={{ fontSize: 'var(--text-base)', color: 'var(--on-dark-gold)' }}>
+                AI translation, not reviewed
+              </a>
             )}
 
             <p
@@ -624,6 +636,8 @@ export default async function TextPage({ params }: Props) {
             {/* Below xl the contents live in the reading header's sheet (ReaderNav),
                 opened from the frontispiece and mid-text; the old "Jump to section"
                 box that scrolled away with screen 1 is gone. */}
+            {/* An unreviewed AI translation says so before anything else on the page. */}
+            {aiTranslation && <AiTranslationNotice work={aiTranslation.work} text={aiTranslation.text} title={text.title} />}
             {/* OCR quality notice */}
             {text.ocr_quality === 'low' && (
               <p
@@ -669,7 +683,11 @@ export default async function TextPage({ params }: Props) {
 
             {/* Body */}
             <article id="text-body" className="prose-body mb-16">
-              <MarkdownBody content={body} sections={locatedSections} />
+              <MarkdownBody
+                content={body}
+                sections={locatedSections}
+                facing={aiTranslation ? { original: aiTranslation.text.original, lang: aiTranslation.work.lang } : undefined}
+              />
             </article>
             <TrackPassageCopy slug={slug} bodySelector="#text-body" />
 

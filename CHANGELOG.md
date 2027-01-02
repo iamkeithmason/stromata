@@ -69,6 +69,26 @@ existed, and still has to be pressed first.
 
 ---
 
+## 2027-01-02 — The first labelled AI translation: three chapters of the Libri Carolini
+
+Card: none (STR-260 stays open for reviewed translations)
+
+Keith wanted to read the Carolingian reply to the image-restoring council of 787. A Latin reviewer is unlikely, so
+Keith chose a labelled pilot in place of the November rule that a named reader checks every translation first.
+
+- **Three chapters are in Drafts** (II.21, II.23, III.17; collection `libri-carolini`, draft author Theodulf of
+  Orléans). Latin from Bastgen's 1924 edition. Each was translated twice, separately, and compared; seven notes mark
+  the doubtful places and the mistranslation the Franks were themselves arguing with.
+- **The label** sits above the text and the collection, and goes into the downloads. "Show the Latin" sets each
+  Latin paragraph under its English one. It is keyed on the slug in `lib/ai-translations/`, so an edit can't drop it.
+  It is blue, an advisory (Keith, 2 Jan): new `--advisory-*` tokens, leaving the amber `--notice-*` for warnings such
+  as a poor scan.
+- **The collection page lists all 120 chapters and four prefaces,** with a Request button on each one not yet
+  translated. New event `translation-request` (`from`, `collection`, `chapter`), once per chapter per browser.
+- Rules for doing this again are in CLAUDE.md, "AI translations".
+
+---
+
 ## 2027-01-02 — Small portraits in the homepage's featured authors
 
 Card: none
