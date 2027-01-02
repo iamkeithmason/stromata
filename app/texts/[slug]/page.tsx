@@ -35,6 +35,9 @@ import { fetchReadingPlaces } from '@/lib/readings/readings'
 import { AlsoInPrint } from '@/app/components/AlsoInPrint'
 import { fetchPrintEditionsForText } from '@/lib/print-editions/print-editions'
 import { EmailSignup } from '@/app/components/EmailSignup'
+import { SerialSignup } from '@/app/components/SerialSignup'
+import { serialForText } from '@/lib/email/serial'
+import { signupAction } from '@/lib/email/signup'
 import { InterestTest } from '@/app/components/InterestTest'
 import { ReturnPoll } from '@/app/components/ReturnPoll'
 import { TrackPassageCopy } from '@/app/components/TrackPassageCopy'
@@ -300,6 +303,9 @@ export default async function TextPage({ params }: Props) {
 
   const license = resolveLicense(text.license)
   const aiTranslation = aiTranslationForText(slug)
+  // A serial's part carries its own signup, once its Kit form exists; until then, the ordinary one.
+  const serial = serialForText(slug)
+  const serialSignup = serial && signupAction(serial.formAction) ? serial : null
 
   return (
     // suppressHydrationWarning: the inline script below sets data-reader-theme
@@ -697,6 +703,9 @@ export default async function TextPage({ params }: Props) {
               {publicTranslationNote(text.translation_notes) ? <><br />Translation: {publicTranslationNote(text.translation_notes)}</> : null}
             </p>
 
+            {/* A serial's part asks about the next one where the story stops. */}
+            {serialSignup && <SerialSignup serial={serialSignup} />}
+
             {/* The next part of the collection leads; "Read next" steps back to a list while there is one. */}
             {collection && (
               <CollectionNext
@@ -717,7 +726,7 @@ export default async function TextPage({ params }: Props) {
             <ContinueExploring picks={readNext} quiet={Boolean(place?.next)} />
             {/* Return poll, 21 Dec 2026 – 17 Jan 2027 only (renders nothing outside it). */}
             <ReturnPoll slug={slug} />
-            <EmailSignup from="text-page" />
+            {!serialSignup && <EmailSignup from="text-page" />}
           </main>
       </div>
 

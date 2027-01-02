@@ -7,6 +7,24 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — A signup box for the next part of a serial
+
+Card: Okeley serial test: part one with its own signup for part two
+
+William Okeley's escape from Algiers is going up one part at a time, and the first part asks readers whether they want the
+second. Keith approved the text, the page plan and the dates on 2 Jan: live Monday 1 February, result read Monday 1 March.
+
+- **The box** (`SerialSignup`) stands where part one stops and replaces "New texts by email" on that page only. It posts to a
+  second Kit form, so these readers never join the ordinary list; a test fails if the two addresses are ever the same. The
+  form is number 10433864, set in `lib/email/serial.ts`.
+- **Two short unlisted pages** for Kit to send readers to: `/serial/check-inbox` and `/serial/confirmed`.
+- **A new count, `serial-end`:** the box came on screen after the reader scrolled, once per session. `text-read` stops at 75%.
+- **Checked** on a local copy at 390px and 1440px with part one's real text: both events seen leaving the browser with the
+  right details, nothing scrolls sideways, and all 19 notes show.
+- **The text** is in Drafts as `eben-ezer-part-one-okeley`.
+
+---
+
 ## 2027-01-02 — The second labelled AI translation: John of Odzun, Against the Paulicians
 
 Card: none (STR-260 stays open for reviewed translations)
