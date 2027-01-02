@@ -372,6 +372,7 @@ ${themesLine}
 collection: "${cfg.collection.slug}"
 collection_order: ${index + 1}
 source_attribution: "${cfg.knownFields.sourceAttribution || "# TODO"}"
+source_url: "${cfg.urls[index]}"
 provenance_notes: "${cfg.knownFields.provenanceNotes || "# TODO — note original source URL and access date"}"
 translation_notes: "${cfg.knownFields.translationNotes || "# TODO — confirm translator death date and translation copyright status"}"
 ocr_quality: "high"

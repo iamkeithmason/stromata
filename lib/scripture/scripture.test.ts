@@ -157,3 +157,27 @@ test('converts "1 Corinthians xiii. 4" and Keble\'s "Lament. iii. 22, 23"', () =
 test('"1 Sam. xiii. 19" keeps its book ("Sam" is not "St.")', () => {
   assert.equal(parseReferences('1 Sam. xiii. 19, 20')[0].book, '1Sam')
 })
+
+test('ordinary words before a number are not references', () => {
+  for (const prose of ['the number 36 is', 'what it is 4 men', 'the Father and the Son. 8 He adds', 'of the judges 9 were', 'it is so. 7 Then']) {
+    assert.deepEqual(parseReferences(prose).map((r) => r.osis), [], prose)
+  }
+})
+
+test('a book name does not reach across a paragraph break to a section number', () => {
+  for (const prose of ['so it is.\n\n18. And then', 'the Gospel according to John.\n\n10. He says', 'writes Peter.\n\n5 Again', 'in the Acts of the Apostles.\n\n6. Now']) {
+    assert.deepEqual(parseReferences(prose).map((r) => r.osis), [], prose)
+  }
+})
+
+test('the prose checks keep real references', () => {
+  const osis = (t: string) => parseReferences(t).map((r) => r.osis)
+  assert.deepEqual(osis('Is. 53 and Acts 2 and Wisdom 7'), ['Isa.53', 'Acts.2', 'Wis.7'])
+  assert.deepEqual(osis('(Gen. 1:4)\n\nA new paragraph'), ['Gen.1.4'])
+  assert.deepEqual(osis('the Song of Solomon, 5:3'), ['Song.5.3'])
+})
+
+test('a typed query may be lower case', () => {
+  assert.equal(parseReferenceQuery('is 53')?.osis, 'Isa.53')
+  assert.equal(parseReferenceQuery('acts 2')?.osis, 'Acts.2')
+})
