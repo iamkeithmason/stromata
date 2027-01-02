@@ -7,6 +7,16 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Small portraits in the homepage's featured authors
+
+Card: none
+
+The homepage's four featured authors now use the small copies built for `/authors` (STR-275), and wait to load until the
+reader scrolls near them. Portraits on the homepage's first load go from 831 KB to none, then 65 KB when the band comes
+into view, at phone and desktop widths. The band looks the same. No setup: the copies already exist.
+
+---
+
 ## 2027-01-02 — Small portraits on the authors page
 
 Card: Display-sized, lazy-loaded portraits on /authors
