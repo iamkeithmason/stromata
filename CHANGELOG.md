@@ -7,6 +7,19 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — Two repo instructions put right: previews from the cloud, and the Current state page
+
+Card: none (two parked actions from November)
+
+- **Previews from a cloud session.** CLAUDE.md assumed a session could always push a `preview/` branch. One was refused on
+  18 Nov and another went through on 26 Nov (`preview/author-pages`), so the recipe stays and gains a fallback: if the push
+  is refused, the session gives Keith the commands to run on his laptop.
+- **The Current state page.** The Notion page made for Keith's Monday briefing had not changed since 9 Nov, because nothing
+  told sessions to update it. A fresh copy is in Hord ("Stromata: Current state"), and CLAUDE.md asks each session to
+  correct the lines its work affected, in place, before it ends.
+
+---
+
 ## 2027-01-02 — Find authors by their other names
 
 Card: Author alternate names / disambiguation
