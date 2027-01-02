@@ -1,5 +1,5 @@
 {
-  "_about": "Proposed source_urls for published texts that have none. Each quotes the words in the text's own record that name the site. Checked and stored by scripts/provenance-coverage.mjs --backfill.",
+  "_about": "Proposed source_urls for published texts that have none. Each carries its evidence: words quoted from the text's own record or from a committed pipeline file, or the printed edition its wording departs from. Checked and stored by scripts/provenance-coverage.mjs --backfill.",
   "entries": [
     {
       "slug": "the-epistle-of-ignatius-to-the-ephesians",
@@ -114,6 +114,166 @@
       },
       "check_url": "https://archive.org/download/theologicaldisse00ersk/theologicaldisse00ersk_djvu.txt",
       "ocr": true
+    },
+    {
+      "slug": "on-the-priesthood-book-i",
+      "source_url": "https://www.newadvent.org/fathers/19221.htm",
+      "evidence": {
+        "record": "scripts/ingestion/run-log/2026-08-30.md",
+        "quote": "live `on-the-priesthood` (New Advent, imported 2026-05-21, 6 books)"
+      }
+    },
+    {
+      "slug": "on-the-priesthood-book-ii",
+      "source_url": "https://www.newadvent.org/fathers/19222.htm",
+      "evidence": {
+        "record": "scripts/ingestion/run-log/2026-08-30.md",
+        "quote": "live `on-the-priesthood` (New Advent, imported 2026-05-21, 6 books)"
+      }
+    },
+    {
+      "slug": "on-the-priesthood-book-iii",
+      "source_url": "https://www.newadvent.org/fathers/19223.htm",
+      "evidence": {
+        "record": "scripts/ingestion/run-log/2026-08-30.md",
+        "quote": "live `on-the-priesthood` (New Advent, imported 2026-05-21, 6 books)"
+      }
+    },
+    {
+      "slug": "on-the-priesthood-book-iv",
+      "source_url": "https://www.newadvent.org/fathers/19224.htm",
+      "evidence": {
+        "record": "scripts/ingestion/run-log/2026-08-30.md",
+        "quote": "live `on-the-priesthood` (New Advent, imported 2026-05-21, 6 books)"
+      }
+    },
+    {
+      "slug": "on-the-priesthood-book-v",
+      "source_url": "https://www.newadvent.org/fathers/19225.htm",
+      "evidence": {
+        "record": "scripts/ingestion/run-log/2026-08-30.md",
+        "quote": "live `on-the-priesthood` (New Advent, imported 2026-05-21, 6 books)"
+      }
+    },
+    {
+      "slug": "on-the-priesthood-book-vi",
+      "source_url": "https://www.newadvent.org/fathers/19226.htm",
+      "evidence": {
+        "record": "scripts/ingestion/run-log/2026-08-30.md",
+        "quote": "live `on-the-priesthood` (New Advent, imported 2026-05-21, 6 books)"
+      }
+    },
+    {
+      "slug": "an-exact-exposition-of-the-damascus-01-an-exposition-of-the-orthodox-faith-book-i",
+      "source_url": "https://www.newadvent.org/fathers/33041.htm",
+      "evidence": {
+        "record": "CHANGELOG.md",
+        "quote": "the four books of John of Damascus's *Exact Exposition* on New Advent"
+      }
+    },
+    {
+      "slug": "an-exact-exposition-of-the-damascus-02-an-exposition-of-the-orthodox-faith-book-ii",
+      "source_url": "https://www.newadvent.org/fathers/33042.htm",
+      "evidence": {
+        "record": "CHANGELOG.md",
+        "quote": "the four books of John of Damascus's *Exact Exposition* on New Advent"
+      }
+    },
+    {
+      "slug": "an-exact-exposition-of-the-damascus-03-an-exposition-of-the-orthodox-faith-book-iii",
+      "source_url": "https://www.newadvent.org/fathers/33043.htm",
+      "evidence": {
+        "record": "CHANGELOG.md",
+        "quote": "the four books of John of Damascus's *Exact Exposition* on New Advent"
+      }
+    },
+    {
+      "slug": "an-exact-exposition-of-the-damascus-04-an-exposition-of-the-orthodox-faith-book-iv",
+      "source_url": "https://www.newadvent.org/fathers/33044.htm",
+      "evidence": {
+        "record": "CHANGELOG.md",
+        "quote": "the four books of John of Damascus's *Exact Exposition* on New Advent"
+      }
+    },
+    {
+      "slug": "proslogion",
+      "source_url": "https://archive.org/details/stanselmeproslog00anseuoft",
+      "evidence": {
+        "record": "scripts/ingestion/output/proslogion/_review-summary.md",
+        "quote": "https://archive.org/stream/stanselmeproslog00anseuoft/stanselmeproslog00anseuoft_djvu.txt"
+      },
+      "check_url": "https://archive.org/download/stanselmeproslog00anseuoft/stanselmeproslog00anseuoft_djvu.txt",
+      "ocr": true
+    },
+    {
+      "slug": "against-marcion-book-i",
+      "source_url": "https://www.newadvent.org/fathers/03121.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "against-marcion-book-ii",
+      "source_url": "https://www.newadvent.org/fathers/03122.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "against-marcion-book-iii",
+      "source_url": "https://www.newadvent.org/fathers/03123.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "against-marcion-book-iv",
+      "source_url": "https://www.newadvent.org/fathers/03124.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "against-marcion-book-v",
+      "source_url": "https://www.newadvent.org/fathers/03125.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "against-hermogenes",
+      "source_url": "https://www.newadvent.org/fathers/0313.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "of-patience",
+      "source_url": "https://www.newadvent.org/fathers/0325.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "on-baptism",
+      "source_url": "https://www.newadvent.org/fathers/0321.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf03/cache/anf03.txt"
+      }
+    },
+    {
+      "slug": "the-martyrdom-of-ignatius",
+      "source_url": "https://www.newadvent.org/fathers/0123.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/anf01/cache/anf01.txt"
+      }
+    },
+    {
+      "slug": "homily-50-on-matthew",
+      "source_url": "https://www.newadvent.org/fathers/200150.htm",
+      "evidence": {
+        "printed_url": "https://ccel.org/ccel/s/schaff/npnf110/cache/npnf110.txt"
+      }
     }
   ]
 }

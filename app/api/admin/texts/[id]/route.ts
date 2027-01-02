@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidateText } from '@/lib/publishing/publish-text'
+import { scheduleScriptureIndex } from '@/lib/scripture/schedule-index'
 import { createServerClient } from '@/lib/supabase/server'
 import { themeCapError } from '@/lib/admin/theme-cap'
 import { noteProblemMessage } from '@/lib/markdown/notes'
@@ -99,8 +100,9 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     readNextUpdate.read_next_note = nextNote || null
   }
 
-  const { data: prior } = await supabase.from('texts').select('slug').eq('id', id).maybeSingle()
-  const priorSlug = (prior as { slug: string } | null)?.slug ?? null
+  const { data: prior } = await supabase.from('texts').select('slug, body').eq('id', id).maybeSingle()
+  const priorText = prior as { slug: string; body: string | null } | null
+  const priorSlug = priorText?.slug ?? null
 
   const { error: updateError } = await supabase
     .from('texts')
@@ -148,6 +150,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   // One shared surface list (lib/publishing/publish-text.ts), not an inline one
   // per route. `priorSlug` clears the old path when the slug was just renamed.
   await revalidateText(supabase, id, [priorSlug])
+  if (priorText?.body !== textBody) scheduleScriptureIndex(id)
 
   return NextResponse.json({ ok: true })
 }

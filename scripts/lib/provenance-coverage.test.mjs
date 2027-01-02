@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { coverage, sharedUrls, classifyGap, textMatch, checkProposal, namedHosts } from './provenance-coverage.mjs';
+import { coverage, missingByField, sharedUrls, classifyGap, textMatch, checkProposal, checkCorrection, siteWording, MIN_SITE_RUNS, namedHosts } from './provenance-coverage.mjs';
 
 const BODY = 'Ignatius, who is also called Theophorus, to the Church which is at Ephesus, in Asia, deservedly most happy, being blessed in the greatness and fullness of God the Father.';
 const row = (over = {}) => ({
@@ -114,4 +114,58 @@ test('a site the text was only compared with is not its source', () => {
   const v = checkProposal(entry({ source_url: 'https://ccel.org/x', evidence: { field: 'provenance_notes', quote: 'the CCEL text of the volume' } }), r, page);
   assert.match(v.why, /compared with/);
   assert.equal(classifyGap(row({ source_attribution: 'x', provenance_notes: 'Checked against the CCEL text. Text sourced from New Advent.' })), 'site-named');
+});
+
+test('a committed pipeline record can name the site, if the quote is in it', () => {
+  const r = row({ source_attribution: 'Nicene and Post-Nicene Fathers, Vol. 9.' });
+  const at = (evidence, record) => checkProposal(entry({ evidence }), r, page, { record });
+  const log = 'Two copies existed: live `on-the-priesthood` (New Advent,\nimported 2026-05-21).';
+  const ev = { record: 'scripts/ingestion/run-log/2026-08-30.md', quote: 'live `on-the-priesthood` (New Advent, imported 2026-05-21)' };
+  assert.equal(at(ev, log).ok, true);
+  assert.match(at(ev, 'something else').why, /not in scripts/);
+  assert.match(at({ ...ev, quote: '' }, log).why, /not in scripts/);
+  assert.match(at({ ...ev, quote: 'Two copies existed' }, log).why, /names no site/);
+  for (const record of ['README.md', 'scripts/ingestion/run-log/../x.md', 'scripts/ingestion/prospect-queue.json']) {
+    assert.match(at({ ...ev, record }, log).why, /committed pipeline file/, record);
+  }
+});
+
+const nth = (i) => `w${i}`;
+const prose = (n, sub = {}) => Array.from({ length: n }, (_, i) => (i % 10 === 5 ? sub.word?.(i) ?? nth(i) : nth(i))).join(' ');
+const revised = prose(600, { word: (i) => `you${i}` });
+const printed = prose(600, { word: (i) => `thou${i}` });
+
+test("a text in the site's own rewording came from the site; the printed wording proves nothing", () => {
+  const ev = { printed_url: 'https://ccel.org/anf03.txt' };
+  const at = (body, sources) => checkProposal(entry({ evidence: ev }), row({ body }), revised, sources);
+  assert.ok(siteWording(revised, revised, printed).site >= MIN_SITE_RUNS);
+  assert.equal(at(revised, { printed }).ok, true);
+  assert.match(at(printed, { printed }).why, /does not single out/);
+  assert.match(at(`${revised} ${printed}`, { printed }).why, /does not single out/);
+  assert.match(at(revised, {}).why, /does not single out/);
+});
+
+test('a shared address is replaced only by the page that holds the text, on the same site', () => {
+  const from = 'https://www.newadvent.org/fathers/1701.htm';
+  const to = 'https://www.newadvent.org/fathers/1701080.htm';
+  const r = row({ source_url: from });
+  const index = 'Tractates on the Gospel of John. Tractate 1. Tractate 2. Tractate 3. Tractate 4.';
+  assert.equal(checkCorrection({ from, to }, r, index, page).ok, true);
+  assert.match(checkCorrection({ from, to }, r, page, page).why, /already holds/);
+  assert.match(checkCorrection({ from, to }, r, index, index).why, /on the new page/);
+  assert.match(checkCorrection({ from, to: 'https://ccel.org/x' }, r, index, page).why, /another site/);
+  assert.match(checkCorrection({ from, to }, row({ source_url: to }), index, page).why, /is now/);
+  assert.match(checkCorrection({ from, to }, row(), index, page).why, /is now empty/);
+  assert.equal(checkCorrection({ from, to }, undefined, index, page).ok, false);
+});
+
+test("restored translators' notes do not count against the match", () => {
+  const note = '[^1]: A long note by the translator, which the page this text came from leaves out altogether.\n    It runs on.';
+  const body = BODY.replace('Ephesus,', 'Ephesus,[^1]');
+  assert.equal(textMatch(`${body}\n\n${note}\n\n${BODY}`, `${BODY} ${BODY}`), 1);
+});
+
+test('texts missing a field are listed by name, source_url aside', () => {
+  const full = { source_attribution: 'a', provenance_notes: 'b', translation_notes: 'c', ocr_quality: 'high' };
+  assert.deepEqual(missingByField([{ slug: 'x', ...full }, { slug: 'y', ...full, translation_notes: ' ' }]), [{ field: 'translation_notes', slugs: ['y'] }]);
 });

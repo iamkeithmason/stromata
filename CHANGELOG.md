@@ -99,6 +99,23 @@ existed, and 333 of 733 genre picks shared no theme with the text above them.
 
 ---
 
+## 2027-01-02 — Editing a text updates its Scripture references
+
+Card: none
+
+The follow-up to the import fix below. Saving a new body in the admin form left the text's old citations in the index.
+
+- **All three admin routes that write a body now re-index that text** (`lib/scripture/schedule-index.ts`): creating a text,
+  saving the edit form, and approving paragraph breaks. It runs after the save has answered, because the longest bodies take a
+  few seconds to parse. A save that leaves the body alone does nothing.
+- **Lookups:** the `/scripture` index refreshes at once; the chapter and verse pages keep their daily refresh.
+- **If it fails,** the save stands and the server log gives the command that repairs it. The admin does not show it.
+- **One implementation** (`lib/scripture/sync-index.ts`), shared with `backfill-scripture-refs.ts`. A test fails on an admin
+  route that writes a body without re-indexing. Scripts that edit bodies directly still need the backfill command.
+- **Meter: Supabase egress.** One extra read of the saved body per changed save, and one of the old body on every form save.
+
+---
+
 ## 2027-01-02 — Every import now indexes its own Scripture references
 
 Card: none
@@ -118,8 +135,40 @@ published texts that cite Scripture, about 12,600 citations. Looking up Matthew 
 - **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
   edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
 
-**Still open:** editing a body in the admin form does not re-index it. Until it does, run
-`npx tsx scripts/backfill-scripture-refs.ts --slug=<slug>` after changing citations in a published text.
+Editing a body in the admin form did not re-index it either; the entry above fixes that.
+
+---
+
+## 2027-01-02: 35 missing sources found, and the right page for 326 shared addresses
+
+Card: Published provenance coverage backfill
+
+The second pass on source addresses. Coverage had not moved since 28 December: 656 of 756 published texts (86.8%) carry a
+`source_url`. **It is now 691 (91.4%), and 326 more texts point at their own page.** Keith approved all 361 addresses on
+2 Jan; they were stored that day and read back from the database, every one as listed. Only that column was
+written: bodies, attributions and provenance notes are identical before and after.
+
+**21 more sources found, 35 in all with December's 14.** They take coverage to 691 of 756 (91.4%).
+`--backfill` now accepts two further kinds of evidence beside the text's own record:
+
+- *A committed pipeline file that names the site.* *On the Priesthood* (six books) and John of Damascus's *Exact Exposition*
+  (four) are recorded as New Advent imports. *Proslogion*'s review summary of 8 May names its scan, `stanselmeproslog00anseuoft`,
+  which answers December's open question: the staged file also repeats misreadings found in that scan and no other.
+- *The site's own wording.* New Advent revises the translations it reprints. *Against Marcion* (five books), *Against
+  Hermogenes*, *Of Patience*, *On Baptism*, *The Martyrdom of Ignatius* and *Homily 50 on Matthew* follow New Advent's wording in
+  hundreds to thousands of places, and the printed edition's (from CCEL) in six at most. December's rule stands where the wording
+  settles nothing: *Theophilus to Autolycus* matches both about equally, so it stays empty.
+
+**326 texts carried an address that did not hold them.** When a work came from several pages, the import gave every part the
+work's index or its first page: all 124 *Tractates on John* shared one address. `--correct` checks a replacement for each.
+The new page must be on the same site and hold at least 90% of the text, and the old one must not hold it. All 326 pass, the
+lowest at 97.1%. The cause is fixed too: `fetch-texts.mjs` now records each page's own address.
+
+**What stays empty, on purpose: 65.** 53 came from Keith's own archive. 12 name a printed edition and nothing shows where the
+text was taken from. Some have a candidate link in the prospect list, but those links were never checked (the one for
+*Of Patience* leads to *On Prayer*). The report now also names the texts missing each other field.
+
+Translators' footnotes no longer count in the match, since restored notes came from a different copy than the text.
 
 ---
 
