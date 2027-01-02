@@ -16,7 +16,7 @@ source (24), most published texts first. Each opens its own page: edit the draft
 Only Approve changes the site: it writes `authors.bio`, sets `bio_source` to "Editorial, <date>" and refreshes the author's
 page and text pages.
 
-- **Migration 052, not yet applied:** a new table, `author_bio_drafts`. The card suggested columns on `authors`, but the
+- **Migration 052, applied 2 Jan:** a new table, `author_bio_drafts`. The card suggested columns on `authors`, but the
   author page selects every column with the public key, so a draft there would be readable by anyone.
 - **Undo:** approving keeps the bio it replaced in `replaced_bio`.
 - **Some "Wikipedia" labels are wrong.** Augustine, Comenius, Jewel and Hooper have bios rewritten by hand whose source
@@ -25,9 +25,29 @@ page and text pages.
   `--from=<drafts.json>` for drafts written in a Claude session, which needs no API key. Both go through the same checks,
   including one that rejects any run of nine words shared with the Wikipedia text. A plain run never drafts bios.
 - **First ten drafts** were written in the session: Chesterton, Cyril of Jerusalem, Cassian, Tertullian, Luther, Julian,
-  Taylor, Spurgeon, the anonymous Early Church entry and Keble. They load once the migration is applied.
+  Taylor, Spurgeon, the anonymous Early Church entry and Keble. They were loaded on 2 Jan as pending; no live bio changed.
 - **Cost of approving:** the reader's aside prints the bio, so each approval refreshes that author's text pages too (208 for
   Augustine). Approving all 104 refreshes nearly every text page once, about what one release costs.
+
+---
+
+## 2027-01-02 — Read next looks at the whole library
+
+Card: Read next: search the whole library and require a shared theme
+
+The link audit (STR-123) found that the automatic next reads came from a slice of the library: the first 60 texts by
+title for author and genre, and the first 300 theme rows by id. 123 texts got a weaker theme match than one that
+existed, and 333 of 733 genre picks shared no theme with the text above them.
+
+- **Every published text is now considered** (`lib/read-next-library.ts`), and a genre pick must share a theme. With no
+  such text the slot stays empty, so a few more pages show two suggestions instead of three.
+- **Measured over the 756 published texts:** never offered 280 → 224; standalone works never offered 18 → 11; the
+  most-offered text appears on 41 pages, down from 73; three suggestions on 482 pages, was 501.
+- **Meter: Supabase egress.** One library read is about 89 KB on the wire (332 KB unpacked, no bodies). The request is the
+  same for every page, so Next's data cache shares one copy for the week. Names and covers are read for the picks only.
+- **Unchanged:** the editor's pick leads, three at most, the layout, and the analytics values.
+- **Still odd in places.** Shared themes are broad: William Thorpe's trial still leads to Theodoret's *Eranistes*. The
+  hand-picked pairs card (STR-291) is the fix for those.
 
 ---
 
