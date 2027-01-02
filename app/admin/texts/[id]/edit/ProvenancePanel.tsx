@@ -1,4 +1,4 @@
-import { buildProvenancePanel, type PanelInput } from '@/lib/review/provenance-panel'
+import type { PanelModel } from '@/lib/review/provenance-panel'
 
 const STATUS_LABEL = {
   ok: 'Provenance complete',
@@ -12,10 +12,9 @@ const STATUS_CLASS = {
   unsafe: 'border-red-400 bg-red-50',
 } as const
 
-export default function ProvenancePanel(props: PanelInput) {
-  const model = buildProvenancePanel(props)
+export default function ProvenancePanel({ model }: { model: PanelModel }) {
   return (
-    <section className={`mb-8 rounded border p-4 ${STATUS_CLASS[model.status]}`} aria-label="Source and provenance">
+    <section className={`rounded border p-4 ${STATUS_CLASS[model.status]}`} aria-label="Source and provenance">
       <h2 className="text-sm font-semibold text-stone-800 mb-3">Source &amp; provenance – {STATUS_LABEL[model.status]}</h2>
       {model.flags.length > 0 && (
         <ul className="mb-3 space-y-1 text-sm">
@@ -27,15 +26,15 @@ export default function ProvenancePanel(props: PanelInput) {
           ))}
         </ul>
       )}
-      <dl className="grid grid-cols-[10rem_1fr] gap-x-4 gap-y-1 text-sm">
+      <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[10rem_1fr]">
         {model.rows.map(r => (
           <div key={r.label} className="contents">
-            <dt className="text-stone-500">{r.label}</dt>
-            <dd className={r.value ? 'text-stone-800 break-words' : 'text-red-700'}>{r.value ?? 'Missing'}</dd>
+            <dt className="text-stone-600">{r.label}</dt>
+            <dd className={r.value ? 'mb-1 sm:mb-0 text-stone-800 break-words [overflow-wrap:anywhere]' : 'text-red-700'}>{r.value ?? 'Missing'}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-stone-500">Advisory only: it does not block publishing. Edit the fields in the form below.</p>
+      <p className="mt-3 text-xs text-stone-600">Advisory only: it does not block publishing. It follows the fields below as you type.</p>
     </section>
   )
 }

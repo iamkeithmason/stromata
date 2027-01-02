@@ -34,6 +34,7 @@ import { needsSections } from './lib/sections.mjs';
 import { FLAG_WORDS, paragraphStats } from './lib/paragraphs.mjs';
 import { loadProspects, saveProspects, changedProspects } from './lib/prospect-store.mjs';
 import { copyrightClear } from './lib/copyright.mjs';
+import { indexScripture } from './lib/index-scripture.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '..', '.env.local') });
@@ -406,7 +407,7 @@ async function importTextFile(filePath, prospect, authorId, collectionId) {
   if (needsSections({ word_count: wordCount, body: cleanBody })) {
     console.log(`    long, with no headings: sections will be drafted by the next \`npm run generate:review-drafts\``);
   }
-  return { skipped: false, warnings, corrections };
+  return { skipped: false, slug: data.slug, warnings, corrections };
 }
 
 // ---------------------------------------------------------------------------
@@ -438,6 +439,7 @@ async function main() {
     process.exit(1);
   }
 
+  const importedSlugs = [];
   for (const prospect of staged) {
     console.log(`${prospect.id}`);
 
@@ -471,6 +473,7 @@ async function main() {
         const result = await importTextFile(file, prospect, authorId, collectionId);
         if (!result.skipped) {
           importedCount++;
+          importedSlugs.push(result.slug);
           if (result.warnings) reviewWarnings.push(...result.warnings);
           if (result.corrections) appliedCorrections.push(...result.corrections);
         } else if (result.reason !== 'already_exists') {
@@ -520,6 +523,12 @@ async function main() {
   const changed = changedProspects(before, prospects);
   await saveProspects(supabase, queueSource, queueSource === 'db' ? changed : prospects);
   console.log(`Queue updated (${changed.length} prospect(s) changed). Review imported texts at /admin/review.`);
+
+  // Index the Scripture references of what was just imported, so /scripture can
+  // find it. This was a separate command until Jan 2027, and nobody ran it for
+  // four months. The texts are safely in by now, so a failure here is reported
+  // (with the command that repairs it) and fails the run, but undoes nothing.
+  if (!indexScripture(importedSlugs)) process.exitCode = 1;
 }
 
 main().catch(err => {
