@@ -40,12 +40,30 @@ function getParser(): bcv_parser {
   return bcv
 }
 
+// A book name that ends one paragraph and a number that opens the next are not a
+// reference: in "…the Gospel according to John.\n\n10. And" the 10 numbers a section.
+const SPLIT_BY_PARAGRAPH = /^\s*(?:\d\s*)?[A-Za-z][^\d]*\n\s*\n/
+// Ordinary words the parser reads as book names ("is 4" as Isaiah 4, "number 36"
+// as Numbers 36, "Son. 8" as Song of Songs 8). Case matters: "Is. 53" is Isaiah.
+const ORDINARY_WORD =
+  /^(?:is|am|so|So|son|Son|numbers?|kings|judges|wisdom|acts|revelations?)\b/
+
+/** True when a match in running prose is not a citation at all. */
+function isProseNotReference(raw: string, isVerseLevel: boolean): boolean {
+  return SPLIT_BY_PARAGRAPH.test(raw) || (!isVerseLevel && ORDINARY_WORD.test(raw))
+}
+
 /**
  * Parse every scripture reference in a block of text, in document order,
  * including repeated citations of the same verse (each occurrence is returned
  * with its own offsets). Offsets are relative to the ORIGINAL text.
  */
 export function parseReferences(text: string): ScriptureRef[] {
+  return scan(text).filter((r) => !isProseNotReference(r.raw, r.verse != null))
+}
+
+/** Every match the library finds, before the running-prose checks. */
+function scan(text: string): ScriptureRef[] {
   if (!text) return []
 
   const { text: normalised, mapIndex } = normalizeScriptureText(text)
@@ -94,10 +112,11 @@ export function parseReferences(text: string): ScriptureRef[] {
 /**
  * Parse a user-typed lookup query (e.g. "Romans 8:28", "1 cor 13") into a
  * single reference point, or null if nothing parseable is found. Ranges are
- * collapsed to their starting verse.
+ * collapsed to their starting verse. A query is a reference by intent, so the
+ * running-prose checks do not apply: a reader may well type "acts 2" or "is 53".
  */
 export function parseReferenceQuery(input: string): ReferenceQuery | null {
-  const refs = parseReferences(input)
+  const refs = scan(input)
   if (refs.length === 0) return null
   const r = refs[0]
   return { book: r.book, bookName: r.bookName, chapter: r.chapter, verse: r.verse, osis: r.osis }

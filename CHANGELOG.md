@@ -32,6 +32,132 @@ approved the fixes the same day.
 
 ---
 
+## 2027-01-02 — The admin text record in tabs
+
+Card: Admin text record: tabbed canonical workspace
+
+The text edit page was one form about thirty fields long, and a full review also meant opening other pages. It is now one
+record in five tabs, with a single save.
+
+- **Tabs:** Content (summary, draft note, introduction, body), Metadata (title, slug, author, genre, themes, homepage
+  feature), Source (the provenance panel and its fields), Related (collection, read next, and where else the text appears) and
+  History (dates, kept earlier versions, review state, editorial drafts waiting). `?tab=source` opens a tab directly.
+- **One form, never five.** Every tab stays mounted and the save always sends the whole record, because the route writes null
+  for anything missing. `lib/admin/text-record.ts` holds the field-to-tab map and the payload, and a test pins its keys.
+- **Saving stays on the text.** It used to go back to the Overview. The bar with Published and Save is in view from every
+  tab, and its button says "Save and publish" or "Save and unpublish" when that is what it will do.
+- **Nothing hides in a closed tab.** A tab with unsaved work carries a dot, Source carries "!" while provenance is
+  incomplete, a bad field opens its own tab, and leaving with unsaved work (a link, Back, Sign out) asks first.
+- **The provenance panel follows the fields as you type**, instead of describing the last save.
+- **Fixed on the way:** saving while the body was in Preview failed with "Required fields missing", because the preview
+  removes the textarea the form read. The page no longer fetches the search index column, about as heavy as the body.
+- **Context switches for one text** (the card's measure): checking its collection neighbours, Readings, print editions and
+  kept versions took four other admin pages or a database query. It now takes none.
+- **History is only what the database holds.** Single edits are not logged, and the tab says so.
+
+---
+
+## 2027-01-02 — Author bios in the phone review queue
+
+Card: Author bio review in the mobile queue
+
+`/admin/review/authors` lists every live author whose page shows a Wikipedia bio (71), no bio (9) or one with no recorded
+source (24), most published texts first. Each opens its own page: edit the draft, then Hold or Approve. Edits autosave.
+Only Approve changes the site: it writes `authors.bio`, sets `bio_source` to "Editorial, <date>" and refreshes the author's
+page and text pages.
+
+- **Migration 052, applied 2 Jan:** a new table, `author_bio_drafts`. The card suggested columns on `authors`, but the
+  author page selects every column with the public key, so a draft there would be readable by anyone.
+- **Undo:** approving keeps the bio it replaced in `replaced_bio`.
+- **Some "Wikipedia" labels are wrong.** Augustine, Comenius, Jewel and Hooper have bios rewritten by hand whose source
+  line was never updated. "Start from this bio", then Approve, keeps the words and corrects the source.
+- **Drafting:** `npm run generate:review-drafts -- --authors` (`--limit=`, `--slug=`, `--force`, `--dry-run`), or
+  `--from=<drafts.json>` for drafts written in a Claude session, which needs no API key. Both go through the same checks,
+  including one that rejects any run of nine words shared with the Wikipedia text. A plain run never drafts bios.
+- **First ten drafts** were written in the session: Chesterton, Cyril of Jerusalem, Cassian, Tertullian, Luther, Julian,
+  Taylor, Spurgeon, the anonymous Early Church entry and Keble. They were loaded on 2 Jan as pending; no live bio changed.
+- **Cost of approving:** the reader's aside prints the bio, so each approval refreshes that author's text pages too (208 for
+  Augustine). Approving all 104 refreshes nearly every text page once, about what one release costs.
+
+---
+
+## 2027-01-02 — Read next looks at the whole library
+
+Card: Read next: search the whole library and require a shared theme
+
+The link audit (STR-123) found that the automatic next reads came from a slice of the library: the first 60 texts by
+title for author and genre, and the first 300 theme rows by id. 123 texts got a weaker theme match than one that
+existed, and 333 of 733 genre picks shared no theme with the text above them.
+
+- **Every published text is now considered** (`lib/read-next-library.ts`), and a genre pick must share a theme. With no
+  such text the slot stays empty, so a few more pages show two suggestions instead of three.
+- **Measured over the 756 published texts:** never offered 280 → 224; standalone works never offered 18 → 11; the
+  most-offered text appears on 41 pages, down from 73; three suggestions on 482 pages, was 501.
+- **Meter: Supabase egress.** One library read is about 89 KB on the wire (332 KB unpacked, no bodies). The request is the
+  same for every page, so Next's data cache shares one copy for the week. Names and covers are read for the picks only.
+- **Unchanged:** the editor's pick leads, three at most, the layout, and the analytics values.
+- **Still odd in places.** Shared themes are broad: William Thorpe's trial still leads to Theodoret's *Eranistes*. The
+  hand-picked pairs card (STR-291) is the fix for those.
+
+---
+
+## 2027-01-02 — Every import now indexes its own Scripture references
+
+Card: none
+
+The Theme × Scripture investigation (STR-201) found that the Scripture index held no text added since September: 393
+published texts that cite Scripture, about 12,600 citations. Looking up Matthew 5 found 44 texts; 139 cite it.
+
+- **Cause:** indexing was a second command, chained only in `npm run pipeline:import`. The admin import button and
+  CLAUDE.md both run `node scripts/pipeline-import.mjs`, which did not do it.
+- **Import:** `pipeline-import.mjs` now indexes the texts it has just imported (`scripts/lib/index-scripture.mjs`). If
+  that fails, the texts stay imported, and the run exits non-zero with the command that repairs it.
+- **Backfill script:** `--slug=` takes a list; `--slug` and `--force` now add missing rows and then remove the ones the
+  body no longer supports. Before, a text whose citations had all gone kept its old rows. It also pages past
+  PostgREST's 1,000-row limit, and reads ten bodies at a time, because forty hit the statement timeout.
+- **Parser:** "is 4", "number 36" and a book name that ends a paragraph before a section number ("…John.\n\n10.") are no
+  longer references. A typed lookup such as "acts 2" still works.
+- **Live data:** filled on 2 Jan for published texts and drafts, with Keith's approval. The index had drifted for about 20
+  edited texts; *The Babylonian Captivity of the Church* lost 199 rows from its earlier edition.
+
+**Still open:** editing a body in the admin form does not re-index it. Until it does, run
+`npx tsx scripts/backfill-scripture-refs.ts --slug=<slug>` after changing citations in a published text.
+
+---
+
+## 2027-01-02: 35 missing sources found, and the right page for 326 shared addresses
+
+Card: Published provenance coverage backfill
+
+The second pass on source addresses. Coverage had not moved since 28 December: 656 of 756 published texts (86.8%) carry a
+`source_url`. **It is now 691 (91.4%), and 326 more texts point at their own page.** Keith approved all 361 addresses on
+2 Jan; they were stored that day and read back from the database, every one as listed. Only that column was
+written: bodies, attributions and provenance notes are identical before and after.
+
+**21 more sources found, 35 in all with December's 14.** They take coverage to 691 of 756 (91.4%).
+`--backfill` now accepts two further kinds of evidence beside the text's own record:
+
+- *A committed pipeline file that names the site.* *On the Priesthood* (six books) and John of Damascus's *Exact Exposition*
+  (four) are recorded as New Advent imports. *Proslogion*'s review summary of 8 May names its scan, `stanselmeproslog00anseuoft`,
+  which answers December's open question: the staged file also repeats misreadings found in that scan and no other.
+- *The site's own wording.* New Advent revises the translations it reprints. *Against Marcion* (five books), *Against
+  Hermogenes*, *Of Patience*, *On Baptism*, *The Martyrdom of Ignatius* and *Homily 50 on Matthew* follow New Advent's wording in
+  hundreds to thousands of places, and the printed edition's (from CCEL) in six at most. December's rule stands where the wording
+  settles nothing: *Theophilus to Autolycus* matches both about equally, so it stays empty.
+
+**326 texts carried an address that did not hold them.** When a work came from several pages, the import gave every part the
+work's index or its first page: all 124 *Tractates on John* shared one address. `--correct` checks a replacement for each.
+The new page must be on the same site and hold at least 90% of the text, and the old one must not hold it. All 326 pass, the
+lowest at 97.1%. The cause is fixed too: `fetch-texts.mjs` now records each page's own address.
+
+**What stays empty, on purpose: 65.** 53 came from Keith's own archive. 12 name a printed edition and nothing shows where the
+text was taken from. Some have a candidate link in the prospect list, but those links were never checked (the one for
+*Of Patience* leads to *On Prayer*). The report now also names the texts missing each other field.
+
+Translators' footnotes no longer count in the match, since restored notes came from a different copy than the text.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

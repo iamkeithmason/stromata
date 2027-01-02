@@ -12,7 +12,7 @@ import { globSync, readFileSync } from 'node:fs'
 import { findEmDashes } from './lib/em-dash-check.mjs'
 
 const PATTERNS = ['app/**/*.{ts,tsx}', 'lib/**/*.{ts,tsx}']
-const PROMPTS = ['scripts/lib/note-prompt.mjs', 'scripts/lib/summary-prompt.mjs', 'scripts/lib/introductions.mjs']
+const PROMPTS = ['scripts/lib/note-prompt.mjs', 'scripts/lib/summary-prompt.mjs', 'scripts/lib/introductions.mjs', 'scripts/lib/author-bios.mjs']
 
 let findings = []
 try {
