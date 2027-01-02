@@ -1,0 +1,34 @@
+# metadata.yml — PROPOSED. Every value below requires editorial confirmation
+# before import. The Sourcer proposes; nothing here has been applied.
+# (Tradition / Era are author-level — edit them on the prospect, not here.)
+
+slug: the-dialogue-of-catherine-of-siena
+title: Catherine of Siena — The Dialogue of Catherine of Siena
+author: Catherine of Siena
+
+proposed_genre: Dialogue
+proposed_themes:
+  - providence
+  - prayer
+  - obedience
+  - contemplation
+proposed_ocr_quality: high
+
+proposed_collection:
+  shape: collection
+  rationale: The CONTENTS page names four internal treatises plus an introduction and a death-account appendix, which are the natural navigation units a reader would jump between.
+  parts:
+    - order: 1
+      title: Introduction
+    - order: 2
+      title: A Treatise of Divine Providence
+    - order: 3
+      title: A Treatise of Discretion
+    - order: 4
+      title: A Treatise of Prayer
+    - order: 5
+      title: A Treatise of Obedience
+    - order: 6
+      title: An Account of Her Death by an Eye-Witness
+
+flags: []

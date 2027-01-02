@@ -1,0 +1,32 @@
+# metadata.yml — PROPOSED. Every value below requires editorial confirmation
+# before import. The Sourcer proposes; nothing here has been applied.
+# (Tradition / Era are author-level — edit them on the prospect, not here.)
+
+slug: the-theological-tractates-boethius
+title: Boethius — The Theological Tractates
+author: Boethius
+
+proposed_genre: Treatise
+proposed_themes:
+  - trinity
+  - christology
+  - heresy
+  - tradition
+proposed_ocr_quality: high
+
+proposed_collection:
+  shape: excerpt
+  rationale: The pinned Loeb edition bundles the Theological Tractates together with the unrelated Consolation of Philosophy in one volume; only the five traditional Opuscula Sacra tractates are in scope for this cleared prospect, so they are proposed as the self-contained excerpt sections, leaving the Consolation material out of the staged parts.
+  parts:
+    - order: 1
+      title: I. How the Trinity is One God and not Three Gods (De Trinitate)
+    - order: 2
+      title: II. Whether 'Father', 'Son', and 'Holy Spirit' May Be Substantially Predicated of the Divinity
+    - order: 3
+      title: III. How Substances Can Be Good Without Being Absolute Goods (De Hebdomadibus)
+    - order: 4
+      title: IV. On the Catholic Faith (De Fide Catholica)
+    - order: 5
+      title: V. Against Eutyches and Nestorius (Contra Eutychen et Nestorium)
+
+flags: []
