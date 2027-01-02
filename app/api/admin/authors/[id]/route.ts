@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase/server'
 import { revalidateAuthor } from '@/lib/authors/revalidate'
+import { syncPortraitCardById } from '@/scripts/lib/portrait-card-store.mjs'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -86,6 +87,8 @@ export async function PATCH(request: NextRequest, { params }: Params) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
+  // Before the refresh, so /authors re-renders with the new card.
+  await syncPortraitCardById(supabase, id)
   await revalidateAuthor(supabase, id, [before?.slug as string | undefined])
 
   return NextResponse.json({ ok: true })

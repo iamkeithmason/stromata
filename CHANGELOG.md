@@ -25,6 +25,37 @@ Keith chose a labelled pilot in place of the November rule that a named reader c
 
 ---
 
+## 2027-01-02 — Small portraits in the homepage's featured authors
+
+Card: none
+
+The homepage's four featured authors now use the small copies built for `/authors` (STR-275), and wait to load until the
+reader scrolls near them. Portraits on the homepage's first load go from 831 KB to none, then 65 KB when the band comes
+into view, at phone and desktop widths. The band looks the same. No setup: the copies already exist.
+
+---
+
+## 2027-01-02 — Small portraits on the authors page
+
+Card: Display-sized, lazy-loaded portraits on /authors
+
+Lazy loading had already shipped, so the card's figures were out of date. What was left was size: each portrait is drawn
+140px wide, but the browser downloaded the whole stored image, and most are zoomed to about 2x, so most of what it
+downloaded was never seen.
+
+- **The change:** each portrait now has a small copy, cut to the author's framing and sized for the grid, in the same
+  `authors` bucket (`authors.image_card_url`, migration 053). A plain smaller copy would have blurred at those zooms.
+- **Measured** on a production build at 390px: portraits on first load 2.0 MB → 0.2 MB, scrolled to the end 9.1 MB →
+  1.5 MB, the whole page 0.8 MB on first load. Desktop first load 3.0 MB → 0.4 MB. Layout shift is under 0.001 at both
+  widths, as before. All 82 portraits were compared with the originals in place
+  (`design/qa/2027-01-02-author-portrait-cards.jpg`, before and after in pairs).
+- **No stale crops:** the file name carries the portrait and framing it was cut from. If either changes without a new
+  card, the page shows the full portrait. Admin saves build the card; a failure there never fails the save.
+- **Live database:** migration 053 applied and all 85 copies built (1.6 MB in all) on 2 Jan, with Keith's approval.
+- **Not changed:** the homepage's four featured authors and the author pages still use the full portraits.
+
+---
+
 ## 2027-01-02 — Author addresses and the lists behind them
 
 Card: Taxonomy & author data integrity sweep
@@ -256,6 +287,32 @@ text was taken from. Some have a candidate link in the prospect list, but those 
 *Of Patience* leads to *On Prayer*). The report now also names the texts missing each other field.
 
 Translators' footnotes no longer count in the match, since restored notes came from a different copy than the text.
+
+---
+
+## 2027-01-02 — Search stops dropping results for common words
+
+Card: Search: common words time out and silently drop results
+
+Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to say the list was short.
+
+- **Cause:** every visitor search read the stored word list of all 756 published texts, twice over for a common word. That
+  takes milliseconds when the data is in memory and seconds when it has dropped out after a quiet spell, and visitors'
+  queries are cancelled at 3 s. The page then showed what it had as if it were everything.
+- **Why every list:** a migration of 25 Nov (`search_texts_body_security_invoker`, never added to this folder) made the
+  function run as the visitor. Under the row-security rule on `texts`, Postgres will not use the search index.
+- **Migrations 054 and 055 (applied 2 Jan with Keith's approval):** `search.common_words`, about 6 MB and rebuilt nightly,
+  lets the function rank a shortlist instead of every match. Two runs of 15 public calls each passed 14: the first call
+  of each still timed out.
+- **Migration 056 (applied 2 Jan with Keith's approval):** one helper, outside the public API, does the index lookup and
+  returns only the ids of published texts. Excerpts come from a text's first 20,000 characters when the search matches
+  there. Same results and order for 10 searches, 2,148 pages read instead of 6,052.
+- **Result:** grace, faith and prayer each returned the same 20 texts on five public calls out of five, the slowest 2.3 s
+  and most under 1 s. "grace" after two quiet minutes took 1.5 s.
+- **The page** works with or without the migrations. It tries a failed body search once more, no longer swaps in the weaker
+  search after a timeout, and says so when part of a search did not finish. It also stops showing "No results", and stops
+  sending `search-no-results`, when the truth is that the search failed.
+- **Lesson:** time a public query as `anon`. Checks run as `postgres` skip row security and looked fast throughout.
 
 ---
 
