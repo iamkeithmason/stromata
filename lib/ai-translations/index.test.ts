@@ -9,8 +9,9 @@ import { remarkFacingOriginal } from '@/lib/markdown/facing-original'
 import { buildTextMarkdown } from '@/lib/downloads'
 
 const work = aiTranslationForCollection('libri-carolini')!
+const single = aiTranslationForText('against-the-paulicians-john-of-odzun')!.work
 const body = (slug: string) =>
-  readFileSync(`scripts/ingestion/output/libri-carolini/${slug}.md`, 'utf8').split(/^---$/m).slice(2).join('---').trim()
+  readFileSync(`scripts/ingestion/output/${slug.startsWith('libri-carolini') ? 'libri-carolini/' : ''}${slug}.md`, 'utf8').split(/^---$/m).slice(2).join('---').trim()
 
 test('only the listed texts and collections are AI translations', () => {
   assert.equal(aiTranslationForCollection('confessions'), null)
@@ -32,8 +33,14 @@ test('the work has its 120 chapters, every id is unique, and only published text
   for (const t of Object.values(work.texts)) assert.ok(rows.some(r => r.id === t.id), t.id)
 })
 
-test('each translated chapter pairs its Latin with the English, paragraph by paragraph', () => {
-  for (const [slug, t] of Object.entries(work.texts)) {
+test('a work that is one text has no collection and no chapter list', () => {
+  assert.equal(single.collectionSlug, null)
+  assert.deepEqual(chapterRows(single, []), [])
+  assert.match(aiTranslationLabel(single), /1833 Armenian edition. No Armenian scholar has checked it/)
+})
+
+test('each translation pairs its original with the English, paragraph by paragraph', () => {
+  for (const [slug, t] of [work, single].flatMap(w => Object.entries(w.texts))) {
     const tree = unified().use(remarkParse).use(remarkGfm).parse(body(slug)) as { children: { type: string }[] }
     remarkFacingOriginal({ original: t.original, lang: 'la' })(tree)
     const types = tree.children.map(n => n.type).filter(x => x !== 'footnoteDefinition')

@@ -7,6 +7,22 @@ Backlog, not here; this is what actually happened and why.
 
 ---
 
+## 2027-01-02 — The second labelled AI translation: John of Odzun, Against the Paulicians
+
+Card: none (STR-260 stays open for reviewed translations)
+
+Keith picked this from the shortlist of untranslated works. John, head of the Armenian Church from 717 to 728, answers
+opponents who called crosses and painted images idols. No full English version was found on 2 January 2027.
+
+- **One text is in Drafts** (`against-the-paulicians-john-of-odzun`, about 4,900 words with 21 notes; draft author John
+  of Odzun). The Armenian is J. B. Aucher's, from a complete scan of the 1833 Venice printing.
+- **How it was made:** the Armenian was transcribed and checked line by line against the scan, which corrected seven
+  readings. Two translations were made separately and compared; the doubtful places are footnoted.
+- **The label now covers a work that is a single text:** `collectionSlug` in `lib/ai-translations/` can be null. "Show
+  the Armenian" sets each Armenian paragraph under its English one. Nothing else on the site changes.
+
+---
+
 ## 2027-01-02 — Two repo instructions put right: previews from the cloud, and the Current state page
 
 Card: none (two parked actions from November)
