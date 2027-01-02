@@ -33,6 +33,8 @@ const ALLOWED = new Set([
   // Stored PDFs, built on admin saves and by the backfills, never per request.
   'lib/pdf/collection-pdf.ts',
   'lib/pdf/text-pdf.ts',
+  // Re-indexes one text after an admin save changed its body, never per request.
+  'lib/scripture/schedule-index.ts',
 ])
 
 // Editorial surfaces sit behind Keith's login and are not crawled.

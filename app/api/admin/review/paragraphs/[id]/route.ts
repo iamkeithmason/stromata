@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase/server'
 import { revalidatePaths } from '@/lib/publishing/publish-text'
+import { scheduleScriptureIndex } from '@/lib/scripture/schedule-index'
 import { scheduleTextPdfRebuilds } from '@/lib/pdf/text-pdf-schedule'
 import {
   applyBreaks,
@@ -148,5 +149,6 @@ export async function PATCH(request: NextRequest, { params }: Params) {
 
   revalidatePaths([`/texts/${text.slug}`])
   scheduleTextPdfRebuilds([text.slug])
+  scheduleScriptureIndex(text.id)
   return NextResponse.json({ ok: true, state: 'applied', breaks: doc.breaks.length })
 }
