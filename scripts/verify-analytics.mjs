@@ -432,6 +432,9 @@ function navSurfaces(site) {
     // The homepage leads: the newest text, and the editor's pick (needs a featured text or a feast day today).
     ['text-open', 'recency-lead', ['/']],
     ['text-open', 'editorial-pick', ['/']],
+    // The Browse indexes (STR-213)
+    ['tradition-click', 'traditions-index', ['/traditions']],
+    ['era-click', 'eras-index', ['/eras']],
     // author-open
     ['author-open', 'authors-index', ['/authors']],
     ['author-open', 'search-results', ['/search?q=augustine']],
@@ -450,6 +453,8 @@ const NAV_EXPECT = {
   'author-open': { from: null, author: true },
   'collection-open': { from: null, collection: SLUG },
   'ten-minutes-open': { from: null },
+  'tradition-click': { from: null, tradition: SLUG },
+  'era-click': { from: null, era: SLUG },
 };
 
 async function checkNavEvents(context, site) {
@@ -580,6 +585,34 @@ async function checkSessionDepth(context, site) {
     },
   });
 
+  await page.close();
+}
+
+/**
+ * The header's Browse menu, and the themes index it opens. The menu closes on the
+ * click, so its link is clicked for real: the beacon must survive the unmount.
+ */
+async function checkBrowse(context) {
+  const page = await open(context, '/about');
+  await ensureTracker(page);
+  await expectEvent({
+    event: 'browse-open',
+    case: 'site-menu',
+    expect: { from: 'site-menu', index: 'themes' },
+    action: async () => {
+      await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+      await page.locator('header button[aria-controls="browse-panel"]').click();
+      await clickFirst(page, '#browse-panel [data-umami-event="browse-open"]', { nav: true });
+    },
+  });
+  await gotoOnce(page, BASE + '/themes');
+  await ensureTracker(page);
+  await expectEvent({
+    event: 'theme-click',
+    case: 'themes index',
+    expect: { source: 'themes-index', theme: true },
+    action: () => clickFirst(page, '[data-umami-event-source="themes-index"]'),
+  });
   await page.close();
 }
 
@@ -1109,6 +1142,7 @@ async function main() {
   const suites = [
     ['session depth', ['text-session-depth'], checkSessionDepth],
     ['theme chips', ['theme-click'], checkThemeClick],
+    ['browse menu', ['browse-open', 'theme-click'], checkBrowse],
     ['collection nav', ['collection-nav', 'collection-open'], checkCollectionNav],
     ['author page', ['text-open', 'collection-open', 'collection-expand', 'era-click', 'author-open'], checkAuthorPage],
     ['citation', ['citation-copy'], checkCitationCopy],
@@ -1121,7 +1155,7 @@ async function main() {
     ['text page load', ['text-open'], checkNoTextOpenOnLoad],
     ['reader return', ['reader-return'], checkReaderReturn],
     ['reader nav', ['text-sheet-open', 'text-jump', 'text-open'], checkReaderNav],
-    ['navigation links', ['text-open', 'author-open', 'collection-open'], checkNavEvents],
+    ['navigation links', ['text-open', 'author-open', 'collection-open', 'tradition-click', 'era-click'], checkNavEvents],
   ];
 
   for (const [name, events, fn] of suites) {

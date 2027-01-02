@@ -76,6 +76,21 @@
       ]
     },
     {
+      "route": "/themes",
+      "name": "Themes index",
+      "note": "Five rooms of the library: every theme with its count of texts."
+    },
+    {
+      "route": "/traditions",
+      "name": "Traditions index",
+      "note": "Every tradition, in order of age, in its cover colour."
+    },
+    {
+      "route": "/eras",
+      "name": "Eras index",
+      "note": "Every era, in date order, with its plate."
+    },
+    {
       "route": "/themes/prayer",
       "name": "Theme page",
       "note": "Texts gathered under one theme.",

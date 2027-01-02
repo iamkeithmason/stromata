@@ -2,8 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { authorPaths } from './revalidate'
 
-test('always revalidates the two index surfaces', () => {
-  assert.deepEqual(authorPaths([], []), ['/', '/authors'])
+test('always revalidates the home page and the indexes', () => {
+  assert.deepEqual(authorPaths([], []), ['/', '/authors', '/traditions', '/eras'])
 })
 
 test('includes the author page', () => {
@@ -29,5 +29,5 @@ test('an unchanged slug is not revalidated twice', () => {
 
 test('nullish slugs never become /authors/null', () => {
   const paths = authorPaths([null, undefined, ''], [null, undefined, ''])
-  assert.deepEqual(paths, ['/', '/authors'])
+  assert.deepEqual(paths, ['/', '/authors', '/traditions', '/eras'])
 })

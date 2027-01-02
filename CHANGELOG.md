@@ -427,6 +427,32 @@ Searching "grace" showed 3, 13 or 20 results on different loads, with nothing to
 
 ---
 
+## 2027-01-02 — A Browse menu, and pages for themes, traditions and eras
+
+Card: Browse menu + /themes, /traditions, /eras index pages
+
+The header offered Authors, Locations, Library and About, so themes could only be reached from the foot of the homepage or
+a text's tags, and `/themes`, `/traditions` and `/eras` were 404s. Now Browse holds all five ways in (Themes, Traditions,
+Eras, Locations, Scripture): a small panel on desktop, a list inside the phone menu, always showing rather than
+folded (Keith's choice, 2 Jan). Locations moved into it.
+
+- **`/themes`** is the five rooms of the library, each a lancet doorway with a woodcut from the cover ornaments. On a phone
+  the doors are a row that jumps to each room's list. **`/traditions`** runs in order of age in the cover colours;
+  **`/eras`** in date order with the era plates. All carry live counts of published texts, from one slugs-only read
+  (`lib/browse/counts.ts`), cached for a week and refreshed by a publish.
+- **Ready for the taxonomy rename (STR-268).** Names come from the database and the traditions' lines are keyed by name,
+  so Imperial becoming Greek East, or a new tradition or era, needs no change to these pages.
+- **Already fixed before this:** unknown theme, tradition and era addresses return a real 404. Added the missing redirect
+  from `/traditions/byzantine` to `/traditions/imperial`, and the three pages to the sitemap and `llms.txt`.
+- **Analytics:** new events `browse-open` (`from: site-menu`, `index`) and `tradition-click` (`from: traditions-index`);
+  new surfaces `themes-index` and `eras-index` on the existing theme and era events.
+- **After the fresh review** (`design/qa/2027-01-02-browse-menu.md`): the Browse links are in every page's HTML even while
+  the panel is closed, the phone menu returns focus on Escape and closes when focus leaves, and an author save also
+  refreshes `/traditions` and `/eras`.
+- **Timing:** held out of `main` until after the 18 January retention review, so the menu cannot colour its figures.
+
+---
+
 ## 2026-12-31 — What returning readers come back to
 
 Card: Admin Growth: retention diagnostics

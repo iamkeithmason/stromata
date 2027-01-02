@@ -44,8 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const textRows = (textsRes.data ?? []) as unknown as TextRow[]
 
-  // Taxonomy detail pages have no bare index route, so only emit the [slug]
-  // pages that actually carry published texts.
+  // Only emit the taxonomy [slug] pages that actually carry published texts.
+  // Their index pages are in staticPages.
   const themes = new Set<string>()
   const traditions = new Set<string>()
   const eras = new Set<string>()
@@ -62,6 +62,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: loc('/texts'), changeFrequency: 'daily', priority: 0.9 },
     { url: loc('/ten-minutes'), changeFrequency: 'weekly', priority: 0.7 },
     { url: loc('/authors'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: loc('/themes'), changeFrequency: 'weekly', priority: 0.7 },
+    { url: loc('/traditions'), changeFrequency: 'weekly', priority: 0.7 },
+    { url: loc('/eras'), changeFrequency: 'weekly', priority: 0.7 },
     { url: loc('/locations'), changeFrequency: 'monthly', priority: 0.6 },
     { url: loc('/scripture'), changeFrequency: 'weekly', priority: 0.6 },
     { url: loc('/about'), changeFrequency: 'monthly', priority: 0.5 },

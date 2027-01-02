@@ -45,11 +45,14 @@ export function entitySurfaces(
 ): Surfaces {
   const real = [...new Set(slugs.filter((s): s is string => Boolean(s)))]
   switch (entity) {
-    // The description / subtitle shows on the entity's own page and nowhere else.
+    // An era's name, dates and description are also on the /eras index, and a
+    // tradition's name on /traditions.
     case 'era':
-      return { paths: real.map(s => `/eras/${s}`) }
+      return { paths: ['/eras', ...real.map(s => `/eras/${s}`)] }
     case 'tradition':
-      return { paths: real.map(s => `/traditions/${s}`) }
+      return { paths: ['/traditions', ...real.map(s => `/traditions/${s}`)] }
+    // A theme's description shows on its own page and nowhere else: /themes takes
+    // its names from THEME_CLUSTERS.
     case 'theme':
       return { paths: real.map(s => `/themes/${s}`) }
     // A location's name is also printed in the author aside on author and text

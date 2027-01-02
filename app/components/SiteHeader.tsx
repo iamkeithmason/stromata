@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Wordmark } from './Wordmark'
 import { MobileNav } from './MobileNav'
+import { BrowseMenu } from './BrowseMenu'
 
 export function SiteHeader({ breadcrumb }: { breadcrumb?: React.ReactNode }) {
   return (
@@ -23,10 +24,10 @@ export function SiteHeader({ breadcrumb }: { breadcrumb?: React.ReactNode }) {
         )}
       </div>
       <nav className="hidden sm:flex gap-6 text-sm shrink-0" style={{ fontFamily: 'var(--ui-face)', color: 'var(--ink-soft)' }}>
-        <Link prefetch={false} href="/authors" className="hover:opacity-70 transition-opacity">Authors</Link>
-        <Link prefetch={false} href="/locations" className="hover:opacity-70 transition-opacity">Locations</Link>
-        <Link prefetch={false} href="/texts" className="hover:opacity-70 transition-opacity">Library</Link>
-        <Link prefetch={false} href="/about" className="hover:opacity-70 transition-opacity">About</Link>
+        <Link prefetch={false} href="/authors" className="tap-area inline-block hover:opacity-70 transition-opacity">Authors</Link>
+        <Link prefetch={false} href="/texts" className="tap-area inline-block hover:opacity-70 transition-opacity">Library</Link>
+        <BrowseMenu />
+        <Link prefetch={false} href="/about" className="tap-area inline-block hover:opacity-70 transition-opacity">About</Link>
       </nav>
       <MobileNav />
     </header>

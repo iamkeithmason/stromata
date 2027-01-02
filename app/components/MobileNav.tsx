@@ -1,29 +1,40 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { BROWSE } from '@/lib/browse/destinations'
 
-const LINKS = [
+const BEFORE = [
   { href: '/authors', label: 'Authors' },
-  { href: '/locations', label: 'Locations' },
   { href: '/texts', label: 'Library' },
-  { href: '/about', label: 'About' },
 ]
+const AFTER = [{ href: '/about', label: 'About' }]
+const ROW = 'flex items-center px-8 hover:opacity-70 transition-opacity'
 
 export function MobileNav() {
   const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!open) return
     function handleKeydown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      button.current?.focus()
     }
     window.addEventListener('keydown', handleKeydown)
     return () => window.removeEventListener('keydown', handleKeydown)
   }, [open])
 
   return (
-    <div className="sm:hidden">
+    <div
+      ref={root}
+      className="sm:hidden"
+      // Focus moving on closes the menu, so it never sits over the focused link.
+      onBlur={e => { if (e.relatedTarget && !root.current?.contains(e.relatedTarget as Node)) setOpen(false) }}
+    >
       <button
+        ref={button}
         type="button"
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
@@ -48,21 +59,49 @@ export function MobileNav() {
             borderBottom: '1px solid var(--rule)',
             color: 'var(--ink-soft)',
             zIndex: 50,
+            // Taller than a small phone held sideways: scroll inside, not behind.
+            maxHeight: 'calc(100dvh - 4rem)',
+            overflowY: 'auto',
           }}
         >
-          {LINKS.map(link => (
-            <Link prefetch={false}
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="px-8 py-4 hover:opacity-70 transition-opacity"
-              style={{ borderBottom: '1px solid var(--rule)' }}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {BEFORE.map(l => <MenuLink key={l.href} {...l} close={() => setOpen(false)} />)}
+          <div className="pt-4 pb-2" style={{ background: 'var(--vellum)', borderBottom: '1px solid var(--rule)' }}>
+            <p id="browse-heading" className="kicker-gold px-8">Browse by</p>
+            <ul aria-labelledby="browse-heading">
+              {BROWSE.map(d => (
+                <li key={d.key}>
+                  <Link prefetch={false}
+                    href={d.href}
+                    onClick={() => setOpen(false)}
+                    className={`${ROW} justify-between gap-4`}
+                    style={{ minHeight: 48 }}
+                    data-umami-event="browse-open"
+                    data-umami-event-from="site-menu"
+                    data-umami-event-index={d.key}
+                  >
+                    <span style={{ color: 'var(--ink)', fontSize: 'var(--text-base)' }}>{d.label}</span>
+                    <span className="italic text-right" style={{ color: 'var(--ink-mute)' }}>{d.note}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {AFTER.map(l => <MenuLink key={l.href} {...l} close={() => setOpen(false)} />)}
         </nav>
       )}
     </div>
+  )
+}
+
+function MenuLink({ href, label, close }: { href: string; label: string; close: () => void }) {
+  return (
+    <Link prefetch={false}
+      href={href}
+      onClick={close}
+      className={ROW}
+      style={{ minHeight: 52, borderBottom: '1px solid var(--rule)', fontSize: 'var(--text-base)' }}
+    >
+      {label}
+    </Link>
   )
 }

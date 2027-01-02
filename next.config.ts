@@ -51,7 +51,11 @@ const nextConfig: NextConfig = {
       destination: `/texts/${to}`,
       permanent: true,
     }))
-    return [...authors, ...texts]
+    // Imperial replaced Byzantine as a tradition's name (STR-213).
+    const traditions = [
+      { source: '/traditions/byzantine', destination: '/traditions/imperial', permanent: true },
+    ]
+    return [...authors, ...texts, ...traditions]
   },
 }
 
