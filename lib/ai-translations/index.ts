@@ -4,12 +4,13 @@
  * Keith's ruling (2 Jan 2027): a short AI translation may be published without a specialist's
  * review where no free human translation exists, if the page says so plainly at the top and shows
  * the original. The label is keyed on the slugs here, so it cannot be dropped by an edit to a text's
- * notes. One work so far; a second one is a second entry in WORKS.
+ * notes. Each work is one entry in WORKS.
  */
+import { AGAINST_THE_PAULICIANS } from './against-the-paulicians'
 import { LIBRI_CAROLINI } from './libri-carolini'
 import type { AiTranslatedText, AiTranslation } from './types'
 
-const WORKS: AiTranslation[] = [LIBRI_CAROLINI]
+const WORKS: AiTranslation[] = [LIBRI_CAROLINI, AGAINST_THE_PAULICIANS]
 
 export type { AiTranslatedText, AiTranslation } from './types'
 

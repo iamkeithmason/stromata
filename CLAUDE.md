@@ -1502,7 +1502,8 @@ still apply per-file, still parallelize the same way. What changes is Stage 2/5a
 
 Keith's ruling, 2 Jan 2027: a short AI translation may be published without a specialist's review where no free
 human translation exists, if the page says so first and shows the original. The pilot is the *Libri Carolini*
-(`libri-carolini`, three chapters).
+(`libri-carolini`, three chapters); the second work is John of Odzun's *Against the Paulicians*, a single
+text, so its entry has `collectionSlug: null` and no chapter list.
 
 - **The label lives in code, not in the notes:** `lib/ai-translations/` lists each work's text slugs, its original
   paragraph by paragraph, and its chapter list. That puts the notice on the text and collection pages and in the
