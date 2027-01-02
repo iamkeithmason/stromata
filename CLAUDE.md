@@ -1188,6 +1188,7 @@ node scripts/pipeline-import.mjs
 - For multi-chapter digital sources, creates/reuses a `collections` row (also `published: false`).
 - Skips any text whose slug already exists **or** whose normalised title already exists under an author whose name normalises the same — so the same work isn't re-imported under a fresh slug, even when a draft author stub would give it a different `author_id` (the normalisation is shared with `dedup-draft-texts.mjs` via `scripts/lib/dedup-match.mjs`). Idempotent, safe to re-run.
 - Sets the prospect's `status` to `"imported"` (or `"rejected"` if the copyright re-check fails).
+- Indexes the Scripture references of the texts it imported, so `/scripture` finds them (`scripts/lib/index-scripture.mjs`). If the run ends with "Scripture references were not indexed", run the command it prints.
 
 ---
 
@@ -1487,6 +1488,7 @@ printed book.
 | `scripts/pipeline-import.mjs` | Import staged output into Supabase as `published: false` | Stage 5a |
 | `scripts/ingestion/tufte-to-markdown.mjs` | Stage a Tufte-CSS translation page (Andrew S. Jacobs's, andrewjacobs.org) as one markdown file per book: sidenotes become translator's notes (`[^n]`), his margin titles become `##` meeting / `###` topic headings. Metadata per work in `tufte-config.mjs`; `--html=` to read a saved page, `--dry`. The judgement half is `scripts/lib/tufte-html.mjs`, unit-tested. **CC BY-NC: web only** | Stage 2, licensed translations |
 | `scripts/ingestion/ccel-to-markdown.mjs` | Stage a CCEL plain-text export (`…/cache/<work>.txt`) as output markdown with a frontmatter stub; `--start`/`--end` slice one work from a combined file, `--flat`, `--dry`. The judgement half is `scripts/lib/ccel-text.mjs`, unit-tested | Stage 2, `ccel` |
+| `scripts/backfill-scripture-refs.ts` | Bring `text_scripture_references` into step with the bodies (run with `npx tsx`; `--slug=a,b`, `--force` for all, `--dry-run`). Reads bodies, so prefer `--slug` | Auto via pipeline-import; by hand after editing a published body's citations |
 | `scripts/lib/prospect-store.mjs` | The prospect queue's one access path: `loadProspects`/`saveProspects` against the `prospects` table, falling back to `prospect-queue.json` before migration 041; pure `toRow`/`fromRow`/`changedProspects`, unit-tested | Every queue read or write |
 | `scripts/prospect-queue-sync.mjs` | Copy the queue file → table (`--to-db`, the one-off backfill) or table → file (`--to-file`, a git snapshot). Dry-run default, `--write` | After migration 041; snapshots |
 | `scripts/lib/paragraphs.mjs` | Walls of text: the 800-word detector and tiers, sentence ends, break anchors, `applyBreaks` (refuses any change but whitespace), the drafting prompt. Mirrors `paragraph_wall_stats` (migration 038) | Auto via pipeline-import (flag), generate-review-drafts `--paragraphs`, /admin/review/paragraphs |
